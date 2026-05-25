@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cost Allocation &amp; Tagging - CloudOps FinOps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#5300b7",
+                      "surface-container-highest": "#e8e0ee",
+                      "primary-fixed": "#ebddff",
+                      "tertiary-fixed": "#ffdbc8",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#d3bbff",
+                      "surface-container-high": "#ede5f3",
+                      "outline-variant": "#ccc3d7",
+                      "inverse-on-surface": "#f6eefc",
+                      "secondary-fixed-dim": "#c1c5e3",
+                      "on-tertiary-fixed": "#321300",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e8e0ee",
+                      "outline": "#7b7486",
+                      "on-secondary-fixed": "#151a31",
+                      "on-tertiary-fixed-variant": "#743400",
+                      "background": "#fef7ff",
+                      "tertiary-container": "#8f4200",
+                      "surface-container-low": "#f9f1ff",
+                      "secondary": "#585d77",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#dadefd",
+                      "surface": "#fef7ff",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#f3ebf9",
+                      "tertiary": "#6b3000",
+                      "inverse-primary": "#d3bbff",
+                      "error": "#ba1a1a",
+                      "primary-container": "#6d28d9",
+                      "surface-tint": "#7331df",
+                      "surface-dim": "#dfd7e5",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#41455e",
+                      "on-secondary-container": "#5d617b",
+                      "tertiary-fixed-dim": "#ffb68b",
+                      "on-surface-variant": "#4a4455",
+                      "on-primary-container": "#dac5ff",
+                      "secondary-fixed": "#dde1ff",
+                      "on-primary-fixed": "#250059",
+                      "inverse-surface": "#332f39",
+                      "surface-bright": "#fef7ff",
+                      "on-surface": "#1d1a24",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#ffc19e",
+                      "on-background": "#1d1a24",
+                      "on-primary-fixed-variant": "#5b00c5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "40px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "base": "4px",
+                      "md": "16px",
+                      "xs": "8px",
+                      "gutter": "24px",
+                      "sm": "12px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "data-mono": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { background-color: #F8FAFC; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="font-body-md text-on-background flex h-screen overflow-hidden">
+<!-- SideNavBar (Left) -->
+<nav class="fixed left-0 top-16 h-full w-[280px] bg-[#0b1026] dark:bg-[#0b1026] text-primary-fixed-dim font-body-md text-body-md border-r border-outline-variant/10 shadow-2xl flex flex-col py-6 z-40">
+<div class="px-6 mb-8">
+<h2 class="text-headline-sm font-headline-sm font-black text-primary-fixed-dim">FinOps Control</h2>
+<p class="font-label-caps text-label-caps text-outline-variant mt-1">Enterprise Hub</p>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1">
+<a class="text-outline-variant hover:bg-white/5 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="bg-primary-container/20 text-on-primary-container border-l-4 border-primary-fixed-dim px-4 py-3 flex items-center gap-3 hover:bg-white/10 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Spend</span>
+</a>
+<a class="text-outline-variant hover:bg-white/5 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Budgets</span>
+</a>
+<a class="text-outline-variant hover:bg-white/5 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span>Anomalies</span>
+</a>
+<a class="text-outline-variant hover:bg-white/5 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span>Recommendations</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary text-on-primary rounded-lg py-3 font-label-caps text-label-caps flex items-center justify-center gap-2 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-sm">add</span> New Report
+            </button>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-8 h-16 w-full fixed top-0 z-50 bg-[#0b1026] dark:bg-[#0b1026] text-on-primary dark:text-on-primary docked full-width top-0 backdrop-blur-xl bg-opacity-80 shadow-md">
+<div class="flex items-center gap-8">
+<div class="text-headline-md font-headline-md font-bold text-on-primary dark:text-on-primary">CloudOps FinOps</div>
+<nav class="hidden md:flex gap-6 font-label-caps text-label-caps">
+<a class="text-on-primary border-b-2 border-primary-fixed-dim pb-1" href="#">Workspace</a>
+<a class="text-outline-variant hover:text-on-primary transition-colors" href="#">Providers</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-white/10 rounded-lg transition-all p-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-white/10 rounded-lg transition-all p-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden ml-2 border border-outline-variant/30">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Professional headshot of a person looking at the camera, neutral lighting, minimalist background. A clean, corporate aesthetic suitable for a high-end enterprise software application dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyg24VtgWUL-4t5_HzDDP5EPBROJ1rxy8Mqt7vYAbWFO4nrOb1NvDWepugV0GP0X3RX4gQJz3W8v5MCDjhswH3GQWsqDWylidnE3CkKquAVSaGVia9xrDSDaGjxvJFpT0Q8bkPGAVjJHSh0mV2_kW-nDG1XSsjnYc-4e9OA3IN7wqXlypLUCqVoPk_YWiuZVJtHNJpymB9Ugkc0O_i-61wp9tK3R9v-Q6fGdxuDer53XhAnepI2kitHh6l88-CmOh9aZV0Rw8-SAQ"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 ml-[280px] mt-16 p-gutter overflow-y-auto">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-gutter">
+<!-- Left Content Column -->
+<div class="flex-1 flex flex-col gap-gutter">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Cost Allocation &amp; Tagging</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Monitor and enforce resource tagging strategies to ensure accurate cost attribution.</p>
+</div>
+</div>
+<!-- Tag Health Overview Cards -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Tag Health Overview</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface rounded-xl p-6 shadow-[0px_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Tag Coverage</span>
+<span class="material-symbols-outlined text-primary">sell</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mb-2">86%</div>
+<div class="flex items-center gap-2">
+<span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> 2.4%
+                                </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+<!-- Subtle progress bar at bottom -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-container-highest">
+<div class="h-full bg-primary" style="width: 86%;"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface rounded-xl p-6 shadow-[0px_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Untagged Spend</span>
+<span class="material-symbols-outlined text-error">money_off</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mb-2">$96K</div>
+<div class="flex items-center gap-2">
+<span class="bg-error/10 text-error px-2 py-0.5 rounded text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> 1.2%
+                                </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface rounded-xl p-6 shadow-[0px_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Policy Violations</span>
+<span class="material-symbols-outlined text-tertiary-container">gavel</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mb-2">37</div>
+<div class="flex items-center gap-2">
+<span class="bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">remove</span> 0
+                                </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Untagged Resources Table -->
+<section class="bg-surface rounded-xl shadow-[0px_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30 overflow-hidden flex-1 flex flex-col">
+<div class="p-6 border-b border-outline-variant/20 flex justify-between items-center bg-[#F8FAFC]">
+<h3 class="font-headline-md text-headline-md text-on-surface">Untagged Resources</h3>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-sm font-semibold text-primary border border-primary rounded-lg hover:bg-primary/5 transition-colors">Export CSV</button>
+</div>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant/20">
+<th class="p-4 font-label-caps text-label-caps text-outline">Resource ID</th>
+<th class="p-4 font-label-caps text-label-caps text-outline">Service</th>
+<th class="p-4 font-label-caps text-label-caps text-outline">Team (Predicted)</th>
+<th class="p-4 font-label-caps text-label-caps text-outline text-right">Est. Spend</th>
+<th class="p-4 font-label-caps text-label-caps text-outline text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<tr class="border-b border-outline-variant/10 hover:bg-[#F8FAFC] transition-colors">
+<td class="p-4 font-data-mono text-data-mono">i-0a1b2c3d4e5f6g7h8</td>
+<td class="p-4">EC2 Instance</td>
+<td class="p-4"><span class="bg-primary/10 text-primary px-2 py-1 rounded text-xs font-semibold border border-primary/20">Platform</span></td>
+<td class="p-4 text-right font-data-mono text-data-mono">$1,240.50</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container font-semibold transition-colors">Assign Tag</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-[#F8FAFC] transition-colors">
+<td class="p-4 font-data-mono text-data-mono">db-cluster-98765</td>
+<td class="p-4">RDS Cluster</td>
+<td class="p-4"><span class="bg-primary/10 text-primary px-2 py-1 rounded text-xs font-semibold border border-primary/20">Data Eng</span></td>
+<td class="p-4 text-right font-data-mono text-data-mono">$890.00</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container font-semibold transition-colors">Assign Tag</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-[#F8FAFC] transition-colors">
+<td class="p-4 font-data-mono text-data-mono">vol-09f8e7d6c5b4a3</td>
+<td class="p-4">EBS Volume</td>
+<td class="p-4 text-outline-variant italic">Unknown</td>
+<td class="p-4 text-right font-data-mono text-data-mono">$45.20</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container font-semibold transition-colors">Assign Tag</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- SideNavBar (Right) - AI Insights -->
+<aside class="w-[320px] bg-surface dark:bg-surface-dim backdrop-blur-md bg-opacity-90 border-l border-outline-variant/20 shadow-xl flex flex-col h-[calc(100vh-64px-48px)] rounded-xl overflow-hidden shrink-0">
+<div class="p-6 border-b border-outline-variant/20 bg-gradient-to-br from-surface to-surface-container-low">
+<h2 class="text-headline-md font-headline-md font-extrabold bg-gradient-to-r from-primary to-error text-transparent bg-clip-text">AI Insights</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Optimization Engine</p>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<!-- AI Suggestion Card 1 -->
+<div class="bg-surface rounded-lg p-4 border-l-2 border-[#ff007f] shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-4xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[#ff007f] text-sm" data-icon="lightbulb">lightbulb</span>
+<span class="font-label-caps text-label-caps text-[#ff007f]">Auto-Tagging Suggestion</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mb-4">Assign 82 EC2 instances to <strong class="font-semibold text-primary">Platform Team</strong> based on historical usage patterns and network topology.</p>
+<button class="w-full py-2 bg-gradient-to-r from-primary to-[#ff007f] text-white rounded font-label-caps text-label-caps hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Apply Bulk Tag
+                        </button>
+</div>
+<!-- AI Suggestion Card 2 -->
+<div class="bg-surface rounded-lg p-4 border-l-2 border-primary shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="policy">policy</span>
+<span class="font-label-caps text-label-caps text-primary">Policy Violation</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mb-3">14 S3 buckets missing mandatory 'Environment' tag. Predicted environment: Production.</p>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 border border-primary text-primary rounded font-label-caps text-label-caps hover:bg-primary/5 transition-colors text-center">Review</button>
+</div>
+</div>
+</div>
+<!-- Bottom Tabs for SideNav (Right) as per JSON structure -->
+<div class="flex flex-col border-t border-outline-variant/20 bg-surface-container-lowest">
+<a class="bg-gradient-to-r from-primary/10 to-error/10 text-primary font-bold border-l-2 border-error px-4 py-4 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span class="font-body-sm text-body-sm">Opportunities</span>
+</a>
+<a class="text-on-surface-variant px-4 py-4 flex items-center gap-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="crisis_alert">crisis_alert</span>
+<span class="font-body-sm text-body-sm">Risks</span>
+</a>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

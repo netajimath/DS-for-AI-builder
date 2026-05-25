@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Portal - Storefront Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline": "#958da1",
+                        "primary-container": "#7c3aed",
+                        "on-primary-fixed": "#25005a",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "on-tertiary-fixed": "#301400",
+                        "secondary": "#ffb1c7",
+                        "surface-dim": "#15121b",
+                        "surface-container-high": "#2c2833",
+                        "inverse-surface": "#e8dfee",
+                        "surface": "#15121b",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-container-highest": "#37333e",
+                        "outline-variant": "#4a4455",
+                        "on-secondary-fixed": "#3f001c",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "primary-fixed": "#eaddff",
+                        "on-secondary-container": "#ffd0dc",
+                        "on-surface-variant": "#ccc3d8",
+                        "primary": "#d2bbff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "tertiary-container": "#a15100",
+                        "surface-bright": "#3c3742",
+                        "surface-variant": "#37333e",
+                        "background": "#15121b",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#3f008e",
+                        "surface-container": "#221e28",
+                        "inverse-on-surface": "#332f39",
+                        "surface-container-low": "#1d1a24",
+                        "on-primary-container": "#ede0ff",
+                        "on-tertiary-container": "#ffe0cd",
+                        "on-secondary": "#650031",
+                        "on-tertiary": "#4f2500",
+                        "on-surface": "#e8dfee",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "tertiary": "#ffb784",
+                        "surface-container-lowest": "#100d16",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#ffdcc6",
+                        "secondary-container": "#be0062",
+                        "on-background": "#e8dfee",
+                        "surface-tint": "#d2bbff",
+                        "inverse-primary": "#732ee4",
+                        "secondary-fixed": "#ffd9e2"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "lg": "32px",
+                        "margin-desktop": "32px",
+                        "md": "24px",
+                        "base": "4px",
+                        "xl": "48px"
+                    },
+                    fontFamily: {
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-hero": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "stats-numeric": ["IBM Plex Sans"],
+                        "body-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "display-hero": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "750" }],
+                        "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+                        "stats-numeric": ["16px", { lineHeight: "24px", fontWeight: "500" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(44, 40, 51, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(11, 16, 38, 0) 0%, rgba(21, 18, 27, 1) 100%);
+        }
+        .primary-gradient-bg {
+            background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+        }
+        .primary-gradient-text {
+            background: linear-gradient(135deg, #d2bbff 0%, #ffb1c7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .inner-glow {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        .card-hover:hover {
+            transform: scale(1.02);
+            box-shadow: inset 0 0 0 1px #d2bbff;
+        }
+        
+        /* Hide scrollbar for horizontal scroll but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar JSON Injection Context -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-md shadow-primary-fixed-dim/10 hidden md:flex">
+<div class="flex items-center gap-md">
+<span class="font-display-hero text-headline-md tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">NEXUS PORTAL</span>
+</div>
+<div class="flex items-center gap-lg flex-1 justify-center">
+<!-- Global Nav items would go here in a real implementation, simplified for brevity as per instructions to focus on canvas -->
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-[#0B1026]/40 border border-[#475569] rounded-[10px] py-2 pl-10 pr-4 text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search games, creators..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full border border-white/20 ml-2" data-alt="A close up studio portrait of a serious young man with neon purple and blue rim lighting on his face. The background is pure dark navy. Corporate tech style, highly polished and cinematic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnafH4RMPtheTpfGn6lKq_S5O_mc-OafkMiIo13ptF2rPBBDq1Imb2ny155n5OhA0twD_n7ciLnSUhsh1vulk_IrXQSS5w9Qxkiw4t4itNsIAx-V4Yk_bIXdUyFOHs2DoQZSVdKydZvbP-PvX2Ij99EiRFwa5hwSWTobSEtY7pPD6SwSyYZODUxxLwJxcXWc1BYeDzEYOxeE51uuc_pFBnYQGKoZX3wSK7zN0rzTnTbUmBDy5o4mMyj4wsHoraVwSBgJviW7uG4rt3"/>
+</div>
+</header>
+<!-- SideNavBar JSON Injection Context -->
+<nav class="fixed left-0 top-16 h-[calc(100vh-64px)] w-[280px] flex flex-col py-sm bg-surface-container-low border-r border-white/5 shadow-2xl shadow-black/50 hidden md:flex z-40">
+<div class="px-md pb-md mb-md border-b border-white/5">
+<h2 class="font-headline-md text-primary">Nexus Portal</h2>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Premium Gaming Hub</p>
+</div>
+<div class="flex-1 overflow-y-auto hide-scrollbar px-2 space-y-1">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-lg px-4 py-3 mx-2 my-1 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+<span class="font-label-caps text-label-caps">Storefront</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-caps text-label-caps">Discovery</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-caps text-label-caps">Library</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-caps text-label-caps">Friends</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-label-caps text-label-caps">Achievements</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps">Leaderboards</span>
+</a>
+</div>
+<div class="p-md mt-auto">
+<button class="w-full primary-gradient-bg text-on-primary-container font-label-caps text-label-caps py-3 rounded-full shadow-[0_4px_16px_rgba(219,39,119,0.3)] hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                Launch Last Played
+            </button>
+</div>
+<div class="px-2 pt-2 border-t border-white/5 space-y-1">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">download</span>
+<span class="font-label-caps text-label-caps">Downloads</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-16 md:pl-[280px] min-h-screen flex flex-col bg-[#0B1026]">
+<!-- Hero Section: Featured New Release -->
+<section class="relative w-full h-[614px] min-h-[500px] flex items-end">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0">
+<img alt="Featured Game Background" class="w-full h-full object-cover opacity-80" data-alt="A cinematic, high-fantasy digital art landscape showing a massive glowing crystal structure hovering over a dark, ruined gothic city. The sky is dark stormy blue with aggressive volumetric lighting. Electric pink and deep purple energy beams cut through the mist. Epic, moody, premium video game concept art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5Uihp9amCSUv2bUtw3-4RJj2lPJrmY_W1hjARqNTXlNNVnEFEqwOpgGECZibcn0THWdskgVYnpo5m1fazP8GRFgwm8rRopUaMa5nl5ktm972eCqDfFdkDCivKAucfZnBLnlqKrn54fdIBCROmtCnEKEU_ncqoRIGflwBJ5D1tWNCj_kXdhUiPOIdsq5EBuT92VXsxACK3DIVQ6TrCvaHsRuKlcPwX6x7LbA1qptOgkMP7NyqqrkT0SS0pDsbMJPQdnEabainTsqr0"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<!-- Content Container -->
+<div class="relative z-10 w-full px-margin-mobile md:px-margin-desktop pb-lg max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="max-w-2xl">
+<span class="inline-block bg-primary-container text-on-primary-container font-label-caps text-label-caps px-3 py-1 rounded-full mb-4 inner-glow">FEATURED RELEASE</span>
+<h1 class="font-display-hero text-display-hero text-on-background mb-2 drop-shadow-lg">Aetherial Dawn: Requiem</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 max-w-xl text-balance">The highly anticipated sequel to the award-winning RPG. Explore a fractured world where magic and machinery clash in visually stunning 4K.</p>
+<div class="flex flex-wrap items-center gap-sm">
+<button class="primary-gradient-bg text-on-primary-container font-headline-md text-headline-md px-8 py-3 rounded-full shadow-[0_8px_24px_rgba(219,39,119,0.4)] hover:opacity-90 transition-opacity active:scale-95 flex items-center gap-2">
+<span>Pre-order Now</span>
+<span class="font-stats-numeric text-stats-numeric opacity-80 pl-2 border-l border-white/20">$69.99</span>
+</button>
+<button class="bg-surface-container/60 backdrop-blur-md border border-primary text-primary font-headline-md text-headline-md px-6 py-3 rounded-lg hover:bg-primary/10 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                            Wishlist
+                        </button>
+</div>
+</div>
+<!-- Game Info Stats -->
+<div class="glass-panel p-md rounded-xl flex items-center gap-lg shrink-0">
+<div class="text-center">
+<div class="flex items-center justify-center text-tertiary mb-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined">star_half</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">4.8 IGN RATING</p>
+</div>
+<div class="w-px h-10 bg-white/10"></div>
+<div class="text-center">
+<p class="font-stats-numeric text-headline-md text-on-surface">120+ Hrs</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">GAMEPLAY</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Area -->
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop py-xl flex flex-col lg:flex-row gap-gutter">
+<!-- Left/Main Column: Scrollable Sections -->
+<div class="flex-1 space-y-xl min-w-0">
+<!-- Trending Now Horizontal Scroll -->
+<section>
+<div class="flex items-center justify-between mb-sm">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">local_fire_department</span>
+                            Trending Now
+                        </h2>
+<a class="text-primary hover:text-primary-fixed transition-colors font-body-md text-body-md flex items-center" href="#">
+                            View All <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</a>
+</div>
+<div class="flex gap-sm overflow-x-auto pb-4 hide-scrollbar -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Trending Card 1 -->
+<div class="w-[280px] shrink-0 glass-panel rounded-2xl overflow-hidden group card-hover cursor-pointer transition-all duration-300">
+<div class="relative aspect-video">
+<img alt="Cyberpunk City Game" class="w-full h-full object-cover" data-alt="A dark, moody cyberpunk city street at night in the pouring rain. Neon signs in vivid pink and electric blue reflect in the puddles. A solitary figure in a dark tech-wear jacket stands in the distance. The lighting is cinematic, high contrast, evoking a futuristic sci-fi game setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOTZGqOSBu2upMnXa0GUalDdipgoSnCqAPAGhqnF9Yz1STHPpOikIglx1DLKgsI2bGuLAPDtt9pxGAMYcchHmnw8zm_ZNBOXjGKk35AzLl4TvRIDX79ybbMq3Ev9DMe1UdPVXccjanpympVobKb8W-v5hWYXkayJHdBd6u4YTukeNJck8R756AfgFmSDTqYcHlc76-UarndZdeLL5d6Rhf1xYXIheBrjtzBbXWF9LLYTec81_IxerfXs86xL4j7ShSNXdhvwLLAl1S"/>
+<div class="absolute top-2 left-2 bg-black/60 backdrop-blur-sm border border-white/10 px-2 py-1 rounded font-label-caps text-[10px] tracking-wider text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                                    #1 TRENDING
+                                </div>
+</div>
+<div class="p-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface truncate mb-1 group-hover:text-primary transition-colors">Neon Drifter: 2088</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-3">Action RPG • Cyberpunk</p>
+<div class="flex items-center justify-between">
+<span class="font-stats-numeric text-stats-numeric text-on-surface">$49.99</span>
+<button class="bg-surface-container-high hover:bg-surface-bright text-on-surface w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Trending Card 2 -->
+<div class="w-[280px] shrink-0 glass-panel rounded-2xl overflow-hidden group card-hover cursor-pointer transition-all duration-300">
+<div class="relative aspect-video">
+<img alt="Space Exploration Game" class="w-full h-full object-cover" data-alt="A vast, hyper-realistic view of deep space. A massive glowing nebula in deep purples and bright blues dominates the background. In the foreground, a sleek, dark metallic spaceship orbits a shattered, rocky asteroid. High-end 3D rendering, dark mode gaming aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpyxiOzjn-inmy3ntfcFHpCx3RteGAIIdyNRYqzHHa8h--ynQbDgtWPdBaiwo-XwvSW1NGzQo-hKbSLp0OvZ4lbID-1o5UV1AxmB43oFonC7RrRpxyYeKFJFl6DA2HpErkOMP7dkkxqPscYxZZMDYYn758vKm6sG9OpTMm9gAU1HB0zy17cEoNKW49FqQkwJKE3gXFCeO2mRziORtgxp3qMqXv2aSajw1mplPnjpoXzelPTfJvcPq5zFYBv8u650OkAJoDQOro4N1_"/>
+</div>
+<div class="p-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface truncate mb-1 group-hover:text-primary transition-colors">Void Horizon</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-3">Simulation • Multiplayer</p>
+<div class="flex items-center justify-between">
+<span class="font-stats-numeric text-stats-numeric text-on-surface">$29.99</span>
+<button class="bg-surface-container-high hover:bg-surface-bright text-on-surface w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Trending Card 3 -->
+<div class="w-[280px] shrink-0 glass-panel rounded-2xl overflow-hidden group card-hover cursor-pointer transition-all duration-300">
+<div class="relative aspect-video">
+<img alt="Fantasy RPG Game" class="w-full h-full object-cover" data-alt="A close up of an ornate, glowing magical sword plunged into a dark stone pedestal. The sword emits a soft violet light. The surrounding environment is dark, ancient ruins with overgrown moss. The lighting is focused purely on the weapon, creating a deep, mysterious fantasy mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfa3NKUc3P1FRaldR1zOzoGxTXwykwHcLqNyioVspTa5T03BMOwF35FXQ-nuDxHfVTVzU61EUeAL1EgIJQZOxfTiuCkCVd8BI7UIy5THY4RImrRa0_z1eExebadO6BAVJr_PrfhFusk9Jzs3MLJ0Juqk7LLisGV4g89wR89X8e0Gqmr4rG8paWxXBHiI71eLOOdYd23ucdYpR-pwA7Lwyt6gpagmhnE2lcDQy6dzkXwNHTD2H3ZaGfMc43-kOCrMV6_MjBH-iq9OZ4"/>
+</div>
+<div class="p-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface truncate mb-1 group-hover:text-primary transition-colors">Elden Blade</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-3">RPG • Soulslike</p>
+<div class="flex items-center justify-between">
+<span class="font-stats-numeric text-stats-numeric text-on-surface">Free to Play</span>
+<button class="bg-surface-container-high hover:bg-surface-bright text-on-surface w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Deals & Discounts Bento Grid -->
+<section>
+<div class="flex items-center justify-between mb-sm">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Deals &amp; Discounts</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xs">
+<!-- Large Featured Deal -->
+<div class="md:col-span-2 glass-panel rounded-2xl overflow-hidden group relative min-h-[300px] card-hover cursor-pointer">
+<img alt="Strategy Game" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500" data-alt="A top-down isometric view of a highly detailed futuristic sci-fi military base. Tiny glowing units move across dark metallic terrain. The color palette features stark greys, deep blacks, and sharp accents of toxic green and warning red. Strategy game visual style, sharp and crisp." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-dJyXD0pO3b91hjJWobnRp1XMCq-rfCADKte3LGbylgo7cWgdvJRJsCqYXCG6fuEnhvW3rRnuAerRbOQmMAgEzAJjFInJA9360F7TmarPkjDYpDdpxQJM4AkoaVMFwQqZ2l3b-F3quQ-zDr3KsJVUfTgkI2na9DfaEdx4m-K_H1pcId76BjVKNlhid1hp2di4jBMJyXVhiZujTfap6VjkRcD2cBisusZnz_TX078OEDHNv_b-scqzC4S-kBEmUxvL9HPXbKp0-7nb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface/40 to-transparent"></div>
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary-fixed-variant font-label-caps text-[14px] px-3 py-1.5 rounded-full font-bold shadow-[0_0_15px_rgba(255,177,199,0.5)]">
+                                -60% OFF WEEKEND DEAL
+                            </div>
+<div class="absolute bottom-0 left-0 w-full p-md flex justify-between items-end">
+<div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-1">Command: Exodus</h3>
+<p class="font-body-md text-on-surface-variant">Real-time Strategy</p>
+</div>
+<div class="text-right flex flex-col items-end">
+<span class="font-stats-numeric text-on-surface-variant line-through text-[14px]">$59.99</span>
+<span class="font-stats-numeric text-[24px] text-secondary font-bold">$23.99</span>
+</div>
+</div>
+</div>
+<!-- Stacked Small Deals -->
+<div class="flex flex-col gap-xs">
+<div class="flex-1 glass-panel rounded-2xl overflow-hidden group relative card-hover cursor-pointer flex items-center p-4 gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Indie Game" class="w-full h-full object-cover" data-alt="Abstract pixel art landscape with vibrant neon colors over a dark background. Minimalist indie game style, focusing on geometric shapes and stark lighting contrasts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKLA89LwZrJDXO_LBYfBVxBryJQL5HfQAnoLK8Wv4CRZshAntIuV_KEKWbv3oTAJxiAcQKFpzebeUwPy84HUx8Zip2jVCDRpe2Bnt5pJB4LwI5rs49hszuJpPWxsDHwt6TJ-xCrP4231dKUXpGbKdWvLR7cJ8TLSsufdlZ5n7grNXmNoq3yCZWeqDcVajI5L2grE8UYEfpjxhnDNP-7SBPFdAgcWkCZC_lQXgcR_BRTwafnpYKXRUQFhLcqYTAwpRXTDj47-FqmEtb"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-headline-md text-[16px] text-on-surface truncate">Neon Core</h4>
+<div class="flex items-center gap-2 mt-2">
+<span class="bg-secondary/20 text-secondary text-[12px] px-1.5 rounded font-bold">-25%</span>
+<span class="font-stats-numeric text-on-surface">$14.99</span>
+</div>
+</div>
+</div>
+<div class="flex-1 glass-panel rounded-2xl overflow-hidden group relative card-hover cursor-pointer flex items-center p-4 gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Horror Game" class="w-full h-full object-cover grayscale" data-alt="Dark, foggy, terrifying forest environment at night. Bare trees silhouette against a barely visible moon. A faint red glow emanates from a distant cabin. Survival horror video game aesthetic, extremely dark and moody." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkk3HsTrTelKXZ5jFSIANMEnhX_D6qv8_qcbZAxSfmXyCQ7GOMDFfgF8o8SrKRqfGw-Q43XAUikJGFxWM5XRR9oHDovx9sfg3FF8keu5GubqhVWiLGVrrbsHQOPRLt7pU4bSyh1ToFZlkMEl6zvw75eByq7xlYogMyMHXkvKUG901jmXn1mo7DGCa8WdNq_fC6BB5THWL2LzYS4_SEXMbr56yBSc3Z1ULgOdeIZnUsqIyqgCmIak0zddISBJp2znW_nsghae3y6VVO"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-headline-md text-[16px] text-on-surface truncate">Silent Woods</h4>
+<div class="flex items-center gap-2 mt-2">
+<span class="bg-secondary/20 text-secondary text-[12px] px-1.5 rounded font-bold">-50%</span>
+<span class="font-stats-numeric text-on-surface">$9.99</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar Navigation & Summary -->
+<aside class="w-full lg:w-[320px] shrink-0 space-y-md">
+<!-- Browse Categories -->
+<div class="glass-panel rounded-2xl p-sm inner-glow">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 px-2">BROWSE CATEGORIES</h3>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">swords</span>
+<span class="font-body-md">Action</span>
+</div>
+<span class="font-stats-numeric text-[12px] text-outline-variant group-hover:text-primary-fixed-dim">1,204</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">auto_awesome</span>
+<span class="font-body-md">RPG</span>
+</div>
+<span class="font-stats-numeric text-[12px] text-outline-variant group-hover:text-primary-fixed-dim">842</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">category</span>
+<span class="font-body-md">Indie</span>
+</div>
+<span class="font-stats-numeric text-[12px] text-outline-variant group-hover:text-primary-fixed-dim">3,450</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chess</span>
+<span class="font-body-md">Strategy</span>
+</div>
+<span class="font-stats-numeric text-[12px] text-outline-variant group-hover:text-primary-fixed-dim">512</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Wishlist Summary Card -->
+<div class="bg-surface-container-high border border-outline-variant/30 rounded-2xl p-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+                        YOUR WISHLIST
+                     </h3>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded bg-surface-container-lowest flex items-center justify-center text-primary font-headline-md">
+                            4
+                        </div>
+<div>
+<p class="font-body-md text-on-surface text-[14px]">Items on sale!</p>
+<a class="text-primary text-[12px] hover:underline" href="#">Review Wishlist</a>
+</div>
+</div>
+<button class="w-full bg-transparent border border-primary text-primary font-body-md py-2 rounded-lg hover:bg-primary/10 transition-colors">
+                        Add All to Cart
+                     </button>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

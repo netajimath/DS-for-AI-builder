@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Detail - James Wilson</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-surface": "#191c1e",
+                        "inverse-surface": "#2d3133",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006a63",
+                        "on-tertiary-container": "#ffede6",
+                        "on-primary-container": "#eeefff",
+                        "secondary-fixed": "#9cf2e8",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-surface-variant": "#434655",
+                        "primary": "#004ac6",
+                        "tertiary-container": "#bc4800",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed-dim": "#80d5cb",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#2563eb",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "on-background": "#191c1e",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary-fixed": "#00201d",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "outline": "#737686",
+                        "secondary-container": "#99efe5",
+                        "tertiary": "#943700",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-low": "#f2f4f6",
+                        "outline-variant": "#c3c6d7",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#360f00",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-container": "#006f67"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "xs": "4px",
+                        "md": "16px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "rhythm": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "technical-sm": ["IBM Plex Mono"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }],
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "technical-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface h-full flex overflow-hidden">
+<!-- NavigationDrawer -->
+<nav class="bg-surface-container-low dark:bg-surface-container-lowest text-primary dark:text-primary-fixed docked left-0 h-full w-72 border-r border-outline-variant dark:border-outline flat no shadows hidden lg:flex flex-col gap-sm p-md h-full shrink-0">
+<!-- Header -->
+<div class="flex items-center gap-sm mb-lg">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-surface-container-lowest" data-alt="A professional headshot of Dr. Sarah Chen, a female lead administrator with a warm and confident expression, set against a clean, softly lit corporate medical environment. The image uses a modern light-mode aesthetic with balanced lighting and a subtle depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN_PFypCK-T70k1dgzqdBLMjTIX7ndSe5OHYoiUVU4FmqNGzm1Kdv0dPXJMtUo3B5gwPOXMwbfd9H_1RCe5koeXOzyK0eH7pEZ7E-URp6fRU7Q-r-JbA-eqtPoLDSfkdBb7SoR6LRMIYRIK2zPd6oq8pyBwx287ad1XQ7a-z52jDb7__PNbOyJuCNXXVgEEqRqtdTUtM2HMDYJYTj7rEc_P7fb4Be_7Qw5enOaH-Nf5Jz4KkqWwxswuiXYHGGQvHHNkwfKmo2M7Dta"/>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Dr. Sarah Chen</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Lead Administrator</p>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Shift: 08:00 - 17:00</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-xs font-label-md text-label-md transition-all duration-200 ease-in-out">
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest dark:hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                Operations
+            </a>
+<a class="flex items-center gap-sm p-sm bg-secondary-container text-on-secondary-container font-semibold rounded-lg hover:bg-surface-container-highest dark:hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+                Patients
+            </a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest dark:hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">calendar_today</span>
+                Scheduling
+            </a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest dark:hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">pending_actions</span>
+                Case Queues
+            </a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest dark:hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">enhanced_encryption</span>
+                Secure Records
+            </a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest dark:hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">forum</span>
+                Messages
+            </a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest dark:hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">payments</span>
+                Billing
+            </a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest dark:hover:bg-surface-container mt-auto" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+                Profile
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-surface-dim text-primary dark:text-primary-fixed docked full-width top-0 border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center px-gutter w-full h-16 shrink-0 z-10">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined font-headline-md text-headline-md dark:text-on-surface">medical_services</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">HealthOps Central</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-md py-sm rounded-DEFAULT flex items-center gap-xs hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Add Observation
+                </button>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Clinical Administrator Profile</span>
+<img alt="Clinical Administrator Profile" class="w-8 h-8 rounded-full object-cover" data-alt="A small circular avatar thumbnail of Dr. Sarah Chen, consistent with the main navigation avatar, maintaining the bright, modern clinical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxEYwx_DSWb4SevJiSIkOBID3XjC1MmKGNNXhv9DDo0R67mZP5Tq5JSBffe7uikJjCApKs2W4gTynJ-67S4bfMDEDtKTx7CQDzX9fbAruN4yY_g1-Kte3_8Wo58lXwcj1HdnVEMof9QCXcGFXiIsju2dBpCwVnL7zUoelD6Zv-EBt5qewTe6sohrEpTI1iTWLDoQReTQ8qD6-f6U4_HqA-N8QhrvhJLK8jMJmIFVUzf8zZgjR6zYp6MKU-oc3Kdst4nCHnXIqig8Y_"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-gutter bg-surface">
+<!-- Patient Header Summary -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] mb-lg border border-outline-variant/30 flex flex-col md:flex-row gap-lg items-start md:items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-headline-lg text-headline-lg shrink-0">
+                        JW
+                    </div>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">James Wilson</h1>
+<div class="flex flex-wrap items-center gap-x-md gap-y-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]">cake</span> 62 yrs</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]">male</span> Male</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]">bloodtype</span> O+</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-technical-sm text-technical-sm">ID: MRN-88492-X</span>
+</div>
+</div>
+</div>
+<div class="bg-error-container/30 border border-error-container rounded-lg p-sm min-w-[200px]">
+<p class="font-label-md text-label-md text-error mb-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+                        Primary Concern
+                    </p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Severe Hypertension</p>
+</div>
+</div>
+<!-- Vitals Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md mb-lg">
+<!-- BP -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">monitor_heart</span>
+<span class="font-label-md text-label-md">Blood Pressure</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error/10 text-error font-label-md text-label-md text-[10px]">Critical</span>
+</div>
+<div class="flex items-end gap-sm mb-xs">
+<span class="font-display-lg text-display-lg text-on-surface leading-none">180/110</span>
+<span class="font-label-md text-label-md text-on-surface-variant pb-1">mmHg</span>
+</div>
+<div class="font-body-sm text-body-sm text-error flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                        +12% from last reading
+                    </div>
+<!-- Decorative Chart Line -->
+<svg class="absolute bottom-0 left-0 w-full h-12 opacity-20 text-error stroke-current" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,25 L20,20 L40,28 L60,15 L80,5 L100,2" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<!-- HR -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 relative overflow-hidden">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="font-label-md text-label-md">Heart Rate</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md text-[10px]">Normal</span>
+</div>
+<div class="flex items-end gap-sm mb-xs">
+<span class="font-display-lg text-display-lg text-on-surface leading-none">84</span>
+<span class="font-label-md text-label-md text-on-surface-variant pb-1">bpm</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">trending_flat</span>
+                        Stable
+                    </div>
+<!-- Decorative Chart Line -->
+<svg class="absolute bottom-0 left-0 w-full h-12 opacity-10 text-primary stroke-current" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,15 L20,18 L40,12 L60,16 L80,14 L100,15" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<!-- SpO2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 relative overflow-hidden">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">air</span>
+<span class="font-label-md text-label-md">SpO2</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md text-[10px]">Normal</span>
+</div>
+<div class="flex items-end gap-sm mb-xs">
+<span class="font-display-lg text-display-lg text-on-surface leading-none">96</span>
+<span class="font-label-md text-label-md text-on-surface-variant pb-1">%</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">trending_flat</span>
+                        Stable
+                    </div>
+<!-- Decorative Chart Line -->
+<svg class="absolute bottom-0 left-0 w-full h-12 opacity-10 text-primary stroke-current" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,5 L20,6 L40,4 L60,5 L80,6 L100,5" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<!-- Temp -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 relative overflow-hidden">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">thermostat</span>
+<span class="font-label-md text-label-md">Temperature</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md text-[10px]">Normal</span>
+</div>
+<div class="flex items-end gap-sm mb-xs">
+<span class="font-display-lg text-display-lg text-on-surface leading-none">98.6</span>
+<span class="font-label-md text-label-md text-on-surface-variant pb-1">°F</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">trending_down</span>
+                        -0.2° from baseline
+                    </div>
+<!-- Decorative Chart Line -->
+<svg class="absolute bottom-0 left-0 w-full h-12 opacity-10 text-primary stroke-current" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,15 L20,16 L40,15 L60,14 L80,15 L100,16" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column: History & Notes -->
+<div class="lg:col-span-7 flex flex-col gap-lg">
+<!-- Clinical Notes -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 flex flex-col">
+<div class="p-md border-b border-surface-container-low flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Clinical Notes</h3>
+<button class="text-primary hover:bg-primary-fixed/20 p-sm rounded-full transition-colors">
+<span class="material-symbols-outlined">edit_note</span>
+</button>
+</div>
+<div class="p-md font-body-md text-body-md text-on-surface-variant space-y-md">
+<p>Patient presents with severe headache and blurred vision. Complains of dizziness when standing. No known new allergies. Reported non-compliance with Lisinopril dosage over the past week due to travel.</p>
+<div class="bg-surface-container-low p-sm rounded-lg border border-outline-variant/20">
+<p class="font-label-md text-label-md text-on-surface mb-xs font-semibold">Immediate Action Plan:</p>
+<ul class="list-disc list-inside space-y-xs ml-sm">
+<li>Administer stat dose of anti-hypertensive IV.</li>
+<li>Monitor BP every 15 minutes.</li>
+<li>Order stat comprehensive metabolic panel (CMP).</li>
+</ul>
+</div>
+<p class="font-label-md text-label-md text-outline flex items-center gap-xs pt-sm border-t border-surface-container-low">
+<span class="material-symbols-outlined text-[16px]">edit_calendar</span>
+                                Last updated: Today, 09:45 AM by Dr. Sarah Chen
+                            </p>
+</div>
+</div>
+<!-- Case History Timeline -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 flex flex-col">
+<div class="p-md border-b border-surface-container-low">
+<h3 class="font-headline-md text-headline-md text-on-surface">Case History</h3>
+</div>
+<div class="p-md">
+<div class="relative border-l-2 border-surface-container-high ml-sm space-y-lg pb-md">
+<!-- Timeline Item 1 -->
+<div class="relative pl-lg">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-primary ring-4 ring-surface-container-lowest"></div>
+<div class="mb-xs">
+<span class="font-label-md text-label-md text-primary">Today, 09:15 AM</span>
+</div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Emergency Admission</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Admitted via ER with hypertensive crisis. Vitals taken and initial assessment performed.</p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-lg">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-surface-container-highest ring-4 ring-surface-container-lowest border-2 border-outline-variant"></div>
+<div class="mb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Oct 12, 2023</span>
+</div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Routine Cardiology Follow-up</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">BP was elevated (145/90). Dosage of Lisinopril adjusted. Patient advised to monitor dietary sodium.</p>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-lg">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-surface-container-highest ring-4 ring-surface-container-lowest border-2 border-outline-variant"></div>
+<div class="mb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Mar 05, 2023</span>
+</div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Echocardiogram Completed</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Results showed mild left ventricular hypertrophy. No acute ischemia.</p>
+</div>
+</div>
+<button class="w-full mt-sm py-sm text-primary font-label-md text-label-md hover:bg-primary-fixed/10 rounded-DEFAULT transition-colors">
+                                View Full History
+                            </button>
+</div>
+</div>
+</div>
+<!-- Right Column: Meds & Labs -->
+<div class="lg:col-span-5 flex flex-col gap-lg">
+<!-- Medication List -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 flex flex-col">
+<div class="p-md border-b border-surface-container-low flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Medications</h3>
+<button class="text-primary hover:bg-primary-fixed/20 p-sm rounded-full transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="flex flex-col">
+<!-- Med Item -->
+<div class="p-md border-b border-surface-container-low last:border-0 hover:bg-surface-bright transition-colors flex justify-between items-start">
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Lisinopril</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">20mg • Oral • Once daily</p>
+<p class="font-label-md text-label-md text-error mt-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">warning</span> Non-compliant reported
+                                    </p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md text-[10px]">Active</span>
+</div>
+<!-- Med Item -->
+<div class="p-md border-b border-surface-container-low last:border-0 hover:bg-surface-bright transition-colors flex justify-between items-start">
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Atorvastatin</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">40mg • Oral • At bedtime</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md text-[10px]">Active</span>
+</div>
+<!-- Med Item -->
+<div class="p-md border-b border-surface-container-low last:border-0 hover:bg-surface-bright transition-colors flex justify-between items-start opacity-60">
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Amlodipine</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">5mg • Oral • Discontinued</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md text-[10px]">Inactive</span>
+</div>
+</div>
+</div>
+<!-- Recent Lab Results -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 flex flex-col">
+<div class="p-md border-b border-surface-container-low flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Labs</h3>
+<button class="text-primary hover:bg-primary-fixed/20 p-sm rounded-full transition-colors flex items-center gap-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+<div class="p-md space-y-sm">
+<!-- Lab Item -->
+<div class="bg-surface p-sm rounded-lg border border-outline-variant/20 flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-DEFAULT bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">science</span>
+</div>
+<div>
+<h4 class="font-body-sm text-body-sm font-semibold text-on-surface">Comprehensive Metabolic Panel</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">Ordered: Today, 09:30 AM</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md text-[10px] whitespace-nowrap">Pending</span>
+</div>
+<!-- Lab Item -->
+<div class="bg-surface p-sm rounded-lg border border-outline-variant/20 flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<h4 class="font-body-sm text-body-sm font-semibold text-on-surface">Lipid Panel</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">Oct 12, 2023</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md text-[10px] whitespace-nowrap">Reviewed</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

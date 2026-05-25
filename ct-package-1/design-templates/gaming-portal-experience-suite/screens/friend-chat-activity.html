@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Portal - Friends</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom scrollbar for immersive dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #37333e; /* surface-variant */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a4455; /* outline-variant */
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#25005a",
+                        "surface-tint": "#d2bbff",
+                        "primary-container": "#7c3aed",
+                        "on-primary": "#3f008e",
+                        "on-surface-variant": "#ccc3d8",
+                        "surface-container-highest": "#37333e",
+                        "surface-bright": "#3c3742",
+                        "surface-container-high": "#2c2833",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-secondary": "#650031",
+                        "tertiary-container": "#a15100",
+                        "tertiary-fixed": "#ffdcc6",
+                        "error-container": "#93000a",
+                        "secondary-container": "#be0062",
+                        "outline-variant": "#4a4455",
+                        "on-tertiary-container": "#ffe0cd",
+                        "on-secondary-fixed": "#3f001c",
+                        "secondary-fixed": "#ffd9e2",
+                        "on-secondary-container": "#ffd0dc",
+                        "outline": "#958da1",
+                        "tertiary": "#ffb784",
+                        "inverse-surface": "#e8dfee",
+                        "on-surface": "#e8dfee",
+                        "on-primary-container": "#ede0ff",
+                        "surface-container-lowest": "#100d16",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "surface-container": "#221e28",
+                        "secondary": "#ffb1c7",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "inverse-primary": "#732ee4",
+                        "primary": "#d2bbff",
+                        "on-tertiary": "#4f2500",
+                        "surface-container-low": "#1d1a24",
+                        "surface": "#15121b",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-error": "#690005",
+                        "primary-fixed": "#eaddff",
+                        "on-tertiary-fixed": "#301400",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#332f39",
+                        "background": "#15121b",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-variant": "#37333e",
+                        "surface-dim": "#15121b",
+                        "on-background": "#e8dfee"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "margin-desktop": "32px",
+                        "lg": "32px",
+                        "md": "24px",
+                        "xl": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "sm": "16px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-hero": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "stats-numeric": ["IBM Plex Sans"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "stats-numeric": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md antialiased overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-md shadow-primary-fixed-dim/10">
+<div class="flex items-center gap-md">
+<span class="font-display-hero text-headline-md tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">NEXUS PORTAL</span>
+</div>
+<div class="flex items-center gap-md ml-auto">
+<!-- Search Bar on Right -->
+<div class="relative hidden md:block w-64 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-high/40 border border-outline-variant rounded-[10px] py-2 pl-10 pr-4 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all" placeholder="Search friends, games..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-transparent hover:border-primary transition-colors cursor-pointer overflow-hidden ml-xs">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A close-up, high-quality portrait of a male gamer in a dimly lit room with subtle neon purple and blue reflections on his face, wearing a sleek gaming headset. The aesthetic is moody, modern, and perfectly fits a high-end digital ecosystem profile picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh4qlXiuCCgtNuupJppPSI3MEOI5aqKFMoZQEdh0Qz77pWonNFVXJU2YFwLpiEVxd5eykLj0w6SVOb8SMXaFv5ZyNzSoFWMXCq1OUEB-Z0eWHsAThAw5FHOvBQ8Fh5pO4Vbx_YP3doEB2zpDf7K-f9KYUpD_rABF8IQ7qHqx5rrEt2FwDUE35d5bcDeidgsgw6f7Ouzo51xDnyLQROIjfhGC3PFgMgWVbKWW_3fW6sGSWaYcCBM_IAUWuFog1VxfGn1y8Muf8Mnodm"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-16 h-[calc(100vh-64px)] w-[280px] flex flex-col py-sm bg-surface-container-low dark:bg-surface-container-low border-r border-white/5 shadow-2xl shadow-black/50 z-40 hidden md:flex">
+<div class="flex-1 overflow-y-auto px-2">
+<!-- Inactive Tab -->
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-colors duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<!-- Inactive Tab -->
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-colors duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-caps text-label-caps">Storefront</span>
+</a>
+<!-- Inactive Tab -->
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-colors duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-caps text-label-caps">Discovery</span>
+</a>
+<!-- Inactive Tab -->
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-colors duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-caps text-label-caps">Library</span>
+</a>
+<!-- Active Tab: Friends -->
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-lg px-4 py-3 mx-2 my-1 active:translate-x-1 transition-transform shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-caps text-label-caps">Friends</span>
+</a>
+<!-- Inactive Tab -->
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-colors duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-label-caps text-label-caps">Achievements</span>
+</a>
+<!-- Inactive Tab -->
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:text-primary transition-colors duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps">Leaderboards</span>
+</a>
+</div>
+<div class="mt-auto px-4 py-sm border-t border-white/5">
+<button class="w-full bg-gradient-to-r from-inverse-primary to-secondary text-white font-label-caps text-label-caps py-3 rounded-full flex items-center justify-center gap-2 shadow-[0_4px_14px_0_rgba(219,39,119,0.39)] hover:shadow-[0_6px_20px_rgba(219,39,119,0.23)] hover:scale-[1.02] transition-all">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                Launch Last Played
+            </button>
+<div class="flex flex-col mt-sm gap-1">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-white/5 rounded-lg px-4 py-2 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-white/5 rounded-lg px-4 py-2 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span class="font-label-caps text-label-caps">Downloads</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area: Split Pane -->
+<main class="md:ml-[280px] mt-16 h-[calc(100vh-64px)] flex bg-surface">
+<!-- Left Pane: Friends & Activity List -->
+<aside class="w-full md:w-[320px] flex-shrink-0 flex flex-col bg-surface border-r border-white/5 relative z-10">
+<!-- Header/Filter -->
+<div class="p-md pb-xs">
+<div class="flex items-center justify-between mb-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">Activity</h2>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+<!-- Category Tabs -->
+<div class="flex gap-2 mb-sm border-b border-white/10 pb-2">
+<button class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-caps text-label-caps">All</button>
+<button class="px-3 py-1 rounded-full hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps transition-colors">Online</button>
+<button class="px-3 py-1 rounded-full hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps transition-colors">Clans</button>
+</div>
+</div>
+<!-- List Area -->
+<div class="flex-1 overflow-y-auto px-2 pb-md space-y-1">
+<!-- Active Voice Channel Section -->
+<div class="px-2 py-xs mt-xs">
+<span class="font-label-caps text-label-caps text-primary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                        VOICE CHANNELS
+                    </span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-high/50 border border-primary/20 hover:bg-surface-container-highest cursor-pointer transition-colors group relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">volume_up</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface leading-tight">Raid Night - Alpha</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">4 in channel</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center hover:text-primary">
+<span class="material-symbols-outlined text-[18px]">login</span>
+</button>
+</div>
+<!-- Small avatars overlapping -->
+<div class="flex -space-x-2 mt-2 ml-9">
+<img alt="User" class="w-6 h-6 rounded-full border border-surface-container-high z-30" data-alt="Small circular avatar of a male user in bright daylight, used as a thumbnail in a high-tech UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDHi9AjmP7LjXg1SssBBACdj-SXEZ_xUtF2VzOvzLS8d-IIpeVlgJftGHjthq8QIPv71fivIzqNdHxGn8KCdT3I0bd7xg3uAapS5ug-01OjpR73hqxnziUENe1VDub0TaD_CqvW9Fk47Y0_D81J55sCVEeV3unop7VXKcGRaSMA6dws6x6PE8vGDmdHwaoEvLfXU7VLD_it2j-CU0N0_71aPbe03ru95vq2ujiJ-zgA_Zl3nXJ6WBY0HwYPhHmNNTOZCMuK02uKL3W"/>
+<img alt="User" class="w-6 h-6 rounded-full border border-surface-container-high z-20" data-alt="Small circular avatar of a female user smiling, used as a thumbnail in a high-tech gaming UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8gT95dFu_Uotqvf4-siZ5FrJrmXrJpu6GWKrRo7bBL2wWyodZA_h5I8e83WZMYGE5jHevDGMcrAIIj2Sn_nR4NkTtcEB-E-uyzjhYSco0iZgiZnyzU_Hd939V9La7TaYKSIJSpZcsbIEcVtP2eU_Zn0brsuvFPqEZPiP07jgQ1RlUel_5HjE0lMUTkff8nT6FPpBYWlIrCbi42Faht8g3ufUdcP4R-uv24ds7YE8SHCkSMh70tlQXE33eCaOfvWCJvTUzDRAGLVO3"/>
+</div>
+</div>
+<!-- Online Section -->
+<div class="px-2 py-xs mt-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant">ONLINE (12)</span>
+</div>
+<!-- Active Friend Item (Selected) -->
+<div class="flex items-center gap-3 p-2 rounded-lg bg-primary-container/20 border border-primary/30 cursor-pointer relative">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-r-full"></div>
+<div class="relative">
+<img alt="Friend Avatar" class="w-10 h-10 rounded-full object-cover" data-alt="Avatar portrait of a cool, modern gamer wearing glasses. The lighting is moody with subtle cyan rim light against a dark background, fitting a premium digital platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPOD42J-po1IN6Ql1ebqhwYklCCuRoWhFoSD5OUj7LD4oeNKHEEH5Jp1jQ9k_8fk7V8-LuGA_1Rg8jQsqBqRpDmMskt-LmsDHv6Bv16wXMFOvFzRlWj7YpMhrj-iVtFJULLgYD5KvK-SUv0eJr-c6VFTtUBgfqDCGd0TXLFOHPt-xgvajvyhIgygvGl_uSi01jc8oX_BFqXHG5X39nR5bHnyurIg_ttIpKgbftAbozYaToWwQxtMHrhojBsuxhibnzEnBLx0GzNnYT"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-[#10B981] border-2 border-surface rounded-full"></span> <!-- Online Dot -->
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-md text-body-md text-on-surface font-semibold truncate">CyberRonin</h4>
+<p class="font-label-caps text-label-caps text-primary truncate flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">sports_esports</span>
+                            Playing Neon Drift
+                        </p>
+</div>
+</div>
+<!-- Friend Item -->
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-high cursor-pointer transition-colors">
+<div class="relative">
+<img alt="Friend Avatar" class="w-10 h-10 rounded-full object-cover" data-alt="Avatar portrait of a confident female streamer with colorful hair. Soft studio lighting with a dark vignette, perfectly suited for a dark mode gaming application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWfstLvOj0Tx3KCdtCM48rAhTq_00OFUJ6JITtT0V2SwpNaKwprTAAr-9YpeWctjdxu1R8Jy6a4qloJ_EgLtvAEzHKPqKPiOLa7gPJDb7RxcCj9TQ7v8BuXfmAguz7iHmLVLNfar-puaqI84kcKu1WDzS_7L9lkmZKLJ9i5T9nGhYxdAC-j8zmWcSdvNZ_YoMR48ma_k5-aYYdGiUojxnHjeEUUZkpXzgsofVkoBra2yyrpSon_8zL5y3eCnB_oFbvfFGcops7z9IS"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-[#F59E0B] border-2 border-surface rounded-full"></span> <!-- Idle Dot -->
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-md text-body-md text-on-surface truncate">Valkyrie</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant truncate mt-0.5">Idle • 10m</p>
+</div>
+</div>
+<!-- Friend Item (Watching) -->
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-high cursor-pointer transition-colors">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-[#8B5CF6] border-2 border-surface rounded-full"></span> <!-- Streaming Dot -->
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-md text-body-md text-on-surface truncate">GhostSniper</h4>
+<p class="font-label-caps text-label-caps text-[#8B5CF6] truncate flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">live_tv</span>
+                            Watching Tournament
+                        </p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Pane: Main Chat Area -->
+<section class="flex-1 flex flex-col min-w-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] bg-fixed" style="background-color: #0B1026;">
+<!-- Subtle gradient overlay for the canvas level 0 -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-dim pointer-events-none"></div>
+<!-- Chat Header -->
+<header class="relative z-10 flex items-center justify-between p-md border-b border-white/5 bg-surface/80 backdrop-blur-2xl shadow-sm">
+<div class="flex items-center gap-md">
+<div class="relative">
+<img alt="Current Chat Avatar" class="w-12 h-12 rounded-full object-cover shadow-lg shadow-black/40" data-alt="Avatar portrait of a cool, modern gamer wearing glasses. The lighting is moody with subtle cyan rim light against a dark background, fitting a premium digital platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxNfXpM2kqiXqDKyNn3XMff_fZNVc1-nFwE_U9qS1c8sgRLcqTCo3ttvxpJEzhpuRFSnrKr2XB4E6G5bzH4elcrmlE6jeXH0v4mligx_GuV9WvnaJldr4y0d5Y6p9jYAjZCu-ajPEAobjY_4GiGGYmZqK-uZgpKUoOsq2DCZEjLw_ovQrv_Hu--nNxBWYkIODbNKdHqH66VRNjl2F3sNWOGdOf1-gvD3iUHPaIXTNa0lB-YIYwTzYNph8GFKFEYGcdR8W-TIL-S0IC"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#10B981] border-2 border-surface rounded-full"></span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+                            CyberRonin
+                            <span class="px-2 py-0.5 rounded-full bg-surface-container text-primary font-label-caps text-[10px] tracking-wider border border-primary/20">PREMIUM</span>
+</h1>
+<p class="font-body-md text-[14px] text-primary flex items-center gap-1 mt-1 opacity-90">
+                            In-Game: Neon Drift - Ranked Match
+                        </p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<div class="w-px h-6 bg-white/10 mx-2"></div>
+<button class="px-6 py-2 rounded-full bg-gradient-to-r from-inverse-primary to-secondary text-white font-label-caps text-label-caps shadow-[0_4px_14px_0_rgba(219,39,119,0.39)] hover:shadow-[0_6px_20px_rgba(219,39,119,0.23)] hover:scale-[1.02] transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">sports_esports</span>
+                        Invite to Game
+                    </button>
+</div>
+</header>
+<!-- Chat Messages Area -->
+<div class="flex-1 overflow-y-auto p-lg space-y-6 relative z-10 flex flex-col justify-end">
+<!-- Date Divider -->
+<div class="flex items-center justify-center relative my-4">
+<div class="absolute inset-x-0 h-px bg-white/5"></div>
+<span class="relative bg-surface-dim px-4 font-label-caps text-label-caps text-on-surface-variant">Today, 2:45 PM</span>
+</div>
+<!-- Message (Other) -->
+<div class="flex items-end gap-3 max-w-[80%]">
+<img alt="Friend" class="w-8 h-8 rounded-full mb-1 object-cover" data-alt="Avatar portrait of a cool, modern gamer wearing glasses. The lighting is moody with subtle cyan rim light against a dark background, fitting a premium digital platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtWwUizeoytYUJ4T67dT8YdKeYNq-Am7dSjTn4RKcc3jkPFo7aR1Bd9uYHcYLsU1VucWAssWCznVdoAhqzsD1dyNjV3DST5CW0miXXaIfcJDQ7DnNk5QE2JfbzD0BMkxhmHzaUh4NdiTHES-N8mx9CkgNWDv02dBk-FWSxeI5aiy9RvyfUMoYeEzUuPQop3WkIX9w8Z52IVsN8Hlzn3J_bk-QFPj_EV-yKVkVWVQ-NW1pCO3vYHYFtLzBmDTi3nENSJ7pjb16CzO0s"/>
+<div class="flex flex-col gap-1 items-start">
+<span class="font-stats-numeric text-[12px] text-on-surface-variant ml-1">2:45 PM</span>
+<div class="bg-surface-container-high text-on-surface p-3 rounded-2xl rounded-bl-sm font-body-md text-body-md shadow-sm border border-white/5">
+                            Hey! Just finishing up this ranked match in Neon Drift. We are dominating.
+                        </div>
+</div>
+</div>
+<!-- Message (Other - Consecutive) -->
+<div class="flex items-end gap-3 max-w-[80%] pl-11 mt-[-16px]">
+<div class="bg-surface-container-high text-on-surface p-3 rounded-2xl font-body-md text-body-md shadow-sm border border-white/5">
+                        Give me like 5 mins and I'll jump into the voice channel.
+                    </div>
+</div>
+<!-- Message (Self) -->
+<div class="flex items-end gap-3 max-w-[80%] self-end">
+<div class="flex flex-col gap-1 items-end">
+<span class="font-stats-numeric text-[12px] text-on-surface-variant mr-1">2:48 PM</span>
+<!-- Glassmorphism Level 2 for self messages -->
+<div class="bg-primary-container/80 backdrop-blur-md text-on-primary-container p-3 rounded-2xl rounded-br-sm font-body-md text-body-md shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-primary/40 relative overflow-hidden">
+<div class="absolute inset-0 rounded-2xl rounded-br-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)] pointer-events-none"></div>
+                            Sounds good. I'm warming up in aim trainer. Ping me when you're ready.
+                        </div>
+</div>
+</div>
+<!-- System Message / Invite -->
+<div class="flex justify-center my-2">
+<div class="bg-surface-container-low border border-primary/20 rounded-lg p-3 flex items-center gap-4 max-w-md w-full shadow-lg">
+<div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-surface font-semibold">Neon Drift Lobby</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Waiting for you to join...</p>
+</div>
+<button class="px-4 py-1.5 bg-surface-container hover:bg-surface-bright border border-outline-variant rounded font-label-caps text-label-caps text-on-surface transition-colors">
+                            Join
+                        </button>
+</div>
+</div>
+</div>
+<!-- Chat Input Area -->
+<div class="p-md bg-surface border-t border-white/5 relative z-10">
+<div class="flex items-end gap-2 bg-surface-container-low rounded-xl border border-white/10 p-2 focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/30 transition-all shadow-inner">
+<!-- Rich Text Actions -->
+<div class="flex items-center pb-1 gap-1">
+<button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+</button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">gif_box</span>
+</button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">sentiment_satisfied</span>
+</button>
+</div>
+<!-- Input Field -->
+<textarea class="flex-1 bg-transparent border-none text-on-surface placeholder:text-on-surface-variant/50 font-body-md text-body-md resize-none focus:ring-0 min-h-[40px] max-h-[120px] py-2 px-2" placeholder="Message CyberRonin..." rows="1"></textarea>
+<!-- Send Button -->
+<button class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors mb-0.5 group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">send</span>
+</button>
+</div>
+<div class="mt-2 text-right">
+<span class="font-label-caps text-[10px] text-on-surface-variant/50">Press Enter to send, Shift+Enter for new line</span>
+</div>
+</div>
+</section>
+</main>
+</body></html>

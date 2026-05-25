@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Control Tower | Global Logistics Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-primary-container": "#7c839b",
+                        "background": "#f8f9ff",
+                        "on-background": "#0b1c30",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "surface-tint": "#565e74",
+                        "primary": "#000000",
+                        "secondary-container": "#4069f2",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed": "#9cf2e8",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "on-secondary-fixed": "#001551",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "inverse-surface": "#213145",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed": "#dce1ff",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-container": "#e5eeff",
+                        "secondary": "#1d4ed8",
+                        "outline": "#76777d",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-container": "#00201d",
+                        "on-surface-variant": "#45464d",
+                        "on-surface": "#0b1c30",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary-container": "#389189",
+                        "primary-fixed": "#dae2fd",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "primary-container": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "16px",
+                        "base": "4px",
+                        "rhythm": "8px",
+                        "container-padding-desktop": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "technical-label": ["IBM Plex Mono"],
+                        "technical-data": ["IBM Plex Mono"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "technical-label": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                        "technical-data": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #f8f9ff; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+        .data-card {
+            background-color: #ffffff;
+            border: 1px solid #E2E8F0;
+            transition: all 0.2s ease;
+        }
+        .data-card:hover {
+            border-color: #1d4ed8;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="font-body-base text-on-surface antialiased">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 left-0 w-full h-16 flex items-center justify-between px-6 z-50 bg-surface-container-lowest dark:bg-surface-container-low border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">Control Tower</span>
+<div class="relative hidden lg:block w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-body-sm focus:ring-2 focus:ring-secondary transition-all" placeholder="Search shipments, carriers, or lanes..." type="text"/>
+</div>
+</div>
+<nav class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-2 cursor-pointer transition-colors hover:bg-surface-container-low text-secondary font-bold border-b-2 border-secondary">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-base">Reporting</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors" data-icon="settings">settings</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors" data-icon="help">help</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" data-alt="A professional corporate headshot of a middle-aged male executive in a well-lit modern office setting. He is wearing a dark navy blue blazer over a crisp white shirt, exhibiting a confident and helpful expression. The lighting is soft and professional, emphasizing a clean and authoritative business atmosphere consistent with a logistics control tower dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkr2lRlr-ScikLlScAgsF0tML4CErkgScwMdStNPpASY_2i297hXdgtghMk0HP4cQLc73vSxyjexC4lh0kUAhZH-YRB5lOyjhPRgAbI27UmJydF7z_cxpK0c1MeaOJfpQwtruoD69nShMOsO_EqjnSrQDp-VXG31fxXxA11zSInJf2NRv3Abc9Jg47V9ZmE-fLr5FmZ3jJtt8BiLrKcKfVpZYSK4SFaCxQEe41OPkOfSNVJgji4JgFzfCQjsomfaOtOgnBZK9Ewvw"/>
+</div>
+</div>
+</nav>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 flex flex-col z-40 py-4 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Global Logistics</h2>
+<p class="text-xs text-on-surface-variant font-medium">Operational View</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-4 px-6 py-3 cursor-pointer transition-all hover:bg-surface-container-high dark:hover:bg-surface-container text-on-surface-variant font-normal">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-base">Command Center</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 cursor-pointer transition-all text-primary font-bold bg-secondary-container/10 border-r-4 border-secondary">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-body-base">Reports</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 cursor-pointer transition-all hover:bg-surface-container-high dark:hover:bg-surface-container text-on-surface-variant font-normal">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-base">Shipment Queue</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 cursor-pointer transition-all hover:bg-surface-container-high dark:hover:bg-surface-container text-on-surface-variant font-normal">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-body-base">Map View</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 cursor-pointer transition-all hover:bg-surface-container-high dark:hover:bg-surface-container text-on-surface-variant font-normal">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+<span class="font-body-base">Exceptions</span>
+</div>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<div class="flex items-center gap-4 px-6 py-3 cursor-pointer transition-all hover:bg-surface-container-high dark:hover:bg-surface-container text-on-surface-variant font-normal">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-body-base">Support</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 cursor-pointer transition-all hover:bg-surface-container-high dark:hover:bg-surface-container text-on-surface-variant font-normal">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-base">Sign Out</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-8 min-h-screen">
+<div class="max-w-[1600px] mx-auto">
+<!-- Header Section -->
+<div class="flex items-center justify-between mb-8">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-background mb-1">Operational Performance Report</h1>
+<p class="text-on-surface-variant font-body-base">Summary of global carrier health, lane efficiency, and SLA compliance metrics.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-lowest border border-outline px-4 py-2 rounded-lg font-medium flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_month">calendar_month</span>
+                        Last 7 Days
+                    </button>
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded-lg font-medium flex items-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                        Export PDF
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Dashboard -->
+<div class="bento-grid">
+<!-- KPI: Top Carrier Scorecard -->
+<div class="data-card col-span-12 md:col-span-4 p-6 rounded-xl flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="text-technical-label font-technical-label text-on-surface-variant uppercase tracking-wider">Top Carrier Scorecard</span>
+<span class="material-symbols-outlined text-secondary" data-icon="verified">verified</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md font-bold mb-1">OceanBridge Logistics</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-display-lg text-secondary">87%</span>
+<span class="text-on-tertiary-container font-technical-data text-technical-data bg-tertiary-fixed-dim/20 px-2 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-xs mr-1" data-icon="trending_up">trending_up</span> +1.4%
+                            </span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2">Consistent high performance across Trans-Pacific routes.</p>
+</div>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between text-technical-label">
+<span>Reliability Index</span>
+<span class="font-bold">92/100</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+<!-- KPI: Lane Performance -->
+<div class="data-card col-span-12 md:col-span-4 p-6 rounded-xl flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="text-technical-label font-technical-label text-on-surface-variant uppercase tracking-wider">Lane Performance</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md font-bold mb-1">Pune to Chennai</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-display-lg text-error">8.4h Delay</span>
+<span class="text-error font-technical-data text-technical-data bg-error-container px-2 py-0.5 rounded">Critical</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2">Congestion at Chennai Port Terminal impacting lead times.</p>
+</div>
+<div class="mt-6 flex gap-4">
+<div class="flex-1 p-2 bg-surface-container-low rounded border border-outline-variant">
+<span class="block text-technical-label text-on-surface-variant">SLA Risk</span>
+<span class="text-headline-sm font-bold text-error">High</span>
+</div>
+<div class="flex-1 p-2 bg-surface-container-low rounded border border-outline-variant">
+<span class="block text-technical-label text-on-surface-variant">Active Loads</span>
+<span class="text-headline-sm font-bold">14</span>
+</div>
+</div>
+</div>
+<!-- KPI: SLA Risk Summary -->
+<div class="data-card col-span-12 md:col-span-4 p-6 rounded-xl bg-surface-container text-on-surface">
+<span class="text-technical-label font-technical-label uppercase tracking-wider block mb-4">Carrier Health Summary</span>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg border-l-4 border-secondary">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<div>
+<span class="font-bold block">SwiftRail Express</span>
+<span class="text-xs text-on-surface-variant">Score: 84% • On-Time</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg border-l-4 border-on-tertiary-container">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="schedule">schedule</span>
+<div>
+<span class="font-bold block">AirGlobe Connect</span>
+<span class="text-xs text-on-surface-variant">Score: 72% • Delayed</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg border-l-4 border-error">
+<span class="material-symbols-outlined text-error" data-icon="error">error</span>
+<div>
+<span class="font-bold block">Northern Haulage</span>
+<span class="text-xs text-on-surface-variant">Score: 45% • Critical</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Trend Visualization -->
+<div class="data-card col-span-12 p-6 rounded-xl">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md font-bold">System SLA Trend</h3>
+<p class="text-body-sm text-on-surface-variant">Aggregate service level agreement performance over the current week.</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 text-on-surface-variant text-body-sm mr-4">
+<span class="w-3 h-3 bg-secondary rounded-full"></span> Target (95%)
+                            </div>
+<div class="flex items-center gap-1 text-on-surface-variant text-body-sm">
+<span class="w-3 h-3 bg-primary rounded-full"></span> Actual
+                            </div>
+</div>
+</div>
+<div class="w-full h-[400px] bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center relative">
+<img alt="System SLA Trend Chart" class="w-full h-full object-cover" data-alt="A detailed logistics line chart showing System SLA Trend for the past 7 days. The graph features a primary trend line in dark operations navy that fluctuates slightly but trends downwards, with a specific focus on the weekend data. A subtle shadow effect is applied to the trend line, and the background of the chart uses a clean, grid-lined pattern in soft surface-container-low colors. The layout is professional and data-dense, with visible labels for Monday through Sunday and a -3.2% performance badge clearly visible in the corner." src="https://lh3.googleusercontent.com/aida/ADBb0ujIKsFOpfP9oifad1QbG14z4KRzh-IVLd9pAlvVPhhO_Ttv-4GiFa72Loc-5FK3mBBYxTLt6ZnhwoZLDxSkjB7mNT4Hrq26PF3GwR6EuWeHecwmWSquEbT_cyU3Q5-JIPbwMdD6SnwTT5-_HOxmHvqEgjyyZLEFXnebjz4-7rsaSuoCxOHd0e16Jm51vV_MW6fvxh29PgXYruaOJde5QUz63aEKYYNwX0fa0d5_TeHyQRE4q-qGMwmcmJQ"/>
+<div class="absolute top-4 right-4 bg-error-container text-on-error-container px-3 py-1.5 rounded-full font-bold flex items-center gap-1 animate-pulse">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_downward">arrow_downward</span> -3.2% vs Prev Week
+                        </div>
+</div>
+</div>
+<!-- Admin Actions Section -->
+<div class="col-span-12 mt-4">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="admin_panel_settings">admin_panel_settings</span>
+<h2 class="font-headline-md text-headline-md font-bold">Admin Actions</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Update SLA Rules -->
+<div class="data-card p-6 rounded-xl border-dashed border-2 border-outline-variant hover:border-secondary transition-all group">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-secondary-container/20 transition-colors">
+<span class="material-symbols-outlined text-secondary" data-icon="rule">rule</span>
+</div>
+<div>
+<h4 class="font-bold text-headline-sm">Update SLA Rules</h4>
+<p class="text-body-sm text-on-surface-variant">Modify contractual delivery time windows and carrier obligations.</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="flex-1">
+<label class="text-technical-label uppercase block mb-1">Select Region</label>
+<select class="w-full border-outline-variant rounded p-2 text-body-sm focus:ring-secondary">
+<option>APAC - North</option>
+<option>EMEA - West</option>
+<option>NA - Mid-West</option>
+</select>
+</div>
+<div class="flex-1">
+<label class="text-technical-label uppercase block mb-1">Service Level</label>
+<select class="w-full border-outline-variant rounded p-2 text-body-sm focus:ring-secondary">
+<option>Standard (48h)</option>
+<option>Express (24h)</option>
+<option>Priority (Same-Day)</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-2.5 rounded-lg font-bold hover:bg-secondary transition-all">Update Rule Matrix</button>
+</div>
+</div>
+<!-- Threshold Configuration -->
+<div class="data-card p-6 rounded-xl border-dashed border-2 border-outline-variant hover:border-secondary transition-all group">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-secondary-container/20 transition-colors">
+<span class="material-symbols-outlined text-secondary" data-icon="tune">tune</span>
+</div>
+<div>
+<h4 class="font-bold text-headline-sm">Configure Thresholds</h4>
+<p class="text-body-sm text-on-surface-variant">Define warning and critical triggers for automated notifications.</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded border border-outline-variant">
+<span class="text-body-sm font-medium">Delay Warning Trigger</span>
+<div class="flex items-center gap-2">
+<input class="w-16 border-none bg-white rounded p-1 text-center font-technical-data text-technical-data" type="number" value="4"/>
+<span class="text-xs font-bold">Hours</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded border border-outline-variant">
+<span class="text-body-sm font-medium">Critical Risk Trigger</span>
+<div class="flex items-center gap-2">
+<input class="w-16 border-none bg-white rounded p-1 text-center font-technical-data text-technical-data" type="number" value="8"/>
+<span class="text-xs font-bold">Hours</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-2.5 rounded-lg font-bold hover:bg-secondary transition-all">Save Thresholds</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Interactions -->
+<script>
+        document.querySelectorAll('.data-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+</body></html>

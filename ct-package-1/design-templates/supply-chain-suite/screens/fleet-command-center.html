@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fleet Command Center</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fbf8ff",
+                        "primary": "#0037b0",
+                        "surface-bright": "#fbf8ff",
+                        "on-surface-variant": "#434655",
+                        "on-primary-fixed": "#001551",
+                        "on-tertiary-container": "#8ae0ff",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "tertiary": "#004b5d",
+                        "secondary-fixed-dim": "#80d5cb",
+                        "on-primary-fixed-variant": "#0039b5",
+                        "on-surface": "#151a31",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006a63",
+                        "tertiary-container": "#00647c",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f2ff",
+                        "surface-tint": "#2151da",
+                        "on-secondary-container": "#006f67",
+                        "inverse-surface": "#2a2f47",
+                        "outline": "#747686",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#9cf2e8",
+                        "secondary-container": "#99efe5",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#1d4ed8",
+                        "tertiary-fixed": "#b7eaff",
+                        "inverse-on-surface": "#f0efff",
+                        "on-tertiary-fixed": "#001f28",
+                        "surface-dim": "#d4d8f7",
+                        "surface-container-highest": "#dde1ff",
+                        "inverse-primary": "#b7c4ff",
+                        "on-primary-container": "#cad3ff",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container": "#ececff",
+                        "on-background": "#151a31",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c4c5d7",
+                        "on-secondary-fixed": "#00201d",
+                        "surface-variant": "#dde1ff",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "surface-container-high": "#e5e7ff",
+                        "on-error-container": "#93000a",
+                        "background": "#fbf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "data-gap": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "panel-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "data-mono-xs": ["IBM Plex Mono"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-mono": ["IBM Plex Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-mono-xs": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        /* Custom scrollbar for horizontal lists */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased pb-24">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-14 z-50 bg-surface border-b border-outline-variant fixed top-0 left-0 right-0">
+<button class="text-primary hover:bg-surface-container-low p-2 rounded-full transition-transform duration-100 active:scale-95">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Bengaluru Center</h1>
+<button class="text-primary hover:bg-surface-container-low p-2 rounded-full transition-transform duration-100 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile flex flex-col gap-6">
+<!-- Header Area / High-level Overview -->
+<section class="flex justify-between items-end">
+<div>
+<p class="font-label-caps text-label-caps text-outline uppercase">Fleet Status</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">Operational</h2>
+</div>
+<!-- E-Stop Button -->
+<button class="bg-error text-on-error rounded-full h-14 w-14 flex items-center justify-center border-4 border-error-container shadow-lg animate-pulse">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">front_hand</span>
+</button>
+</section>
+<!-- Top KPIs & Status Board (Level 1 Card) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex flex-col gap-4">
+<div class="grid grid-cols-2 gap-4">
+<!-- Active Robots -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Active Fleet</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-data-mono text-data-mono text-xl text-on-surface">61</span>
+<span class="font-data-mono-xs text-data-mono-xs text-outline">/84</span>
+</div>
+</div>
+<!-- Utilization -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Utilization</span>
+</div>
+<span class="font-data-mono text-data-mono text-xl text-on-surface">78%</span>
+</div>
+<!-- Safety Incidents -->
+<div class="flex flex-col gap-1 border-t border-surface-container-high pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-sm">warning</span>
+<span class="font-label-caps text-label-caps text-error">Safety</span>
+</div>
+<span class="font-data-mono text-data-mono text-xl text-error">3</span>
+</div>
+<!-- SLA Risks -->
+<div class="flex flex-col gap-1 border-t border-surface-container-high pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-sm">schedule</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">SLA Risks</span>
+</div>
+<span class="font-data-mono text-data-mono text-xl text-on-surface">14</span>
+</div>
+</div>
+<!-- Visual Breakdown Bar -->
+<div class="w-full h-3 flex rounded-full overflow-hidden mt-2">
+<div class="bg-primary h-full" style="width: 50%;" title="In Mission"></div>
+<div class="bg-secondary h-full" style="width: 25%;" title="Charging"></div>
+<div class="bg-outline h-full" style="width: 15%;" title="Hold"></div>
+<div class="bg-error h-full" style="width: 10%;" title="Offline"></div>
+</div>
+<div class="flex justify-between font-data-mono-xs text-data-mono-xs text-outline">
+<span>Mission</span>
+<span>Charge</span>
+<span>Hold</span>
+<span>Off</span>
+</div>
+</section>
+<!-- AI Recommendations (Swipeable) -->
+<section class="flex flex-col gap-2 -mx-margin-mobile px-margin-mobile">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">smart_toy</span> Copilot Insights
+            </h3>
+<div class="flex overflow-x-auto gap-4 snap-x hide-scroll pb-2">
+<!-- Card 1 -->
+<div class="min-w-[260px] bg-primary-container text-on-primary-container rounded-lg p-3 snap-center shrink-0 border border-primary-fixed flex items-start gap-3 shadow-sm">
+<span class="material-symbols-outlined mt-1">shuffle</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold">Rebalance task queue</span>
+<span class="font-body-sm text-body-sm opacity-90">Zone B bottleneck detected. 5 bots waiting.</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[260px] bg-surface-container-high text-on-surface rounded-lg p-3 snap-center shrink-0 border border-outline-variant flex items-start gap-3 shadow-sm">
+<span class="material-symbols-outlined mt-1 text-secondary">battery_charging_full</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold">Optimize Charging</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Shift 3 units to low-peak dock alpha.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Active Incidents List -->
+<section class="flex flex-col gap-3">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Active Incidents</h3>
+<!-- Critical Incident Card -->
+<div class="bg-surface-container-lowest border border-outline-variant border-l-4 border-l-error rounded-r-lg p-4 shadow-sm relative">
+<span class="absolute top-3 right-3 font-data-mono-xs text-data-mono-xs text-outline" id="data-mono">INC-2026-1184</span>
+<div class="flex items-start gap-3">
+<div class="bg-error-container text-on-error-container p-2 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">gpp_bad</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Restricted Buffer Entry</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">Unit R-402 breached safety perimeter in Sector 7G.</p>
+<div class="flex gap-2">
+<button class="bg-error text-on-error font-label-caps text-label-caps px-4 py-2 rounded-md hover:opacity-90">Halt Sector</button>
+<button class="border border-outline font-label-caps text-label-caps px-4 py-2 rounded-md text-on-surface hover:bg-surface-container-low">View Cam</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Warning/Medium Incident Card -->
+<div class="bg-surface-container-lowest border border-outline-variant border-l-4 border-l-outline rounded-r-lg p-4 shadow-sm relative">
+<span class="absolute top-3 right-3 font-data-mono-xs text-data-mono-xs text-outline" id="data-mono">INC-2026-1186</span>
+<div class="flex items-start gap-3">
+<div class="bg-surface-container-highest text-on-surface p-2 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">visibility_off</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Obstacle Confidence Low</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-2">Sensor interference detected in Aisle 12. Manual review requested.</p>
+<button class="text-primary font-label-caps text-label-caps hover:underline">Review Path</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Charging Status -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-3">Dock Occupancy</h3>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">ev_station</span>
+<div class="flex-grow bg-surface-container-highest h-4 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 85%;"></div>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface">85%</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface-container-lowest border-t border-outline-variant shadow-lg rounded-t-xl">
+<!-- Active: Home -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 scale-90 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</div>
+<!-- Inactive items -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-high rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-caps text-label-caps mt-1">Map</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-high rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="font-label-caps text-label-caps mt-1">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-high rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+<span class="font-label-caps text-label-caps mt-1">Robots</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-high rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-label-caps text-label-caps mt-1">Alerts</span>
+</div>
+</nav>
+</body></html>

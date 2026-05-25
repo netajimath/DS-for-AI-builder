@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RFQ Sourcing Workspace - Apex Manufacturing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e2e7ff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#faf8ff",
+                        "on-tertiary-fixed": "#001f28",
+                        "surface-variant": "#dae2fd",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary-container": "#dad7ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "tertiary-container": "#006982",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "tertiary-fixed": "#b7eaff",
+                        "error": "#ba1a1a",
+                        "tertiary": "#004f63",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "primary-container": "#4f46e5",
+                        "inverse-primary": "#c3c0ff",
+                        "on-secondary-container": "#fefcff",
+                        "on-surface-variant": "#464555",
+                        "secondary": "#0051d5",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#283044",
+                        "primary": "#3525cd",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-surface": "#131b2e",
+                        "surface-container-low": "#f2f3ff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eaedff",
+                        "on-tertiary-container": "#a2e5ff",
+                        "surface": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "surface-container-highest": "#dae2fd",
+                        "primary-fixed": "#e2dfff",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "secondary-container": "#316bf3",
+                        "outline": "#777587",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed": "#00174b",
+                        "ai-violet": "#8B5CF6", // Added AI Violet for specific requirements
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "grid_columns": "12",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-mono": ["IBM Plex Mono"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        .ai-glow:hover {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim docked full-width top-0 sticky z-50 border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-full">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                A
+            </div>
+<h1 class="text-body-lg font-body-lg font-bold text-on-surface dark:text-on-surface-variant">Apex Manufacturing</h1>
+</div>
+<!-- Desktop Nav Cluster -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-3 py-2 rounded-lg text-label-caps font-label-caps flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                Home
+            </a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-3 py-2 rounded-lg text-label-caps font-label-caps flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">rule</span>
+                Approvals
+            </a>
+<a class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-3 py-2 rounded-lg text-label-caps font-label-caps flex items-center gap-2 font-bold bg-surface-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">request_quote</span>
+                RFQs
+            </a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-3 py-2 rounded-lg text-label-caps font-label-caps flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">receipt_long</span>
+                POs
+            </a>
+</nav>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<main class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop py-6">
+<!-- Workspace Header & Tabs -->
+<div class="mb-8">
+<h2 class="text-headline-lg font-headline-lg mb-4">Sourcing Workspace</h2>
+<div class="flex gap-2 border-b border-outline-variant">
+<button class="px-4 py-2 border-b-2 border-primary text-primary font-bold text-body-sm font-body-sm">
+                    Active RFQs
+                </button>
+<button class="px-4 py-2 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface text-body-sm font-body-sm">
+                    Purchase Requests
+                </button>
+<button class="px-4 py-2 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface text-body-sm font-body-sm">
+                    Awarded
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Main Content Area -->
+<div class="md:col-span-8 flex flex-col gap-6">
+<!-- Featured RFQ Card -->
+<section class="bg-surface rounded-xl border border-outline-variant/30 shadow-[0_4px_10px_rgba(0,0,0,0.05)] p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-container-high text-on-surface px-2 py-1 rounded text-label-caps font-label-caps">RFQ-2026-0089</span>
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded text-label-caps font-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                                    Due May 27
+                                </span>
+</div>
+<h3 class="text-headline-md font-headline-md">Industrial tablets for shopfloor digitization</h3>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-1">VENDORS INVITED</p>
+<p class="text-data-mono font-data-mono text-body-lg font-body-lg">5</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-primary-container/20">
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-1">QUOTES RECEIVED</p>
+<p class="text-data-mono font-data-mono text-body-lg font-body-lg text-primary">4</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-1">BUDGET EST.</p>
+<p class="text-data-mono font-data-mono text-body-lg font-body-lg">₹40.0L</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-1">CATEGORY</p>
+<p class="text-body-sm font-body-sm font-semibold mt-1">IT Hardware</p>
+</div>
+</div>
+<!-- AI Recommendation Panel -->
+<div class="glassmorphism rounded-xl p-5 mb-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-[#8B5CF6]"></div>
+<div class="flex items-start gap-4">
+<div class="bg-[#8B5CF6]/10 p-2 rounded-full text-[#8B5CF6] shrink-0">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<h4 class="text-body-sm font-body-sm font-bold text-[#8B5CF6] mb-1">AI Award Recommendation</h4>
+<p class="text-body-md font-body-md text-on-surface">
+                                    Recommend <strong>TechNova Systems</strong>. Best total value based on Warranty terms, SLA guarantees, and Contract pricing adherence.
+                                </p>
+</div>
+</div>
+</div>
+<!-- Quote Comparison Horizontal Scroll -->
+<div>
+<div class="flex justify-between items-center mb-3">
+<h4 class="text-body-md font-body-md font-semibold">Quote Comparison</h4>
+<button class="text-primary text-body-sm font-body-sm flex items-center gap-1 hover:underline">
+                                View Full Table <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2">
+<!-- TechNova Card -->
+<div class="min-w-[280px] bg-surface rounded-lg border-2 border-primary p-4 shadow-[0_4px_10px_rgba(79,70,229,0.1)] relative">
+<div class="absolute -top-3 -right-3 bg-primary text-on-primary w-8 h-8 rounded-full flex items-center justify-center font-bold text-body-sm font-body-sm shadow-md">
+                                    #1
+                                </div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary">verified</span>
+<h5 class="text-body-md font-body-md font-bold">TechNova Systems</h5>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between border-b border-outline-variant/30 pb-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Price</span>
+<span class="text-data-mono font-data-mono font-bold">₹39.8L</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/30 pb-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Lead Time</span>
+<span class="text-data-mono font-data-mono">12 days</span>
+</div>
+<div class="flex justify-between items-center pt-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Evaluation Score</span>
+<div class="flex items-center gap-1">
+<span class="text-data-mono font-data-mono text-primary font-bold">92</span>
+<div class="w-16 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-[92%] h-full bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- DigitalEdge Card -->
+<div class="min-w-[280px] bg-surface rounded-lg border border-outline-variant/50 p-4 opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-2 mb-3">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center text-label-caps font-label-caps font-bold">#2</div>
+<h5 class="text-body-md font-body-md font-semibold">DigitalEdge</h5>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between border-b border-outline-variant/30 pb-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Price</span>
+<span class="text-data-mono font-data-mono font-bold text-[#166534]">₹38.9L</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/30 pb-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Lead Time</span>
+<span class="text-data-mono font-data-mono text-error">21 days</span>
+</div>
+<div class="flex justify-between items-center pt-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Evaluation Score</span>
+<div class="flex items-center gap-1">
+<span class="text-data-mono font-data-mono text-on-surface font-bold">84</span>
+<div class="w-16 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-[84%] h-full bg-primary/60 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Placeholder for 3rd Quote -->
+<div class="min-w-[280px] bg-surface-container-lowest border border-dashed border-outline-variant p-4 flex flex-col items-center justify-center text-on-surface-variant rounded-lg">
+<span class="material-symbols-outlined text-[32px] mb-2 opacity-50">description</span>
+<p class="text-body-sm font-body-sm">2 more quotes available</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Context Sidebar -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<!-- Activity Feed snippet or secondary info could go here -->
+<div class="bg-surface rounded-xl border border-outline-variant/30 p-5 shadow-[0_4px_10px_rgba(0,0,0,0.05)]">
+<h3 class="text-body-md font-body-md font-semibold mb-4 border-b border-outline-variant/30 pb-2">Recent Activity</h3>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+</div>
+<div>
+<p class="text-body-sm font-body-sm"><span class="font-semibold">TechNova Systems</span> uploaded revised commercial annexure.</p>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-1">2 HOURS AGO</p>
+</div>
+</li>
+<li class="flex gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+</div>
+<div>
+<p class="text-body-sm font-body-sm"><span class="font-semibold">DigitalEdge</span> requested clarification on Section 4.2.</p>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-1">YESTERDAY</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom CTA -->
+<div class="fixed bottom-16 md:bottom-0 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-outline-variant/50 p-4 z-40 flex justify-end md:justify-center px-margin-mobile md:px-margin-desktop shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+<div class="max-w-[1440px] w-full flex justify-between items-center">
+<div class="hidden md:block">
+<p class="text-body-sm font-body-sm text-on-surface-variant">Currently viewing: <span class="font-semibold text-on-surface">RFQ-2026-0089</span></p>
+</div>
+<button class="bg-primary-container hover:bg-primary text-on-primary px-6 py-3 rounded-lg text-body-md font-body-md font-bold transition-colors shadow-lg flex items-center gap-2 w-full md:w-auto justify-center">
+                Review Award Decision
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline bg-surface/80 backdrop-blur-md shadow-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-16 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant w-1/5 hover:bg-surface-container-high transition-all rounded-lg py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="text-label-caps font-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant w-1/5 hover:bg-surface-container-high transition-all rounded-lg py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">rule</span>
+<span class="text-label-caps font-label-caps mt-1">Approvals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold w-1/5 scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">request_quote</span>
+<span class="text-label-caps font-label-caps mt-1">RFQs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant w-1/5 hover:bg-surface-container-high transition-all rounded-lg py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">receipt_long</span>
+<span class="text-label-caps font-label-caps mt-1">POs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant w-1/5 hover:bg-surface-container-high transition-all rounded-lg py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+<span class="text-label-caps font-label-caps mt-1">More</span>
+</a>
+</nav>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

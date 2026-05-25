@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VaultLink | Application Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "secondary-fixed-dim": "#b7c4ff",
+                "on-secondary": "#ffffff",
+                "inverse-on-surface": "#f2f0f3",
+                "outline-variant": "#c4c6ce",
+                "on-secondary-fixed-variant": "#0039b5",
+                "surface-container-highest": "#e4e2e5",
+                "surface-container-low": "#f5f3f6",
+                "primary-fixed-dim": "#b5c7ea",
+                "on-background": "#1b1b1e",
+                "primary-container": "#0b1f3a",
+                "on-tertiary-fixed-variant": "#613f20",
+                "on-tertiary-fixed": "#2e1500",
+                "background": "#fbf9fb",
+                "primary": "#000615",
+                "tertiary-fixed": "#ffdcc1",
+                "surface-container-high": "#e9e7ea",
+                "surface-container": "#efedf0",
+                "surface-variant": "#e4e2e5",
+                "error": "#ba1a1a",
+                "on-secondary-container": "#fffbff",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-fixed": "#001551",
+                "on-error-container": "#93000a",
+                "surface-dim": "#dbd9dc",
+                "inverse-surface": "#303033",
+                "on-tertiary": "#ffffff",
+                "on-primary-container": "#7587a7",
+                "on-tertiary-container": "#a87e59",
+                "surface": "#fbf9fb",
+                "outline": "#75777e",
+                "on-error": "#ffffff",
+                "tertiary-fixed-dim": "#eebd94",
+                "on-surface": "#1b1b1e",
+                "on-primary": "#ffffff",
+                "on-primary-fixed": "#071c36",
+                "error-container": "#ffdad6",
+                "tertiary": "#0d0400",
+                "secondary-container": "#4069f2",
+                "on-surface-variant": "#44474d",
+                "surface-bright": "#fbf9fb",
+                "primary-fixed": "#d6e3ff",
+                "secondary": "#1d4ed8",
+                "tertiary-container": "#321800",
+                "secondary-fixed": "#dce1ff",
+                "surface-tint": "#4d5f7d",
+                "on-primary-fixed-variant": "#364764",
+                "inverse-primary": "#b5c7ea"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-mobile": "16px",
+                "margin-desktop": "40px",
+                "gutter": "24px",
+                "container-max-width": "1280px",
+                "stack-md": "16px",
+                "stack-sm": "8px",
+                "stack-lg": "32px",
+                "base": "8px"
+            },
+            "fontFamily": {
+                "headline-md": ["Sora"],
+                "display-lg": ["Sora"],
+                "headline-sm": ["Sora"],
+                "label-md": ["Inter"],
+                "body-md": ["Inter"],
+                "label-sm": ["Inter"],
+                "body-sm": ["Inter"],
+                "body-lg": ["Inter"],
+                "display-lg-mobile": ["Sora"]
+            },
+            "fontSize": {
+                "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .scrolled-header {
+            @apply shadow-sm bg-surface/95 backdrop-blur-md;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c4c6ce; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #75777e; }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Shared SideNavBar Component -->
+<aside class="h-screen w-72 fixed left-0 top-0 border-r border-outline-variant bg-surface-container-low flex flex-col py-6 space-y-2 z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">VaultLink</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Premier Lending Platform</p>
+</div>
+<nav class="flex-grow">
+<!-- Active State Dashboard (Contextual Mapping) -->
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-4 font-bold scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-4 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md">Loan Pipeline</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-4 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Borrower Directory</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-4 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Operations Queue</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-4 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reporting</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant mx-4">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Top Bar Component -->
+<header class="h-20 sticky top-0 z-40 w-[calc(100%-18rem)] ml-72 border-b border-outline-variant bg-surface/80 backdrop-blur-md flex items-center justify-between px-margin-desktop">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Application Overview</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-outline">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full text-body-sm focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all w-64" placeholder="Search application IDs..." type="text"/>
+</div>
+<div class="flex items-center gap-4 border-l border-outline-variant pl-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-3">
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-outline-variant ring-offset-2" data-alt="A professional headshot of a corporate administrator, Riya Sharma, with a confident smile. She is wearing a structured navy blazer against a soft, neutral office backdrop. The lighting is bright and professional, maintaining a clean light-mode aesthetic consistent with high-end financial institutions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDenUduUTVBCZkcT3Nagdnx3hr5-m54i2cpFgEuj21z6ffgv9GzJq5VwFV6pePbDbhVjfpTKXRVLreFqYgNATqCXFA2chD1zATc320Bb159NBEBBDZFP_g_2FAUxzdveLFHPV5GSGlYq6GUAbJKbIDrxKbHKapzXcTmeqm7X0sgL8-G9fnYRy_0JtlXDiSe-bxA4uHLe42NN37ZJGJqZ6ukKSJGnlQ8CnOxx4leMhQl6kLZh9uhEs4lqK7s_OFPvEnptkrCkI63-ko"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary">Riya Sharma</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Borrower ID: #VL-8821</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-72 p-margin-desktop min-h-[calc(100vh-5rem)]">
+<div class="max-w-container-max-width mx-auto flex gap-gutter">
+<!-- Center Column (Main Logic) -->
+<div class="flex-grow space-y-stack-lg">
+<!-- Stepper Progress -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-8 shadow-sm">
+<div class="flex items-center justify-between relative">
+<!-- Progress Line -->
+<div class="absolute top-5 left-0 w-full h-[2px] bg-outline-variant z-0"></div>
+<div class="absolute top-5 left-0 w-[60%] h-[2px] bg-secondary z-0 transition-all duration-700"></div>
+<!-- Steps -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold">1</div>
+<span class="font-label-sm text-label-sm text-primary">Identity</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold">2</div>
+<span class="font-label-sm text-label-sm text-primary">Employment</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined">more_horiz</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">Eligibility</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-surface-container border-2 border-outline-variant text-outline flex items-center justify-center font-bold">4</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Verification</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-surface-container border-2 border-outline-variant text-outline flex items-center justify-center font-bold">5</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Disbursement</span>
+</div>
+</div>
+</section>
+<!-- Eligibility Card (Hero) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 bg-primary-container text-white rounded-xl p-8 relative overflow-hidden shadow-sm group">
+<div class="absolute top-0 right-0 p-8 opacity-20">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="relative z-10">
+<span class="bg-secondary px-3 py-1 rounded-full font-label-sm text-label-sm">MAXIMUM ELIGIBILITY</span>
+<h3 class="font-display-lg text-display-lg mt-6 mb-2 tracking-tight">₹15,00,000</h3>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-8">Personal Loan Limit Unlocked</p>
+<div class="flex gap-12">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm opacity-60">Interest Rate</span>
+<span class="font-headline-sm text-headline-sm">10.49% p.a.</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm opacity-60">Tenure Range</span>
+<span class="font-headline-sm text-headline-sm">12 - 60 Mos</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Stats -->
+<div class="flex flex-col gap-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between shadow-sm">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-md text-label-md">Credit Score</span>
+<span class="text-secondary material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<div class="mt-4">
+<div class="text-3xl font-bold text-primary">782</div>
+<div class="text-on-tertiary-container font-label-sm text-label-sm mt-1 px-2 py-0.5 bg-tertiary-fixed rounded w-fit">Excellent</div>
+</div>
+<div class="w-full h-1.5 bg-surface-container mt-4 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between shadow-sm">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-md text-label-md">DTI Ratio</span>
+<span class="text-error material-symbols-outlined">pie_chart</span>
+</div>
+<div class="mt-4">
+<div class="text-3xl font-bold text-primary">32%</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm mt-1">Healthy Threshold</div>
+</div>
+<div class="w-full h-1.5 bg-surface-container mt-4 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[32%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Table / Loan Breakdown -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-sm text-headline-sm text-primary">Pre-Approved Customization</h4>
+<button class="text-secondary font-label-md text-label-md flex items-center gap-1">
+                            Modify Parameters <span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant">LOAN AMOUNT</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant">TENURE</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant">MONTHLY EMI</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant">PROCESSING FEE</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant">ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-4 font-label-md text-primary">₹5,00,000</td>
+<td class="p-4 font-body-sm text-on-surface-variant">24 Months</td>
+<td class="p-4 font-body-sm text-primary font-bold">₹23,186</td>
+<td class="p-4 font-body-sm text-on-surface-variant">₹2,500 (0.5%)</td>
+<td class="p-4">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-primary font-label-sm hover:bg-secondary-fixed transition-all">Select Plan</button>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container transition-colors border-l-4 border-secondary">
+<td class="p-4 font-label-md text-primary">₹10,00,000</td>
+<td class="p-4 font-body-sm text-on-surface-variant">36 Months</td>
+<td class="p-4 font-body-sm text-primary font-bold">₹32,499</td>
+<td class="p-4 font-body-sm text-on-surface-variant">₹5,000 (0.5%)</td>
+<td class="p-4">
+<button class="px-4 py-2 rounded-lg bg-secondary text-white font-label-sm shadow-md">Recommended</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-4 font-label-md text-primary">₹15,00,000</td>
+<td class="p-4 font-body-sm text-on-surface-variant">60 Months</td>
+<td class="p-4 font-body-sm text-primary font-bold">₹32,238</td>
+<td class="p-4 font-body-sm text-on-surface-variant">₹7,500 (0.5%)</td>
+<td class="p-4">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-primary font-label-sm hover:bg-secondary-fixed transition-all">Select Plan</button>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<!-- Right Sidebar Column -->
+<aside class="w-80 flex flex-col gap-gutter">
+<!-- Next Action Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary">notification_important</span>
+<h5 class="font-label-md text-label-md text-primary">NEXT ACTION</h5>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+                        To proceed with the ₹10L pre-approval, we require your official bank statement for the last 6 months.
+                    </p>
+<button class="w-full bg-primary text-white py-3 rounded-lg font-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">upload_file</span>
+                        Upload Bank Statement
+                    </button>
+<p class="mt-4 text-[10px] text-center text-outline uppercase tracking-widest font-bold">Supported: PDF, XLSX, CSV</p>
+</div>
+<!-- AI Insights Card -->
+<div class="bg-tertiary-container text-on-tertiary-container rounded-xl p-6 shadow-sm relative overflow-hidden">
+<!-- Glassmorphism overlay for tech feel -->
+<div class="absolute inset-0 bg-white/5 backdrop-blur-3xl pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<h5 class="font-label-md text-label-md text-on-tertiary">APPROVAL INSIGHTS</h5>
+</div>
+<div class="space-y-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-green-400 mt-1">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-white">Employment Verified</span>
+<span class="text-[11px] opacity-70">Tech Systems Inc. confirmed 4+ yrs.</span>
+</div>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-green-400 mt-1">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-white">Income Stability</span>
+<span class="text-[11px] opacity-70">Consistent growth in net deposits.</span>
+</div>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed-dim mt-1">info</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-white">Risk Profile: Low</span>
+<span class="text-[11px] opacity-70">AI suggests 94% approval probability.</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-white/10">
+<img alt="AI Analysis Chart" class="w-full h-24 object-cover rounded-lg opacity-80 brightness-75" data-alt="A sophisticated data visualization dashboard showing financial growth trends and risk assessments. The screen displays complex charts and glowing blue and green trend lines on a dark background, evoking a high-tech AI atmosphere. The overall style is institutional, precise, and authoritative, fitting for a modern digital bank's internal analytics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjDS8DPbZ8FeDYr_iKUZlmkkv3qR98MlPY-Bris7ZG71yiwM8c-CasAyejZI4reMtw5hrq8jl5-WSWn-hzS3xTA557KcQvrpFtQzOYmi8bvjbssi0SdcfZrVbHVWkXynOhugCxumcK69LAh1aOptCpjwOkMEKpiAT_j5_vxxMOXe8vHUDDqGJ3cMHi6P5CsONueZH9kCMjhOMJaCisNXfJPABrZj1CLR_1yFnkYI_EsiwxRYu7EUR_egct0rUZj_zbty_cNnI-kxQ"/>
+</div>
+</div>
+</div>
+<!-- Help & Guidance -->
+<div class="mt-auto bg-surface-container-low rounded-xl p-6">
+<h6 class="font-label-sm text-label-sm text-primary mb-2">Need Help?</h6>
+<p class="text-[12px] text-on-surface-variant mb-4">Your dedicated loan officer is available Mon-Fri, 9AM - 6PM.</p>
+<div class="flex items-center gap-3">
+<img alt="Loan Officer" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A headshot of a friendly and professional bank customer service representative. She is wearing a grey tailored suit and a headset, smiling warmly. The photo is set against a brightly lit, modern office environment, maintaining a trustworthy and corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDon8fbUrbiS4sqAIoDI_nfIXaluCMB8sI_HiLGKRzmtR1PZ5A9ADa8SjHpL6XnCih2TotA11VoGDGXSGi2H3V36mH33tYtK5YtDdkftYqKLbhzoGEjkmaxPa-QkbljTAsjDv-jKLxfF5M1b6xghw12FtRILGO4yk9CTPPHTtyy_ESM0r8Q__bElwGLvq_GEq7HeipcaduNtMeueXJvu5OiJe7uDieK-XEIxFo6856Vq1Zrms0E03gtvpLIwR-fHCnwBMh366K2b3E"/>
+<div>
+<p class="font-label-sm text-label-sm text-primary">Anjali Mehta</p>
+<p class="text-[10px] text-secondary">Senior Loan Specialist</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled-header');
+            } else {
+                header.classList.remove('scrolled-header');
+            }
+        });
+
+        // Simple button interaction feedback
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

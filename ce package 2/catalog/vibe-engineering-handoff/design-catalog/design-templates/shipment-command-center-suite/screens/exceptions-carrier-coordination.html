@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Exception Management - Shipment Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed": "#131b2e",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#dce9ff",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-tint": "#565e74",
+                        "tertiary-container": "#00201d",
+                        "secondary-fixed": "#dce1ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-container": "#131b2e",
+                        "surface": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "on-error": "#ffffff",
+                        "tertiary": "#000000",
+                        "inverse-primary": "#bec6e0",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "outline": "#76777d",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary": "#1d4ed8",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#389189",
+                        "on-background": "#0b1c30",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed": "#001551",
+                        "secondary-container": "#4069f2",
+                        "surface-container": "#e5eeff",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "primary": "#000000",
+                        "tertiary-fixed": "#9cf2e8",
+                        "inverse-surface": "#213145"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "16px",
+                        "rhythm": "8px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "container-padding-desktop": "24px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "technical-label": ["IBM Plex Mono"],
+                        "technical-data": ["IBM Plex Mono"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "technical-label": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                        "technical-data": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-base selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-background border-b border-outline-variant dark:border-outline flex justify-between items-center px-container-padding-mobile h-14 w-full z-50 fixed top-0 left-0">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-semibold text-on-surface dark:text-on-primary-fixed">Shipment Command</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a logistics dispatcher in a brightly lit, modern office setting. The lighting is clean and high-key, reflecting a corporate and precise atmosphere. The individual is wearing a dark navy professional shirt, aligning with the operational navy and slate blue palette of the design system. The background is a soft-focus office interior with minimalist white surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrKbJ1yg09toIkipv5AiaELgq3RDy7YrYdGmF8pvod5zkUGhSBbxt5pEjX5rx-J9mVz_PByLghTLaKtgb2cWjlzxu4ZoNfWadJA5L4YYfJKhkc7ZujB2PF_Sq_YdXyzo9NcEGT5uOH7UQ5mP9XjznC2pUVVKZDMUIdfeEorNg6dBB9mt-tmkDD4s-yHnK-_HjIFlkySxIIm8DH5hhQmlMRunTq5N4dLiehBga1K3tgcscyJ1mqeTnze6CKl-rq-qKjeR_ena0Rzn0"/>
+</div>
+</div>
+</header>
+<main class="pt-14 pb-32 px-container-padding-mobile max-w-lg mx-auto">
+<!-- Active Exception Header -->
+<section class="mt-6 mb-4">
+<div class="flex items-start justify-between mb-2">
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded-sm font-technical-label text-technical-label flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                    CRITICAL EXCEPTION
+                </span>
+<span class="font-technical-data text-technical-data text-outline">ID: EXC-2026-8812</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Weather Delay</h2>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">cloudy_snowing</span>
+<p class="font-body-base text-body-base">Impacted Route: Mumbai Hub → Pune DC</p>
+</div>
+</section>
+<!-- Incident Timeline -->
+<section class="bg-surface border border-outline-variant p-4 rounded-xl mb-4">
+<h3 class="font-technical-label text-technical-label text-outline mb-4 tracking-wider">INCIDENT TIMELINE</h3>
+<div class="relative space-y-6">
+<!-- Timeline Line -->
+<div class="absolute left-[9px] top-2 bottom-2 w-0.5 bg-outline-variant"></div>
+<!-- Stop 1 -->
+<div class="relative flex items-start gap-4">
+<div class="z-10 w-5 h-5 rounded-full bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<p class="font-body-base text-body-base font-semibold">Shipment Picked up</p>
+<p class="font-technical-data text-technical-data text-outline">08:00 AM • JNPT Port Terminal</p>
+</div>
+</div>
+<!-- Stop 2 (Current Exception) -->
+<div class="relative flex items-start gap-4">
+<div class="z-10 w-5 h-5 rounded-full bg-error flex items-center justify-center ring-4 ring-error-container">
+<span class="material-symbols-outlined text-white text-[12px]" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div>
+<p class="font-body-base text-body-base font-semibold text-error">Delayed at checkpoint</p>
+<p class="font-technical-data text-technical-data text-outline">11:30 AM • Lonavala Pass</p>
+<div class="mt-2 bg-surface-container-low p-3 rounded-lg border-l-4 border-error">
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold">Carrier Note:</span> 'Truck held at highway closure checkpoint due to heavy rain.'
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Communication Thread (Mini Chat) -->
+<section class="bg-surface border border-outline-variant rounded-xl overflow-hidden mb-4">
+<div class="bg-surface-container-high px-4 py-2 border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">forum</span>
+<h3 class="font-technical-label text-technical-label">CARRIER COORDINATION</h3>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+</div>
+<div class="p-4 space-y-4 max-h-60 overflow-y-auto hide-scrollbar">
+<!-- Received -->
+<div class="flex flex-col items-start max-w-[85%]">
+<span class="font-technical-label text-[10px] text-outline mb-1">OceanBridge Logistics • 11:34 AM</span>
+<div class="bg-surface-container p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl border border-outline-variant">
+<p class="font-body-sm text-body-sm">Traffic police have diverted all heavy vehicles. Estimated wait time is 4+ hours.</p>
+</div>
+</div>
+<!-- Sent -->
+<div class="flex flex-col items-end max-w-[85%] ml-auto">
+<span class="font-technical-label text-[10px] text-outline mb-1">You • 11:38 AM</span>
+<div class="bg-secondary text-white p-3 rounded-tl-xl rounded-bl-xl rounded-br-xl shadow-sm">
+<p class="font-body-sm text-body-sm">Checking reroute availability via Old Highway. Please stand by for approval.</p>
+</div>
+</div>
+</div>
+<div class="p-3 border-t border-outline-variant flex items-center gap-2 bg-background">
+<input class="flex-1 bg-surface border border-outline-variant rounded-full px-4 py-2 text-body-sm focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="Type instructions..." type="text"/>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-secondary text-white active:scale-90 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</section>
+<!-- Risk Summary Card -->
+<section class="bg-error-container border border-error/20 p-4 rounded-xl mb-4 flex items-center gap-4">
+<div class="bg-error text-white w-12 h-12 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">timer_off</span>
+</div>
+<div class="flex-1">
+<p class="font-technical-label text-technical-label text-on-error-container opacity-70">SLA RISK</p>
+<p class="font-headline-sm text-headline-sm text-on-error-container font-bold">-2h 45m Overdue</p>
+</div>
+<div class="text-right">
+<p class="font-technical-data text-technical-data text-on-error-container font-semibold">Priority: P1</p>
+</div>
+</section>
+<!-- Secondary Action -->
+<button class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-outline text-on-surface-variant font-semibold hover:bg-surface-container-high transition-colors active:scale-[0.98] mb-8">
+<span class="material-symbols-outlined">support_agent</span>
+            Notify Customer Support
+        </button>
+</main>
+<!-- Bottom Actions Sticky -->
+<div class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant z-50 px-4 pt-3 pb-8 shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
+<div class="max-w-lg mx-auto flex flex-col gap-3">
+<div class="flex justify-between items-center px-1">
+<div class="flex flex-col">
+<span class="font-technical-label text-technical-label text-outline uppercase tracking-wider">Reroute Cost Impact</span>
+<span class="font-headline-sm text-headline-sm font-bold text-secondary">+₹12,000.00</span>
+</div>
+<div class="bg-surface-container px-3 py-1 rounded-full flex items-center gap-1 border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-container">history_edu</span>
+<span class="font-technical-data text-technical-data">SOP Validated</span>
+</div>
+</div>
+<button class="w-full bg-secondary text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-secondary/20 hover:brightness-110 active:scale-[0.97] transition-all">
+<span class="material-symbols-outlined">route</span>
+                Approve Reroute
+            </button>
+</div>
+</div>
+<!-- BottomNavBar (Hidden on this specific task-focused screen as per UX guidelines to prioritize action) -->
+<!-- The user is in a focused journey (exception resolution), so nav is suppressed for the primary action button -->
+<script>
+        // Micro-interaction for the send button
+        document.querySelector('button.bg-secondary.text-white.active\\:scale-90').addEventListener('click', function() {
+            const input = this.previousElementSibling;
+            if (input.value.trim() !== "") {
+                const chatContainer = document.querySelector('.p-4.space-y-4');
+                const newMessage = document.createElement('div');
+                newMessage.className = "flex flex-col items-end max-w-[85%] ml-auto animate-in slide-in-from-right-2 duration-300";
+                newMessage.innerHTML = `
+                    <span class="font-technical-label text-[10px] text-outline mb-1">You • Just now</span>
+                    <div class="bg-secondary text-white p-3 rounded-tl-xl rounded-bl-xl rounded-br-xl shadow-sm">
+                        <p class="font-body-sm text-body-sm">${input.value}</p>
+                    </div>
+                `;
+                chatContainer.appendChild(newMessage);
+                input.value = "";
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+        });
+
+        // Trigger reroute approval animation
+        document.querySelector('button.bg-secondary.shadow-lg').addEventListener('click', function() {
+            this.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Processing...';
+            this.classList.add('opacity-80', 'pointer-events-none');
+            setTimeout(() => {
+                this.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Reroute Approved';
+                this.classList.remove('bg-secondary');
+                this.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+            }, 1500);
+        });
+    </script>
+</body></html>

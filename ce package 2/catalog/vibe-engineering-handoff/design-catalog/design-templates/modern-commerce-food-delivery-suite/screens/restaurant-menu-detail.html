@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Burger House - Delivora</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Scrollbar for a premium feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c3c6d7; /* outline-variant */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #737686; /* outline */
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#eeefff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-surface-variant": "#434655",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-fixed": "#00174b",
+                        "inverse-surface": "#283044",
+                        "tertiary": "#943700",
+                        "inverse-primary": "#b4c5ff",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eaedff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-secondary-container": "#fffbff",
+                        "primary-container": "#2563eb",
+                        "surface-tint": "#0053db",
+                        "surface-dim": "#d2d9f4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-background": "#131b2e",
+                        "on-tertiary-container": "#ffede6",
+                        "surface-bright": "#faf8ff",
+                        "on-surface": "#131b2e",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e2e7ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "outline-variant": "#c3c6d7",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-container-highest": "#dae2fd",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-primary": "#ffffff",
+                        "primary": "#004ac6",
+                        "secondary-container": "#8a4cfc",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary": "#712ae2",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface": "#faf8ff",
+                        "outline": "#737686",
+                        "on-secondary-fixed": "#25005a",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#dae2fd",
+                        "tertiary-container": "#bc4800",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "background": "#faf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "column-mobile": "4",
+                        "base-unit": "4px",
+                        "margin-mobile": "16px",
+                        "gutter-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter", "sans-serif"],
+                        "section-title": ["Inter", "sans-serif"],
+                        "hero-mobile": ["Inter", "sans-serif"],
+                        "hero": ["Inter", "sans-serif"],
+                        "page-title": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "section-title": ["22px", { "lineHeight": "28px", "fontWeight": "650" }],
+                        "hero-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "hero": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "page-title": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    },
+                    "boxShadow": {
+                        "level-1": "0 4px 12px rgba(15, 23, 42, 0.05)",
+                        "level-2": "0 8px 24px rgba(15, 23, 42, 0.10)"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 z-40 bg-surface-container-low border-r border-outline-variant/30 flex flex-col py-6 gap-2 transition-all duration-200 ease-in-out">
+<div class="px-6 mb-8 flex flex-col gap-1">
+<h1 class="text-section-title font-section-title text-primary tracking-tight">Delivora</h1>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Premium Delivery</span>
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface mx-2 hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold mx-2" href="#">
+<span class="material-symbols-outlined icon-fill">search</span>
+<span class="font-label-sm text-label-sm">Browse</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface mx-2 hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface mx-2 hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-sm text-label-sm">Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface mx-2 hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container rounded-lg font-label-sm text-label-sm flex items-center justify-center gap-2 hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+                Upgrade to Plus
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="ml-64 flex-1 flex flex-col min-h-screen relative">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-50 bg-surface shadow-sm flex justify-between items-center h-16 px-6 w-full max-w-[1440px] mx-auto border-b border-surface-container-high">
+<div class="flex items-center gap-6 w-1/3">
+<!-- Search Bar -->
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-transparent rounded-lg font-body text-body text-on-surface focus:outline-none focus:border-primary focus:bg-surface transition-all placeholder:text-outline-variant" placeholder="Search restaurants or dishes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center justify-center w-1/3">
+<h2 class="text-page-title font-page-title text-primary tracking-tight hidden md:block">Delivora</h2>
+</div>
+<div class="flex items-center justify-end gap-4 w-1/3 text-primary">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors cursor-pointer active:scale-95 transition-transform relative text-primary">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors cursor-pointer active:scale-95 transition-transform text-primary">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden cursor-pointer hover:ring-2 hover:ring-primary hover:ring-offset-2 transition-all">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A close-up, high-quality portrait of a young professional woman smiling warmly. She has clear skin, subtle natural makeup, and medium-length wavy brown hair. The background is a soft, blurred studio grey, creating a modern, clean light-mode aesthetic suitable for a premium application user profile. The lighting is soft, even, and flattering, highlighting her approachability and confidence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0xyH09NB6TyUCg8t0OenCra1Xcwm05dTCDWuk0pXt1A8EEC_wNRVwbx21yDPXAhCqudSOOQOCVFhZaUEYkePcX5KiyFpDYiE83efvtcgAaKLWzBM1crxmVnS7ki0E0zP2tX3W4lLPlPWuM0M029oHowkN-19cEH7vBM6GjwWK39cySKxbMreHd2DYT4ZhmdLQtelGBOsHY--d3CeHzGtZgafxKmMU8ge3ubPlzDUVQF0r4hZjDCUnSTJYTu44wkRdcWK0OI_eHAc3"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto p-8 flex gap-8 items-start relative">
+<!-- Left Column: Menu Area -->
+<div class="flex-1 flex flex-col gap-8">
+<!-- Hero Section -->
+<div class="w-full rounded-2xl overflow-hidden relative min-h-[320px] shadow-level-1 group flex flex-col justify-end p-8 bg-surface-container-high">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/90 via-on-background/40 to-transparent z-10"></div>
+<img alt="Restaurant Background" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A stunning, high-definition panoramic photograph of a gourmet burger sitting on a rustic wooden table in a brightly lit, modern industrial restaurant setting. The burger features a thick, juicy beef patty, melting cheddar cheese, crisp lettuce, and fresh tomatoes housed in a perfectly toasted artisanal brioche bun. The lighting is bright and inviting, emphasizing a premium light-mode aesthetic with warm, appetizing color tones. In the softly blurred background, sleek contemporary restaurant decor with metallic accents can be seen, conveying a fast, modern, and high-quality dining experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_IkANik5B2wa8WyCklQ1yxDG-YfKyq5CdWSvmoFKdxb4GedU02S2ygQn_-U0mbwVVdbixyBmLOBo73okNRmxWFlClzxhf-It0dS89eGpMhVuY8pNp48m_b0qNkhP0vNhP7fm1i10mfp4gNTROlXS-bcll6OSL0FAxspBEpnJD_M7nCUUNchDsr2PDxfKyT-hZdnPD-XIqZ2HXaSq726egxdCNsOsSaodCEjAS82h1A8Xb9QyRVBrXp-wAwTiO0_-n0Uog4IchWmvx"/>
+</div>
+<div class="relative z-20 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 bg-surface/20 backdrop-blur-md border border-surface/30 rounded-full font-label-sm text-label-sm text-on-primary shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span>
+                                4.8 (2.4k+ reviews)
+                            </span>
+<span class="px-3 py-1 bg-surface/20 backdrop-blur-md border border-surface/30 rounded-full font-label-sm text-label-sm text-on-primary shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                                15-25 min
+                            </span>
+</div>
+<h1 class="text-hero font-hero text-on-primary tracking-tight leading-tight">The Burger House</h1>
+<p class="text-body font-body text-surface-variant max-w-xl">Premium, handcrafted burgers made with 100% grass-fed beef and fresh, locally sourced ingredients. Experience the ultimate comfort food delivered fast.</p>
+</div>
+</div>
+<!-- Tabs Navigation -->
+<div class="flex items-center gap-2 border-b border-outline-variant/30 pb-4 sticky top-16 pt-4 bg-background z-30">
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-sm transition-transform active:scale-95 hover:bg-primary/90">Popular</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all active:scale-95 border border-transparent hover:border-outline-variant/50">Mains</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all active:scale-95 border border-transparent hover:border-outline-variant/50">Sides</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all active:scale-95 border border-transparent hover:border-outline-variant/50">Drinks</button>
+</div>
+<!-- Menu Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-stack-lg pb-16">
+<!-- Menu Item 1 -->
+<div class="bg-surface rounded-2xl p-4 shadow-level-1 flex gap-4 hover:shadow-level-2 transition-shadow group border border-surface-container-high">
+<div class="w-32 h-32 rounded-xl overflow-hidden bg-surface-container-low shrink-0 relative">
+<img alt="Classic Cheeseburger" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A professional, mouth-watering macro food photograph of a classic double cheeseburger. The burger boasts two perfectly seared, juicy beef patties stacked with thick slices of bright orange melting American cheese, crisp green pickles, and a glossy, golden-brown brioche bun. Shot against a clean, brilliant white studio background to isolate the subject, ensuring it pops within a pristine, premium light-mode UI design context. The lighting is studio-quality, creating appetizing highlights and deep, rich contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpvfxAoRCzZum5-OSdMHuujwm1zboI_16gKV2D7CNjU01QMn-D-pCESw2Zk_pvpH2X5LJnDbeWzdcRavHcorn4zS8HhdENhEgJvXcgMPGlyCrmlrkgCRRoTODo_ZnspHyTOQF-LlIBECCNSPCxqftiLEmDd6MQnEEIfJwbEPEHY7FTydybYZPoidi9lRKXQdhvh7pwh8tz12CRSavUjwEWo0wiwOol4NZg9POMsp41A3uJB1NAha_HPsBP-3-PcSNfrqxGat_nBzzV"/>
+<div class="absolute top-2 left-2 px-2 py-1 bg-surface/90 backdrop-blur-sm rounded text-[10px] font-bold text-tertiary uppercase tracking-wider">Popular</div>
+</div>
+<div class="flex flex-col flex-1 justify-between py-1">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-section-title text-section-title text-on-surface leading-tight">The Classic House</h3>
+<span class="font-section-title text-section-title text-primary">$12.50</span>
+</div>
+<p class="font-body text-body text-on-surface-variant line-clamp-2 text-sm">Double beef patty, American cheese, house sauce, pickles, lettuce on a toasted brioche bun.</p>
+</div>
+<div class="flex items-center justify-end mt-4">
+<button class="w-10 h-10 rounded-full bg-surface-container text-primary hover:bg-primary hover:text-on-primary flex items-center justify-center transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Menu Item 2 -->
+<div class="bg-surface rounded-2xl p-4 shadow-level-1 flex gap-4 hover:shadow-level-2 transition-shadow group border border-surface-container-high">
+<div class="w-32 h-32 rounded-xl overflow-hidden bg-surface-container-low shrink-0 relative">
+<img alt="Spicy Chicken Sandwich" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A high-resolution, vivid food photograph of a crispy fried chicken sandwich. The sandwich features a large, golden, impeccably crusted piece of fried chicken topped with creamy white coleslaw and spicy orange mayo, nestled in a soft, lightly toasted bun. The background is a crisp, bright white, engineered for seamless integration into a modern, high-end e-commerce interface. Studio lighting accentuates the crisp texture of the chicken and the vibrant colors of the condiments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_QdwT2XVIyp1mS3DI-K2yUEkiXKNl3xawfiq11BYeg6eLsjnM14OY5zrep2TYznMfqI-QHZBUtZ2iPpgG-ko7_0PCdUnKroJWHWmuRYrzS8AD1FFkib09DmQt9tNdxrKIROnBTr2rXvHxx37Q-7VgldrnUk57QMiXZ_D2HA5BgXEPW2BNY6hPcFzhvzeqmC9XbmQXS0TL6UPLkSn6zcRhIOcMtpDvnP2vtNLosZPk0adU7ddYyhmXprCnGy1vaUTHFGXNBVPFoUPk"/>
+<div class="absolute top-2 left-2 px-2 py-1 bg-surface/90 backdrop-blur-sm rounded text-[10px] font-bold text-error uppercase tracking-wider flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">local_fire_department</span> Spicy</div>
+</div>
+<div class="flex flex-col flex-1 justify-between py-1">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-section-title text-section-title text-on-surface leading-tight">Crispy Firebird</h3>
+<span class="font-section-title text-section-title text-primary">$14.00</span>
+</div>
+<p class="font-body text-body text-on-surface-variant line-clamp-2 text-sm">Buttermilk fried chicken breast, spicy slaw, habanero aioli, pickles.</p>
+</div>
+<div class="flex items-center justify-end mt-4">
+<button class="w-10 h-10 rounded-full bg-surface-container text-primary hover:bg-primary hover:text-on-primary flex items-center justify-center transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Menu Item 3 -->
+<div class="bg-surface rounded-2xl p-4 shadow-level-1 flex gap-4 hover:shadow-level-2 transition-shadow group border border-surface-container-high">
+<div class="w-32 h-32 rounded-xl overflow-hidden bg-surface-container-low shrink-0 relative">
+<img alt="Truffle Fries" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A detailed, top-tier food photograph of a generous portion of thick-cut, golden-brown French fries served in a stylish, minimalist matte black metal basket. The fries are perfectly crisp on the outside with visible specks of coarse sea salt and fine green herbs. The image is captured on a seamless, pure white background, ideal for a modern, high-velocity digital ordering platform. The lighting is sharp and balanced, highlighting the inviting golden tones of the freshly cooked side dish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpIwwZ0Ew_fjOzWq8pJ1mzdqxVbTJHHGKA1_WRz4UDfTfe5LzM0lr8LvSjYx5g_d34HmIdpzxbWrHbdH-gKizsiNa0GXwtKUOqsLX6aLqSPjIPLdQ5tLC-pkyJ8Teade7ztHvcazMc5OP9wu_kO0UA1H1F0sWD254AG7nvt2OH0zZdwikZYrdDuw0qRbcba59yIXKUcuerNpsQdexawSQBxrfB47lvVdXcNbRmaIW4hSSFx63PRLzrsRoMgdYMOpjI2YsoKWJ0MsBz"/>
+</div>
+<div class="flex flex-col flex-1 justify-between py-1">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-section-title text-section-title text-on-surface leading-tight">Truffle Parm Fries</h3>
+<span class="font-section-title text-section-title text-primary">$6.50</span>
+</div>
+<p class="font-body text-body text-on-surface-variant line-clamp-2 text-sm">Crispy thick-cut fries tossed in white truffle oil, parsley, and aged parmesan cheese.</p>
+</div>
+<div class="flex items-center justify-end mt-4">
+<button class="w-10 h-10 rounded-full bg-surface-container text-primary hover:bg-primary hover:text-on-primary flex items-center justify-center transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Menu Item 4 -->
+<div class="bg-surface rounded-2xl p-4 shadow-level-1 flex gap-4 hover:shadow-level-2 transition-shadow group border border-surface-container-high">
+<div class="w-32 h-32 rounded-xl overflow-hidden bg-surface-container-low shrink-0 relative flex items-center justify-center bg-secondary-fixed">
+<span class="material-symbols-outlined text-4xl text-secondary">local_drink</span>
+</div>
+<div class="flex flex-col flex-1 justify-between py-1">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-section-title text-section-title text-on-surface leading-tight">Hand-Spun Shake</h3>
+<span class="font-section-title text-section-title text-primary">$5.50</span>
+</div>
+<p class="font-body text-body text-on-surface-variant line-clamp-2 text-sm">Vanilla bean, rich chocolate, or fresh strawberry made with premium ice cream.</p>
+</div>
+<div class="flex items-center justify-end mt-4">
+<button class="w-10 h-10 rounded-full bg-surface-container text-primary hover:bg-primary hover:text-on-primary flex items-center justify-center transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Persistent Basket -->
+<aside class="w-[340px] shrink-0 sticky top-24 self-start bg-surface rounded-2xl shadow-level-2 border border-surface-container-high flex flex-col max-h-[calc(100vh-8rem)] overflow-hidden z-20">
+<div class="p-5 border-b border-surface-container-high bg-surface-bright flex items-center justify-between">
+<h2 class="font-page-title text-page-title text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shopping_basket</span>
+                        Your Basket
+                    </h2>
+<span class="bg-primary-fixed text-on-primary-fixed text-xs font-bold px-2 py-1 rounded-full">3 Items</span>
+</div>
+<div class="flex-1 overflow-y-auto p-5 flex flex-col gap-4">
+<!-- Basket Item -->
+<div class="flex gap-3 group">
+<div class="flex flex-col items-center justify-center gap-1 bg-surface-container-low rounded-lg p-1 border border-outline-variant/30">
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">remove</span></button>
+<span class="font-label-sm text-label-sm text-on-surface w-6 text-center">1</span>
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">add</span></button>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface">The Classic House</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">$12.50</span>
+</div>
+<span class="text-xs text-on-surface-variant block mt-1">No pickles</span>
+</div>
+</div>
+<!-- Basket Item -->
+<div class="flex gap-3 group">
+<div class="flex flex-col items-center justify-center gap-1 bg-surface-container-low rounded-lg p-1 border border-outline-variant/30">
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">remove</span></button>
+<span class="font-label-sm text-label-sm text-on-surface w-6 text-center">2</span>
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">add</span></button>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface">Truffle Parm Fries</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">$13.00</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-5 bg-surface-container-lowest border-t border-surface-container-high flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="text-on-surface font-medium">$25.50</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Delivery Fee</span>
+<span class="text-on-surface font-medium">$2.99</span>
+</div>
+<div class="flex justify-between items-center text-sm text-primary">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">local_offer</span> Plus Discount</span>
+<span class="font-medium">-$2.99</span>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant/30"></div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-section-title text-section-title text-on-surface">Total</span>
+<span class="font-page-title text-page-title text-primary font-bold">$25.50</span>
+</div>
+<button class="w-full py-4 bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:from-[#1d4ed8] hover:to-[#6d28d9] text-on-primary rounded-xl font-label-sm text-label-sm text-base shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                        Go to Checkout
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</aside>
+</main>
+</div>
+</body></html>

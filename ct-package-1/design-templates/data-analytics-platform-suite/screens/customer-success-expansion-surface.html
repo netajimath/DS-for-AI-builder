@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Success - Expansion Surface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@450&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "secondary": "#0051d5",
+                        "on-primary-fixed": "#0f0069",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c7c4d8",
+                        "surface-container-highest": "#e4e1ee",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "primary": "#3525cd",
+                        "on-surface": "#1b1b24",
+                        "secondary-fixed": "#dbe1ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "surface-bright": "#fcf8ff",
+                        "tertiary-container": "#006c64",
+                        "surface-container": "#f0ecf9",
+                        "inverse-primary": "#c3c0ff",
+                        "on-secondary-container": "#fefcff",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-container": "#94eae0",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "tertiary-fixed": "#9cf2e8",
+                        "background": "#fcf8ff",
+                        "on-surface-variant": "#464555",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#00201d",
+                        "inverse-on-surface": "#f3effc",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "primary-fixed": "#e2dfff",
+                        "outline": "#777587",
+                        "surface-dim": "#dcd8e5",
+                        "on-primary": "#ffffff",
+                        "surface": "#fcf8ff",
+                        "on-background": "#1b1b24",
+                        "on-primary-container": "#dad7ff",
+                        "surface-container-low": "#f5f2ff",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-container-high": "#eae6f4",
+                        "primary-container": "#4f46e5",
+                        "inverse-surface": "#302f39",
+                        "secondary-container": "#316bf3",
+                        "tertiary": "#00524c",
+                        "on-error": "#ffffff",
+                        "growth-teal": "#0F766E",
+                        "ai-purple": "#7C3AED"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "2xl": "48px",
+                        "container-max": "1440px",
+                        "sm": "8px",
+                        "rhythm": "8px",
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "mono-data": ["IBM Plex Mono"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "mono-data": ["13px", { "lineHeight": "20px", "fontWeight": "450" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Scrollbar for Drawer */
+        .drawer-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .drawer-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .drawer-scroll::-webkit-scrollbar-thumb {
+            background-color: #CBD5E1;
+            border-radius: 20px;
+        }
+        
+        .table-row-hover:hover {
+            background-color: #F1F5F9;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-surface-container-lowest flex flex-col h-screen fixed left-0 top-0 pt-16 pb-4 px-md gap-base docked h-screen w-[280px] z-40 border-r border-outline-variant/30">
+<div class="mb-lg px-sm">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface">Customer Success</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global Workbench</p>
+</div>
+<div class="flex-1 overflow-y-auto drawer-scroll space-y-1">
+<!-- Active Tab -->
+<a class="flex items-center gap-sm px-sm py-2 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg font-bold font-label-md text-label-md hover:translate-x-1 duration-150 transition-all" href="#">
+<span class="material-symbols-outlined icon-fill">trending_up</span>
+                Expansion Surface
+            </a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-sm px-sm py-2 text-on-surface-variant dark:text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all hover:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">warning</span>
+                Risk Triage
+            </a>
+<a class="flex items-center gap-sm px-sm py-2 text-on-surface-variant dark:text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all hover:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Sentiment Analysis
+            </a>
+<a class="flex items-center gap-sm px-sm py-2 text-on-surface-variant dark:text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all hover:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">timeline</span>
+                Engagement Tracker
+            </a>
+<a class="flex items-center gap-sm px-sm py-2 text-on-surface-variant dark:text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all hover:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">event_repeat</span>
+                Renewal Readiness
+            </a>
+<div class="h-px bg-outline-variant/30 my-2"></div>
+<a class="flex items-center gap-sm px-sm py-2 text-on-surface-variant dark:text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all hover:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-sm px-sm py-2 text-on-surface-variant dark:text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all hover:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">database</span>
+                Records
+            </a>
+<a class="flex items-center gap-sm px-sm py-2 text-on-surface-variant dark:text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all hover:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+                Workflows
+            </a>
+<a class="flex items-center gap-sm px-sm py-2 text-on-surface-variant dark:text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all hover:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+                Tasks
+            </a>
+<a class="flex items-center gap-sm px-sm py-2 text-on-surface-variant dark:text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all hover:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">verified</span>
+                Approvals
+            </a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex items-center gap-sm px-sm">
+<img alt="User profile" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi4i9HamXbWbaEl7mgRO7rUYJ_nBu0_nKFk-bZVlojx0zDP31DJ9Z7V1McQpoYbKq5W4KwfEd8U877tmAhJwTGED_KsG1MrNvW_jhzCtICeAR_sRxCVOS6VmfbvL82SUQz7z6aOamYKAmhCfr6_so8MjKf3d-SgHGFe29Qgjttv3OXZVAY_nTkb9_pFB9zxYQf_Tcx0ynRYFjNodPWxRhNFylHP6Ie7CGDeGGTqtru9nI5G_JJKV6CB8pI89etZ4bZINLLPf40FQ"/>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm">Jane Doe</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">CS Director</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-[280px] flex-1 flex flex-col h-screen relative bg-[#F8FAFC]">
+<!-- TopNavBar (Integrated as page header for the workspace) -->
+<header class="flex justify-between items-center px-lg h-16 w-full sticky top-0 z-30 bg-surface dark:bg-surface-dim shadow-sm">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">SuccessHub</span>
+<div class="h-4 w-px bg-outline-variant mx-2"></div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Expansion Surface</h2>
+</div>
+<div class="flex items-center gap-md">
+<!-- Search -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="pl-8 pr-4 py-1.5 bg-surface-container-lowest border border-[#CBD5E1] rounded-[10px] text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent w-64 transition-all" placeholder="Search accounts..." type="text"/>
+</div>
+<!-- Actions -->
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="bg-primary-container text-on-primary rounded-lg px-4 py-1.5 font-label-md text-label-md hover:shadow-md transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Campaign
+                </button>
+</div>
+</header>
+<!-- Workspace Canvas -->
+<div class="flex-1 flex overflow-hidden p-lg gap-lg max-w-container-max mx-auto w-full">
+<!-- Left Side: Data Table / List -->
+<div class="flex-1 flex flex-col bg-surface rounded-[16px] border border-[#CBD5E1] shadow-[0px_1px_3px_rgba(15,23,42,0.08)] overflow-hidden">
+<!-- Table Header Actions -->
+<div class="p-lg border-b border-[#CBD5E1] flex justify-between items-center bg-surface">
+<div class="flex items-center gap-4">
+<h3 class="font-headline-sm text-headline-sm">High Propensity Accounts</h3>
+<span class="bg-ai-purple/10 text-ai-purple px-2 py-0.5 rounded font-label-sm text-label-sm flex items-center gap-1 border border-ai-purple/20">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                            AI Curated
+                        </span>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 bg-surface-container-lowest border border-[#CBD5E1] rounded-[8px] font-label-sm text-label-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-1 px-3 py-1.5 bg-surface-container-lowest border border-[#CBD5E1] rounded-[8px] font-label-sm text-label-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[16px]">sort</span>
+                            Score
+                        </button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="flex-1 overflow-auto drawer-scroll">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-lowest border-b border-[#CBD5E1] z-10">
+<tr>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant font-medium">Account</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant font-medium">AI Score</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant font-medium text-right">Current MRR</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant font-medium text-right">Target MRR</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant font-medium">Recommended Action</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<!-- Selected Row -->
+<tr class="border-b border-[#CBD5E1]/50 bg-secondary-fixed cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<div class="font-label-md text-label-md text-on-surface">Acme Corp</div>
+<div class="text-body-sm text-on-surface-variant">Enterprise Plan</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1 text-growth-teal">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span class="font-mono-data text-mono-data font-semibold">94/100</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right font-mono-data text-mono-data text-on-surface-variant">$12,400</td>
+<td class="py-3 px-4 text-right font-mono-data text-mono-data font-semibold text-on-surface">$18,000</td>
+<td class="py-3 px-4">
+<span class="inline-block px-2 py-1 bg-surface-container-high rounded text-label-sm font-label-sm text-on-surface">Pitch Analytics Add-on</span>
+</td>
+</tr>
+<!-- Standard Rows -->
+<tr class="border-b border-[#CBD5E1]/50 table-row-hover cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<div class="font-label-md text-label-md text-on-surface">Globex Inc</div>
+<div class="text-body-sm text-on-surface-variant">Pro Plan</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1 text-growth-teal">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span class="font-mono-data text-mono-data font-semibold">88/100</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right font-mono-data text-mono-data text-on-surface-variant">$4,200</td>
+<td class="py-3 px-4 text-right font-mono-data text-mono-data font-semibold text-on-surface">$8,500</td>
+<td class="py-3 px-4">
+<span class="inline-block px-2 py-1 bg-surface-container-high rounded text-label-sm font-label-sm text-on-surface">Upgrade to Enterprise</span>
+</td>
+</tr>
+<tr class="border-b border-[#CBD5E1]/50 table-row-hover cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<div class="font-label-md text-label-md text-on-surface">Initech</div>
+<div class="text-body-sm text-on-surface-variant">Pro Plan</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1 text-growth-teal">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span class="font-mono-data text-mono-data font-semibold">82/100</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right font-mono-data text-mono-data text-on-surface-variant">$3,800</td>
+<td class="py-3 px-4 text-right font-mono-data text-mono-data font-semibold text-on-surface">$5,000</td>
+<td class="py-3 px-4">
+<span class="inline-block px-2 py-1 bg-surface-container-high rounded text-label-sm font-label-sm text-on-surface">Seat Expansion (50)</span>
+</td>
+</tr>
+<tr class="border-b border-[#CBD5E1]/50 table-row-hover cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<div class="font-label-md text-label-md text-on-surface">Stark Ind.</div>
+<div class="text-body-sm text-on-surface-variant">Enterprise Plan</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1 text-growth-teal opacity-80">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span class="font-mono-data text-mono-data font-semibold">75/100</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right font-mono-data text-mono-data text-on-surface-variant">$22,000</td>
+<td class="py-3 px-4 text-right font-mono-data text-mono-data font-semibold text-on-surface">$28,000</td>
+<td class="py-3 px-4">
+<span class="inline-block px-2 py-1 bg-surface-container-high rounded text-label-sm font-label-sm text-on-surface">API Tier Upgrade</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="p-4 border-t border-[#CBD5E1] bg-surface-container-lowest flex justify-between items-center text-body-sm text-on-surface-variant">
+<span>Showing 1-4 of 24 accounts</span>
+<div class="flex gap-2">
+<button class="p-1 rounded hover:bg-surface-container-high disabled:opacity-50 material-symbols-outlined">chevron_left</button>
+<button class="p-1 rounded hover:bg-surface-container-high material-symbols-outlined">chevron_right</button>
+</div>
+</div>
+</div>
+<!-- Right Side: Detail Drawer (Simulated inline for workspace layout) -->
+<div class="w-[400px] flex flex-col bg-surface rounded-[16px] border border-[#CBD5E1] shadow-[0px_10px_15px_-3px_rgba(15,23,42,0.1)] overflow-hidden relative shrink-0">
+<!-- Decorative Top Border for AI Focus -->
+<div class="h-1 w-full bg-gradient-to-r from-ai-purple to-secondary"></div>
+<!-- Drawer Header -->
+<div class="p-lg border-b border-[#CBD5E1] flex justify-between items-start bg-surface-container-lowest">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-display-lg text-display-lg text-on-surface">Acme Corp</h3>
+<span class="bg-growth-teal/10 text-growth-teal px-2 py-0.5 rounded font-label-sm text-label-sm border border-growth-teal/20">Healthy</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Enterprise Plan • Renewable Oct 2024</p>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Drawer Content -->
+<div class="flex-1 overflow-y-auto drawer-scroll p-lg space-y-xl">
+<!-- AI Recommendation Card -->
+<div class="border border-ai-purple/30 rounded-[12px] bg-ai-purple/5 p-4 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[64px]">auto_awesome</span>
+</div>
+<h4 class="font-label-md text-label-md text-ai-purple flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[18px]">lightbulb</span>
+                            AI Recommendation
+                        </h4>
+<p class="font-body-md text-body-md text-on-surface mb-4">Acme Corp shows high utilization of basic reporting. Pitching the <strong>Advanced Analytics Add-on</strong> has a 94% probability of success based on recent API usage patterns.</p>
+<div class="flex gap-2">
+<button class="bg-primary-container text-on-primary rounded-[8px] px-4 py-2 font-label-md text-label-md hover:shadow-md transition-all flex-1">
+                                Draft Pitch Email
+                            </button>
+<button class="bg-surface border border-outline-variant text-on-surface rounded-[8px] px-4 py-2 font-label-md text-label-md hover:bg-surface-container-low transition-all">
+                                Log Activity
+                            </button>
+</div>
+</div>
+<!-- Financial Summary -->
+<div>
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Expansion Value</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest border border-[#CBD5E1] rounded-[10px] p-4 text-center">
+<span class="block font-body-sm text-body-sm text-on-surface-variant mb-1">Current MRR</span>
+<span class="block font-mono-data text-[24px] font-semibold text-on-surface">$12,400</span>
+</div>
+<div class="bg-growth-teal/5 border border-growth-teal/20 rounded-[10px] p-4 text-center relative overflow-hidden">
+<div class="absolute inset-x-0 bottom-0 h-1 bg-growth-teal"></div>
+<span class="block font-body-sm text-body-sm text-growth-teal mb-1">Target MRR</span>
+<span class="block font-mono-data text-[24px] font-semibold text-growth-teal">$18,000</span>
+</div>
+</div>
+</div>
+<!-- Adoption Metrics -->
+<div>
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Product Adoption</h4>
+<div class="space-y-4">
+<!-- Metric 1 -->
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface">Core Platform</span>
+<span class="font-mono-data text-mono-data text-growth-teal">92%</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-growth-teal w-[92%] rounded-full"></div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface">API Usage</span>
+<span class="font-mono-data text-mono-data text-growth-teal">88%</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-growth-teal w-[88%] rounded-full"></div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface">Advanced Analytics</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">15%</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant w-[15%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

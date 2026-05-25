@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mobile Cloud Cost App</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbc8",
+                        "inverse-primary": "#d3bbff",
+                        "primary-fixed-dim": "#d3bbff",
+                        "inverse-surface": "#332f39",
+                        "secondary-fixed-dim": "#c1c5e3",
+                        "on-tertiary-fixed": "#321300",
+                        "on-surface-variant": "#4a4455",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#151a31",
+                        "tertiary-fixed-dim": "#ffb68b",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#dadefd",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#585d77",
+                        "primary-container": "#6d28d9",
+                        "secondary-fixed": "#dde1ff",
+                        "surface-bright": "#fef7ff",
+                        "surface-container-highest": "#e8e0ee",
+                        "on-secondary-container": "#5d617b",
+                        "on-primary-fixed-variant": "#5b00c5",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#7331df",
+                        "on-primary-fixed": "#250059",
+                        "surface-container": "#f3ebf9",
+                        "on-tertiary-container": "#ffc19e",
+                        "surface-dim": "#dfd7e5",
+                        "surface": "#fef7ff",
+                        "inverse-on-surface": "#f6eefc",
+                        "surface-variant": "#e8e0ee",
+                        "on-primary-container": "#dac5ff",
+                        "primary": "#5300b7",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f9f1ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#41455e",
+                        "on-tertiary-fixed-variant": "#743400",
+                        "outline-variant": "#ccc3d7",
+                        "on-background": "#1d1a24",
+                        "tertiary": "#6b3000",
+                        "outline": "#7b7486",
+                        "background": "#fef7ff",
+                        "surface-container-high": "#ede5f3",
+                        "on-surface": "#1d1a24",
+                        "tertiary-container": "#8f4200",
+                        "primary-fixed": "#ebddff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background antialiased pb-24 font-body-md text-body-md">
+<!-- TopNav - Simulating Mobile Header -->
+<header class="bg-surface/80 dark:bg-on-background/80 backdrop-blur-xl docked full-width top-0 sticky z-40 border-b border-outline-variant/30 shadow-sm flex justify-between items-center h-16 px-gutter w-full">
+<div class="font-headline-md text-headline-md font-black text-primary">FinOps Platform</div>
+<div class="flex items-center gap-4">
+<span class="font-label-caps text-label-caps text-primary">Date Range</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-surface-container-high/50 p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant/50 cursor-pointer" data-alt="A small circular user profile picture showing a young professional woman with dark hair against a light grey background, looking confidently at the camera. The style is clear, well-lit, and suitable for a corporate avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBivmUl7E16QgyyJuUiUM6kVnuEMLA0rrVohJey4ExGFMRYSFjbfEDxly2_ml6yY4QDbB4dnAhAy8Al_vvMftFsI7jfThw4PMcSiqhYHBYj2xPaKEUg53dXcgCXc63DsvERooDdJ2Y15_-qhWjO7ILlgFP7MHvrRGYILpxMAtYK-9tUCIe1QUnwDvSvtm57hBhYX1M6vHCIUdyZ8CgqxCdC5inGkc14TrlPF1YHcTiUVMEnVhTN2uzoDitanOn_P9EGTz9PoD_Gld4"/>
+</div>
+</header>
+<main class="p-margin-mobile flex flex-col gap-6">
+<!-- AI Summary Card -->
+<section class="bg-gradient-to-r from-primary-container to-surface-tint text-on-primary-container rounded-xl p-6 shadow-lg relative overflow-hidden">
+<!-- Decorative blur -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl"></div>
+<div class="flex items-start gap-4 relative z-10">
+<span class="material-symbols-outlined fill text-3xl" data-icon="psychology">psychology</span>
+<div>
+<h2 class="font-headline-md text-headline-md mb-2 font-bold text-white">AI Insights</h2>
+<p class="font-body-lg text-body-lg text-white/90">Spend is trending <strong class="text-white">8% above budget</strong>. <strong class="text-white">7 Anomalies</strong> detected this week.</p>
+<button class="mt-4 bg-white/20 hover:bg-white/30 text-white font-label-caps text-label-caps px-4 py-2 rounded-lg transition-colors border border-white/30 backdrop-blur-sm">View Details</button>
+</div>
+</div>
+</section>
+<!-- Metric Cards Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Total Spend -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30 flex flex-col gap-3">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-caps text-label-caps">Total Spend (MTD)</span>
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-background">$1.2M</div>
+<div class="flex items-center gap-2 mt-auto">
+<span class="bg-error-container text-on-error-container font-data-mono text-data-mono px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span> +12%
+                    </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+<!-- Forecast -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30 flex flex-col gap-3">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-caps text-label-caps">End of Month Forecast</span>
+<span class="material-symbols-outlined" data-icon="trending_flat">trending_flat</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-background">$4.5M</div>
+<div class="flex items-center gap-2 mt-auto">
+<span class="bg-surface-container text-on-surface font-data-mono text-data-mono px-2 py-1 rounded-md">
+                         $4.2M Budget
+                    </span>
+<span class="font-body-sm text-body-sm text-error">Over budget</span>
+</div>
+</div>
+<!-- Active Anomalies -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30 flex flex-col gap-3 md:col-span-2">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-caps text-label-caps">Active Anomalies</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="flex items-end gap-4">
+<div class="font-display-lg text-display-lg text-on-background">7</div>
+<div class="font-body-md text-body-md text-on-surface-variant pb-2">Unresolved issues requiring attention</div>
+</div>
+<button class="w-full mt-2 bg-surface text-primary border border-primary font-body-md text-body-md font-semibold py-2 rounded-lg hover:bg-primary/5 transition-colors">Investigate Anomalies</button>
+</div>
+</section>
+<!-- Budgets Section -->
+<section>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-background">Key Budgets</h3>
+<div class="flex flex-col gap-4">
+<!-- Budget Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30">
+<div class="flex justify-between mb-2">
+<span class="font-body-md text-body-md font-semibold">Production K8s Cluster</span>
+<span class="font-data-mono text-data-mono">92%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2.5 mb-2">
+<div class="bg-error h-2.5 rounded-full" style="width: 92%"></div>
+</div>
+<div class="flex justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>$92k spent</span>
+<span>$100k budget</span>
+</div>
+</div>
+<!-- Budget Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30">
+<div class="flex justify-between mb-2">
+<span class="font-body-md text-body-md font-semibold">R&amp;D AWS Account</span>
+<span class="font-data-mono text-data-mono">45%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2.5 mb-2">
+<div class="bg-[#0f766e] h-2.5 rounded-full" style="width: 45%"></div> <!-- Using teal equivalent for 'good' state -->
+</div>
+<div class="flex justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>$22.5k spent</span>
+<span>$50k budget</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface dark:bg-inverse-surface fixed bottom-0 w-full z-50 border-t border-outline-variant/20 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] flex justify-around items-center px-4 h-16 md:hidden">
+<!-- Active Tab: Home -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-highest px-3 py-1 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-caps text-label-caps mt-1">Costs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-highest px-3 py-1 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-label-caps text-label-caps mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-highest px-3 py-1 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-caps text-label-caps mt-1">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-highest px-3 py-1 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-label-caps text-label-caps mt-1">Menu</span>
+</a>
+</nav>
+</body></html>

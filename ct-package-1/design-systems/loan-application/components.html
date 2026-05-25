@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Loan Application — components</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);}
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{padding:24px;border-right:1px solid var(--border);background:color-mix(in oklab,var(--surface),var(--bg) 18%)}
+main{padding:28px;display:grid;gap:22px;max-width:1280px}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.02em} .meta{color:var(--muted);font-size:13px;line-height:1.5}
+.nav{display:grid;gap:8px;margin-top:22px} .nav a{color:var(--fg);text-decoration:none;background:var(--surface-2);border:1px solid var(--border);padding:9px 12px;border-radius:var(--radius-pill);font-size:13px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:stretch}
+.panel,.hero-card,.screen-card,.widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)}
+.hero-card{padding:28px;background:linear-gradient(135deg,var(--accent-soft),var(--surface));}
+h1{font-size:clamp(32px,5vw,58px);line-height:1;letter-spacing:-.05em;margin:0 0 12px} h2{margin:0 0 14px;font-size:22px;letter-spacing:-.03em} p{color:var(--muted);line-height:1.55}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px} button{border:0;border-radius:12px;padding:0 14px;min-height:var(--control-h);background:var(--accent);color:var(--accent-on);font-weight:750} button.secondary{background:transparent;color:var(--fg);border:1px solid var(--border)} button:focus-visible,input:focus-visible{outline:0;box-shadow:var(--focus)}
+.widget{padding:20px;display:grid;gap:14px} .widget strong{font-size:36px} .spark{height:64px;display:flex;align-items:end;gap:5px} .spark i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent-2));height:var(--h)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px} .panel{padding:20px;grid-column:span 6} .wide{grid-column:1/-1}
+.screen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} .screen-card{padding:16px} .screen-card span{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em} .screen-card strong{display:block;margin-top:8px} .screen-card p{font-size:13px;margin:6px 0 0}
+ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.9}
+table{width:100%;border-collapse:collapse} th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left} th{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.08em;background:var(--surface-2)} .status{display:inline-flex;padding:4px 8px;border-radius:999px;background:color-mix(in oklab,var(--success),transparent 86%);color:var(--success);font-size:12px;font-weight:700}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:10px} .swatch{height:70px;border-radius:14px;border:1px solid var(--border);padding:10px;display:grid;align-items:end;font-family:var(--font-mono);font-size:11px} .a{background:var(--accent);color:var(--accent-on)} .b{background:var(--accent-2);color:white} .c{background:var(--surface-2)} .d{background:var(--success);color:white} .e{background:var(--warn);color:#111827} .f{background:var(--danger);color:white}
+.probe{display:flex;gap:10px;flex-wrap:wrap;align-items:center} input{min-height:42px;flex:1;min-width:220px;border:1px solid var(--border);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--fg)}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+@media(max-width:900px){.shell{grid-template-columns:1fr} aside{border-right:0;border-bottom:1px solid var(--border)} .hero{grid-template-columns:1fr} .panel{grid-column:1/-1} .screen-grid{grid-template-columns:1fr 1fr} table,thead,tbody,tr,td,th{display:block} th{display:none} tr{border:1px solid var(--border);border-radius:16px;margin-bottom:10px;padding:8px;background:var(--surface)} td{border-bottom:0}}
+@media(max-width:560px){.screen-grid,.swatches{grid-template-columns:1fr} main{padding:18px}}
+</style>
+</head>
+<body data-color-family="blue">
+<div class="shell">
+<aside>
+  <div class="brand">Loan Application</div>
+  <p class="meta">banking-finance design system<br/>Source-backed product component language.</p>
+  <nav class="nav"><a href="#screens">Screens</a><a href="#components">Components</a><a href="#states">States</a><a href="#tokens">Tokens</a><a href="#widget">show_widget</a></nav>
+</aside>
+<main>
+<section class="hero">
+  <div class="hero-card"><h1>Loan Application</h1><p>Loan origination, applicant eligibility, document verification, offers, signing, risk, and disbursal operations.</p><div class="actions"><button>Primary action</button><button class="secondary">Secondary action</button><button class="secondary">Validate</button></div></div>
+  <div class="widget" id="widget" data-show-widget="true"><span class="meta">Live preview widget</span><strong>9</strong><span class="meta">connected screens</span><div class="spark" aria-hidden="true"><i style="--h:35%"></i><i style="--h:72%"></i><i style="--h:48%"></i><i style="--h:88%"></i><i style="--h:60%"></i></div></div>
+</section>
+<section class="panel wide" id="screens"><h2>Product screen vocabulary</h2><div class="screen-grid"><article class="screen-card"><span>Application Dashboard Desktop</span><strong>VaultLink | Application Dashboard</strong><p>application dashboard desktop</p></article>
+<article class="screen-card"><span>Documents Verification Desktop</span><strong>VaultLink | Document Verification - LOAN-2026-88421</strong><p>documents verification desktop</p></article>
+<article class="screen-card"><span>Offers Signing Desktop</span><strong>Offers Signing Desktop</strong><p>offers signing desktop</p></article>
+<article class="screen-card"><span>Operations Workbench Desktop</span><strong>VaultLink | Operations Workbench</strong><p>operations workbench desktop</p></article>
+<article class="screen-card"><span>Operations Risk Disbursal</span><strong>Secure Lending | Internal Operations Workbench</strong><p>operations risk disbursal</p></article>
+<article class="screen-card"><span>Offer Approval Signing</span><strong>Secure Lending | Loan Approval</strong><p>offer approval signing</p></article>
+<article class="screen-card"><span>Documents Verification</span><strong>Secure Lending | Documents &amp;amp; Verification</strong><p>documents verification</p></article>
+<article class="screen-card"><span>Application Dashboard Eligibility</span><strong>Secure Lending - Application Dashboard</strong><p>application dashboard eligibility</p></article></div></section>
+<section class="grid">
+  <div class="panel" id="components"><h2>Reusable component set</h2><ul><li>KPI card</li>
+<li>Record table</li>
+<li>Detail panel</li>
+<li>Status badge</li>
+<li>AI insight card</li>
+<li>Timeline row</li>
+<li>Mobile card</li>
+<li>Filter toolbar</li></ul></div>
+  <div class="panel" id="tokens"><h2>Token swatches</h2><div class="swatches"><div class="swatch a">--accent</div><div class="swatch b">--accent-2</div><div class="swatch c">--surface-2</div><div class="swatch d">--success</div><div class="swatch e">--warn</div><div class="swatch f">--danger</div></div></div>
+  <div class="panel wide" id="states"><h2>Reference state table</h2><table><thead><tr><th>Screen</th><th>Status</th><th>Mode</th><th>Action</th></tr></thead><tbody><tr><td>Application Dashboard Desktop</td><td><span class='status'>Ready</span></td><td>Desktop</td><td><button>Open</button></td></tr>
+<tr><td>Documents Verification Desktop</td><td><span class='status'>Ready</span></td><td>Desktop</td><td><button>Open</button></td></tr>
+<tr><td>Offers Signing Desktop</td><td><span class='status'>Ready</span></td><td>Desktop</td><td><button>Open</button></td></tr>
+<tr><td>Operations Workbench Desktop</td><td><span class='status'>Ready</span></td><td>Desktop</td><td><button>Open</button></td></tr>
+<tr><td>Operations Risk Disbursal</td><td><span class='status'>Ready</span></td><td>Responsive</td><td><button>Open</button></td></tr>
+<tr><td>Offer Approval Signing</td><td><span class='status'>Ready</span></td><td>Responsive</td><td><button>Open</button></td></tr></tbody></table></div>
+  <div class="panel wide"><h2>Interaction probe</h2><div class="probe"><input value="Tokenized focus state" aria-label="Reference input" /><button>Save</button><button class="secondary">Cancel</button></div></div>
+</section>
+</main>
+</div>
+</body>
+</html>

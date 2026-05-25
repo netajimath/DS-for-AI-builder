@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HR Calibration Dashboard | Talent Growth</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBMPlexMono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "inverse-primary": "#c3c0ff",
+                    "tertiary-container": "#a44100",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "primary-fixed": "#e2dfff",
+                    "on-secondary-fixed": "#00174b",
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "inverse-surface": "#213145",
+                    "primary": "#3525cd",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#dce9ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary-fixed": "#0f0069",
+                    "primary-container": "#4f46e5",
+                    "on-secondary": "#ffffff",
+                    "outline": "#777587",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "secondary-container": "#316bf3",
+                    "on-tertiary-fixed": "#351000",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c7c4d8",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#ffd2be",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-container": "#e5eeff",
+                    "on-background": "#0b1c30",
+                    "surface-tint": "#4d44e3",
+                    "surface-variant": "#d3e4fe",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "secondary": "#0051d5",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdbcc",
+                    "tertiary": "#7e3000",
+                    "on-surface-variant": "#464555",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "surface-bright": "#f8f9ff",
+                    "background": "#f8f9ff",
+                    "on-secondary-container": "#fefcff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "xxl": "48px",
+                    "xl": "32px",
+                    "margin": "32px",
+                    "sm": "8px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-caps": ["IBMPlexMono"],
+                    "headline-md": ["Sora"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Sora"],
+                    "data-mono": ["IBMPlexMono"],
+                    "display-lg": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Sora"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .matrix-dot:hover {
+            transform: scale(1.5);
+            filter: brightness(1.2);
+            z-index: 50;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="w-full h-16 bg-surface shadow-sm flex justify-between items-center px-lg fixed top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Talent Growth</span>
+<div class="h-6 w-px bg-outline-variant hidden md:block"></div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Reviews</a>
+<a class="text-primary font-bold border-b-2 border-primary" href="#">Analytics</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none text-body-sm focus:ring-2 focus:ring-primary w-64" placeholder="Search talent..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a senior HR director with a confident smile, set against a clean, softly lit office background. The lighting is high-key and professional, with a shallow depth of field. The color palette is composed of soft blues, whites, and natural skin tones, matching the modern, minimalist aesthetic of a high-end corporate application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFabt5kzTlxvAwUM8qmzvM6Vb-s7lfcFO8h2MBTQDeLFQEYXyeld2BaPM2KHpwkd3Xzd1IR02aR2YL-ULxHM6r2tas11BWk9ESJogxzy-H9ECtXVtm7y9LFSj061IXsCmVgvj2U4zQx-sW5V4tLmaLe0RqcuLcYNHhZlugUfQmQYck_GVQVaRiwdAOXjapbwbWQzzcQ0z15pUcoXC_WJCQ0L6RXVjyokP190AvYox7rAJmO5fWY0gFFgQqtWDcfxUPvJrlVxvtmJA"/>
+</div>
+</div>
+</header>
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low flex flex-col p-md gap-sm pt-20 border-r border-outline-variant/30">
+<div class="mb-lg px-2">
+<div class="flex items-center gap-md mb-2">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<h2 class="font-label-caps text-label-caps uppercase text-primary">Performance</h2>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Q4 Cycle Active</p>
+</div>
+</div>
+<button class="w-full mt-4 py-3 bg-primary text-on-primary rounded-lg font-bold shadow-sm hover:translate-x-1 transition-transform duration-200 text-body-sm">
+                Start Calibration
+            </button>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Review Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-caps text-label-caps">Self-Assessment</span>
+</a>
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-caps text-label-caps">Feedback</span>
+</a>
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">target</span>
+<span class="font-label-caps text-label-caps">Goals</span>
+</a>
+<a class="flex items-center gap-md p-3 bg-primary-container text-on-primary-container font-bold rounded-lg transition-all scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="font-label-caps text-label-caps">HR Administration</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pt-4 border-t border-outline-variant/30">
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 p-lg min-h-screen">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md mb-xl">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Design Org Calibration</h1>
+<p class="text-on-surface-variant font-body-md">Q4 2023 Performance Cycle • 142 Participants • Audit-Ready Status</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-2 border border-outline text-primary font-bold rounded-lg hover:bg-surface-container-low transition-colors">Export Report</button>
+<button class="px-md py-2 bg-primary text-on-primary font-bold rounded-lg shadow-sm hover:opacity-90 transition-opacity">Finalize Scores</button>
+</div>
+</header>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-12 gap-lg mb-lg">
+<!-- Main Matrix: Scatter Plot -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Calibration Matrix</h3>
+<div class="flex gap-xs text-on-surface-variant font-label-caps text-xs">
+<span class="px-2 py-1 bg-surface-container rounded">X: Impact Score</span>
+<span class="px-2 py-1 bg-surface-container rounded">Y: Level (Seniority)</span>
+</div>
+</div>
+<!-- Scatter Plot Canvas -->
+<div class="relative h-[400px] w-full border-l border-b border-outline-variant/50 flex items-end">
+<!-- Quadrant Labels -->
+<div class="absolute inset-0 grid grid-cols-2 grid-rows-2">
+<div class="border-r border-b border-dashed border-outline-variant/30 flex items-start p-4">
+<span class="font-label-caps text-[10px] text-outline">High Growth / High Level</span>
+</div>
+<div class="border-b border-dashed border-outline-variant/30 flex items-start justify-end p-4">
+<span class="font-label-caps text-[10px] text-outline">Exceptional Impact</span>
+</div>
+<div class="border-r border-dashed border-outline-variant/30 flex items-end p-4">
+<span class="font-label-caps text-[10px] text-outline">Level Alignment Check</span>
+</div>
+<div class="flex items-end justify-end p-4">
+<span class="font-label-caps text-[10px] text-outline">Steady Contribution</span>
+</div>
+</div>
+<!-- SVG Scatter Plot Dots -->
+<svg class="absolute inset-0 w-full h-full overflow-visible">
+<defs>
+<filter id="glow">
+<fegaussianblur result="coloredBlur" stddeviation="2.5"></fegaussianblur>
+<femerge>
+<femergenode in="coloredBlur"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+</defs>
+<!-- Randomly placed points representing employees -->
+<circle class="matrix-dot cursor-pointer transition-all duration-300" cx="85%" cy="15%" fill="#3525cd" filter="url(#glow)" r="6"></circle>
+<circle class="matrix-dot cursor-pointer transition-all duration-300" cx="70%" cy="30%" fill="#316bf3" r="4"></circle>
+<circle class="matrix-dot cursor-pointer transition-all duration-300" cx="45%" cy="60%" fill="#316bf3" r="5"></circle>
+<circle class="matrix-dot cursor-pointer transition-all duration-300" cx="20%" cy="80%" fill="#777587" r="4"></circle>
+<circle class="matrix-dot cursor-pointer transition-all duration-300" cx="90%" cy="20%" fill="#3525cd" r="4"></circle>
+<circle class="matrix-dot cursor-pointer transition-all duration-300" cx="15%" cy="92%" fill="#ba1a1a" r="5"></circle>
+<!-- Batch generated dots for visual density -->
+<script>
+                            const svg = document.querySelector('svg');
+                            for(let i=0; i<30; i++){
+                                const x = 10 + Math.random() * 80;
+                                const y = 10 + Math.random() * 80;
+                                const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                                c.setAttribute("cx", `${x}%`);
+                                c.setAttribute("cy", `${y}%`);
+                                c.setAttribute("r", 3 + Math.random() * 3);
+                                c.setAttribute("fill", x > 60 ? "#316bf3" : "#777587");
+                                c.setAttribute("class", "matrix-dot cursor-pointer transition-all duration-300");
+                                svg.appendChild(c);
+                            }
+                        </script>
+</svg>
+<!-- Axis Labels -->
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 font-label-caps text-label-caps text-outline uppercase">Core Impact Assessment</div>
+<div class="absolute top-1/2 -left-12 -rotate-90 -translate-y-1/2 font-label-caps text-label-caps text-outline uppercase">Org Level (L1-L8)</div>
+</div>
+</div>
+<!-- Distribution Chart -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-lg">
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Rating Distribution</h3>
+<div class="space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm">
+<span class="font-medium">Exceptional (5)</span>
+<span class="font-data-mono text-data-mono">8%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 8%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm">
+<span class="font-medium">Exceeds (4)</span>
+<span class="font-data-mono text-data-mono">22%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 22%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm">
+<span class="font-medium">Meets (3)</span>
+<span class="font-data-mono text-data-mono">55%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-outline" style="width: 55%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm">
+<span class="font-medium">Developing (2)</span>
+<span class="font-data-mono text-data-mono">12%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container" style="width: 12%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm">
+<span class="font-medium">Action Needed (1)</span>
+<span class="font-data-mono text-data-mono">3%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 3%"></div>
+</div>
+</div>
+</div>
+<div class="mt-lg p-md bg-secondary-container/10 border border-secondary-container/20 rounded-lg">
+<div class="flex items-center gap-sm text-secondary">
+<span class="material-symbols-outlined text-sm">info</span>
+<p class="font-body-sm text-[12px] leading-tight">Bell curve alignment is within the recommended 5% variance for Q4 goals.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-lg">
+<!-- Bias Check Panel -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-tertiary">balance</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Bias Check Panel</h3>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-sm">
+<span class="font-body-md font-semibold">Location Variance</span>
+<span class="font-data-mono text-data-mono px-2 py-0.5 bg-error-container text-on-error-container rounded text-xs">+12% Variance</span>
+</div>
+<div class="flex h-12 gap-1 overflow-hidden rounded-lg">
+<div class="bg-primary flex-1 flex flex-col justify-center items-center text-[10px] text-on-primary font-label-caps" title="San Francisco: Avg 3.8">SF</div>
+<div class="bg-secondary-container flex-[0.8] flex flex-col justify-center items-center text-[10px] text-on-secondary-container font-label-caps" title="London: Avg 3.4">LDN</div>
+<div class="bg-outline flex-[1.2] flex flex-col justify-center items-center text-[10px] text-on-surface-variant font-label-caps" title="Remote: Avg 4.1">RMT</div>
+</div>
+<p class="mt-md text-body-sm text-on-surface-variant">Remote employees are trending higher (+0.7 pts) than in-office counterparts. Calibration session suggested for Remote Product Design leads.</p>
+</div>
+<div class="pt-lg border-t border-outline-variant">
+<h4 class="font-label-caps text-label-caps mb-md">Audit Variance Indicators</h4>
+<div class="grid grid-cols-2 gap-md">
+<div class="p-md rounded-lg border border-outline-variant bg-surface">
+<span class="block text-outline font-label-caps text-[10px] mb-1">Tenure Bias</span>
+<span class="font-headline-md text-headline-md text-on-surface">Low</span>
+</div>
+<div class="p-md rounded-lg border border-outline-variant bg-surface">
+<span class="block text-outline font-label-caps text-[10px] mb-1">Gender Parity</span>
+<span class="font-headline-md text-headline-md text-secondary">Balanced</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Calibration Events -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm flex flex-col overflow-hidden">
+<div class="p-lg border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Events</h3>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-md space-y-md">
+<div class="flex gap-md p-md rounded-lg hover:bg-surface transition-colors border border-transparent hover:border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<div>
+<p class="font-body-md font-bold text-on-surface">Calibration Finalized: Brand Team</p>
+<p class="text-body-sm text-outline">Sarah Jenkins • 2h ago</p>
+<p class="mt-2 text-body-sm italic text-on-surface-variant">"No outliers detected in Level 4+ group."</p>
+</div>
+</div>
+<div class="flex gap-md p-md rounded-lg hover:bg-surface transition-colors border border-transparent hover:border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined">edit_note</span>
+</div>
+<div>
+<p class="font-body-md font-bold text-on-surface">Rating Overridden: Marcus Chen</p>
+<p class="text-body-sm text-outline">David Wu • 5h ago</p>
+<p class="mt-1 text-body-sm text-on-surface-variant">Rating adjusted from 3 to 4 based on Q4 project impact data.</p>
+</div>
+</div>
+<div class="flex gap-md p-md rounded-lg hover:bg-surface transition-colors border border-transparent hover:border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div>
+<p class="font-body-md font-bold text-on-surface">Bias Warning Triggered</p>
+<p class="text-body-sm text-outline">System Automated • 1d ago</p>
+<p class="mt-1 text-body-sm text-on-surface-variant">London Product Design variance exceeded 15% threshold.</p>
+</div>
+</div>
+</div>
+<div class="p-md bg-surface-container border-t border-outline-variant text-center">
+<button class="text-primary font-bold text-body-sm hover:underline">View Full Audit Log</button>
+</div>
+</div>
+<!-- Configuration Settings -->
+<div class="col-span-12 lg:col-span-3 flex flex-col gap-lg">
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm">
+<h3 class="font-label-caps text-label-caps text-outline mb-md uppercase">Review Rules</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-medium">Auto-Flag Outliers</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-outline-variant peer-focus:ring-2 peer-focus:ring-primary-container rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-medium">Level 1:1 Parity</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-outline-variant peer-focus:ring-2 peer-focus:ring-primary-container rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-medium">Anonymous Mode</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-outline-variant peer-focus:ring-2 peer-focus:ring-primary-container rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<button class="w-full mt-lg py-2 border border-outline-variant rounded-lg text-body-sm font-bold hover:bg-surface transition-colors">Modify Parameters</button>
+</div>
+<!-- AI Coaching Insight -->
+<div class="p-lg bg-surface-container-highest border border-primary/20 rounded-xl relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all duration-500"></div>
+<div class="flex items-center gap-sm text-primary mb-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-bold text-body-sm">Calibration Insight</span>
+</div>
+<p class="text-body-sm text-on-surface leading-snug">The Design Org is showing strong 'calibration health.' However, the <b>Senior Level (L6)</b> group has the highest rating density. Recommend a deeper dive into the L6 promotion criteria.</p>
+</div>
+</div>
+</div>
+<!-- High Density Data Table -->
+<section class="mt-lg bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Participant Status</h3>
+<div class="flex gap-sm">
+<select class="text-body-sm border-outline-variant rounded-lg px-3 py-1 bg-surface">
+<option>All Departments</option>
+<option>Product Design</option>
+<option>Brand Design</option>
+<option>UX Research</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface text-left font-label-caps text-[10px] text-outline uppercase">
+<th class="px-lg py-md">Employee</th>
+<th class="px-lg py-md">Level</th>
+<th class="px-lg py-md">Manager Rating</th>
+<th class="px-lg py-md">Calibrated Rating</th>
+<th class="px-lg py-md">Location</th>
+<th class="px-lg py-md">Status</th>
+<th class="px-lg py-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-sm">
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-[10px]">JD</div>
+<div>
+<div class="font-bold">Jordan Doe</div>
+<div class="text-[10px] text-outline">Product Designer</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-data-mono">L4</td>
+<td class="px-lg py-md">4.0</td>
+<td class="px-lg py-md font-bold text-secondary">4.0</td>
+<td class="px-lg py-md">San Francisco</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-surface-container-high text-on-surface rounded-full text-[10px] font-bold">CALIBRATED</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary font-bold text-[10px]">AK</div>
+<div>
+<div class="font-bold">Alex Kim</div>
+<div class="text-[10px] text-outline">Staff UX Researcher</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-data-mono">L6</td>
+<td class="px-lg py-md">3.0</td>
+<td class="px-lg py-md font-bold text-tertiary-container">3.5</td>
+<td class="px-lg py-md">Remote</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold">OVERRIDDEN</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-error-container/20 flex items-center justify-center text-error font-bold text-[10px]">LM</div>
+<div>
+<div class="font-bold">Lisa Miller</div>
+<div class="text-[10px] text-outline">Lead Brand Designer</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-data-mono">L5</td>
+<td class="px-lg py-md">5.0</td>
+<td class="px-lg py-md font-bold">TBD</td>
+<td class="px-lg py-md">London</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-surface-container text-outline rounded-full text-[10px] font-bold">PENDING</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md flex justify-center border-t border-outline-variant bg-surface">
+<button class="text-body-sm font-medium hover:text-primary transition-colors">Load More Participants (139 remaining)</button>
+</div>
+</section>
+</main>
+<!-- Floating Action Button for Rapid Entry -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">add</span>
+<span class="absolute right-16 bg-on-surface text-on-primary px-3 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Log Session Entry</span>
+</button>
+<script>
+        // Micro-interactions and subtle effects
+        document.querySelectorAll('.matrix-dot').forEach(dot => {
+            dot.addEventListener('mouseenter', function() {
+                this.setAttribute('r', '10');
+            });
+            dot.addEventListener('mouseleave', function() {
+                this.setAttribute('r', this.dataset.originalRadius || '5');
+            });
+            // Store original radius
+            dot.dataset.originalRadius = dot.getAttribute('r');
+        });
+
+        // Simulating some dynamic data loading feel
+        window.addEventListener('load', () => {
+            console.log('Talent Growth Calibration Interface Ready');
+        });
+    </script>
+</body></html>

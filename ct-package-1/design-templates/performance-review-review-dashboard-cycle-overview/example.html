@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Performance | Review Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=IBMPlexMono:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+            color: #0b1c30;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+            font-family: 'IBMPlexMono', monospace;
+        }
+        /* Custom progress ring animation */
+        @keyframes progress-load {
+            from { stroke-dashoffset: 100; }
+            to { stroke-dashoffset: 38; }
+        }
+        .progress-ring-circle {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            transition: stroke-dashoffset 1s ease-out;
+            animation: progress-load 1.5s forwards ease-in-out;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#213145",
+                    "inverse-primary": "#c3c0ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary-fixed": "#00174b",
+                    "secondary-fixed": "#dbe1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-surface": "#0b1c30",
+                    "primary-fixed": "#e2dfff",
+                    "secondary": "#0051d5",
+                    "on-surface-variant": "#464555",
+                    "on-background": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#4d44e3",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-primary-fixed": "#0f0069",
+                    "surface-container-high": "#dce9ff",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-container": "#a44100",
+                    "tertiary": "#7e3000",
+                    "surface-container": "#e5eeff",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "background": "#f8f9ff",
+                    "primary-container": "#4f46e5",
+                    "on-secondary-container": "#fefcff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "secondary-container": "#316bf3",
+                    "on-tertiary-fixed": "#351000",
+                    "outline": "#777587",
+                    "surface": "#f8f9ff",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c7c4d8",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary-container": "#dad7ff",
+                    "surface-dim": "#cbdbf5",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "tertiary-fixed": "#ffdbcc",
+                    "primary": "#3525cd",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-tertiary-container": "#ffd2be"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin": "32px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "xxl": "48px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Sora"],
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Sora"],
+                    "label-caps": ["IBMPlexMono"],
+                    "headline-md": ["Sora"],
+                    "body-md": ["Inter"],
+                    "data-mono": ["IBMPlexMono"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32 md:pb-0">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-md text-primary dark:text-primary-fixed-dim font-extrabold tracking-tight">Performance</span>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-primary dark:text-primary-fixed-dim font-bold font-body-md text-body-md hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors px-md py-xs rounded-lg active:scale-95 duration-100" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors px-md py-xs rounded-lg active:scale-95 duration-100" href="#">Self</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors px-md py-xs rounded-lg active:scale-95 duration-100" href="#">Feedback</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors px-md py-xs rounded-lg active:scale-95 duration-100" href="#">Goals</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim p-xs hover:bg-surface-container-high rounded-full transition-colors active:scale-95 duration-100" data-icon="notifications">notifications</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant overflow-hidden cursor-pointer active:scale-95 duration-100">
+<img alt="Arjun Mehta" class="w-full h-full object-cover" data-alt="A professional headshot of a South Asian man in his early 30s with a warm, confident expression. He is wearing a crisp, modern charcoal blazer over a white shirt. The background is a soft-focus corporate office with clean lines and natural light, echoing a high-end minimalist design aesthetic. The lighting is bright and professional, conveying competence and empathy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ38nXazFtv_Q767EuvQTlQkgAU1-doGnJcfAwFuKw79nF735SySSzj36ax4o-YShntPIeCUfJ3juxVbxKtcf0UqPEmXsCzpb_tTYqXXeNu8aF2C9AY0w9EAXpd6brNWKXZ-IeKvhd2_9vnn_rJ5ZQKdVHjIJsSwYTJskxEA_wjEigJ3NE47ZhIJeG_YW0lT-chI3bxCb7-qU7B19yPbrtHlZvbLPRN-_oHsXAjv1zf85Brj4xEQaXfPg4bpj8Jypsp_W4HsXUiKI"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin py-xl">
+<!-- Hero Section / Cycle Context -->
+<section class="mb-xxl flex flex-col md:flex-row md:items-end justify-between gap-lg">
+<div>
+<span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase mb-xs block">Active Cycle</span>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-xs">FY 2026 Mid-Year Review</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Arjun Mehta • Senior UX Designer</p>
+</div>
+<div class="flex items-center gap-xl">
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-xs">Cycle Progress</span>
+<span class="font-data-mono text-headline-md tabular-nums text-primary">62%</span>
+</div>
+<!-- Circular Progress Ring -->
+<div class="relative w-16 h-16">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<circle class="text-surface-container-highest" cx="18" cy="18" fill="transparent" r="16" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary progress-ring-circle" cx="18" cy="18" fill="transparent" r="16" stroke="currentColor" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Left Column: Status & Checklist -->
+<div class="md:col-span-8 flex flex-col gap-lg">
+<!-- Status Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex items-start justify-between mb-lg">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="edit_note">edit_note</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md">Self-assessment</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Currently in progress</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-label-caps text-error mb-xs">Due in 5 Days</p>
+<p class="font-data-mono text-body-md tabular-nums">30 May 2026</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Evidence Upload</p>
+<p class="font-body-md text-body-md font-medium">Completed</p>
+</div>
+</div>
+<div class="p-md bg-surface border border-primary/20 rounded-lg flex items-center gap-md">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<div>
+<p class="font-label-caps text-[10px] text-primary uppercase">Current Task</p>
+<p class="font-body-md text-body-md font-medium">Impact Summary</p>
+</div>
+</div>
+</div>
+<div class="mt-lg flex gap-md">
+<button class="bg-primary text-on-primary font-body-md px-lg py-md rounded-lg font-semibold hover:brightness-110 active:scale-95 transition-all shadow-md">Continue self-review</button>
+<button class="text-primary font-body-md px-lg py-md rounded-lg font-semibold hover:bg-primary/5 active:scale-95 transition-all">Request feedback</button>
+</div>
+</div>
+<!-- Feedback & Goals Bento Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+<!-- Feedback Received -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-md">
+<h4 class="font-headline-md text-[20px]">Feedback</h4>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="forum">forum</span>
+</div>
+<div class="flex -space-x-3 mb-md">
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="Portrait of a female professional with an engaging smile, wearing modern glasses and professional business casual attire. High-key soft lighting, clean studio background, professional corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsO9pnpCbD60yHtf3nglXZkQyfzh8HWJzm5y66bpUniaVuGoLrW2KlkM74_R1T8KDeNTWxUiNypsOMfRC3Hh913OXvgeJSaZ9cc6BkdQHQNdTurgz5VdU8GxCzd9ZpN4WwlQL2Y_45cJurs__W5Gq6BoObTBqPxBujtUwNIB3LpUXdDxGb0rNEYNdWtdt-X-zT07u0WKC_jWh2ou2T-iZ5_ZcDl5PcOdCnWLBnOWnlDr0R0TB6topil_OFQ7BCtSSsUuWVUu3oG3Y"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="A portrait of a male tech professional with a friendly demeanor, wearing a navy blue minimalist sweater. The setting is a brightly lit modern office with blurred plants in the background. High contrast, clean, modern corporate vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBMGSXOqjsOOF5WE3283ZbI31qvWgso15wh1ga2SpiZZ-CzwVHPEBAhLoZXfTy1kf771hyM_5S1tgsbNK4ds5J_MNCpxuY6a65Gg8n0XmIqQHhmGGc-6kAoxZa4xZNSoZypS2LXdoAEi7YEF9W_E9Op6zwPYzmbdVx9BHipPtccukG1DujRoc6lhNPbiE60lnZXxiSJ-gjc1HGMs9dgV37u1aRa7OkiDBnbc-TCfHvDNSvdWaFtfwyYfg3SZwGf9_BO8SNVNMYN5Q"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="A close-up professional portrait of a woman of East Asian descent, smiling warmly. She is wearing a modern cream blazer. The lighting is soft and even, highlighting a professional and empathetic persona within a minimalist, high-end design framework." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3QzccK_7ngcokdRGvQY3b6MPXkmTmnahHFsEQ9UTc2ynxv2VLL2xEonY2g0grmo32oW0KehQPJghZwCOYJyKahpPsKBzcFqSS8ZphI8jam6f2a819qebydwwZRGV_1ZQwNZZwpSaUllyHYLCaJdm-d0mP4XpLXHRG6f2lviYYTzPJfWnH6C_Odzn4ql3os5c3N7wTefCljiqnwdiPe_TK660iLfU5J9_huQQ0b6oeUoQ6vauxUiL2L-gadb1MQfPvAEYYpNuqlZ4"/>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-surface flex items-center justify-center text-xs font-bold text-on-surface-variant">+2</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-sm"><span class="font-bold tabular-nums">5</span> responses received</p>
+</div>
+<a class="text-primary font-label-caps text-[12px] flex items-center gap-xs hover:gap-md transition-all" href="#">VIEW RESPONSES <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+<!-- Goals Summary -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-md">
+<h4 class="font-headline-md text-[20px]">Goals</h4>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="target">target</span>
+</div>
+<div class="space-y-md">
+<div class="space-y-xs">
+<div class="flex justify-between text-body-sm font-label-caps">
+<span>UX Velocity</span>
+<span class="tabular-nums">85%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[85%] rounded-full"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between text-body-sm font-label-caps">
+<span>System Design</span>
+<span class="tabular-nums">42%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[42%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<a class="text-primary font-label-caps text-[12px] flex items-center gap-xs mt-md hover:gap-md transition-all" href="#">MANAGE GOALS <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<!-- Right Column: AI Coach & Tasks -->
+<div class="md:col-span-4 flex flex-col gap-lg">
+<!-- AI Writing Coach Card -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-lg relative overflow-hidden shadow-lg shadow-primary/20">
+<!-- Subtle AI Glow Effect -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-on-primary-container opacity-10 rounded-full blur-3xl"></div>
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-caps text-label-caps uppercase opacity-80">AI Writing Coach</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-md leading-tight">Ready to draft your Impact Summary?</h4>
+<p class="font-body-sm text-body-sm mb-lg opacity-90">I've analyzed your Jira tickets and Figma contributions from Q1 and Q2. I can help you synthesize your key achievements into a powerful narrative.</p>
+<button class="w-full bg-surface-container-lowest text-primary font-semibold py-md rounded-lg flex items-center justify-center gap-sm hover:bg-white transition-colors active:scale-95 duration-100">
+                        Generate Draft <span class="material-symbols-outlined" data-icon="magic_button">magic_button</span>
+</button>
+</div>
+<!-- Checklist Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col">
+<h4 class="font-headline-md text-[20px] mb-lg">Checklist</h4>
+<ul class="space-y-lg">
+<li class="flex items-center gap-md">
+<div class="w-6 h-6 border-2 border-primary-fixed-dim rounded-md flex items-center justify-center text-primary-fixed-dim">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-on-surface-variant line-through opacity-50">Evidence upload</span>
+</li>
+<li class="flex items-center gap-md">
+<div class="w-6 h-6 border-2 border-primary rounded-md flex items-center justify-center text-primary">
+<div class="w-2.5 h-2.5 bg-primary rounded-sm"></div>
+</div>
+<span class="font-body-md text-on-surface font-semibold">Impact summary draft</span>
+</li>
+<li class="flex items-center gap-md">
+<div class="w-6 h-6 border-2 border-outline rounded-md"></div>
+<span class="font-body-md text-on-surface">Skill calibration</span>
+</li>
+<li class="flex items-center gap-md">
+<div class="w-6 h-6 border-2 border-outline rounded-md"></div>
+<span class="font-body-md text-on-surface">Career growth plan</span>
+</li>
+<li class="flex items-center gap-md">
+<div class="w-6 h-6 border-2 border-outline rounded-md"></div>
+<span class="font-body-md text-on-surface">Review submission</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface dark:bg-inverse-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] dark:shadow-none">
+<div class="flex justify-around items-center w-full px-gutter pb-safe pt-sm">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container rounded-2xl px-md py-xs active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-body-sm text-body-sm mt-xs">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-md py-xs active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-body-sm text-body-sm mt-xs">Self</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-md py-xs active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-body-sm text-body-sm mt-xs">Feedback</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-md py-xs active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="target">target</span>
+<span class="font-body-sm text-body-sm mt-xs">Goals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-md py-xs active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings_account_box">settings_account_box</span>
+<span class="font-body-sm text-body-sm mt-xs">Admin</span>
+</a>
+</div>
+</nav>
+<script>
+        // Micro-interaction for the progress circle based on scroll or load
+        window.addEventListener('load', () => {
+            const circle = document.querySelector('.progress-ring-circle');
+            if(circle) {
+                circle.style.strokeDashoffset = '38'; // 62% of 100
+            }
+        });
+
+        // Hover effect for checklist items
+        const listItems = document.querySelectorAll('li');
+        listItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.classList.add('translate-x-1', 'transition-transform');
+            });
+            item.addEventListener('mouseleave', () => {
+                item.classList.remove('translate-x-1');
+            });
+        });
+    </script>
+</body></html>

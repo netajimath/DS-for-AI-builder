@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeVault — components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+ * CodeVault — tokens.css
+ * Code collaboration platform. Developer-native, diff-forward.
+ * Vibe Design System — vibe-design-system/v1
+ * "Every line has a story."
+ */
+:root {
+  --bg-page:    #F6F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-sunken:  #EAEEF2;
+  --bg-field:   #FFFFFF;
+  --bg-dark:    #0D1117;
+  --text-primary:   #1F2328;
+  --text-secondary: #636C76;
+  --text-tertiary:  #9198A1;
+  --text-on-brand:  #FFFFFF;
+  --text-link:      var(--brand);
+  --border:         #D0D7DE;
+  --border-subtle:  #E1E7EF;
+  --border-divider: #EEF2F6;
+  --border-focus:   var(--brand);
+  --brand:         #0969DA;
+  --brand-hover:   #075cbf;
+  --brand-pressed: #0751aa;
+  --brand-subtle:  #e1edfa;
+  --text-on-brand: #ffffff;
+  --text-link:     var(--brand);
+  --border-focus:  var(--brand);
+  --focus-ring:    0 0 0 3px #6ba5e888;
+  --diff-add-bg: #E6FFEC; --diff-add-line: #CCFFD8; --diff-add-text: #24292F;
+  --diff-del-bg: #FFEBE9; --diff-del-line: #FFDCD7; --diff-del-text: #24292F;
+  --ok-fg:#1A7F37; --ok-bg:#DAFBE1; --ok-bd:#1A7F37;
+  --warn-fg:#9A6700; --warn-bg:#FFF8C5; --warn-bd:#D4A72C;
+  --err-fg:#CF222E; --err-bg:#FFEBE9; --err-bd:#CF222E;
+  --crit-fg:#6E011A; --crit-bg:#FFEBE9; --crit-bd:#6E011A;
+  --info-fg:#0969DA; --info-bg:#e6f0fb; --info-bd:#0969DA;
+  --font-display: Inter, system-ui, sans-serif;
+  --font-body:    Inter, system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px;
+  --space-20:20px; --space-24:24px; --space-32:32px; --space-48:48px;
+  --radius-control:6px; --radius-card:6px; --radius-overlay:12px; --radius-pill:9999px;
+  --shadow-ring: 0 0 0 1px var(--border);
+  --shadow-1:    0 1px 3px rgba(31,35,40,.1);
+  --shadow-2:    0 4px 12px rgba(31,35,40,.12);
+  --shadow-3:    0 16px 32px rgba(31,35,40,.14);
+  --motion-fast:100ms; --motion-standard:180ms; --ease:cubic-bezier(.2,0,0,1);
+}
+[data-theme="dark"] {
+  --brand:#58A6FF;--brand-hover:#4d92e0;--brand-pressed:#4481c6;
+  --brand-subtle:#eaf4ff;--text-on-brand:#1a1a1a;
+  --focus-ring:0 0 0 3px #9ac9ff88;
+}
+[data-theme="purple"] {
+  --brand:#8957E5;--brand-hover:#784cc9;--brand-pressed:#6a43b2;
+  --brand-subtle:#f0eafb;--text-on-brand:#1a1a1a;
+  --focus-ring:0 0 0 3px #b89aef88;
+}
+[data-theme="green"] {
+  --brand:#1A7F37;--brand-hover:#166f30;--brand-pressed:#14632a;
+  --brand-subtle:#e3efe7;--text-on-brand:#ffffff;
+  --focus-ring:0 0 0 3px #75b28788;
+}
+
+</style>
+</head>
+<body>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg-page);color:var(--text-primary);font-size:13px;padding:28px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:18px;font-weight:600;margin-bottom:3px}
+.sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-tertiary);margin-bottom:28px}
+section{margin-bottom:32px}
+h2{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:5px;margin-bottom:12px}
+.mono{font-family:'JetBrains Mono',monospace}
+.card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-1)}
+/* Repo card */
+.repo-row{display:flex;align-items:flex-start;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border-subtle)}
+.repo-row:last-child{border:none}
+.repo-name{font-size:14px;font-weight:600;color:var(--brand);cursor:pointer}
+.repo-desc{font-size:12px;color:var(--text-secondary);margin:3px 0 8px}
+.repo-meta{display:flex;align-items:center;gap:14px;font-size:11px;color:var(--text-secondary)}
+.lang-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px}
+/* PR */
+.pr-row{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border-subtle)}
+.pr-row:last-child{border:none}
+.pr-title{font-size:13px;font-weight:500;flex:1}
+.branch-pill{font-family:'JetBrains Mono',monospace;font-size:10px;padding:1px 7px;border-radius:3px;background:var(--brand-subtle);color:var(--brand)}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:9999px;font-size:10px;font-weight:600;border:1px solid;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.badge.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.badge.info{background:var(--info-bg);color:var(--info-fg);border-color:var(--info-bd)}
+.badge.err{background:var(--err-bg);color:var(--err-fg);border-color:var(--err-bd)}
+/* Diff */
+.diff-file{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.45}
+.diff-header{background:var(--bg-sunken);padding:6px 12px;font-size:11px;color:var(--text-secondary);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace}
+.diff-line{display:flex;gap:0}
+.diff-num{width:44px;text-align:right;padding:1px 8px;color:var(--text-tertiary);font-size:11px;user-select:none;background:transparent;flex:none}
+.diff-marker{width:20px;padding:1px 4px;flex:none;text-align:center}
+.diff-code{padding:1px 8px;flex:1}
+.diff-add{background:var(--diff-add-bg)}
+.diff-add .diff-num,.diff-add .diff-marker{background:var(--diff-add-line)}
+.diff-del{background:var(--diff-del-bg)}
+.diff-del .diff-num,.diff-del .diff-marker{background:var(--diff-del-line)}
+/* Commit */
+.commit-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border-divider)}
+.commit-row:last-child{border:none}
+.commit-msg{font-size:13px;flex:1}
+.commit-hash{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand);cursor:pointer}
+.commit-meta{font-size:11px;color:var(--text-tertiary);white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.avatar{width:24px;height:24px;border-radius:50%;background:var(--brand);color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex:none}
+/* CI */
+.check-row{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--border-divider);font-size:12px}
+.check-row:last-child{border:none}
+.check-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex:none}
+/* Btn */
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:var(--radius-control);border:1px solid var(--border);font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;background:var(--bg-surface);color:var(--text-primary)}
+.btn:hover{background:var(--bg-sunken)}
+.btn.primary{background:var(--brand);color:var(--text-on-brand);border-color:var(--brand)}
+.btn.primary:hover{background:var(--brand-hover)}
+.btn.green{background:var(--ok-fg);color:#fff;border-color:var(--ok-fg)}
+</style>
+
+<div class="wrap">
+  <h1>CodeVault</h1>
+  <p class="sub">Branch: main · code collaboration · "Every line has a story."</p>
+
+  <section>
+    <h2>Repositories</h2>
+    <div class="card">
+      <div class="repo-row">
+        <div><div class="repo-name">meridian-foods / freight-api</div><div class="repo-desc">Core freight booking and tracking API — REST + WebSocket</div>
+        <div class="repo-meta"><span><span class="lang-dot" style="background:#3572A5"></span>Python</span><span>★ 284</span><span>⑂ 41</span><span class="mono">Updated 2h ago</span></div></div>
+        <span class="badge ok">Public</span>
+      </div>
+      <div class="repo-row">
+        <div><div class="repo-name">meridian-foods / dashboard-ui</div><div class="repo-desc">Operational command centre — React + Vite + Vibe DS</div>
+        <div class="repo-meta"><span><span class="lang-dot" style="background:#F1E05A"></span>TypeScript</span><span>★ 92</span><span>⑂ 8</span><span class="mono">Updated 14h ago</span></div></div>
+        <span class="badge warn">Private</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pull requests</h2>
+    <div class="card">
+      <div class="pr-row">
+        <div style="display:flex;flex-direction:column;gap:4px;flex:1">
+          <div class="pr-title">feat: add real-time SLA breach notification webhook</div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <span class="branch-pill">feature/sla-webhooks</span>
+            <span style="font-size:11px;color:var(--text-tertiary)">→</span>
+            <span class="branch-pill">main</span>
+            <span style="font-size:11px;color:var(--text-tertiary)">by <span class="mono">sofia-a</span> · 3h ago</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+          <span class="badge ok">Ready to merge</span>
+          <span style="font-size:11px;color:var(--text-tertiary)">+214 -38 · 7 files</span>
+        </div>
+      </div>
+      <div class="pr-row">
+        <div style="display:flex;flex-direction:column;gap:4px;flex:1">
+          <div class="pr-title">fix: handle timeout on carrier API fallback</div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <span class="branch-pill">fix/carrier-timeout</span>
+            <span style="font-size:11px;color:var(--text-tertiary)">→</span>
+            <span class="branch-pill">main</span>
+            <span style="font-size:11px;color:var(--text-tertiary)">by <span class="mono">marcus-w</span> · 1d ago</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+          <span class="badge warn">Changes requested</span>
+          <span style="font-size:11px;color:var(--text-tertiary)">+18 -4 · 2 files</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Code diff</h2>
+    <div class="card">
+      <div class="diff-header">freight/webhooks.py · +14 −3</div>
+      <div class="diff-file">
+        <div class="diff-line"><div class="diff-num mono">42</div><div class="diff-num mono">42</div><div class="diff-marker"></div><div class="diff-code">def send_sla_notification(shipment_id: str) -> bool:</div></div>
+        <div class="diff-line diff-del"><div class="diff-num mono">43</div><div class="diff-num mono"></div><div class="diff-marker" style="color:var(--err-fg)">-</div><div class="diff-code">    payload = {"id": shipment_id, "status": "breach"}</div></div>
+        <div class="diff-line diff-add"><div class="diff-num mono"></div><div class="diff-num mono">43</div><div class="diff-marker" style="color:var(--ok-fg)">+</div><div class="diff-code">    payload = build_sla_payload(shipment_id, severity="high")</div></div>
+        <div class="diff-line diff-add"><div class="diff-num mono"></div><div class="diff-num mono">44</div><div class="diff-marker" style="color:var(--ok-fg)">+</div><div class="diff-code">    payload["triggered_at"] = utcnow().isoformat()</div></div>
+        <div class="diff-line"><div class="diff-num mono">44</div><div class="diff-num mono">45</div><div class="diff-marker"></div><div class="diff-code">    return dispatch_webhook("sla.breach", payload)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Commits &amp; CI</h2>
+    <div class="card" style="margin-bottom:10px">
+      <div class="commit-row"><div class="avatar">SA</div><div class="commit-msg">feat: SLA webhook payload builder</div><div class="commit-hash">a3f2b9c</div><div class="commit-meta">3h ago</div></div>
+      <div class="commit-row"><div class="avatar">MW</div><div class="commit-msg">fix: carrier timeout exponential backoff</div><div class="commit-hash">8d1c4e2</div><div class="commit-meta">1d ago</div></div>
+      <div class="commit-row"><div class="avatar">PK</div><div class="commit-msg">chore: update freight-api to v2.4.1</div><div class="commit-hash">2b9f7a1</div><div class="commit-meta">2d ago</div></div>
+    </div>
+    <div class="card">
+      <div class="check-row"><div class="check-icon" style="background:var(--ok-bg);color:var(--ok-fg)">✓</div><span style="flex:1">test / pytest (3.11)</span><span class="mono" style="color:var(--text-tertiary)">42s</span><span class="badge ok">Passed</span></div>
+      <div class="check-row"><div class="check-icon" style="background:var(--ok-bg);color:var(--ok-fg)">✓</div><span style="flex:1">lint / ruff</span><span class="mono" style="color:var(--text-tertiary)">8s</span><span class="badge ok">Passed</span></div>
+      <div class="check-row"><div class="check-icon" style="background:var(--err-bg);color:var(--err-fg)">✗</div><span style="flex:1">security / snyk</span><span class="mono" style="color:var(--text-tertiary)">12s</span><span class="badge err">1 vuln</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Actions</h2>
+    <div style="display:flex;gap:8px">
+      <button class="btn green">Merge pull request</button>
+      <button class="btn primary">Review changes</button>
+      <button class="btn">Close PR</button>
+    </div>
+  </section>
+</div></body></html>

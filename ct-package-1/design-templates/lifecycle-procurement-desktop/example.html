@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#389189",
+                    "tertiary-fixed": "#9cf2e8",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "on-secondary-container": "#fefcff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "tertiary-fixed-dim": "#80d5cb",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "outline": "#76777d",
+                    "secondary-container": "#316bf3",
+                    "on-primary-container": "#7c839b",
+                    "on-surface": "#191c1e",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#565e74",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary-container": "#00201d",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-container": "#131b2e",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#dbe1ff",
+                    "secondary": "#0051d5",
+                    "on-background": "#191c1e",
+                    "error": "#ba1a1a",
+                    "tertiary": "#000000",
+                    "surface-bright": "#f7f9fb",
+                    "inverse-primary": "#bec6e0",
+                    "primary": "#000000",
+                    "outline-variant": "#c6c6cd",
+                    "on-surface-variant": "#45464d",
+                    "inverse-surface": "#2d3133",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary-fixed": "#00201d",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "on-secondary-fixed": "#00174b",
+                    "surface-dim": "#d8dadc",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "background": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "base": "4px",
+                    "unit": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg": ["IBM Plex Sans"],
+                    "headline-md": ["IBM Plex Sans"],
+                    "display-lg": ["IBM Plex Sans"],
+                    "body-md": ["Inter"],
+                    "metric-md": ["IBM Plex Sans"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "metric-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #F8FAFC; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .lifecycle-node::after {
+            content: '';
+            position: absolute;
+            right: -24px;
+            top: 50%;
+            width: 24px;
+            height: 2px;
+            background: #cbd5e1;
+            z-index: 0;
+        }
+        .lifecycle-node:last-child::after { display: none; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body data-show-widget="true" class="font-body-md text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined">workspace_premium</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">ITAM Command</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg" href="#">Home</a>
+<a class="text-secondary dark:text-secondary-fixed font-bold font-label-md text-label-md px-3 py-2 rounded-lg bg-surface-container-low" href="#">Assets</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg" href="#">Software</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg" href="#">Scan</a>
+</nav>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-secondary dark:text-secondary-fixed">notifications</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">JD</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-20 px-margin-mobile md:px-margin-desktop max-w-[1600px] mx-auto space-y-8">
+<!-- Dashboard Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<p class="font-label-md text-label-md text-secondary uppercase tracking-widest">Workspace</p>
+<h2 class="font-display-lg text-display-lg text-primary">Lifecycle &amp; Procurement</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-white border border-outline-variant rounded-lg font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Report
+                </button>
+<button class="px-6 py-2 bg-secondary text-on-secondary rounded-lg font-label-md text-label-md flex items-center gap-2 hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span> New Procurement Request
+                </button>
+</div>
+</section>
+<!-- Lifecycle Board Visualization -->
+<section class="glass-card rounded-xl p-6 overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">account_tree</span> Lifecycle Board
+                </h3>
+<span class="font-label-md text-label-md px-3 py-1 bg-surface-container-high rounded-full">Real-time Asset Flow</span>
+</div>
+<div class="flex flex-col md:flex-row items-center justify-between gap-8 relative">
+<!-- Node 1: Requested -->
+<div class="lifecycle-node relative z-10 flex flex-col items-center group w-full md:w-auto">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container mb-3 shadow-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">shopping_cart</span>
+</div>
+<p class="font-label-md text-label-md font-bold">Requested</p>
+<p class="text-[11px] text-on-surface-variant">12 items pending</p>
+</div>
+<!-- Node 2: Procurement -->
+<div class="lifecycle-node relative z-10 flex flex-col items-center group w-full md:w-auto">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-3 shadow-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">payments</span>
+</div>
+<p class="font-label-md text-label-md font-bold text-on-surface-variant">Procurement</p>
+<p class="text-[11px] text-on-surface-variant">8 in transit</p>
+</div>
+<!-- Node 3: Ready for Deployment -->
+<div class="lifecycle-node relative z-10 flex flex-col items-center group w-full md:w-auto">
+<div class="w-16 h-16 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant mb-3 shadow-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">inventory</span>
+</div>
+<p class="font-label-md text-label-md font-bold text-on-surface-variant">Stockroom</p>
+<p class="text-[11px] text-on-surface-variant">42 units ready</p>
+</div>
+<!-- Node 4: Active -->
+<div class="lifecycle-node relative z-10 flex flex-col items-center group w-full md:w-auto">
+<div class="w-16 h-16 rounded-full bg-on-tertiary-container flex items-center justify-center text-white mb-3 shadow-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">person</span>
+</div>
+<p class="font-label-md text-label-md font-bold text-on-surface-variant">Deployed</p>
+<p class="text-[11px] text-on-surface-variant">1,204 in use</p>
+</div>
+<!-- Node 5: Disposed -->
+<div class="lifecycle-node relative z-10 flex flex-col items-center group w-full md:w-auto">
+<div class="w-16 h-16 rounded-full bg-error-container flex items-center justify-center text-error mb-3 shadow-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">delete_forever</span>
+</div>
+<p class="font-label-md text-label-md font-bold text-on-surface-variant">Disposed</p>
+<p class="text-[11px] text-on-surface-variant">6 certs today</p>
+</div>
+</div>
+</section>
+<!-- Main Workspace Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Column: Procurement Queue (Large) -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Procurement Request Queue -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md">Procurement Request Queue</h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed rounded text-[10px] font-bold">14 NEW</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-highest/30 border-b border-outline-variant">
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Request ID</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Title</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Requester</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Asset Type</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Cost</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-label-md text-label-md text-secondary">#PR-8821</td>
+<td class="px-6 py-4 font-body-md text-body-md font-medium">MacBook Pro M3 - Dev Team</td>
+<td class="px-6 py-4 font-body-md text-body-md">Sarah Chen</td>
+<td class="px-6 py-4 font-body-md text-body-md">Laptop</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold">$2,499</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-[11px] font-bold uppercase tracking-tight">Pending Approval</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-label-md text-label-md text-secondary">#PR-8819</td>
+<td class="px-6 py-4 font-body-md text-body-md font-medium">Dell XPS 15 Bulk Order</td>
+<td class="px-6 py-4 font-body-md text-body-md">Mark Thompson</td>
+<td class="px-6 py-4 font-body-md text-body-md">Laptop</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold">$12,800</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-yellow-50 text-yellow-700 rounded-full text-[11px] font-bold uppercase tracking-tight">Sourcing</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-label-md text-label-md text-secondary">#PR-8815</td>
+<td class="px-6 py-4 font-body-md text-body-md font-medium">iPad Pro - Marketing Kit</td>
+<td class="px-6 py-4 font-body-md text-body-md">Elena Rodriguez</td>
+<td class="px-6 py-4 font-body-md text-body-md">Mobile/Tablet</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold">$1,100</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-green-50 text-green-700 rounded-full text-[11px] font-bold uppercase tracking-tight">Approved</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Contract Table -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md">Active Contracts</h3>
+<button class="text-secondary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-highest/30 border-b border-outline-variant">
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Vendor</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Type</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Annual Value</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Renewal Date</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-medium">Microsoft Enterprise</td>
+<td class="px-6 py-4 font-body-md text-body-md">Software SaaS</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface">$450,000</td>
+<td class="px-6 py-4 font-body-md text-body-md">Oct 12, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-on-tertiary-container"></div>
+<span class="text-on-tertiary-container font-label-md">Active</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-medium">Cisco Networking</td>
+<td class="px-6 py-4 font-body-md text-body-md">Infrastructure</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface">$120,500</td>
+<td class="px-6 py-4 font-body-md text-body-md text-error font-medium">May 01, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-error font-label-md">Expiring Soon</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Column: Inventory & Disposal (Sidebar Sidebar) -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Stockroom Inventory Card -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm p-6">
+<h3 class="font-headline-md text-headline-md mb-6 flex items-center justify-between">
+                        Stockroom Inventory
+                        <span class="material-symbols-outlined text-secondary">inventory_2</span>
+</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
+<div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center text-secondary border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined">laptop_mac</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant">Laptops</p>
+<p class="font-metric-md text-metric-md">24 <span class="text-[14px] font-normal text-on-surface-variant">Available</span></p>
+</div>
+<div class="h-1 w-12 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4"></div>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
+<div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center text-on-tertiary-container border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined">smartphone</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant">Mobile Devices</p>
+<p class="font-metric-md text-metric-md">15 <span class="text-[14px] font-normal text-on-surface-variant">Available</span></p>
+</div>
+<div class="h-1 w-12 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-container w-1/2"></div>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
+<div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center text-on-secondary-fixed-variant border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined">headset</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant">Accessories</p>
+<p class="font-metric-md text-metric-md">86 <span class="text-[14px] font-normal text-on-surface-variant">Available</span></p>
+</div>
+<div class="h-1 w-12 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-on-secondary-fixed-variant w-4/5"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Disposal Workflow Widget -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-6 shadow-xl relative overflow-hidden">
+<div class="absolute top-[-10px] right-[-10px] opacity-10">
+<span class="material-symbols-outlined text-[120px]">verified_user</span>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed">shield_lock</span> Disposal Workflow
+                        </h3>
+<p class="font-body-md text-body-md text-surface-variant mb-6">Secure data wipe &amp; eco-friendly recycling verification.</p>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold">Wipe Verification</p>
+<p class="text-[11px] text-surface-variant">NIST 800-88 Compliant</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-secondary-container text-white flex items-center justify-center shrink-0 animate-pulse">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold">In-Progress</p>
+<p class="text-[11px] text-surface-variant">Serial #LPT-0094 Processing...</p>
+</div>
+</div>
+<button class="w-full mt-4 py-3 bg-tertiary-fixed text-on-tertiary-fixed font-bold rounded-lg font-label-md text-label-md hover:brightness-110 transition-all">
+                                Generate Certificate of Destruction
+                            </button>
+</div>
+</div>
+</div>
+<!-- Strategic Image Section -->
+<div class="rounded-xl overflow-hidden aspect-[4/3] relative group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A futuristic, high-tech server room with glowing blue LED indicator lights reflected on polished floors. The server racks are impeccably organized, conveying a sense of enterprise-scale order and power. The overall mood is cool, sophisticated, and professional, perfectly aligning with a premium corporate IT management aesthetic. Wide angle shot with soft ambient light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV0fmAhqZwUq91dQi2twYYN0-TYD4BFeZLnuAFMCmFF_2sNtYx7PpNTKQkTgTRlunwdpeqb6Wf-EF1flixFzpWzZ8Q0pZtAWlJ3owyccIrj28u712-Psy-T4AZi7b-2K-L-LRDmtZlNOywxVkVdMndQRW29hA_2EUUk9aL-aP4qcmJKv_U-iCUro34yUCRVOfgMTYfw_nbgmdPPcvXUox3qFb6lPS4nVyD_S8gP_pb5agIwpCIKV96tUrFksVyzarx74ZJBe8k1f0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container via-transparent to-transparent flex items-end p-6">
+<p class="font-label-md text-label-md text-white/90">Infrastructure Management Dashboard</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile pt-2 pb-safe bg-surface-container border-t border-outline-variant shadow-lg rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant py-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-[10px]">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-[10px]">Assets</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant py-1">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md text-[10px]">Software</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant py-1">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-md text-[10px]">Scan</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant py-1">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-[10px]">More</span>
+</div>
+</nav>
+<script>
+        // Simple Interaction: Row highlight and micro-interactions
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.toggle('bg-surface-container-low');
+            });
+        });
+    </script>
+</body></html>

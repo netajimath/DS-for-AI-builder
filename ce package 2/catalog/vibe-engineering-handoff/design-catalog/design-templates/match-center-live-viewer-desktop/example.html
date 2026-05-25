@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProArena - Match Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#732ee4",
+                      "primary-fixed-dim": "#d2bbff",
+                      "secondary-fixed": "#ffd9e2",
+                      "on-secondary-fixed": "#3f001c",
+                      "inverse-surface": "#dde1ff",
+                      "primary-fixed": "#eaddff",
+                      "on-surface": "#dde1ff",
+                      "secondary": "#ffb1c7",
+                      "surface-container-lowest": "#080d22",
+                      "on-tertiary-fixed-variant": "#003ea8",
+                      "surface-tint": "#d2bbff",
+                      "secondary-fixed-dim": "#ffb1c7",
+                      "on-surface-variant": "#ccc3d8",
+                      "on-tertiary": "#002a78",
+                      "on-background": "#dde1ff",
+                      "surface-bright": "#333850",
+                      "tertiary-container": "#185ce4",
+                      "surface-container-high": "#242940",
+                      "on-primary-fixed": "#25005a",
+                      "on-error": "#690005",
+                      "on-secondary-fixed-variant": "#8e0048",
+                      "background": "#0d1228",
+                      "primary-container": "#7c3aed",
+                      "tertiary": "#b4c5ff",
+                      "surface-container": "#191e35",
+                      "surface-container-low": "#151a31",
+                      "error-container": "#93000a",
+                      "outline": "#958da1",
+                      "surface": "#0d1228",
+                      "on-secondary-container": "#ffd0dc",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "secondary-container": "#be0062",
+                      "on-tertiary-fixed": "#00174b",
+                      "on-secondary": "#650031",
+                      "surface-variant": "#2f334b",
+                      "on-primary-container": "#ede0ff",
+                      "outline-variant": "#4a4455",
+                      "on-primary": "#3f008e",
+                      "error": "#ffb4ab",
+                      "on-error-container": "#ffdad6",
+                      "primary": "#d2bbff",
+                      "inverse-on-surface": "#2a2f47",
+                      "surface-container-highest": "#2f334b",
+                      "on-tertiary-container": "#e0e5ff",
+                      "tertiary-fixed-dim": "#b4c5ff",
+                      "surface-dim": "#0d1228",
+                      "tertiary-fixed": "#dbe1ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "base": "4px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "gutter": "16px",
+                      "rhythm": "8px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "title-md": ["Inter"],
+                      "data-tabular": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: theme('colors.surface-variant'); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline-variant'); }
+        .glass-overlay { background: theme('colors.surface-container/40'); backdrop-filter: blur(16px); }
+        .pulse-live { animation: pulseLive 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulseLive { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="flex h-screen overflow-hidden antialiased font-body-lg">
+<!-- SideNavBar -->
+<nav class="h-screen sticky left-0 w-64 bg-surface-container-low border-r border-outline-variant/20 flex flex-col p-4 gap-rhythm shrink-0 z-40 hidden md:flex">
+<!-- Header -->
+<div class="mb-8 px-2">
+<h1 class="font-headline-lg text-headline-lg text-primary">ProArena</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mt-1">Premium Sports Ecosystem</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-title-md text-title-md text-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-primary bg-primary-container/20 rounded-lg font-bold transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">sports_score</span>
+<span class="font-title-md text-title-md text-sm">Match Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">explore</span>
+<span class="font-title-md text-title-md text-sm">Discovery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">groups</span>
+<span class="font-title-md text-title-md text-sm">Community</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings_input_component</span>
+<span class="font-title-md text-title-md text-sm">Studio Ops</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bookmark</span>
+<span class="font-title-md text-title-md text-sm">Saved</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="font-title-md text-title-md text-sm">Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-title-md text-title-md text-sm">Settings</span>
+</a>
+</div>
+<!-- CTA & Footer -->
+<div class="mt-auto pt-4 border-t border-outline-variant/20 flex flex-col gap-4">
+<button class="w-full py-2 px-4 bg-gradient-to-r from-primary-container to-secondary-container text-white rounded-lg font-title-md text-sm font-semibold hover:opacity-90 transition-opacity flex justify-center items-center gap-2">
+                Switch to Studio
+            </button>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                    Help
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                    Logout
+                </a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- TopNavBar (Responsive overlay for mobile, hidden on desktop since side nav is present, but included per structural request) -->
+<header class="w-full sticky top-0 z-50 bg-surface-container/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-margin-desktop py-4 md:hidden">
+<div class="font-display-lg text-display-lg bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent text-2xl tracking-tight">ProArena</div>
+<div class="flex items-center gap-4">
+<button class="text-primary hover:bg-surface-variant/50 p-2 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-primary hover:bg-surface-variant/50 p-2 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User profile with circular avatar" class="w-8 h-8 rounded-full border-2 border-primary object-cover" data-alt="A close up portrait of a young professional wearing casual dark clothing in a modern setting. The lighting is soft and cinematic, emphasizing a clean, contemporary aesthetic suitable for a high end platform profile picture. The background is slightly blurred with subtle cool tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrTwNHZ3bfjixCpcJGCwUC2H6hY8bi1AJrL3PbY8RkC6NVsS78tTUTQp2OgpSL6xwmssVAdz1GTS__cb3xRm2NjbYq66eai7hgYVP-w3gv55I14TBOgIQ6gh_L_HcbOfBOU3pkNaGiJP0C6-HDyQigtFa98lMmcALdTsOTU4EWNorA0XAwoWC3uQCtB0dgpwnk0Mn4NmYMhJ6TWOPL8JNeOjaknBSgmoio5U2R_vhoVJb08TisXn7vTCF2Q3_cj2Bgw92hntr-bQ8"/>
+</div>
+</header>
+<div class="flex-1 flex flex-row overflow-hidden relative p-6 gap-6">
+<!-- Left/Center Column: Video & Match Context -->
+<div class="flex-1 flex flex-col gap-6 overflow-y-auto pr-2 pb-24">
+<!-- Scoreboard Strip -->
+<div class="w-full bg-surface-container rounded-xl border border-outline-variant/30 p-4 flex items-center justify-between shadow-sm relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/10 to-transparent pointer-events-none"></div>
+<div class="flex items-center gap-6 z-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-white border border-outline-variant">BLR</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg text-white">168<span class="text-outline">/5</span></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Overs: 18.2</span>
+</div>
+</div>
+<div class="font-label-caps text-label-caps text-outline px-4 italic">VS</div>
+<div class="flex items-center gap-3 opacity-70">
+<div class="flex flex-col text-right">
+<span class="font-headline-lg text-headline-lg text-on-surface">184<span class="text-outline">/7</span></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Overs: 20.0</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-white border border-outline-variant">MUM</div>
+</div>
+</div>
+<div class="flex flex-col items-end z-10 gap-2">
+<div class="flex items-center gap-2 bg-[#EF4444]/10 text-[#EF4444] px-3 py-1 rounded-full border border-[#EF4444]/30">
+<div class="w-2 h-2 rounded-full bg-[#EF4444] pulse-live"></div>
+<span class="font-label-caps text-label-caps font-bold tracking-wider">LIVE - 2ND INNINGS</span>
+</div>
+<div class="font-data-tabular text-data-tabular text-on-surface-variant flex items-center gap-2">
+<span>Win Prob:</span>
+<div class="w-32 h-2 bg-surface-variant rounded-full overflow-hidden flex">
+<div class="bg-primary-container h-full" style="width: 35%"></div>
+<div class="bg-outline h-full" style="width: 65%"></div>
+</div>
+<span class="text-primary font-bold">35%</span>
+</div>
+</div>
+</div>
+<!-- Video Player Placeholder -->
+<div class="w-full aspect-video bg-black rounded-xl border border-outline-variant/30 relative overflow-hidden group shadow-lg">
+<!-- Placeholder Image for Video -->
+<div class="absolute inset-0 bg-cover bg-center opacity-60" data-alt="A wide cinematic shot of a massive, brightly lit sports stadium at night. The stands are packed with a silhouetted crowd, and intense floodlights illuminate the vibrant green grass field below. The atmosphere is electric and dramatic, with lens flares adding to the live broadcast feel. Deep shadows contrast with bright stadium lights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDq3f33Tr6zrmf9gVHgTxKzbGbBApjykzR5wC4OqL_1iFboCmL9TQPqbQQZAkXmh8ykGgXVoCLXaoHHdPmHMp6buO1Na6L5eHR5JecAExsM-fR4mUwtAFsMp6UMxAItUFXUAsZaXvgYME9kU-fs8N-KDOpWjYBHl0KU2PNFRAPfSGRldu-_8DJtsXtN-L8eKCS_A5c6pU_voqBE4s9LQZ3KYUPuVgY4nWlyNmNy68IEaI6xjwXkQavVWTudSQg8IIks86vyKZapJZc')"></div>
+<!-- Video Controls Overlay (Glassmorphism) -->
+<div class="absolute bottom-0 left-0 right-0 p-4 glass-overlay border-t border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col gap-2">
+<!-- Progress Bar -->
+<div class="w-full h-1 bg-white/20 rounded-full cursor-pointer relative">
+<div class="absolute top-0 left-0 h-full bg-[#EF4444] rounded-full w-3/4 relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow"></div>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex justify-between items-center text-white mt-2">
+<div class="flex items-center gap-4">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">volume_up</span></button>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#EF4444] pulse-live"></span>
+<span class="font-data-tabular text-sm font-semibold">LIVE</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">closed_caption</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">fullscreen</span></button>
+</div>
+</div>
+</div>
+<!-- Center Play Button (For paused state - illustrative) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-black/50 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity hover:scale-110 cursor-pointer">
+<span class="material-symbols-outlined text-4xl ml-1" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<!-- Bottom Area: Context & Player Details -->
+<div class="grid grid-cols-3 gap-6">
+<!-- Highlights Carousel -->
+<div class="col-span-2 flex flex-col gap-3">
+<h3 class="font-title-md text-title-md text-on-surface">Match Highlights</h3>
+<div class="flex gap-4 overflow-x-auto pb-2 hide-scrollbar">
+<!-- Highlight Card -->
+<div class="min-w-[200px] bg-surface-container rounded-lg border border-outline-variant/30 overflow-hidden relative cursor-pointer group">
+<div class="h-24 bg-cover bg-center" data-alt="A dynamic action shot of a cricket batsman hitting a powerful shot during a night match. The stadium lights are blurred in the background, creating a shallow depth of field. The player is wearing a dark uniform, and the focus is sharp on the impact of bat and ball. The overall tone is energetic and dramatic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB91gcnv8_GXeso4Fg1FLY5njREAN8xxt70s9Y8yfNWAuzeN7d9Ci8_NvBeus_Ba0kd7oo4fpqCjnx_1vEnuUXMt0BxcEcjHCP592J1WlDd1em1rn2jm4yXHZJQmbTDF3PxzYafQLkEJL9nTq_EERe16NNZ0kwEtI8a458LEifPXJpUUKkbhoMl8FFRThfYQYqqmm491vmlH8VMJm-BlKDIlDU8e6VLzkhNsCSYb2qGG7E6vABhBCEkKjJyB-R5G-tWdKRKcKTXm0c')"></div>
+<div class="p-3">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-[10px] text-primary">18.1 Ov</span>
+<span class="material-symbols-outlined text-white text-[16px] group-hover:text-primary transition-colors">play_circle</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold line-clamp-2">Arjun Mehta massive 92m SIX over long-on</p>
+</div>
+</div>
+<!-- Highlight Card -->
+<div class="min-w-[200px] bg-surface-container rounded-lg border border-outline-variant/30 overflow-hidden relative cursor-pointer group">
+<div class="h-24 bg-cover bg-center" data-alt="A close up shot of a cricket bowler delivering the ball in a packed stadium. The floodlights cast strong directional shadows, highlighting the tension of the moment. The grass pitch is vividly green, contrasting with the dark atmosphere of the surrounding stands. Fast-paced sports aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0B5SA0BxTyv805BN8NOIhYvu9UJg9xTNFgmQqTIQrsT9v-1O-M4GSHvL89iylarSYamnWpTyfgoST3vToSwV-fFHNcSzqRjbrEqbeouRMtHnxhhVGHXV9z_dPCq3rGSKIiK781xgInZ2f6zhUUi8OQ8va8oHJAvY0qW3_M7HjGJOtNTEJBQYqSMwXeyIjvQQdLxPLWd7B2pmBEPZKZbjuSSFENDeKolXrUZ0RP20GHyN7VNiVxU7CwQuaokVc_wH2aINMxRueDQk')"></div>
+<div class="p-3">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-[10px] text-primary">16.4 Ov</span>
+<span class="material-symbols-outlined text-white text-[16px] group-hover:text-primary transition-colors">play_circle</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold line-clamp-2">Crucial wicket: Sharma caught behind</p>
+</div>
+</div>
+<!-- Highlight Card -->
+<div class="min-w-[200px] bg-surface-container rounded-lg border border-outline-variant/30 overflow-hidden relative cursor-pointer group">
+<div class="h-24 bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-3xl">sports_cricket</span>
+</div>
+<div class="p-3">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-[10px] text-primary">12.0 Ov</span>
+<span class="material-symbols-outlined text-white text-[16px] group-hover:text-primary transition-colors">play_circle</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold line-clamp-2">Mid-innings recap &amp; analysis</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Player Detail Card (Currently on strike) -->
+<div class="col-span-1 bg-surface-container rounded-xl border border-outline-variant/30 p-4 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-caps text-label-caps text-outline tracking-wider">ON STRIKE</span>
+<span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+</div>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-14 h-14 rounded-full bg-surface-variant overflow-hidden border-2 border-primary">
+<img alt="Player Portrait" class="w-full h-full object-cover" data-alt="A portrait photograph of a focused athlete looking off-camera. He has short dark hair and a serious expression. The lighting is dramatic, typical of sports media headshots, with a dark, moody background to make the subject pop. High-contrast, sharp detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7sS7MbNYpCADWykMxugJbx-Cu99v7etI6cnKjarQMcr6FXUNZz1j0JMHpsZJhWXjvGxPByqgLu0-CJvfivo5bQnK73Ws93ULygBFmSsr1ml7b5cx0PsfCoPMgZgEX2aF1YXvmlB2HnWZ2JgwB8y4EJ2GG-6ASUUoikBqaWW0NXv-uBVkicmU5FRAYF_W0GBXb1Jo8v3634DGNDcbGTO3eITno7YPXiCf0a3yXGO0pLJHA_JRbpQdeAa9FMxhoCSCXsC3Y7MbGEWA"/>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-white">A. Mehta</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Right Hand Bat</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="bg-surface-variant/50 p-2 rounded-lg">
+<div class="font-label-caps text-[10px] text-outline mb-1">RUNS</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-white font-bold">42</div>
+</div>
+<div class="bg-surface-variant/50 p-2 rounded-lg">
+<div class="font-label-caps text-[10px] text-outline mb-1">BALLS</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-white font-bold">28</div>
+</div>
+<div class="bg-surface-variant/50 p-2 rounded-lg">
+<div class="font-label-caps text-[10px] text-outline mb-1">S/R</div>
+<div class="font-data-tabular text-data-tabular text-primary font-bold mt-1">150.0</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Interactive Modules -->
+<div class="w-96 flex flex-col gap-4 h-full shrink-0">
+<!-- Tabbed Interface Container -->
+<div class="bg-surface-container rounded-xl border border-outline-variant/30 flex-1 flex flex-col overflow-hidden">
+<!-- Tabs Header -->
+<div class="flex border-b border-outline-variant/30 px-2 pt-2 bg-surface-container-low">
+<button class="px-4 py-3 font-title-md text-title-md text-sm text-primary border-b-2 border-primary font-bold flex-1 text-center">Commentary</button>
+<button class="px-4 py-3 font-title-md text-title-md text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-t-lg transition-colors flex-1 text-center">Stats</button>
+<button class="px-4 py-3 font-title-md text-title-md text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-t-lg transition-colors flex-1 text-center relative">
+                            Chat
+                            <span class="absolute top-2 right-2 w-2 h-2 bg-primary-container rounded-full"></span>
+</button>
+</div>
+<!-- Tab Content: Commentary (Active) -->
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+<!-- Commentary Item: Over Break -->
+<div class="flex flex-col gap-2 py-3 border-b border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="bg-surface-variant text-on-surface px-2 py-1 rounded text-xs font-data-tabular font-bold">End of Over 18</span>
+<span class="font-body-sm text-sm text-on-surface-variant">BLR 162/5</span>
+<span class="font-body-sm text-sm text-primary ml-auto">12 runs off it</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline italic">Patel to bowl the penultimate over. Crucial phase for Mumbai.</p>
+</div>
+<!-- Commentary Item: Action -->
+<div class="flex gap-3 items-start relative">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-data-tabular text-sm text-white shrink-0">18.2</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-title-md text-sm font-bold text-on-surface">Patel to Mehta,</span>
+<span class="bg-primary-container text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase">SIX</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong class="text-white">Massive!</strong> He's picked the slower ball early, waited for it, and dispatched it rows back over wide long-on. The crowd erupts!
+                                </p>
+</div>
+</div>
+<!-- Commentary Item: Normal -->
+<div class="flex gap-3 items-start">
+<div class="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant/30 flex items-center justify-center font-data-tabular text-sm text-outline shrink-0">18.1</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-title-md text-sm font-bold text-on-surface">Patel to Mehta,</span>
+<span class="text-outline text-xs font-bold">1 run</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                                    Full outside off, driven firmly to deep cover for a single. Sensible batting.
+                                </p>
+</div>
+</div>
+<!-- Commentary Item: Wicket -->
+<div class="flex gap-3 items-start">
+<div class="w-10 h-10 rounded-full bg-[#93000a] flex items-center justify-center font-data-tabular text-sm text-white shrink-0 shadow-[0_0_10px_rgba(147,0,10,0.5)]">17.6</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-title-md text-sm font-bold text-on-surface">Singh to Khan,</span>
+<span class="bg-[#EF4444] text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase">OUT</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong class="text-[#ffb4ab]">Bowled him!</strong> The middle stump is pegged back. Pacey yorker that dipped late, Khan had no answer. Huge breakthrough.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Odds Module (Region Gated) -->
+<div class="bg-surface-container rounded-xl border border-outline-variant/30 p-4 shrink-0">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">trending_up</span>
+<h3 class="font-title-md text-title-md text-sm font-bold text-on-surface">Live Markets</h3>
+</div>
+<span class="font-label-caps text-[10px] bg-surface-variant text-outline px-2 py-1 rounded">18+ ONLY</span>
+</div>
+<div class="grid grid-cols-2 gap-3 mb-3">
+<button class="bg-surface-container-low border border-outline-variant/30 hover:border-primary/50 hover:bg-surface-variant rounded-lg p-3 flex flex-col items-center justify-center transition-all group">
+<span class="font-body-sm text-xs text-on-surface-variant mb-1 group-hover:text-white">BLR Win</span>
+<span class="font-data-tabular text-lg text-primary font-bold">1.85</span>
+</button>
+<button class="bg-surface-container-low border border-outline-variant/30 hover:border-primary/50 hover:bg-surface-variant rounded-lg p-3 flex flex-col items-center justify-center transition-all group">
+<span class="font-body-sm text-xs text-on-surface-variant mb-1 group-hover:text-white">MUM Win</span>
+<span class="font-data-tabular text-lg text-on-surface font-bold">2.10</span>
+</button>
+</div>
+<div class="text-center border-t border-outline-variant/20 pt-2 mt-2">
+<p class="font-label-caps text-[10px] text-outline">Bet responsibly. T&amp;Cs apply. Region restricted.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

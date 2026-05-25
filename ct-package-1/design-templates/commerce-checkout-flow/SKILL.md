@@ -1,0 +1,47 @@
+---
+name: commerce-checkout-flow
+description: |
+  Standalone Commerce Marketplace screen template for Checkout Flow.
+triggers:
+  - checkout flow
+  - commerce
+  - marketplace
+  - ecommerce
+  - shopping
+od:
+  mode: prototype
+  surface: page
+  scenario: commerce-marketplace
+  preview:
+    type: html
+    entry: example.html
+  design_system:
+    requires: true
+    recommended:
+      - commerce-marketplace
+  show_widget: true
+  example_prompt: |
+    Generate a Checkout Flow screen for a modern commerce marketplace.
+---
+
+# Checkout Flow
+
+## Workflow
+
+Use this template when the user asks specifically for Checkout Flow.
+
+## Responsive rules
+
+Keep the marketplace shell, product/trust/checkout hierarchy, and mobile-friendly commerce behavior.
+
+## Validation rules
+
+Preserve accessibility, visible pricing, delivery/trust information, and reviewable actions.
+
+## Handoff format
+
+Return implementation-ready HTML/CSS/React structure using `commerce-marketplace` tokens.
+
+## Hard rules
+
+Do not convert this page into a generic dashboard.

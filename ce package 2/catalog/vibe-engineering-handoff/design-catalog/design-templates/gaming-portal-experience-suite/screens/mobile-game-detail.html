@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Portal - Game Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#958da1",
+                      "primary-container": "#7c3aed",
+                      "on-primary-fixed": "#25005a",
+                      "secondary-fixed-dim": "#ffb1c7",
+                      "on-tertiary-fixed": "#301400",
+                      "secondary": "#ffb1c7",
+                      "surface-dim": "#15121b",
+                      "surface-container-high": "#2c2833",
+                      "inverse-surface": "#e8dfee",
+                      "surface": "#15121b",
+                      "error-container": "#93000a",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "surface-container-highest": "#37333e",
+                      "outline-variant": "#4a4455",
+                      "on-secondary-fixed": "#3f001c",
+                      "primary-fixed-dim": "#d2bbff",
+                      "on-secondary-fixed-variant": "#8e0048",
+                      "primary-fixed": "#eaddff",
+                      "on-secondary-container": "#ffd0dc",
+                      "on-surface-variant": "#ccc3d8",
+                      "primary": "#d2bbff",
+                      "tertiary-fixed-dim": "#ffb784",
+                      "tertiary-container": "#a15100",
+                      "surface-bright": "#3c3742",
+                      "surface-variant": "#37333e",
+                      "background": "#15121b",
+                      "on-error": "#690005",
+                      "on-error-container": "#ffdad6",
+                      "on-primary": "#3f008e",
+                      "surface-container": "#221e28",
+                      "inverse-on-surface": "#332f39",
+                      "surface-container-low": "#1d1a24",
+                      "on-primary-container": "#ede0ff",
+                      "on-tertiary-container": "#ffe0cd",
+                      "on-secondary": "#650031",
+                      "on-tertiary": "#4f2500",
+                      "on-surface": "#e8dfee",
+                      "on-tertiary-fixed-variant": "#713700",
+                      "tertiary": "#ffb784",
+                      "surface-container-lowest": "#100d16",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed": "#ffdcc6",
+                      "secondary-container": "#be0062",
+                      "on-background": "#e8dfee",
+                      "surface-tint": "#d2bbff",
+                      "inverse-primary": "#732ee4",
+                      "secondary-fixed": "#ffd9e2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "xs": "8px",
+                      "sm": "16px",
+                      "lg": "32px",
+                      "margin-desktop": "32px",
+                      "md": "24px",
+                      "base": "4px",
+                      "xl": "48px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "display-hero": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "stats-numeric": [
+                              "IBM Plex Sans"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-hero": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "750"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "stats-numeric": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Custom styles for hidden scrollbars but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(44, 40, 51, 0.6); /* surface-container-high with opacity */
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Primary Button Gradient */
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%);
+            box-shadow: 0 4px 14px rgba(219, 39, 119, 0.4);
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background min-h-screen font-body-md pb-24 relative overflow-x-hidden">
+<!-- Top Navigation (Mobile App Bar) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-md shadow-primary-fixed-dim/10 md:hidden">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95 flex items-center justify-center p-2 -ml-2" onclick="history.back()">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-display-hero text-[20px] leading-tight tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary truncate mx-4">Cyber Neon Drift</h1>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95 flex items-center justify-center p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="w-full max-w-[1440px] mx-auto md:pl-[280px] pt-16 md:pt-0">
+<!-- Hero Section -->
+<section class="relative w-full h-[530px] md:h-[618px] min-h-[400px]">
+<!-- Hero Background Image -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-alt="A high-octane futuristic racing game scene in a cyberpunk metropolis. Neon pink and violet lights reflect off rain-slicked dark streets, creating a moody, vibrant atmosphere. A sleek, hyper-advanced sports car drifts around a tight corner, leaving trails of glowing blue energy. The setting is dense with towering skyscrapers and glowing holographic advertisements, emphasizing a modern corporate aesthetic with glassmorphism accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApfGvAMoGJfCiEmruKKEb2h1TM98vtdKvLccqtxfGEm22ETRO4FK3C1zZuMAZaSLcia34OqMIIQptbpbFBbe0azqGplq7RFwMMUN-LhCY0f0P8es9BXfcNOCr0G-xcjAU59dDvnH4Y_kkJ9EkdUvL-3CNru-lKORCNL7ThSVthFYWWDFI6wuph4xiI3MlYOXCrcLe_gJLL_7TOu66cg_Uql9yY2VaoAMLihZviIQ5MkN92hkG7rWk66R9i1rOsm3HDG-tX8HERdACJ');"></div>
+<!-- Dark Gradient Overlay for text readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<!-- Hero Content -->
+<div class="absolute bottom-0 left-0 w-full p-margin-mobile md:p-margin-desktop z-10 flex flex-col gap-4">
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-1 rounded-full bg-[#7C3AED] text-white font-label-caps text-label-caps shadow-[0_0_10px_rgba(124,58,237,0.5)]">PREMIUM</span>
+<span class="font-label-caps text-label-caps text-primary">RACING / CYBERPUNK</span>
+</div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-on-background drop-shadow-lg">Cyber Neon Drift</h1>
+<p class="font-body-md text-on-surface-variant max-w-2xl line-clamp-2 md:line-clamp-none">
+                    Experience high-speed, gravity-defying races through the neon-soaked streets of Neo-Tokyo. Customize your rig and dominate the underground circuits.
+                </p>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-stats-numeric text-stats-numeric text-on-background">4.8</span>
+<span class="text-on-surface-variant text-sm">(12.4k)</span>
+</div>
+<div class="h-4 w-px bg-white/20"></div>
+<div class="font-stats-numeric text-stats-numeric text-on-background">$29.99</div>
+</div>
+<!-- Primary Action (Desktop) -->
+<button class="hidden md:flex btn-primary-gradient w-full max-w-sm rounded-full py-4 items-center justify-center gap-2 mt-4 text-white font-headline-md hover:scale-[1.02] transition-transform active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+                    Purchase Now
+                </button>
+</div>
+</section>
+<!-- About Section (Bento Grid Style) -->
+<section class="p-margin-mobile md:p-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-sm md:gap-md">
+<!-- Main Description Card -->
+<div class="glass-panel rounded-xl p-md md:col-span-2 flex flex-col gap-sm">
+<h2 class="font-headline-md text-primary">About the Game</h2>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                    Dive into a meticulously crafted cyberpunk world where speed is everything. "Cyber Neon Drift" combines arcade racing mechanics with deep customization and a compelling narrative driven by underground factions.
+                </p>
+<div class="grid grid-cols-2 gap-4 mt-4">
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-outline">DEVELOPER</span>
+<span class="font-body-md text-on-background">Neon Forge Studios</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-outline">RELEASE DATE</span>
+<span class="font-body-md text-on-background">Oct 24, 2024</span>
+</div>
+</div>
+</div>
+<!-- Quick Stats Card -->
+<div class="glass-panel rounded-xl p-md flex flex-col gap-sm justify-center relative overflow-hidden">
+<!-- Inner glow effect -->
+<div class="absolute inset-0 border border-white/5 rounded-xl pointer-events-none"></div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline">CURRENT PLAYERS</span>
+<span class="font-stats-numeric text-stats-numeric text-on-background text-lg">45,210</span>
+</div>
+</div>
+<div class="w-full h-px bg-white/10 my-2"></div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<div class="w-2 h-2 rounded-full bg-[#EF4444] animate-pulse"></div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline">LIVE STREAMS</span>
+<span class="font-stats-numeric text-stats-numeric text-on-background text-lg">1,204</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Achievements Section (Horizontal Scroll) -->
+<section class="py-sm">
+<div class="px-margin-mobile md:px-margin-desktop flex justify-between items-end mb-sm">
+<h2 class="font-headline-md text-primary">Achievements</h2>
+<a class="font-label-caps text-label-caps text-primary hover:text-primary-fixed transition-colors" href="#">VIEW ALL</a>
+</div>
+<div class="flex gap-sm overflow-x-auto hide-scrollbar px-margin-mobile md:px-margin-desktop pb-4 snap-x">
+<!-- Achievement Card 1 -->
+<div class="min-w-[160px] glass-panel rounded-xl p-4 flex flex-col items-center text-center gap-2 snap-start relative group hover:border-primary/50 transition-colors">
+<div class="absolute inset-0 rounded-xl border border-white/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-tertiary shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<h3 class="font-body-md font-semibold text-on-background mt-2">Neon King</h3>
+<p class="font-label-caps text-label-caps text-outline">Win 50 races</p>
+</div>
+<!-- Achievement Card 2 -->
+<div class="min-w-[160px] glass-panel rounded-xl p-4 flex flex-col items-center text-center gap-2 snap-start relative group hover:border-primary/50 transition-colors">
+<div class="absolute inset-0 rounded-xl border border-white/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-fixed-dim shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<h3 class="font-body-md font-semibold text-on-background mt-2">Speed Demon</h3>
+<p class="font-label-caps text-label-caps text-outline">Reach 300mph</p>
+</div>
+<!-- Achievement Card 3 (Locked) -->
+<div class="min-w-[160px] glass-panel rounded-xl p-4 flex flex-col items-center text-center gap-2 snap-start relative opacity-60">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-outline shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]">
+<span class="material-symbols-outlined text-[32px]">lock</span>
+</div>
+<h3 class="font-body-md font-semibold text-on-background mt-2">Hidden</h3>
+<p class="font-label-caps text-label-caps text-outline">Secret unlock</p>
+</div>
+</div>
+</section>
+<!-- System Requirements (Expandable) -->
+<section class="p-margin-mobile md:p-margin-desktop">
+<details class="glass-panel rounded-xl group cursor-pointer" open="">
+<summary class="p-md flex justify-between items-center font-headline-md text-primary list-none">
+                    System Requirements
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform duration-300">expand_more</span>
+</summary>
+<div class="px-md pb-md grid grid-cols-1 md:grid-cols-2 gap-md border-t border-white/5 pt-4">
+<div class="flex flex-col gap-2">
+<h4 class="font-label-caps text-label-caps text-on-background">MINIMUM</h4>
+<ul class="font-body-md text-on-surface-variant text-sm space-y-1">
+<li><strong class="text-on-background">OS:</strong> Windows 10 64-bit</li>
+<li><strong class="text-on-background">Processor:</strong> Intel Core i5-8400</li>
+<li><strong class="text-on-background">Memory:</strong> 8 GB RAM</li>
+<li><strong class="text-on-background">Graphics:</strong> GTX 1060 6GB</li>
+</ul>
+</div>
+<div class="flex flex-col gap-2">
+<h4 class="font-label-caps text-label-caps text-on-background">RECOMMENDED</h4>
+<ul class="font-body-md text-on-surface-variant text-sm space-y-1">
+<li><strong class="text-on-background">OS:</strong> Windows 11 64-bit</li>
+<li><strong class="text-on-background">Processor:</strong> Intel Core i7-10700K</li>
+<li><strong class="text-on-background">Memory:</strong> 16 GB RAM</li>
+<li><strong class="text-on-background">Graphics:</strong> RTX 3070 8GB</li>
+</ul>
+</div>
+</div>
+</details>
+</section>
+<!-- User Reviews Section -->
+<section class="p-margin-mobile md:p-margin-desktop pb-32">
+<h2 class="font-headline-md text-primary mb-sm">Player Reviews</h2>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<!-- Review Summary -->
+<div class="glass-panel rounded-xl p-md flex flex-col items-center justify-center text-center h-full">
+<div class="font-display-hero text-on-background">4.8</div>
+<div class="flex text-tertiary mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm">Based on 12,402 reviews</p>
+</div>
+<!-- Review Comments -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<!-- Review 1 -->
+<div class="glass-panel rounded-xl p-4 flex flex-col gap-2 relative">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary rounded-l-xl"></div>
+<div class="flex justify-between items-center pl-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-caps text-on-background">A</div>
+<span class="font-body-md font-semibold text-on-background">ApexRacer99</span>
+</div>
+<div class="flex text-tertiary text-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm pl-2">
+                            Absolutely phenomenal graphics and tight controls. The customization options are insane. Best racer I've played this year.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Action Bar (Mobile Only) -->
+<div class="fixed bottom-0 w-full z-50 glass-panel border-t-0 p-4 flex items-center justify-between gap-4 md:hidden pb-safe">
+<div class="flex gap-2">
+<button class="w-12 h-12 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center text-on-background hover:bg-surface-bright active:scale-95 transition-all">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center text-on-background hover:bg-surface-bright active:scale-95 transition-all">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<button class="flex-1 btn-primary-gradient rounded-full py-3 items-center justify-center text-white font-headline-md active:scale-95 transition-transform shadow-lg">
+            Purchase - $29.99
+        </button>
+</div>
+<!-- Padding for safe area on mobile devices -->
+<style>
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            .pb-safe {
+                padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+            }
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</body></html>

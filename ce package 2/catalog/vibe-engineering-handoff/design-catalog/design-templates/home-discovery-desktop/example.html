@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Social Pulse - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary": "#b5005d",
+                        "secondary-container": "#da2676",
+                        "on-tertiary-fixed": "#00174b",
+                        "on-secondary-container": "#fffbff",
+                        "surface-tint": "#732ee4",
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-primary": "#d2bbff",
+                        "on-background": "#191c1e",
+                        "outline": "#7b7487",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "primary": "#630ed4",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#0045b9",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "on-primary-fixed": "#25005a",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "surface-container-high": "#e6e8ea",
+                        "surface": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-surface-variant": "#4a4455",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#e0e5ff",
+                        "on-primary-container": "#ede0ff",
+                        "secondary-fixed": "#ffd9e2",
+                        "primary-fixed": "#eaddff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d8dadc",
+                        "background": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "tertiary-container": "#185ce4",
+                        "outline-variant": "#ccc3d8",
+                        "primary-fixed-dim": "#d2bbff",
+                        "primary-container": "#7c3aed",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed": "#3f001c",
+                        "surface-container": "#eceef0",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "lg": "24px",
+                        "md": "16px",
+                        "max-width-feed": "680px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "gutter": "20px",
+                        "xl": "40px",
+                        "sm": "8px",
+                        "margin-desktop": "32px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F8FAFC; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+        .post-card {
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.04);
+            border-radius: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .post-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0px 8px 30px rgba(0,0,0,0.08);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="text-on-surface bg-surface font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar (Mobile Only) -->
+<nav class="md:hidden w-full sticky top-0 z-50 bg-surface/70 dark:bg-surface-dim/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-margin-mobile w-full h-16">
+<div class="text-headline-md font-headline-md font-extrabold text-primary dark:text-primary-fixed-dim tracking-tight">Social Pulse</div>
+<div class="flex items-center gap-sm text-primary dark:text-primary-fixed-dim">
+<button class="p-xs hover:bg-surface-container-high/50 dark:hover:bg-surface-container-highest/50 transition-colors rounded-full active:scale-95 duration-200 ease-in-out">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs hover:bg-surface-container-high/50 dark:hover:bg-surface-container-highest/50 transition-colors rounded-full active:scale-95 duration-200 ease-in-out">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="p-xs hover:bg-surface-container-high/50 dark:hover:bg-surface-container-highest/50 transition-colors rounded-full active:scale-95 duration-200 ease-in-out">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User profile photo" class="w-8 h-8 rounded-full border border-outline-variant/30 ml-2" data-alt="A close up portrait photo of a diverse young professional in a brightly lit modern office setting, smiling gently at the camera. The lighting is soft and cinematic, emphasizing approachability and competence. Neutral background with a slight blur to maintain focus on the face. Shot on a high end mirrorless camera with an 85mm lens for flattering perspective." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDe1WgIpGeD5pgNWC2zVSVgPAHx5bO5grrXIiv-Llt8eunHY4vBfzgswtvYsax6V3OAdUyT_Lx26GxUl81ZhDBpRwIoNRoOSMwDSNgV6m7kcsWBHyykkS7IDn0FM_FT0qksq8kMucxXV0-Oh8_2p_0zu5Kz-2yXWpqJ8eZGib_kpLjwIRRdCjNKpDe5QwgqDr5FWNWgYjjgcMFGciwUY9Ri40miUuoL-_r50oexWYe275pG23PDhDZTurYr8Mn0gVEraGxHHIPuVM"/>
+</div>
+</nav>
+<div class="max-w-[1440px] mx-auto flex justify-center relative px-margin-mobile md:px-margin-desktop">
+<!-- Left Column: SideNavBar (Desktop) -->
+<aside class="hidden md:flex h-screen sticky left-0 top-0 w-[280px] bg-surface dark:bg-surface-dim flex-col gap-sm p-md shrink-0">
+<div class="mb-lg pl-sm pt-md">
+<div class="text-headline-sm font-headline-sm font-bold text-primary">Social Pulse</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-1">Premium Network</div>
+</div>
+<nav class="flex flex-col gap-xs flex-grow">
+<!-- Active Item -->
+<a class="flex items-center gap-md px-md py-sm bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl font-bold hover:translate-x-1 duration-200 text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span>Home</span>
+</a>
+<!-- Inactive Items -->
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high rounded-xl hover:translate-x-1 duration-200 text-label-md font-label-md transition-all" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span>Explore</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high rounded-xl hover:translate-x-1 duration-200 text-label-md font-label-md transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Communities</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high rounded-xl hover:translate-x-1 duration-200 text-label-md font-label-md transition-all" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span>Bookmarks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high rounded-xl hover:translate-x-1 duration-200 text-label-md font-label-md transition-all" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span>Moderation</span>
+</a>
+</nav>
+<div class="mt-auto pt-lg">
+<button class="w-full bg-primary text-on-primary rounded-full py-sm px-lg text-label-md font-label-md font-bold hover:opacity-90 transition-opacity shadow-sm flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">add</span>
+                    Create Post
+                </button>
+</div>
+<!-- Desktop User Profile Mini -->
+<div class="mt-lg flex items-center gap-md p-sm rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<img alt="User profile photo" class="w-10 h-10 rounded-full border border-outline-variant/30" data-alt="A close up portrait photo of a diverse young professional in a brightly lit modern office setting, smiling gently at the camera. The lighting is soft and cinematic, emphasizing approachability and competence. Neutral background with a slight blur to maintain focus on the face. Shot on a high end mirrorless camera with an 85mm lens for flattering perspective." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBSNjs5HCXYKZmCVP6JDWdc_Kw6lsKqkffItyDT-nUEZ0JGpfYUurQ3BjnGfvi9JJnr709n21OI7ANSaqaAwEqSzx3lkPN1dTm84w8Lb_fIBtjHPrp_smn5nxYFM0MlzAV7mTTF2EdxQD1bFy50oRXmkwFuFLd1nsP4H0MhqX7hDt6fO6hdBUnUYBMy0XlpiOdrMko9-TTXRyOYC17I3RgQTa-Q7tjPGcnvAJ5MOhzXATRsAPD2dpC6G-VH7Etpma6I2xT_gsZLIs"/>
+<div class="flex flex-col">
+<span class="text-label-md font-label-md font-bold text-on-surface">Alex Chen</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">@alex_c</span>
+</div>
+<span class="material-symbols-outlined ml-auto text-on-surface-variant">more_horiz</span>
+</div>
+</aside>
+<!-- Center Column: Main Feed -->
+<main class="flex-grow max-w-max-width-feed w-full py-lg px-0 md:px-lg flex flex-col gap-lg min-h-screen">
+<!-- Composer -->
+<div class="post-card p-md flex flex-col gap-md">
+<div class="flex gap-md items-start">
+<img alt="Your avatar" class="w-12 h-12 rounded-full border border-outline-variant/30 shrink-0" data-alt="A close up portrait photo of a diverse young professional in a brightly lit modern office setting, smiling gently at the camera. The lighting is soft and cinematic, emphasizing approachability and competence. Neutral background with a slight blur to maintain focus on the face. Shot on a high end mirrorless camera with an 85mm lens for flattering perspective." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCih_sUW0CoA099Odsqjk7AR_dzolNHc6TVxX7cVAffcNuuCrLrI8bbCJwEDkvzAOvW02gOOZcq-2WBemz2P8JjyayC_U9kgF7NyX1zyQElnX5I1PSfjXfmRRsKfOl9tvk2srMNPnAYjRuQ82ThTVhlhv7Dp8Cf03XdlKhfClqrVMj69UFPNygt_nsYYqtPRZkLIEJCwbEndsEoq0rWBlO3tzD2yr66BZdfBxtLb3RqJw6o7wb-zeoK3WYn0ojj_BXivWT4VGhyhck"/>
+<div class="flex-grow bg-surface-container-low rounded-xl px-md py-sm">
+<textarea class="w-full bg-transparent border-none outline-none resize-none text-body-lg font-body-lg text-on-surface placeholder-on-surface-variant/50 focus:ring-0 p-0" placeholder="What's on your mind?" rows="2"></textarea>
+</div>
+</div>
+<div class="flex justify-between items-center pl-[64px]"> <!-- Align with textarea -->
+<div class="flex gap-xs text-primary">
+<button class="p-sm rounded-full hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined">image</span></button>
+<button class="p-sm rounded-full hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined">smart_display</span></button>
+<button class="p-sm rounded-full hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined">poll</span></button>
+<button class="p-sm rounded-full hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined">mood</span></button>
+</div>
+<button class="bg-primary text-on-primary rounded-full py-xs px-lg text-label-md font-label-md font-bold hover:opacity-90 transition-opacity">Post</button>
+</div>
+</div>
+<!-- Feed Filters -->
+<div class="flex gap-sm border-b border-outline-variant/30 pb-sm">
+<button class="text-label-md font-label-md font-bold text-primary border-b-2 border-primary pb-sm px-sm">For You</button>
+<button class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface pb-sm px-sm transition-colors">Following</button>
+<button class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface pb-sm px-sm transition-colors ml-auto flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">tune</span> Customize</button>
+</div>
+<!-- Post 1: Maya Rao (AI Carousel) -->
+<article class="post-card p-md flex flex-col gap-md">
+<!-- Header -->
+<div class="flex justify-between items-center">
+<div class="flex gap-sm items-center">
+<img alt="Maya Rao Avatar" class="w-12 h-12 rounded-full border border-outline-variant/30" data-alt="A professional headshot of an Indian woman in her late 20s, wearing stylish modern glasses and a smart casual blazer. She has a confident, warm smile. The background is a brightly lit, out-of-focus tech office with subtle hints of indoor plants. High resolution, bright lighting, representing a modern UI/UX or tech professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhMv2qWG-JUid46yqnTVTAZet4V42mHF9kNOzPMstJhDI7VowAehNV6wW2fKeJR2l6OmI3KSrJM_XWLXJidjPtGSWC2e7j1BZ-8lB_fJU7oAmv5omTih_6KwZHsVJchOwCqpcBrgptcLvtN4yV4ITGcX03Rnoq0rwpFWMGlx7dP5TI5rzIfQM0_prWaHdFO2MdRPxjsxgtMgtO5QoTQxv0IOxeYj5eVMpwP0-CVLaLru_jwsVP47t_pkOmlL32Aq1SQrW-YAF77ys"/>
+<div>
+<div class="flex items-center gap-xs">
+<span class="text-label-md font-label-md font-bold text-on-surface">Maya Rao</span>
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant ml-2">2h</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Design Technologist • AI Enthusiast</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-xs rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Body -->
+<div>
+<p class="text-body-md font-body-md text-on-surface mb-md">
+                        Just wrapped up a deep dive into building autonomous design systems using local LLMs. The capabilities are expanding faster than we can prototype! Here's a quick breakdown of my workflow. 🚀✨
+                        <br/><br/>
+<span class="text-primary cursor-pointer hover:underline">#AIAgents</span> <span class="text-primary cursor-pointer hover:underline">#DesignTech</span>
+</p>
+<!-- Carousel (Bento-ish layout for images) -->
+<div class="grid grid-cols-2 gap-sm rounded-xl overflow-hidden">
+<div class="h-[200px] w-full bg-surface-container-low relative group cursor-pointer">
+<img alt="AI Interface 1" class="w-full h-full object-cover" data-alt="A sleek, modern dark-mode software interface displayed on a high-resolution monitor. The screen shows lines of code juxtaposed with generative geometric visualizations in glowing neon purple and cyan. The setting implies a high-tech, futuristic workspace with ambient LED backlighting. Crisp, clean lines, professional digital product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpb-ioa9ApDN3jq2xx2XsgLGpNVUseWRidw9jjR4qh7xINaegAyb_O1UdMD5TNcA0us8qAS47ucSozTqLpqhymF4u2-L04MYMeLDt5WYwmv2c_YGHWfT9Z-OQmByPimQRifBNiDPV8f6iq8c2Jx7DD_p9HprLY2wznA7snTvU_PqYXzqHxQ43xH8kQHCHzca7Km2-GKLk8FNeXRT3xtRiREIrr_gZ993zOjF5JVKRn-7Dt84tM02Y9To-YVS6pUXFDC6jvnJdbTMU"/>
+</div>
+<div class="grid grid-rows-2 gap-sm h-[200px]">
+<div class="w-full h-full bg-surface-container-low relative group cursor-pointer">
+<img alt="AI Interface 2" class="w-full h-full object-cover rounded-tr-xl" data-alt="A close-up shot of a stylized, minimalist data dashboard. Smooth curves, glassmorphic UI elements, and soft drop shadows on a white canvas. The charts and graphs use a soft pastel color palette including violet and lavender. Shot perfectly flat, well lit, representing modern UI design trends." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG8If4l0tVVBvvyffDzDW1lfQSTC378IskWacgL23TZmKePGM9xiY8znFPzP6B1P4CgTTSNi9p5uKCL-DAB4kJ4eZ-GD9GeKRQcLht7CP8vu06GbYWd0qs_POuY9K7o2ptIOZmj-Kpruhwxgq1MHX5gmCObMD70zPMMMxy6HqmKrZ21ufZo4NWTCavHZOF7q8hV-Vk65wS2GzdG0auJvygPs-HNl09LHd_-WX3A8JUEawPvgKyoerzyoB_qOFBqDIY1vI7gOFtjzs"/>
+</div>
+<div class="w-full h-full bg-surface-container-low relative group cursor-pointer">
+<img alt="AI Interface 3" class="w-full h-full object-cover rounded-br-xl" data-alt="A vibrant, abstract digital illustration representing artificial intelligence data flow. Bright nodes connected by glowing lines against a clean, light grey background. The color palette emphasizes deep purples and bright whites, creating a sense of clarity and advanced technology. High contrast, sharp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL1xha9t6EvAhtVUDCBub0uutyNKTYP0-hKLJX98ts01n5VlzhyM-bMR3ryS0SR-vrXXLcPcLkgylil0pJTsrMllN6ULXrd3lKVGI-R10TbUJt_KpANOSvkqv9g68EdZxOCzXwLZT5Fu00woXcuwXAYUViFO26qzfXrSK5UFLqIhk_JAcQKO3iKay0S-kZtgY7GwMU-ugFX7y4Q4apVKXBuMFAnyYohIq5AoIVxDNVej4NzFtLspe6_Zwajfi_pu35_Oz4TZd9q1A"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center rounded-br-xl">
+<span class="text-white text-headline-sm font-headline-sm font-bold">+2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex justify-between items-center mt-sm border-t border-outline-variant/20 pt-sm">
+<div class="flex gap-xl text-on-surface-variant">
+<button class="flex items-center gap-xs hover:text-secondary transition-colors group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">favorite</span>
+<span class="text-label-md font-label-md">1.2k</span>
+</button>
+<button class="flex items-center gap-xs hover:text-primary transition-colors group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">chat_bubble</span>
+<span class="text-label-md font-label-md">148</span>
+</button>
+<button class="flex items-center gap-xs hover:text-primary transition-colors group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">swap_calls</span>
+<span class="text-label-md font-label-md">32</span>
+</button>
+</div>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</article>
+<!-- Post 2: Neha Iyer (Travel Photos) -->
+<article class="post-card p-md flex flex-col gap-md">
+<!-- Header -->
+<div class="flex justify-between items-center">
+<div class="flex gap-sm items-center">
+<img alt="Neha Iyer Avatar" class="w-12 h-12 rounded-full border border-outline-variant/30" data-alt="A portrait of a cheerful South Asian woman in casual outdoor clothing, wearing a wide-brimmed sun hat. She is smiling broadly. The background is a slightly blurred, sunny landscape, suggesting travel or exploration. Warm, natural sunlight lighting, vibrant colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuociybrnQjhl_wfCSAf1uWw4zHyEwaYc_MTsir49gVwEqwJyqoRoKWNLbb2BNiv3r3xNYr4fWs5sL6gkv8KgUI_9gx1tkboirWe3zk07-IsPxVA_YJKJ8QRoXMmDwm2pg0ZpNhBLSQ0lWa_r4GwobXl19kPmyGNizjmPvnrf0r-wZyf1rxjXKifcwhlwfKhutnf9jsZJ9Fo-llDe6TfTGa89vajM9weK4brEn3AexRfymhSZwqCiWouVeFVZN7CnOmtL6lLgSahU"/>
+<div>
+<div class="flex items-center gap-xs">
+<span class="text-label-md font-label-md font-bold text-on-surface">Neha Iyer</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant ml-2">5h</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Travel Photographer</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-xs rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Body -->
+<div>
+<p class="text-body-md font-body-md text-on-surface mb-md">
+                        Morning light in Kyoto hits different. The bamboo groves are silent before 7 AM. 🎋✨
+                        <br/><br/>
+<span class="text-primary cursor-pointer hover:underline">#Kyoto</span> <span class="text-primary cursor-pointer hover:underline">#TravelPhotography</span>
+</p>
+<!-- Single Large Image -->
+<div class="rounded-xl overflow-hidden w-full h-[400px] bg-surface-container-low cursor-pointer">
+<img alt="Kyoto Bamboo Grove" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A stunning, wide-angle landscape photograph of the Arashiyama Bamboo Grove in Kyoto, Japan, taken at early morning. Tall, straight green bamboo stalks reach towards the sky, filtering soft, golden sunlight that creates dramatic light rays cutting through the mist. The path is empty, conveying a sense of profound serenity and natural beauty. Rich greens and warm yellow highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFBOfaH95CA0hbJ7K0RTeWeve1e6KdAfqgmvzEKWyfVpOb9xFo66L3uPfiWxkrU14DOKazT2sypTfSotKX_PbN7iEj_t3ikGRiE-8iGO67YI-n1iMWD5xd5DbkfgVuW6VPOY3ESifZfnWxK-RtnXqBSpcz0LWKyulzY-mCTtQnz1aSMmVn-Z224ks4VIDD82wC5_nwvCAk5XVkPFmExxD5N9ciomT636d17gRMxVOYFqGphp7paQy71bku4Gxfp3TQx4L8SwWjonY"/>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex justify-between items-center mt-sm border-t border-outline-variant/20 pt-sm">
+<div class="flex gap-xl text-on-surface-variant">
+<button class="flex items-center gap-xs hover:text-secondary transition-colors group">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-label-md font-label-md text-secondary">3.4k</span>
+</button>
+<button class="flex items-center gap-xs hover:text-primary transition-colors group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">chat_bubble</span>
+<span class="text-label-md font-label-md">210</span>
+</button>
+<button class="flex items-center gap-xs hover:text-primary transition-colors group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">swap_calls</span>
+<span class="text-label-md font-label-md">89</span>
+</button>
+</div>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</article>
+<!-- Loading Spinner -->
+<div class="flex justify-center py-lg">
+<div class="w-8 h-8 border-4 border-primary/30 border-t-primary rounded-full animate-spin"></div>
+</div>
+</main>
+<!-- Right Column: Discovery Rail (Desktop) -->
+<aside class="hidden lg:flex w-[320px] flex-col gap-lg py-lg pr-md shrink-0 sticky top-0 h-screen overflow-y-auto hide-scrollbar">
+<!-- Search -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-sm pl-xl pr-md text-body-md font-body-md text-on-surface focus:ring-2 focus:ring-primary/50 transition-shadow" placeholder="Search..." type="text"/>
+</div>
+<!-- Trending Widget -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md">
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface mb-md">Trending for You</h3>
+<div class="flex flex-col gap-md">
+<div class="flex justify-between items-start group cursor-pointer">
+<div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Technology • Trending</div>
+<div class="text-label-md font-label-md font-bold text-on-surface group-hover:text-primary transition-colors mt-1">#AIAgents</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-1">15.4k posts</div>
+</div>
+<button class="text-on-surface-variant p-xs hover:bg-surface-container-low rounded-full"><span class="material-symbols-outlined text-[18px]">more_horiz</span></button>
+</div>
+<div class="flex justify-between items-start group cursor-pointer">
+<div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Design • Trending</div>
+<div class="text-label-md font-label-md font-bold text-on-surface group-hover:text-primary transition-colors mt-1">#UXDesign</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-1">8,230 posts</div>
+</div>
+<button class="text-on-surface-variant p-xs hover:bg-surface-container-low rounded-full"><span class="material-symbols-outlined text-[18px]">more_horiz</span></button>
+</div>
+<div class="flex justify-between items-start group cursor-pointer">
+<div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">News • Trending</div>
+<div class="text-label-md font-label-md font-bold text-on-surface group-hover:text-primary transition-colors mt-1">Tech Conference 2024</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-1">54.1k posts</div>
+</div>
+<button class="text-on-surface-variant p-xs hover:bg-surface-container-low rounded-full"><span class="material-symbols-outlined text-[18px]">more_horiz</span></button>
+</div>
+</div>
+<button class="text-primary text-label-md font-label-md font-bold mt-md hover:underline w-full text-left">Show more</button>
+</div>
+<!-- Suggested Creators Widget -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md">
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface mb-md">Suggested Creators</h3>
+<div class="flex flex-col gap-md">
+<!-- Creator 1 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<img alt="Maya Rao Avatar" class="w-10 h-10 rounded-full border border-outline-variant/30" data-alt="A professional headshot of an Indian woman in her late 20s, wearing stylish modern glasses and a smart casual blazer. She has a confident, warm smile. The background is a brightly lit, out-of-focus tech office with subtle hints of indoor plants. High resolution, bright lighting, representing a modern UI/UX or tech professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh2BelQIqWIz3fWso1p_zZJX3SsD90MeAGBlOVmv4le_xj_rHKEbWXwwP_ntJ0MfbXpcdSm58sSZ6RhNoCnTLw89uVtp8kq4WlGg4Kk96QH1OGh0kAYkPoM9om3oqByRHmLibMBA8qfaqyzgq3_O3fxHj8gzdPF2McvA37GlEHzYjfLmN72kQtPZTY8iBYYk04AkShqv6dXFchDz-t3cgl1qawvR6wrk1zQ46hymkYFzHoAO8L3N3aU2WlYB2qgiT9N_MSaNk3zfE"/>
+<div class="flex flex-col">
+<span class="text-label-md font-label-md font-bold text-on-surface hover:underline cursor-pointer">Maya Rao</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">@mayadesigns</span>
+</div>
+</div>
+<button class="bg-surface-container-high text-on-surface px-sm py-xs rounded-full text-label-sm font-label-sm font-bold hover:bg-outline-variant/50 transition-colors">Follow</button>
+</div>
+<!-- Creator 2 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<img alt="Arjun Sen Avatar" class="w-10 h-10 rounded-full border border-outline-variant/30" data-alt="A portrait of a modern, stylish young South Asian man with neat facial hair, wearing a dark casual shirt. He looks directly at the camera with a calm, intellectual expression. The background is a subtle, out-of-focus urban environment with soft bokeh. High quality, sharp focus on the eyes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCemjw1uadcY9E9JeQICMzb0Jd4Mud1YPh3YrkbOCF2VDgcvH8crXT0KmF3VxyIsqWDpbctX4lG7orJvcH-MEhhdEJ_gxsRSj-pyJufxA635YjK6pILwo5Tr9rI--vcyKopMaZ3-aj73x8iFppmmXhnPrMzRKMbOHdvFEgCmajiLduK_9cRQtZyFRKa9k9zB_wr5WQk6oUVXE3JGxexkwGK8oL16CdJSJq3DyEsjZPBygnDWJsX0NpHHnc8_3Ua59inedjz7xuXEBU"/>
+<div class="flex flex-col">
+<span class="text-label-md font-label-md font-bold text-on-surface hover:underline cursor-pointer">Arjun Sen</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">@arjuns_code</span>
+</div>
+</div>
+<button class="bg-surface-container-high text-on-surface px-sm py-xs rounded-full text-label-sm font-label-sm font-bold hover:bg-outline-variant/50 transition-colors">Follow</button>
+</div>
+</div>
+</div>
+<!-- Recommended Communities -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md">
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface mb-md">Communities to Join</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-[#F1F5F9] text-on-surface px-sm py-xs rounded-full text-label-sm font-label-sm cursor-pointer hover:bg-surface-container-high transition-colors border border-outline-variant/20">🎨 Design Systems</span>
+<span class="bg-[#F1F5F9] text-on-surface px-sm py-xs rounded-full text-label-sm font-label-sm cursor-pointer hover:bg-surface-container-high transition-colors border border-outline-variant/20">💻 Web3 Devs</span>
+<span class="bg-[#F1F5F9] text-on-surface px-sm py-xs rounded-full text-label-sm font-label-sm cursor-pointer hover:bg-surface-container-high transition-colors border border-outline-variant/20">📷 Street Photog</span>
+<span class="bg-[#F1F5F9] text-on-surface px-sm py-xs rounded-full text-label-sm font-label-sm cursor-pointer hover:bg-surface-container-high transition-colors border border-outline-variant/20">☕ Indie Hackers</span>
+</div>
+</div>
+<!-- Footer Links -->
+<div class="flex flex-wrap gap-x-sm gap-y-1 px-sm text-label-sm font-label-sm text-on-surface-variant">
+<a class="hover:underline" href="#">Terms</a>
+<a class="hover:underline" href="#">Privacy</a>
+<a class="hover:underline" href="#">Cookies</a>
+<a class="hover:underline" href="#">Accessibility</a>
+<span>© 2024 Social Pulse Inc.</span>
+</div>
+</aside>
+</div>
+</body></html>

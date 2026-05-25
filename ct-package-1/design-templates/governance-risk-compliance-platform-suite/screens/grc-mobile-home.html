@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRC Platform - Mobile Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-primary-fixed": "#151b2a",
+                            "on-tertiary-container": "#997f6a",
+                            "surface-bright": "#fcf8fa",
+                            "surface": "#fcf8fa",
+                            "primary": "#000000",
+                            "on-surface-variant": "#45474c",
+                            "on-primary-fixed-variant": "#404757",
+                            "on-surface": "#1b1b1d",
+                            "on-secondary-fixed-variant": "#0039b5",
+                            "secondary-fixed-dim": "#b7c4ff",
+                            "tertiary": "#000000",
+                            "on-tertiary-fixed-variant": "#584231",
+                            "secondary": "#1d4ed8",
+                            "tertiary-container": "#281809",
+                            "surface-container-lowest": "#ffffff",
+                            "on-tertiary": "#ffffff",
+                            "on-secondary": "#ffffff",
+                            "secondary-fixed": "#dce1ff",
+                            "primary-fixed-dim": "#c0c6da",
+                            "on-error": "#ffffff",
+                            "surface-container-low": "#f6f3f4",
+                            "surface-tint": "#585e6f",
+                            "on-secondary-container": "#fffbff",
+                            "outline": "#76777d",
+                            "inverse-surface": "#303031",
+                            "inverse-on-surface": "#f3f0f1",
+                            "on-tertiary-fixed": "#281809",
+                            "surface-dim": "#dcd9da",
+                            "error": "#ba1a1a",
+                            "secondary-container": "#4069f2",
+                            "on-primary": "#ffffff",
+                            "tertiary-fixed": "#fddcc4",
+                            "primary-container": "#151b2a",
+                            "on-primary-container": "#7d8496",
+                            "primary-fixed": "#dce2f6",
+                            "inverse-primary": "#c0c6da",
+                            "surface-container-highest": "#e5e2e3",
+                            "error-container": "#ffdad6",
+                            "outline-variant": "#c6c6cc",
+                            "on-secondary-fixed": "#001551",
+                            "surface-variant": "#e5e2e3",
+                            "surface-container": "#f0edee",
+                            "on-background": "#1b1b1d",
+                            "on-error-container": "#93000a",
+                            "background": "#fcf8fa",
+                            "surface-container-high": "#eae7e9",
+                            "tertiary-fixed-dim": "#e0c1a9"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "sidebar-min": "248px",
+                            "gutter": "24px",
+                            "rhythm": "8px",
+                            "base": "4px",
+                            "sidebar-max": "280px"
+                    },
+                    "fontFamily": {
+                            "panel-title": ["Inter"],
+                            "badge": ["Inter"],
+                            "body-md": ["Inter"],
+                            "body-compact": ["Inter"],
+                            "section-title": ["Inter"],
+                            "label": ["Inter"],
+                            "hero-title": ["Inter"],
+                            "page-title": ["Inter"]
+                    },
+                    "fontSize": {
+                            "panel-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                            "badge": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                            "body-compact": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                            "section-title": ["22px", { "lineHeight": "30px", "fontWeight": "650" }],
+                            "label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                            "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                            "page-title": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background min-h-screen pb-20 md:pb-0">
+<!-- Mobile Header -->
+<header class="flex justify-between items-center w-full px-gutter h-16 z-50 bg-surface-container-lowest border-b border-outline-variant shadow-sm md:hidden sticky top-0">
+<h1 class="text-panel-title font-panel-title font-bold text-primary">Overview</h1>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:scale-95 transition-transform" data-icon="notifications">notifications</span>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-sm cursor-pointer">
+                JD
+            </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="p-gutter space-y-gutter max-w-md mx-auto md:max-w-4xl md:mt-8">
+<!-- Summary Widgets (Bento-style layout for mobile) -->
+<section class="grid grid-cols-1 gap-4">
+<!-- Risk Health Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.08)] flex justify-between items-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-error-container/20 rounded-full -mr-8 -mt-8 blur-xl"></div>
+<div>
+<h2 class="font-label text-label text-on-surface-variant uppercase tracking-wider mb-1">Risk Health</h2>
+<div class="flex items-baseline gap-2">
+<span class="font-section-title text-section-title text-on-background">Critical</span>
+<span class="font-badge text-badge text-error bg-error-container px-2 py-0.5 rounded-full">+2</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-full border-4 border-error/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="warning" data-weight="fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<!-- Compliance Status Card -->
+<div class="bg-primary-container rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.12)] text-on-primary-container flex justify-between items-center">
+<div>
+<h2 class="font-label text-label text-on-primary-container/80 uppercase tracking-wider mb-1">Compliance Score</h2>
+<div class="flex items-baseline gap-2">
+<span class="font-section-title text-section-title text-white">84%</span>
+</div>
+</div>
+<div class="relative w-12 h-12">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-on-primary-container/20" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="84, 100" stroke-width="4"></path>
+</svg>
+</div>
+</div>
+<!-- Action Items Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.08)] flex justify-between items-center">
+<div>
+<h2 class="font-label text-label text-on-surface-variant uppercase tracking-wider mb-1">Action Items</h2>
+<div class="flex items-baseline gap-2">
+<span class="font-section-title text-section-title text-on-background">12</span>
+<span class="font-body-compact text-body-compact text-on-surface-variant">Pending</span>
+</div>
+</div>
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="fact_check">fact_check</span>
+</div>
+</div>
+</section>
+<!-- Tasks For You Section -->
+<section class="mt-8">
+<h3 class="font-panel-title text-panel-title text-on-background mb-4">Tasks for You</h3>
+<div class="space-y-4">
+<!-- Task Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.08)] border-l-4 border-error flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<span class="font-badge text-badge text-error bg-error-container px-2 py-0.5 rounded-full">High Priority</span>
+<span class="font-body-compact text-body-compact text-on-surface-variant">Policy Review</span>
+</div>
+<span class="font-label text-label text-on-surface-variant">Today</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-background mb-1">Q3 Data Privacy Assessment</h4>
+<p class="font-body-compact text-body-compact text-on-surface-variant line-clamp-2">Review pending data privacy controls for EU region compliance before end of quarter.</p>
+</div>
+<div class="flex justify-end pt-2">
+<button class="bg-primary text-on-primary font-label text-label px-4 py-2 rounded-lg active:scale-95 transition-transform">Review Now</button>
+</div>
+</div>
+<!-- Task Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.08)] border-l-4 border-secondary flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<span class="font-badge text-badge text-secondary bg-secondary-fixed px-2 py-0.5 rounded-full">Approval</span>
+<span class="font-body-compact text-body-compact text-on-surface-variant">Access Control</span>
+</div>
+<span class="font-label text-label text-on-surface-variant">Tomorrow</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-background mb-1">Vendor Network Access Request</h4>
+<p class="font-body-compact text-body-compact text-on-surface-variant line-clamp-2">Approval required for temporary elevated access for third-party audit team.</p>
+</div>
+<div class="flex gap-2 justify-end pt-2">
+<button class="border border-outline font-label text-label px-4 py-2 rounded-lg text-on-background active:scale-95 transition-transform">Decline</button>
+<button class="bg-secondary text-on-secondary font-label text-label px-4 py-2 rounded-lg active:scale-95 transition-transform">Approve</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 md:hidden px-4 bg-surface-container-highest shadow-[0_-4px_12px_rgba(15,23,42,0.08)] docked full-width bottom-0 rounded-t-xl border-t border-outline-variant">
+<!-- Active Tab: Home -->
+<button class="flex flex-col items-center justify-center text-secondary font-bold active:scale-90 transition-transform tap-highlight-transparent p-2">
+<span class="material-symbols-outlined mb-1" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-mobile text-label-mobile text-[10px]">Home</span>
+</button>
+<!-- Inactive Tabs -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-low active:scale-90 transition-transform tap-highlight-transparent p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="search">search</span>
+<span class="font-label-mobile text-label-mobile text-[10px]">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-low active:scale-90 transition-transform tap-highlight-transparent p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="task">task</span>
+<span class="font-label-mobile text-label-mobile text-[10px]">Tasks</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-low active:scale-90 transition-transform tap-highlight-transparent p-2 rounded-lg relative">
+<span class="absolute top-1 right-2 w-2 h-2 bg-error rounded-full"></span>
+<span class="material-symbols-outlined mb-1" data-icon="notifications">notifications</span>
+<span class="font-label-mobile text-label-mobile text-[10px]">Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-low active:scale-90 transition-transform tap-highlight-transparent p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="menu">menu</span>
+<span class="font-label-mobile text-label-mobile text-[10px]">More</span>
+</button>
+</nav>
+</body></html>

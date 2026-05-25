@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pulse Podcast Platform</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#b4c5ff",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-surface-variant": "#ccc3d8",
+                        "background": "#0d1228",
+                        "surface-bright": "#333850",
+                        "on-secondary-container": "#ffd0dc",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-variant": "#2f334b",
+                        "secondary": "#ffb1c7",
+                        "outline-variant": "#4a4455",
+                        "surface-container-low": "#151a31",
+                        "on-primary": "#3f008e",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#e0e5ff",
+                        "surface-container-highest": "#2f334b",
+                        "on-background": "#dde1ff",
+                        "surface-container": "#191e35",
+                        "surface-tint": "#d2bbff",
+                        "outline": "#958da1",
+                        "on-primary-container": "#ede0ff",
+                        "surface": "#0d1228",
+                        "surface-container-lowest": "#080d22",
+                        "secondary-container": "#be0062",
+                        "surface-dim": "#0d1228",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#00174b",
+                        "surface-container-high": "#242940",
+                        "secondary-fixed": "#ffd9e2",
+                        "inverse-on-surface": "#2a2f47",
+                        "on-primary-fixed": "#25005a",
+                        "on-secondary": "#650031",
+                        "primary-container": "#7c3aed",
+                        "on-secondary-fixed": "#3f001c",
+                        "on-surface": "#dde1ff",
+                        "inverse-surface": "#dde1ff",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "primary": "#d2bbff",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#002a78",
+                        "primary-fixed": "#eaddff",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#732ee4",
+                        "tertiary-container": "#185ce4"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "20px",
+                        "unit": "8px"
+                    },
+                    fontFamily: {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    fontSize: {
+                        "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+                        "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "500" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "display-lg": ["56px", { lineHeight: "64px", letterSpacing: "-0.02em", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for horizontal scrollers */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pt-16 pb-24 md:hidden"> <!-- Mobile only view as requested -->
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl dark:bg-background/80 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto flat no shadows">
+<button aria-label="User profile switching" class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30 flex-shrink-0 active:scale-95 transition-transform">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A portrait photograph of a confident young woman with natural makeup, looking directly at the camera. The lighting is soft and studio-quality, casting subtle shadows that highlight her features against a dark, moody background. The overall aesthetic is premium, modern, and suitable for a high-end app profile picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEEBXfxulN2lMHNMQCTVQXlkb_LtK09rGBLX-s2VxhGGPBam3tcVD0dZyrdyeD0kOBImCKyVftmKZJP1EZZbpn2VcY2_gQ244B2IIiVmxYoUvVUMLTeh_kKG_jutr47vFzf2QMwVuQp7pDg7bQvlIMbfVUmvGA1F3BUS12tsVcCbzxBZwoBnVSdlk1X_5uPdv_c5XDmbs0gBxClY8pWQcHP75vGDHxq5sktvsSjBhpRAOBfbDQFGOsfb_cLPyGDyyhnTSVgA5xLUY"/>
+</button>
+<h1 class="font-display-lg text-headline-md-mobile font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Pulse</h1>
+<button aria-label="Search" class="text-primary dark:text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform w-10 h-10 flex items-center justify-center rounded-full bg-surface-container">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-container-max mx-auto">
+<!-- Category Chips -->
+<section class="px-margin-mobile py-4 w-full">
+<div class="flex gap-3 overflow-x-auto hide-scrollbar snap-x pb-2">
+<button class="snap-start flex-shrink-0 px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md border border-secondary-container transition-colors shadow-[0_0_12px_rgba(190,0,98,0.3)]">
+                    All
+                </button>
+<button class="snap-start flex-shrink-0 px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md border border-outline-variant/20 hover:bg-surface-variant transition-colors">
+                    Technology
+                </button>
+<button class="snap-start flex-shrink-0 px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md border border-outline-variant/20 hover:bg-surface-variant transition-colors">
+                    True Crime
+                </button>
+<button class="snap-start flex-shrink-0 px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md border border-outline-variant/20 hover:bg-surface-variant transition-colors">
+                    Design
+                </button>
+<button class="snap-start flex-shrink-0 px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md border border-outline-variant/20 hover:bg-surface-variant transition-colors">
+                    Business
+                </button>
+</div>
+</section>
+<!-- Featured Episode Hero -->
+<section class="px-margin-mobile mt-2 mb-8">
+<div class="relative w-full rounded-[18px] overflow-hidden bg-surface-container shadow-2xl border border-white/5 group">
+<!-- Large Artwork -->
+<div class="w-full aspect-[4/5] relative">
+<img alt="The AI Agents Quietly Rewriting Work" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A highly detailed, cinematic digital artwork representing artificial intelligence agents quietly working in the background. The scene is set in a deep, dark midnight navy environment, illuminated by vibrant, pulsating neon gradients of sonic purple and pulse pink. Abstract geometric shapes and glowing code fragments float in a glassmorphic, fluid arrangement. The lighting is dramatic and moody, emphasizing a premium, deep-focus audio aesthetic suitable for a high-end podcast platform's cover art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDknrFOerRA-pFvGYYgci0ElgEoeclCY_Pd-CiOvtgokDxZlWwRnFZKFkM5mB9PM3jGt6nRFwR-QfFazLnzTq6cZIpqjP34V8K9t5phnlq9X-8C8tTBPx9zvuvsPCPleGWEutk_Z-jg3yAxd5-z9Gy0AWgsvQeaK0C65a-r0EyHU61O60a3rbBW7L3ZUYtYmyHylA45Y-VVqGcmGtOOW0OUO6S0HjrD6rY50KS_AstsrVBh1A9yWlRjerud91ELRfI7Qey5DquNiB4"/>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-[#050816] via-[#050816]/60 to-transparent"></div>
+</div>
+<!-- Glassmorphic Footer Info -->
+<div class="absolute bottom-0 left-0 w-full p-5 bg-surface-container-high/40 backdrop-blur-[24px] border-t border-white/10 flex flex-col gap-4">
+<div class="flex justify-between items-start gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Signal &amp; Noise</span>
+<h2 class="font-headline-md text-headline-md text-on-surface leading-tight">The AI Agents Quietly Rewriting Work</h2>
+</div>
+<button class="w-12 h-12 flex-shrink-0 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center text-white shadow-[0_0_24px_rgba(124,58,237,0.4)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Progress Bar & CTA -->
+<div class="flex flex-col gap-2 w-full mt-1">
+<div class="flex justify-between items-center font-label-sm text-label-sm text-on-surface-variant">
+<span>22m</span>
+<span>48m left</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full relative" style="width: 45%;">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full shadow-[0_0_8px_#fff]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Continue Listening Row -->
+<section class="mt-8 mb-10 pl-margin-mobile">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Continue listening</h3>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar snap-x pr-margin-mobile pb-4">
+<!-- Card 1 -->
+<div class="snap-start flex-shrink-0 w-[140px] flex flex-col gap-2 group cursor-pointer">
+<div class="w-full aspect-square rounded-xl overflow-hidden relative border border-white/5 bg-surface-container">
+<img alt="Tech Podcast Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern podcast cover art featuring a sleek, professional studio microphone set against a deep midnight blue background. Subtle, abstract sonic waves in a soft cyan and purple gradient pulse gently around the microphone. The lighting is sophisticated and moody, creating a premium audio-first aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjvMqpXtf2YKjtcoIvM4C3-M8DIoX6GTKT_v_8GBvbvkezBTn9kGw45yhbhVSHzbVlWw1TUgfoWjlQ9DKiQxDHqMkecmSWqqmcVWsKzmo36K2c0YwH65gYo1mnlnofd7fkt6DwyjweXswUaYYUTbEj9HDsKzE966GXcUq0yTN4llTBTbfIZTa6UA7s4Y2616XaXMuaRjyoSqaim0e10VHJGes0RiBmD4gDUKKQSlKHbs02U69i0kwrccgi-vboa5EHk4QVPlws7yc"/>
+<div class="absolute bottom-2 right-2 bg-background/80 backdrop-blur-md rounded-full w-8 h-8 flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-variant">
+<div class="h-full bg-secondary w-3/4"></div>
+</div>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-md text-label-md text-on-surface line-clamp-1">Syntax Error: Rethinking State</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant line-clamp-1">Dev Talk Weekly</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="snap-start flex-shrink-0 w-[140px] flex flex-col gap-2 group cursor-pointer">
+<div class="w-full aspect-square rounded-xl overflow-hidden relative border border-white/5 bg-surface-container">
+<img alt="Design Podcast Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An abstract, high-end digital illustration for a design podcast cover. The composition features smooth, flowing 3D ribbon-like shapes in iridescent shades of sonic purple and deep navy. The lighting is dramatic, with soft highlights accentuating the curves against a pitch-black background, evoking a sense of modern editorial elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRdhViKK8_SUnlXvSBdXbopG7JwimAzwp2MY37tip77Sww-KWzrj4GSv7VUtEdC5u7oPwNWNxHr5biOjxldE86JBMjg7Sz171Q_2kOPq6zggO6L2mm77S35plaI9am7WOvX7rspYakrVbQ8cUZuGiJbH0fgyat3aAGnhC21USIsNaA_Fi29LvatPULtSP3PP3f9vAgclJ6fyqsMXxX727zxYOSTBjXQXpU8awU0lvNWOsFpCK0huRG5T5nuNuIiK5eTqD3UVjD6tc"/>
+<div class="absolute bottom-2 right-2 bg-background/80 backdrop-blur-md rounded-full w-8 h-8 flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-variant">
+<div class="h-full bg-secondary w-1/4"></div>
+</div>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-md text-label-md text-on-surface line-clamp-1">The Glassmorphism Era</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant line-clamp-1">UI/UX Unfiltered</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Trending in Technology -->
+<section class="mt-4 mb-10 pl-margin-mobile">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Trending in Technology</h3>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar snap-x pr-margin-mobile pb-4">
+<!-- Card 1 -->
+<div class="snap-start flex-shrink-0 w-[160px] flex flex-col gap-3 group cursor-pointer">
+<div class="w-full aspect-square rounded-xl overflow-hidden relative border border-white/5 bg-surface-container">
+<img alt="Tech News Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro photograph of an intricate computer circuit board bathed in cinematic, moody neon lighting. Deep blues and vivid sonic purples illuminate the complex pathways and microchips. The scene feels highly technological, futuristic, and premium, perfectly matching a dark-mode tech podcast aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi7rUswv_5KqDbwNOUW2R3ulOTgnmuPPYGsutEPqE4vaL3VQB5x_bRyTSyrGxehFxePprjslgy50tcoA4bYBSZrkwnRA0UxoQfbxRAz9omxFd_X7hnwS0lFB9_ltqQnRA3SuOdwI1PRXEbstkVa1suF1zIONVfK3N5vlUJWUWKZAyHs-nfeoWf69lT5i0eeHsPokW_x_cRaWCeqMEMxMsPs-8ZSk79gmTTxfVOy0iL-WXVGmIxlHErfuNyNl4EujE3cDu8GL_xVxE"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold tracking-wider bg-surface-variant text-primary uppercase">Tech</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Updated today</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface line-clamp-2 leading-tight">Quantum Computing: The Next Frontier</h4>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="snap-start flex-shrink-0 w-[160px] flex flex-col gap-3 group cursor-pointer">
+<div class="w-full aspect-square rounded-xl overflow-hidden relative border border-white/5 bg-surface-container">
+<img alt="Cybersecurity Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A stylized, conceptual image representing cybersecurity. A glowing, semi-transparent digital padlock floats above a sleek, dark metallic surface. The environment is dark and atmospheric, highlighted by streaks of pulse pink and deep navy blue light, creating a sense of tension and high-tech security." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR822KoYcgCL51cYMy5gOopnFU9Q7tx5jaUbQbzdIJa3N34d_PyZ7ru06DawYDXXYGpe5Xn4q_Zd2pAIDeRs03ksI1nzr-lZnZ2qH0SBH_CEWvxic1UNkHpzN5XUPhPi80yy-jylerX2LLTnFse9nSeqeYU-XZfTX5TYEP1GE-qbCCAP5drHbCssrrkG2wVxKloFmMcCQxCUlHrFMS1X4dHELx7XXDbac28EMr5-pCTufU-5HOIgG_43x0Re9BAYaYNvmCGVI6_KY"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold tracking-wider bg-surface-variant text-primary uppercase">Security</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ep. 42</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface line-clamp-2 leading-tight">Zero Day Vulnerabilities Explained</h4>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="snap-start flex-shrink-0 w-[160px] flex flex-col gap-3 group cursor-pointer">
+<div class="w-full aspect-square rounded-xl overflow-hidden relative border border-white/5 bg-surface-container">
+<img alt="Space Tech Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A breathtaking view of a futuristic space station orbiting a dark, textured exoplanet. The scene is rendered in deep cosmic blacks, contrasted by brilliant, ethereal nebulas in shades of magenta and purple. The aesthetic is epic, cinematic, and perfectly suited for a premium dark-mode audio platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF7wpMYH8PAVGgBnDloEKkIHuOZ_hvmZQQ0WlVPEx52RYcaSezFUxmXaEF3A8QURxMdXqBRDE68t5Qcjq8ZQthDdZxRmScBHMz0NFAQH9WGafVv8uop1vNfBdHjmCLvFq_p3p5RthQ6ufY3zdUd-w9QBE1iYqw5zi-QzwBTkEMOS9MlfPmm1ka5x2YgzvZ8HPh3KwFxNkJnaK6SKFOrAuvWw6VGLMY1KHJL14PfnXDqhFHJcZHF5TwtE_Y5uL1D89LRgyE4h4z6m0"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold tracking-wider bg-surface-variant text-primary uppercase">Space</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ep. 104</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface line-clamp-2 leading-tight">Commercializing the Cosmos</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- True Crime Deep Dives -->
+<section class="mt-4 mb-10 pl-margin-mobile">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">True Crime Deep Dives</h3>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar snap-x pr-margin-mobile pb-4">
+<!-- Bento Style Card - Landscape -->
+<div class="snap-start flex-shrink-0 w-[280px] h-[160px] flex group cursor-pointer rounded-xl overflow-hidden border border-white/5 bg-surface-container relative">
+<img alt="True Crime Cover" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-80 transition-all duration-700" data-alt="A moody, atmospheric photograph of an empty, dimly lit urban alleyway at night, shrouded in heavy fog. The scene is monochromatic, leaning heavily into deep blacks and dark grays, with a single, harsh, cold light source creating dramatic, unsettling shadows. The mood is tense, mysterious, and cinematic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB92D13X4BJJVw5kQoitvn-Lk4Vpb_OITAptZPIiC8jYsThbpnvjTSgJI8EBBAnDc6X74RDj536qLmlupQcnyrxCODlMoRcKQqun3J7Ord6dQ_pdl80phpFLKgycapRGH2H4s0XIWHtI0x30tzL7tcHA3qBrUibn8OxKkYskMJcomizu_pESLEqT7MjSanq2CNZJ6C2ISRUqH-gXo0nONz-DlhsBFQf9Ju1FH_mSY3wmgMzXiSgooFJth3JnaUnYfdDZZLsQ9NQ5bk"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+<div class="relative z-10 flex flex-col justify-end p-4 w-full h-full">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-1">New Series</span>
+<h4 class="font-headline-md text-[18px] leading-tight font-bold text-on-surface mb-1">The Vanishing of Flight 19</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant line-clamp-1">Unsolved Mysteries</p>
+</div>
+</div>
+<div class="snap-start flex-shrink-0 w-[280px] h-[160px] flex group cursor-pointer rounded-xl overflow-hidden border border-white/5 bg-surface-container relative">
+<img alt="Cold Case Cover" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-80 transition-all duration-700" data-alt="A close-up abstract shot of old, scattered analog photographs and classified documents lying on a dark, scratched wooden desk. The scene is illuminated by a harsh, focused beam from a desk lamp, casting deep shadows. The color palette is muted, focusing on sepia tones and deep blacks to evoke a cold case file aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC63Zwv-GXlHYrgsR4rcsdZiEbeDtqBYW-4IoIE0nrMY2qFOBc9UOWdSHiQhnSI7zsAhCdb5ndJtD_hEtzhpHJ33tFBy2kVUBK9qU1J-Ajke2ObFGHPfzlkZvcv5rmPf4XyHZVOryE0SFNZ54e23kmUW6lXRjUOnpe5dmET28yqhZ57RBaOm8t5vBfFD397BznGX7xRd2i1U1X7ZUjpQUpajSiZfwgUP75U5rD4_vqGlI5sJdLjLElm_OCt3B4mv8WJEfeQyMipQ0I"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+<div class="relative z-10 flex flex-col justify-end p-4 w-full h-full">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-1">Cold Case</span>
+<h4 class="font-headline-md text-[18px] leading-tight font-bold text-on-surface mb-1">Echoes from the Past</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant line-clamp-1">The Detective's Log</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container/90 backdrop-blur-2xl border-t border-outline-variant/10 shadow-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe pt-2 min-h-[72px]">
+<!-- Home (Active) -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</button>
+<!-- Search -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm mt-1">Search</span>
+</button>
+<!-- Player -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">play_circle</span>
+<span class="font-label-sm text-label-sm mt-1">Player</span>
+</button>
+<!-- Library -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">subscriptions</span>
+<span class="font-label-sm text-label-sm mt-1">Library</span>
+</button>
+<!-- Profile -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

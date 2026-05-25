@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Service Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* service-desk — tokens.css · vibe-design-system/v1 */
+:root {
+  --bg-page:#F0F4FA;--bg-surface:#FFFFFF;--bg-sunken:#E2EAF5;--bg-field:#FFFFFF;
+  --text-primary:#0A1628;--text-secondary:#445572;--text-tertiary:#8898B4;
+  --border:#C4CFDF;--border-subtle:#D8E2EF;--border-divider:#f0f0f0;
+  --brand:#0078C8;--brand-hover:#0069b0;--brand-pressed:#005d9c;--brand-subtle:#e0eef8;--text-on-brand:#ffffff;--text-link:var(--brand);--border-focus:var(--brand);--focus-ring:0 0 0 3px #66aede88;
+  --ok-fg:#16a34a;--ok-bg:#dcfce7;--ok-bd:#16a34a;--warn-fg:#d97706;--warn-bg:#fef3c7;--warn-bd:#d97706;
+  --err-fg:#dc2626;--err-bg:#fee2e2;--err-bd:#dc2626;--crit-fg:#7f1d1d;--crit-bg:#fee2e2;--crit-bd:#7f1d1d;
+  --info-fg:var(--brand);--info-bg:var(--brand-subtle);--info-bd:var(--brand);
+  --font-display:Inter,system-ui,sans-serif;--font-body:Inter,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;--space-24:24px;--space-32:32px;--space-48:48px;
+  --radius-control:6px;--radius-card:10px;--radius-overlay:16px;--radius-pill:9999px;
+  --shadow-ring:0 0 0 1px var(--border);--shadow-1:0 1px 4px rgba(10,22,40,.08);--shadow-2:0 4px 14px rgba(10,22,40,.10);--shadow-3:0 16px 40px rgba(10,22,40,.14);
+  --motion-fast:120ms;--motion-standard:200ms;--ease:cubic-bezier(.2,0,0,1);
+  --sla-ok:#E8F5E9;--sla-warn:#FFF3E0;--sla-breach:#FFEBEE;--priority-p1:#EF4444;--priority-p2:#F59E0B;--priority-p3:#3B82F6;--priority-p4:#9CA3AF;
+}
+[data-theme="dark"]{--brand:#1E88E5;--brand-hover:#1a77c9;--brand-subtle:#e4f0fb;--text-on-brand:#1a1a1a;--focus-ring:0 0 0 3px #78b7ef88;}
+[data-theme="enterprise"]{--brand:#1034A6;--brand-hover:#0e2d92;--brand-subtle:#e2e6f4;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #6f85c988;}
+[data-theme="green"]{--brand:#2E7D32;--brand-hover:#286e2c;--brand-subtle:#e5efe6;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #81b18488;}
+</style>
+</head><body><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body,Inter,sans-serif);background:var(--bg-page);color:var(--text-primary);font-size:13px;padding:24px}
+.w{max-width:980px;margin:0 auto} h1{font-size:19px;font-weight:700;margin-bottom:3px}
+.sub{font-size:10px;color:var(--text-tertiary);font-family:var(--font-mono);margin-bottom:24px}
+.sec{margin-bottom:28px} h2{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:4px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-start}
+.card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);box-shadow:var(--shadow-1);overflow:hidden}
+.badge{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:9999px;font-size:10px;font-weight:600;border:1px solid}
+.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.err{background:var(--err-bg);color:var(--err-fg);border-color:var(--err-bd)}
+.info{background:var(--info-bg);color:var(--info-fg);border-color:var(--info-bd)}
+.brand-badge{background:var(--brand-subtle);color:var(--brand);border-color:var(--brand)}
+.btn{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:var(--radius-control);border:1px solid transparent;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.bp{background:var(--brand);color:var(--text-on-brand)} .bs{background:var(--bg-surface);color:var(--text-primary);border-color:var(--border)}
+.mono{font-family:var(--font-mono)!important}
+th{background:var(--bg-sunken);color:var(--text-tertiary);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:7px 11px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:8px 11px;border-bottom:1px solid var(--border-divider,#f0f0f0);font-size:12.5px}
+tr:last-child td{border:none} tr:hover td{background:var(--bg-sunken)}
+table{width:100%;border-collapse:collapse}
+</style>
+<div class="w">
+<h1>Service Desk</h1>
+<p class="sub">Tech Blue #0078C8 · ITSM platform · "Every issue resolved. Every SLA met."</p>
+<div class="sec"><h2>Ticket queue</h2>
+<div class="card"><table>
+  <thead><tr><th>ID</th><th>Title</th><th>Assignee</th><th>Priority</th><th>Category</th><th>Status</th><th style="text-align:right">SLA remaining</th></tr></thead>
+  <tbody>
+    <tr style="background:var(--sla-breach)"><td class="mono" style="color:var(--brand);font-weight:600">INC-2026-04821</td><td style="font-weight:600">Production DB unreachable — P1</td><td>Sofia A.</td>
+      <td><span class="badge err" style="font-size:10px;font-weight:800">P1</span></td><td>Infrastructure</td><td><span class="badge err">Open</span></td>
+      <td class="mono" style="text-align:right;color:var(--err-fg);font-weight:700">BREACHED</td></tr>
+    <tr style="background:var(--sla-warn)"><td class="mono" style="color:var(--brand)">INC-2026-04819</td><td>VPN intermittent disconnects</td><td>Marcus W.</td>
+      <td><span class="badge warn" style="font-size:10px">P2</span></td><td>Network</td><td><span class="badge warn">In progress</span></td>
+      <td class="mono" style="text-align:right;color:var(--warn-fg);font-weight:600">0h 47m</td></tr>
+    <tr style="background:var(--sla-ok)"><td class="mono" style="color:var(--brand)">INC-2026-04817</td><td>Outlook sync not working</td><td>Priya K.</td>
+      <td><span class="badge info" style="font-size:10px">P3</span></td><td>Email</td><td><span class="badge info">Open</span></td>
+      <td class="mono" style="text-align:right;color:var(--ok-fg)">3h 22m</td></tr>
+    <tr><td class="mono" style="color:var(--brand)">INC-2026-04815</td><td>Request access to Jira project</td><td>—</td>
+      <td><span class="badge" style="background:var(--bg-sunken);color:var(--text-secondary);border-color:var(--border);font-size:10px">P4</span></td><td>Access mgmt</td><td><span class="badge brand">New</span></td>
+      <td class="mono" style="text-align:right;color:var(--text-tertiary)">7h 05m</td></tr>
+  </tbody>
+</table></div></div>
+<div class="sec"><h2>Metrics & actions</h2>
+<div class="row">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1">
+    <div class="card" style="padding:12px 14px"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin-bottom:4px">Open tickets</div><div class="mono" style="font-size:22px;font-weight:700">48</div><div style="font-size:10px;color:var(--err-fg)">4 P1/P2</div></div>
+    <div class="card" style="padding:12px 14px"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin-bottom:4px">SLA compliance</div><div class="mono" style="font-size:22px;font-weight:700">94.2%</div><div style="font-size:10px;color:var(--warn-fg)">2 breached</div></div>
+    <div class="card" style="padding:12px 14px"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin-bottom:4px">MTTR</div><div class="mono" style="font-size:22px;font-weight:700">2h 14m</div><div style="font-size:10px;color:var(--ok-fg)">↓ -18min</div></div>
+    <div class="card" style="padding:12px 14px"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin-bottom:4px">Pending changes</div><div class="mono" style="font-size:22px;font-weight:700">7</div><div style="font-size:10px;color:var(--text-tertiary)">2 need CAB</div></div>
+  </div>
+</div>
+<div class="row" style="margin-top:10px">
+  <button class="btn bp">Create incident</button>
+  <button class="btn bs">Log change</button>
+  <button class="btn bs">Service catalog</button>
+</div></div>
+</div></body></html>

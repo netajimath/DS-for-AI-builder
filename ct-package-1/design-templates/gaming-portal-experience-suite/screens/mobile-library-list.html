@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Portal - Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=IBM+Plex+Sans:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#958da1",
+                      "primary-container": "#7c3aed",
+                      "on-primary-fixed": "#25005a",
+                      "secondary-fixed-dim": "#ffb1c7",
+                      "on-tertiary-fixed": "#301400",
+                      "secondary": "#ffb1c7",
+                      "surface-dim": "#15121b",
+                      "surface-container-high": "#2c2833",
+                      "inverse-surface": "#e8dfee",
+                      "surface": "#15121b",
+                      "error-container": "#93000a",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "surface-container-highest": "#37333e",
+                      "outline-variant": "#4a4455",
+                      "on-secondary-fixed": "#3f001c",
+                      "primary-fixed-dim": "#d2bbff",
+                      "on-secondary-fixed-variant": "#8e0048",
+                      "primary-fixed": "#eaddff",
+                      "on-secondary-container": "#ffd0dc",
+                      "on-surface-variant": "#ccc3d8",
+                      "primary": "#d2bbff",
+                      "tertiary-fixed-dim": "#ffb784",
+                      "tertiary-container": "#a15100",
+                      "surface-bright": "#3c3742",
+                      "surface-variant": "#37333e",
+                      "background": "#15121b",
+                      "on-error": "#690005",
+                      "on-error-container": "#ffdad6",
+                      "on-primary": "#3f008e",
+                      "surface-container": "#221e28",
+                      "inverse-on-surface": "#332f39",
+                      "surface-container-low": "#1d1a24",
+                      "on-primary-container": "#ede0ff",
+                      "on-tertiary-container": "#ffe0cd",
+                      "on-secondary": "#650031",
+                      "on-tertiary": "#4f2500",
+                      "on-surface": "#e8dfee",
+                      "on-tertiary-fixed-variant": "#713700",
+                      "tertiary": "#ffb784",
+                      "surface-container-lowest": "#100d16",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed": "#ffdcc6",
+                      "secondary-container": "#be0062",
+                      "on-background": "#e8dfee",
+                      "surface-tint": "#d2bbff",
+                      "inverse-primary": "#732ee4",
+                      "secondary-fixed": "#ffd9e2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "xs": "8px",
+                      "sm": "16px",
+                      "lg": "32px",
+                      "margin-desktop": "32px",
+                      "md": "24px",
+                      "base": "4px",
+                      "xl": "48px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "display-hero": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "stats-numeric": [
+                              "IBM Plex Sans"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-hero": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "750"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "stats-numeric": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0B1026; /* Level 0 Canvas */
+            color: theme('colors.on-background');
+        }
+        .glass-card {
+            background: rgba(44, 40, 51, 0.6); /* surface-container-high with opacity */
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0px 8px 24px rgba(0,0,0,0.5);
+        }
+        .glass-search {
+            background: rgba(11, 16, 38, 0.4);
+            border: 1px solid #475569;
+        }
+        .glass-search:focus-within {
+            border: 2px solid theme('colors.primary-container');
+            box-shadow: 0 0 4px rgba(124, 58, 237, 0.5);
+        }
+        .inner-glow {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, theme('colors.primary'), theme('colors.secondary'));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .gradient-btn {
+            background: linear-gradient(to right, #7C3AED, #DB2777);
+            box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+        }
+        /* Mobile specific bottom nav */
+        .bottom-nav-bg {
+            background: rgba(21, 18, 27, 0.9);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        
+        /* Hide scrollbar for horizontal chips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="antialiased min-h-screen flex flex-col pb-[80px]"> <!-- padding bottom for fixed nav -->
+<!-- Header Section -->
+<header class="px-margin-mobile pt-lg pb-sm sticky top-0 z-40 bg-[#0B1026]/90 backdrop-blur-xl border-b border-white/5">
+<div class="flex items-center justify-between mb-md">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight">Library</h1>
+<button aria-label="Sort options" class="w-[44px] h-[44px] flex items-center justify-center rounded-full bg-surface-container-high hover:bg-surface-bright transition-colors inner-glow" onclick="document.getElementById('sortSheet').classList.remove('translate-y-full')">
+<span class="material-symbols-outlined text-on-surface" data-icon="sort">sort</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="relative w-full h-[48px] rounded-[10px] glass-search flex items-center px-sm transition-all duration-300">
+<span class="material-symbols-outlined text-outline mr-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none w-full text-body-md font-body-md text-on-surface placeholder:text-outline p-0 h-full focus:ring-0" placeholder="Search games..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex overflow-x-auto gap-xs mt-md no-scrollbar pb-1">
+<button class="px-sm h-[36px] rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps whitespace-nowrap inner-glow">All</button>
+<button class="px-sm h-[36px] rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap hover:bg-surface-container-high transition-colors">Installed</button>
+<button class="px-sm h-[36px] rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap hover:bg-surface-container-high transition-colors">Favorites</button>
+<button class="px-sm h-[36px] rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap hover:bg-surface-container-high transition-colors">Recent</button>
+</div>
+</header>
+<!-- Main Content: Game List -->
+<main class="flex-1 px-margin-mobile pt-sm pb-xl flex flex-col gap-sm">
+<!-- Game Card: Elden Ring -->
+<article class="glass-card rounded-[16px] overflow-hidden flex flex-col p-xs relative group">
+<!-- Background Image Area (Aspect 16:9 approximated for mobile list) -->
+<div class="w-full h-[140px] rounded-lg overflow-hidden relative mb-xs">
+<img alt="Elden Ring Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A dark fantasy landscape with a massive glowing golden tree towering in the distance. The sky is a moody, overcast grey, contrasting with the ethereal golden light of the tree. The aesthetic is epic, high-end digital art typical of a modern AAA fantasy RPG, fitting the premium gaming ecosystem brand style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZodx2l1A2rXbCz28CM4zHfIB6REMfzutLv1s4atsdf5MoKmBZTGc__fY8U0m78RSXVZD8RtbJ8YBjgXfVpcTLE3EjIxFkRuTdVe6MIU45WG3rlnIlq-f5Epx780wEXJBUoUgXLLAmziP8t47aBQiaXVk1tuB07OdLGSzR9o7p2xWk3mKUitxo_M0epZl_KjeCN6n-HNK3V1_CnmVi14kN5J1A1wo5E-VHga--7jyY0bVunzt8ui4giJtLx5ax-jBBiaJIVeW-axwb"/>
+<!-- Status Badge -->
+<div class="absolute top-xs right-xs bg-black/60 backdrop-blur-md px-2 py-1 rounded-full border border-white/10 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-caps text-[10px] text-white">INSTALLED</span>
+</div>
+</div>
+<div class="px-sm pb-sm pt-2 flex flex-col justify-between flex-1">
+<div>
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface mb-1">Elden Ring</h2>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-md">FromSoftware</p>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex gap-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline uppercase">Play Time</span>
+<span class="font-stats-numeric text-stats-numeric text-primary">142h</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline uppercase">Size</span>
+<span class="font-stats-numeric text-stats-numeric text-on-surface">60 GB</span>
+</div>
+</div>
+<button class="gradient-btn text-white font-label-caps text-label-caps px-md h-[40px] rounded-full flex items-center justify-center min-w-[80px] active:scale-95 transition-transform">
+                        Play
+                    </button>
+</div>
+</div>
+</article>
+<!-- Game Card: Cyberpunk 2077 -->
+<article class="glass-card rounded-[16px] overflow-hidden flex flex-col p-xs relative group">
+<div class="w-full h-[140px] rounded-lg overflow-hidden relative mb-xs">
+<img alt="Cyberpunk 2077 Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A neon-drenched futuristic cityscape at night, heavily raining. Bright pink and blue neon signs reflect off wet pavement. The aesthetic is high-fidelity cyberpunk, showcasing a premium, immersive gaming world that aligns with the modern corporate glassmorphism style of the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH1U9koW8IBHPB44DR24-puDzO9Z53wqBDja6VlU-QI7y_D2E7oAW2fFmOjqXSUhsFtCMp-BdJdDJODxTfs7v1u3W0MuMRIVfejdeteIiI7GO_N9ejcVuH5RrBQhEgt7uoY5rNFO66H56cOGf8viLNEGtRNk12ALxfa_a4uYAm7DSEVy_sCIwcp_UO7vhmQnuB0QSmegG_KB-Qu6CqoiJorETJFTMwql8MusBpz-0U30cYDtZ-3xI1DLtTjVYa9CgwB_vA6pXR6jOB"/>
+</div>
+<div class="px-sm pb-sm pt-2 flex flex-col justify-between flex-1">
+<div>
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface mb-1">Cyberpunk 2077</h2>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-md">CD Projekt Red</p>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex gap-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline uppercase">Play Time</span>
+<span class="font-stats-numeric text-stats-numeric text-primary">87h</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline uppercase">Size</span>
+<span class="font-stats-numeric text-stats-numeric text-on-surface">70 GB</span>
+</div>
+</div>
+<button class="bg-transparent border-[1.5px] border-primary text-primary font-label-caps text-label-caps px-md h-[40px] rounded-[8px] flex items-center justify-center min-w-[80px] hover:bg-primary/10 active:scale-95 transition-all">
+                        Install
+                    </button>
+</div>
+</div>
+</article>
+<!-- Game Card: Hades II -->
+<article class="glass-card rounded-[16px] overflow-hidden flex flex-col p-xs relative group">
+<div class="w-full h-[140px] rounded-lg overflow-hidden relative mb-xs">
+<img alt="Hades II Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract mystical underworld setting with vibrant contrasting colors of deep violet, glowing green, and fiery orange. Intricate magical runes float in the air. The visual style is stylized, high-contrast digital illustration reminiscent of premium indie game art within a high-performance gaming ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASibczTBpd4AXjFVV4QsDztBNpOTY6DwEG1i2I6iOE3Is2xmf2G9lPf5IAxHbSRkZGYd88ttme2GNyzCxofR6sPYHylDB-rWxo0BgQY73_iDmdoawwbVMDlDBCH_lWJhVG5QS_u6P76QFO3UbhD7VXGr9o4wTwOVx_hqu1mPOgSWM590vOQxFdEIssZpQOgqdeZCqFQYwpXAGFJTg5lZLTSJLMbamXvfSFc_jn-Cb46nj_pxkhJJd8RW7JLodmbPU6YGXth30o74BR"/>
+<!-- Status Badge -->
+<div class="absolute top-xs right-xs bg-black/60 backdrop-blur-md px-2 py-1 rounded-full border border-white/10 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-caps text-[10px] text-white">INSTALLED</span>
+</div>
+</div>
+<div class="px-sm pb-sm pt-2 flex flex-col justify-between flex-1">
+<div>
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface mb-1">Hades II</h2>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-md">Supergiant Games</p>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex gap-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline uppercase">Play Time</span>
+<span class="font-stats-numeric text-stats-numeric text-primary">12h</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline uppercase">Size</span>
+<span class="font-stats-numeric text-stats-numeric text-on-surface">15 GB</span>
+</div>
+</div>
+<button class="gradient-btn text-white font-label-caps text-label-caps px-md h-[40px] rounded-full flex items-center justify-center min-w-[80px] active:scale-95 transition-transform">
+                        Play
+                    </button>
+</div>
+</div>
+</article>
+</main>
+<!-- Sort Bottom Sheet -->
+<div class="fixed inset-0 z-50 flex items-end justify-center pointer-events-none translate-y-full transition-transform duration-300 ease-out" id="sortSheet">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-black/60 backdrop-blur-sm pointer-events-auto opacity-0 transition-opacity duration-300" id="sortBackdrop" onclick="document.getElementById('sortSheet').classList.add('translate-y-full')"></div>
+<!-- Sheet Content -->
+<div class="bg-surface-container-high w-full rounded-t-[24px] pointer-events-auto border-t border-white/10 shadow-[0_-8px_40px_rgba(124,58,237,0.15)] relative z-10 flex flex-col pt-sm pb-xl px-margin-mobile">
+<div class="w-[40px] h-[4px] bg-outline-variant rounded-full mx-auto mb-md"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm font-semibold">Sort By</h3>
+<div class="flex flex-col gap-2">
+<button class="w-full flex items-center justify-between py-md px-sm rounded-lg bg-white/5 text-primary font-body-md">
+<span>Recent Activity</span>
+<span class="material-symbols-outlined text-primary" data-icon="check">check</span>
+</button>
+<button class="w-full flex items-center justify-between py-md px-sm rounded-lg hover:bg-white/5 text-on-surface-variant font-body-md transition-colors">
+<span>Alphabetical (A-Z)</span>
+</button>
+<button class="w-full flex items-center justify-between py-md px-sm rounded-lg hover:bg-white/5 text-on-surface-variant font-body-md transition-colors">
+<span>Play Time (High to Low)</span>
+</button>
+<button class="w-full flex items-center justify-between py-md px-sm rounded-lg hover:bg-white/5 text-on-surface-variant font-body-md transition-colors">
+<span>Install Size</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Shell (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full h-[64px] bottom-nav-bg border-t border-white/5 flex items-center justify-around px-2 z-40 md:hidden">
+<a class="flex flex-col items-center justify-center w-[64px] h-full gap-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-[10px] uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-[64px] h-full gap-1 text-primary font-bold" href="#">
+<!-- Active State Indicated by color and specific styling -->
+<div class="px-3 py-0.5 rounded-full bg-primary-container/20 mb-0.5">
+<span class="material-symbols-outlined text-primary" data-icon="library_books" style="font-variation-settings: 'FILL' 1;">library_books</span>
+</div>
+<span class="font-label-caps text-[10px] uppercase">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center w-[64px] h-full gap-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-caps text-[10px] uppercase">Store</span>
+</a>
+<a class="flex flex-col items-center justify-center w-[64px] h-full gap-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-[10px] uppercase">Profile</span>
+</a>
+</nav>
+<!-- Desktop Navigation Shell (Hidden on Mobile) -->
+<!-- Based on JSON prediction structure, translating to HTML -->
+<div class="hidden md:flex fixed top-0 left-0 h-full w-[280px] bg-surface-container-low flex-col py-sm border-r border-white/5 shadow-2xl shadow-black/50 z-50">
+<div class="px-margin-desktop mb-xl mt-sm">
+<h1 class="font-headline-md text-primary font-bold gradient-text tracking-tighter text-2xl">NEXUS PORTAL</h1>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-caps text-label-caps">Storefront</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-caps text-label-caps">Discovery</span>
+</a>
+<!-- Active Nav Item -->
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-lg px-4 py-3 mx-2 my-1 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+<span class="font-label-caps text-label-caps">Library</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-caps text-label-caps">Friends</span>
+</a>
+</nav>
+</div>
+<!-- Desktop content adjustment to push content right if nav is visible -->
+<style>
+        @media (min-width: 768px) {
+            body { padding-left: 280px; padding-bottom: 0; }
+            header { margin-left: 0; }
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<script>
+        // Simple JS to handle sort sheet backdrop opacity
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'class') {
+                    const sheet = document.getElementById('sortSheet');
+                    const backdrop = document.getElementById('sortBackdrop');
+                    if (sheet.classList.contains('translate-y-full')) {
+                        backdrop.style.opacity = '0';
+                    } else {
+                        backdrop.style.opacity = '1';
+                    }
+                }
+            });
+        });
+
+        observer.observe(document.getElementById('sortSheet'), { attributes: true });
+    </script>
+</body></html>

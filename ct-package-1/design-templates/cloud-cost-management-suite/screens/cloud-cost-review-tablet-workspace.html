@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinOps Control - Cloud Cost Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbc8",
+                        "inverse-primary": "#d3bbff",
+                        "primary-fixed-dim": "#d3bbff",
+                        "inverse-surface": "#332f39",
+                        "secondary-fixed-dim": "#c1c5e3",
+                        "on-tertiary-fixed": "#321300",
+                        "on-surface-variant": "#4a4455",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#151a31",
+                        "tertiary-fixed-dim": "#ffb68b",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#dadefd",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#585d77",
+                        "primary-container": "#6d28d9",
+                        "secondary-fixed": "#dde1ff",
+                        "surface-bright": "#fef7ff",
+                        "surface-container-highest": "#e8e0ee",
+                        "on-secondary-container": "#5d617b",
+                        "on-primary-fixed-variant": "#5b00c5",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#7331df",
+                        "on-primary-fixed": "#250059",
+                        "surface-container": "#f3ebf9",
+                        "on-tertiary-container": "#ffc19e",
+                        "surface-dim": "#dfd7e5",
+                        "surface": "#fef7ff",
+                        "inverse-on-surface": "#f6eefc",
+                        "surface-variant": "#e8e0ee",
+                        "on-primary-container": "#dac5ff",
+                        "primary": "#5300b7",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f9f1ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#41455e",
+                        "on-tertiary-fixed-variant": "#743400",
+                        "outline-variant": "#ccc3d7",
+                        "on-background": "#1d1a24",
+                        "tertiary": "#6b3000",
+                        "outline": "#7b7486",
+                        "background": "#fef7ff",
+                        "surface-container-high": "#ede5f3",
+                        "on-surface": "#1d1a24",
+                        "tertiary-container": "#8f4200",
+                        "primary-fixed": "#ebddff",
+                        "electric-pink": "#ec4899",
+                        "optimization-teal": "#14b8a6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.5); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .ai-gradient { background: linear-gradient(135deg, #6d28d9 0%, #ec4899 100%); }
+        .ai-text-gradient { background: linear-gradient(135deg, #6d28d9 0%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="text-on-background flex h-screen overflow-hidden bg-background">
+<!-- Primary Sidebar Rail (Tablet Friendly - Icons Only) -->
+<nav class="bg-inverse-surface dark:bg-on-background flex flex-col h-full py-lg fixed left-0 top-0 h-full w-[80px] shadow-xl z-50 items-center justify-between transition-all duration-300">
+<div class="flex flex-col items-center gap-xl w-full">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-md">
+<span class="material-symbols-outlined font-bold text-headline-md">cloud</span>
+</div>
+<div class="flex flex-col gap-sm w-full px-2">
+<!-- Overview (Active) -->
+<button class="w-full aspect-square rounded-xl flex items-center justify-center bg-primary-container text-on-primary-container relative group transition-all duration-150 scale-95" title="Overview">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-1/2 bg-primary-fixed rounded-r-full"></div>
+</button>
+<button class="w-full aspect-square rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-on-primary transition-all group" title="Spend">
+<span class="material-symbols-outlined">payments</span>
+</button>
+<button class="w-full aspect-square rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-on-primary transition-all group" title="Budgets">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button class="w-full aspect-square rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-on-primary transition-all group relative" title="Anomalies">
+<span class="material-symbols-outlined">warning</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-electric-pink rounded-full"></span>
+</button>
+<button class="w-full aspect-square rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-on-primary transition-all group" title="Recommendations">
+<span class="material-symbols-outlined">lightbulb</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-sm w-full px-2">
+<button class="w-full aspect-square rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-on-primary transition-all group">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-outline-variant/30 self-center mt-2 cursor-pointer" data-alt="A close up portrait of a professional looking individual, well lit, against a neutral background. High resolution, suitable for a professional software application profile avatar. Clean, modern, corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu7fcKvZ6wiXNKOPvc-sHB-Ktirl37ciAEBnJ9mCzQLa3Vd451K0KSn0vvh_fheC3Kjd3T6pa1eALMh_Pb07qWAoRjsVELLbq32_mtOSz7_6zuQfkdXy0h1qDJjFWnU0eF2QLgAmZOyGViEfJKXtm3q-4G9YLcuh6PTyhXbC8Pch0ynilOvvOh_KpWZZNPqLDK3_V86TkVUbJT_BFDSoJ5EbzTrsh7qx3dqegyTB6vhjVHi4b1BX7NEBJyJ7Hwq6I7elAL1-2Jv04"/>
+</div>
+</nav>
+<!-- Main Workspace -->
+<main class="flex-1 ml-[80px] mr-[320px] h-full overflow-y-auto hide-scrollbar flex flex-col relative bg-[#F8FAFC]">
+<!-- Top App Bar -->
+<header class="bg-surface/80 dark:bg-on-background/80 backdrop-blur-xl flex justify-between items-center h-16 px-gutter w-full docked full-width top-0 sticky z-40 border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center gap-md">
+<h1 class="font-headline-md text-headline-md font-black text-primary tracking-tight">FinOps Platform</h1>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-sm bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant/50 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="font-data-mono text-data-mono text-on-surface">Global Org</span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/50">
+<span class="material-symbols-outlined text-[18px] text-outline">calendar_today</span>
+<span class="font-data-mono text-data-mono text-on-surface">Last 30 Days</span>
+</div>
+</div>
+</header>
+<div class="p-gutter flex flex-col gap-lg max-w-[1200px] mx-auto w-full">
+<!-- Page Title -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-1">Spend Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Cloud infrastructure cost analysis and budget tracking.</p>
+</div>
+<button class="bg-primary text-on-primary font-data-mono text-data-mono px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export Report
+                </button>
+</div>
+<!-- Overview Grid -->
+<div class="grid grid-cols-2 gap-md">
+<!-- Total Spend -->
+<div class="bg-surface rounded-2xl p-lg shadow-[0_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30 flex flex-col justify-between relative overflow-hidden">
+<div class="flex justify-between items-start mb-xl">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">payments</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Total Spend (MTD)</span>
+</div>
+<div class="bg-[#e6f4ea] text-[#14b8a6] px-2 py-1 rounded-md flex items-center gap-1 font-data-mono text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+                            4.2%
+                        </div>
+</div>
+<div>
+<h3 class="font-display-lg text-display-lg text-on-background">$1.24M</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">vs $1.29M last month</p>
+</div>
+<!-- Decorative Sparkline Suggestion -->
+<div class="absolute bottom-0 left-0 w-full h-16 opacity-20 pointer-events-none" style="background: linear-gradient(to top, rgba(20, 184, 166, 0.2), transparent); clip-path: polygon(0 100%, 100% 100%, 100% 40%, 80% 60%, 60% 30%, 40% 70%, 20% 50%, 0 80%);"></div>
+</div>
+<!-- Forecast -->
+<div class="bg-surface rounded-2xl p-lg shadow-[0_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-xl">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">trending_up</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Forecasted Spend</span>
+</div>
+</div>
+<div>
+<h3 class="font-display-lg text-display-lg text-on-background">$1.45M</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Projected end of month</p>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2 mt-4 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+</div>
+<!-- Budgets Section -->
+<div class="grid grid-cols-2 gap-md">
+<!-- Marketing Exceeded -->
+<div class="bg-surface rounded-2xl p-md shadow-[0_4px_20px_rgba(11,16,38,0.05)] border-l-4 border-electric-pink">
+<div class="flex justify-between items-center mb-2">
+<span class="font-data-mono text-data-mono text-on-background font-bold">Marketing Cloud</span>
+<span class="bg-error-container text-error px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Exceeded</span>
+</div>
+<div class="flex items-end gap-2 mb-2">
+<span class="font-headline-md text-headline-md leading-none">$85K</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ $90K</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5 overflow-hidden">
+<div class="bg-electric-pink h-full rounded-full" style="width: 91%"></div>
+</div>
+<p class="font-body-sm text-[12px] text-error mt-2">91% used. Critical alert triggered.</p>
+</div>
+<!-- Engineering Watching -->
+<div class="bg-surface rounded-2xl p-md shadow-[0_4px_20px_rgba(11,16,38,0.05)] border-l-4 border-[#f59e0b]">
+<div class="flex justify-between items-center mb-2">
+<span class="font-data-mono text-data-mono text-on-background font-bold">Engineering</span>
+<span class="bg-[#fef3c7] text-[#b45309] px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Watching</span>
+</div>
+<div class="flex items-end gap-2 mb-2">
+<span class="font-headline-md text-headline-md leading-none">$420K</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ $540K</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5 overflow-hidden">
+<div class="bg-[#f59e0b] h-full rounded-full" style="width: 78%"></div>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-2">78% used. Pacing normally.</p>
+</div>
+</div>
+<!-- Optimization Recommendations (Bento Style) -->
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-4">Optimization Recommendations</h3>
+<div class="flex flex-col gap-md">
+<!-- Rec 1 -->
+<div class="bg-surface rounded-2xl p-4 shadow-[0_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30 flex items-center justify-between group hover:border-primary/50 transition-colors">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">dns</span>
+</div>
+<div>
+<h4 class="font-data-mono text-data-mono text-on-background font-bold mb-1">Right-size EC2 Instances</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">24 instances operating under 10% CPU utilization in us-east-1.</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="bg-[#e6f4ea] text-[#14b8a6] px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">Est. Savings: $4,200/mo</span>
+</div>
+</div>
+</div>
+<button class="bg-surface border-2 border-primary text-primary font-data-mono text-[14px] px-6 py-3 rounded-xl hover:bg-primary hover:text-on-primary transition-all font-bold min-w-[120px]">
+                            Review
+                        </button>
+</div>
+<!-- Rec 2 -->
+<div class="bg-surface rounded-2xl p-4 shadow-[0_4px_20px_rgba(11,16,38,0.05)] border border-outline-variant/30 flex items-center justify-between group hover:border-primary/50 transition-colors">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">storage</span>
+</div>
+<div>
+<h4 class="font-data-mono text-data-mono text-on-background font-bold mb-1">Delete Unattached EBS Volumes</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">18 unattached volumes found across 3 regions older than 30 days.</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="bg-[#e6f4ea] text-[#14b8a6] px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">Est. Savings: $850/mo</span>
+</div>
+</div>
+</div>
+<button class="bg-surface border-2 border-primary text-primary font-data-mono text-[14px] px-6 py-3 rounded-xl hover:bg-primary hover:text-on-primary transition-all font-bold min-w-[120px]">
+                            Review
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- AI Right Panel (Slide-over) -->
+<aside class="bg-surface-container-low/90 dark:bg-on-background/90 backdrop-blur-md fixed right-0 top-16 h-[calc(100vh-64px)] w-[320px] border-l-2 border-tertiary-container shadow-lg flex flex-col p-md z-30 transform transition-transform duration-300 translate-x-0">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="font-label-caps text-label-caps font-bold text-tertiary uppercase tracking-wider mb-1">AI Insights</h2>
+<p class="font-body-sm text-[11px] text-on-surface-variant">Powered by ML</p>
+</div>
+<div class="w-8 h-8 rounded-full ai-gradient flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-white text-[16px]">psychology</span>
+</div>
+</div>
+<!-- Anomalies Section in AI Panel -->
+<div class="mb-6 relative">
+<div class="absolute -left-4 top-0 bottom-0 w-1 bg-electric-pink rounded-r-md"></div>
+<h3 class="font-data-mono text-[14px] text-on-background font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-electric-pink text-[18px]">warning</span>
+                Anomalies Detected
+            </h3>
+<div class="bg-surface rounded-xl p-3 border border-electric-pink/30 shadow-sm mb-3">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm font-bold text-on-background">Database Spike</span>
+<span class="bg-electric-pink/10 text-electric-pink px-2 py-0.5 rounded text-[10px] font-bold uppercase">High</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-2">RDS read IOPS spiked 400% in eu-central-1 over last 4 hours.</p>
+<button class="text-electric-pink font-data-mono text-[12px] font-bold flex items-center gap-1 hover:underline">
+                    Investigate <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-auto">
+<div class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider mb-2 px-2">Navigation</div>
+<a class="bg-tertiary-container/10 text-tertiary-fixed-variant rounded-lg p-2 font-body-sm text-body-sm flex items-center gap-3 transition-transform translate-x-1" href="#">
+<span class="material-symbols-outlined text-[18px]">analytics</span> Spend Summary
+             </a>
+<a class="text-on-surface-variant p-2 font-body-sm text-body-sm flex items-center gap-3 hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">priority_high</span> Budget Risks
+             </a>
+<a class="text-on-surface-variant p-2 font-body-sm text-body-sm flex items-center gap-3 hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">auto_graph</span> Anomaly Insights
+             </a>
+<a class="text-on-surface-variant p-2 font-body-sm text-body-sm flex items-center gap-3 hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">bolt</span> Best Actions
+             </a>
+</nav>
+</aside>
+</body></html>

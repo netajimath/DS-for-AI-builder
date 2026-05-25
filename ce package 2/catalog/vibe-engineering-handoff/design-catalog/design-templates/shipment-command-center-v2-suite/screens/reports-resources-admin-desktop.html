@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports &amp; Resources | Shipment Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-surface-variant": "#45464d",
+                        "surface": "#f8f9ff",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "surface-tint": "#565e74",
+                        "tertiary-fixed": "#9cf2e8",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed": "#001551",
+                        "inverse-surface": "#213145",
+                        "tertiary": "#000000",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd",
+                        "outline": "#76777d",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#00201d",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-container": "#7c839b",
+                        "on-background": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-fixed": "#dce1ff",
+                        "primary": "#000000",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#4069f2",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "primary-fixed": "#dae2fd",
+                        "primary-container": "#131b2e",
+                        "secondary": "#1d4ed8",
+                        "on-surface": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-container": "#389189",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed-dim": "#bec6e0",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "x-small": "4px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "large": "24px",
+                        "small": "8px",
+                        "x-large": "32px",
+                        "medium": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 flex flex-col py-large bg-primary-container shadow-lg">
+<div class="px-large mb-x-large">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-primary-container">Shipment Command</h1>
+<p class="text-label-sm text-on-primary-container/60">Logistics Ops v2.0</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all cursor-pointer rounded-lg hover:bg-on-primary-fixed-variant/10">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Command Center</span>
+</div>
+<div class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all cursor-pointer rounded-lg hover:bg-on-primary-fixed-variant/10">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-md text-label-md">Shipment Queue</span>
+</div>
+<div class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all cursor-pointer rounded-lg hover:bg-on-primary-fixed-variant/10">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-md text-label-md">Map View</span>
+</div>
+<div class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all cursor-pointer rounded-lg hover:bg-on-primary-fixed-variant/10">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="font-label-md text-label-md">Exceptions</span>
+</div>
+<!-- Active State for Reports -->
+<div class="bg-secondary-container text-on-secondary-container font-semibold rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all cursor-pointer shadow-md">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</div>
+</nav>
+<div class="px-large mb-medium">
+<button class="w-full bg-secondary text-on-secondary py-3 rounded-lg font-label-md hover:bg-secondary/90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Shipment
+            </button>
+</div>
+<div class="mt-auto border-t border-on-primary-container/10 pt-medium">
+<div class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all cursor-pointer rounded-lg hover:bg-on-primary-fixed-variant/10">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+<div class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all cursor-pointer rounded-lg hover:bg-on-primary-fixed-variant/10">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center w-full px-container-margin h-16 sticky top-0 z-50 bg-surface-container-lowest shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-medium">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full w-64 text-body-sm focus:ring-2 focus:ring-secondary/20" placeholder="Search reports..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-large">
+<div class="flex items-center gap-medium">
+<div class="cursor-pointer active:scale-95 transition-colors p-2 hover:bg-surface-container-low rounded-full relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="cursor-pointer active:scale-95 transition-colors p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+</div>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-small cursor-pointer">
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full bg-secondary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpVzfzbl6If27S6hRpG4N0QS-SbvhjTBbAqqzNMRga5_nC9P2523bBuqwt1iV2eTPXA0A-XtQVzz3UESdHzVun-WJZgsNrgFsn0BxEWBmWWOajQdJ5GBZR0tPfJcvumukWCtJR3GNEbGhktl7lTd4Az2t566uI4ItRQbU1wgEoCLeJpxWLkY783R3H15V6oRDou5naNM2QWeZLwujvXsHhg5qkdCNyvLWNx0w9FC6FS0xykXGGDc7UZ__poqwQRgIeMLfVzLtuINY"/>
+<span class="font-label-md text-on-surface">Ops Admin</span>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-container-margin max-w-[1600px] mx-auto">
+<!-- Hero Header -->
+<div class="flex justify-between items-end mb-x-large">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-x-small">Operational Intelligence</h2>
+<p class="text-body-md text-on-surface-variant">Comprehensive performance auditing and resource utilization for FY24 Q3.</p>
+</div>
+<button class="bg-surface-container-lowest border border-outline-variant px-large py-small rounded-lg font-label-md text-on-surface flex items-center gap-2 hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+                    Export PDF
+                </button>
+</div>
+<!-- Dashboard Bento Grid -->
+<div class="bento-grid">
+<!-- KPI Section: SLA & Delivery -->
+<section class="col-span-8 bg-surface-container-lowest rounded-xl p-large shadow-sm border border-outline-variant flex flex-col">
+<div class="flex justify-between items-center mb-large">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Delivery Performance Dashboard</h3>
+<div class="flex gap-small">
+<span class="px-small py-x-small bg-surface-container-low text-label-sm rounded text-on-surface-variant">Last 30 Days</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-large mb-large">
+<!-- Scorecard 1 -->
+<div class="p-medium bg-surface-container rounded-lg border-l-4 border-secondary-container">
+<p class="text-label-sm text-on-primary-container/80 uppercase mb-small">Carrier Scorecard</p>
+<h4 class="text-headline-md font-bold text-secondary">OceanBridge</h4>
+<div class="flex items-baseline gap-small mt-base">
+<span class="text-display-lg font-headline-lg text-on-surface">87%</span>
+<span class="text-label-md text-on-tertiary-container bg-tertiary-fixed/30 px-2 py-0.5 rounded">OTIF</span>
+</div>
+</div>
+<!-- Scorecard 2 -->
+<div class="p-medium bg-surface-container rounded-lg border-l-4 border-error">
+<p class="text-label-sm text-on-primary-container/80 uppercase mb-small">SLA Compliance Trend</p>
+<div class="flex items-center gap-small">
+<span class="text-headline-lg font-bold text-error">-3.2%</span>
+<span class="material-symbols-outlined text-error">trending_down</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-small">Performance dip WoW detected in North region.</p>
+</div>
+<!-- Scorecard 3 -->
+<div class="p-medium bg-surface-container rounded-lg border-l-4 border-on-tertiary-container">
+<p class="text-label-sm text-on-primary-container/80 uppercase mb-small">Global Reliability</p>
+<h4 class="text-headline-md font-bold text-on-tertiary-container">94.1%</h4>
+<div class="w-full bg-outline-variant h-1.5 rounded-full mt-medium overflow-hidden">
+<div class="bg-on-tertiary-container h-full w-[94.1%]"></div>
+</div>
+</div>
+</div>
+<!-- Placeholder for Lane Reliability Chart -->
+<div class="flex-1 min-h-[300px] bg-surface-container-low rounded-lg p-large relative overflow-hidden group">
+<div class="flex justify-between items-start mb-medium">
+<div>
+<h4 class="font-label-md text-on-surface">Lane Reliability Analysis</h4>
+<p class="text-body-sm text-on-surface-variant">Top 5 lanes by volume vs delay risk</p>
+</div>
+<div class="flex items-center gap-base px-3 py-1 bg-error-container text-on-error-container rounded-full text-label-sm">
+<span class="material-symbols-outlined text-sm">warning</span>
+                                Pune to Bengaluru: High Risk
+                            </div>
+</div>
+<!-- Visual Mock for Bar Chart -->
+<div class="flex items-end justify-between h-48 px-large gap-large">
+<div class="flex flex-col items-center gap-small w-full">
+<div class="w-full bg-secondary-container rounded-t h-[90%] opacity-80 hover:opacity-100 transition-all"></div>
+<span class="text-label-sm text-on-surface-variant">DEL-MUM</span>
+</div>
+<div class="flex flex-col items-center gap-small w-full">
+<div class="w-full bg-secondary-container rounded-t h-[60%] opacity-80 hover:opacity-100 transition-all"></div>
+<span class="text-label-sm text-on-surface-variant">CHN-HYD</span>
+</div>
+<div class="flex flex-col items-center gap-small w-full">
+<div class="w-full bg-error rounded-t h-[45%] hover:opacity-100 transition-all"></div>
+<span class="text-label-sm text-on-surface-variant">PUN-BLR</span>
+</div>
+<div class="flex flex-col items-center gap-small w-full">
+<div class="w-full bg-secondary-container rounded-t h-[80%] opacity-80 hover:opacity-100 transition-all"></div>
+<span class="text-label-sm text-on-surface-variant">KOL-PAT</span>
+</div>
+<div class="flex flex-col items-center gap-small w-full">
+<div class="w-full bg-secondary-container rounded-t h-[70%] opacity-80 hover:opacity-100 transition-all"></div>
+<span class="text-label-sm text-on-surface-variant">AHM-RAJ</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Resource Planning Sidebar -->
+<aside class="col-span-4 space-y-large">
+<section class="bg-surface-container-lowest rounded-xl p-large shadow-sm border border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-large">Resource Utilization</h3>
+<div class="space-y-large">
+<!-- Utilization Card 1 -->
+<div>
+<div class="flex justify-between mb-small">
+<span class="font-label-md text-on-surface">Warehouse Alpha</span>
+<span class="font-label-md text-on-surface">92%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-container rounded-full" style="width: 92%"></div>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-base">Near capacity. Expected peak in 14h.</p>
+</div>
+<!-- Utilization Card 2 -->
+<div>
+<div class="flex justify-between mb-small">
+<span class="font-label-md text-on-surface">Fleet Ops</span>
+<span class="font-label-md text-on-surface">74%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 74%"></div>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-base">Optimized. 12 units on standby.</p>
+</div>
+<!-- Utilization Card 3 - Alert -->
+<div class="p-medium bg-error-container/30 rounded-lg border border-error/20">
+<div class="flex justify-between mb-small">
+<div class="flex items-center gap-base">
+<span class="font-label-md text-on-error-container">Last-Mile Dispatch</span>
+<span class="material-symbols-outlined text-error text-[16px]">priority_high</span>
+</div>
+<span class="font-label-md text-on-error-container">110%</span>
+</div>
+<div class="h-2 w-full bg-error/10 rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 100%"></div>
+</div>
+<p class="text-label-sm text-error mt-base font-semibold">Over-capacity alert. Immediate re-routing required.</p>
+</div>
+</div>
+</section>
+<!-- Tactical Resource Planning Visual -->
+<div class="relative rounded-xl overflow-hidden h-64 shadow-sm border border-outline-variant">
+<img class="w-full h-full object-cover brightness-75" data-alt="A cinematic, high-angle shot of a sprawling, high-tech automated warehouse during a night shift. Blue industrial lighting casts a sleek glow over clean polished floors and rows of towering silver shelving. Modern electric autonomous robots move with precision in the foreground. The aesthetic is clean, professional, and reflects a sense of advanced logistical efficiency and calm control." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5YWfej7qFlDgPHJH8BMjgPuHgwR-1I1JHGK8VtX-wwWlTUOtpgJjvphGT6Q6jJpP-J06smkgNd3VUyWjAfAtMkdtXRZm_VXzMFStccA3GzEyhHn16WpVfaTtH13S-Zrd9GrAUJGOqJ1-1B1tp-HdPknmcWz02IF8ZSS1hj5v2oa9uLDRdm8FOFv8va3son7jhv6-kXitjbWxOdS2qKVPyZ_ETj64xxxrmYDEUL2M_q7lgswwyXgIE05a_diusakakf-8FQl_gDOM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/90 to-transparent p-large flex flex-col justify-end">
+<span class="text-on-secondary px-small py-x-small bg-secondary rounded text-label-sm w-fit mb-small">Live View: Alpha-7</span>
+<h4 class="text-on-primary font-headline-sm">Operational Readiness</h4>
+<p class="text-on-primary-container text-body-sm">Visual confirmation of shift transition at 04:00 AM.</p>
+</div>
+</div>
+</aside>
+<!-- Carrier Performance Benchmarks Table -->
+<section class="col-span-12 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="p-large border-b border-outline-variant flex justify-between items-center">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Carrier Performance Benchmarks</h3>
+<p class="text-body-sm text-on-surface-variant">Comparative analysis across core logistics partners.</p>
+</div>
+<div class="flex gap-medium">
+<button class="px-medium py-small border border-outline-variant rounded-lg text-label-md flex items-center gap-small">
+<span class="material-symbols-outlined text-sm">filter_alt</span>
+                                Filter
+                            </button>
+<button class="px-medium py-small border border-outline-variant rounded-lg text-label-md flex items-center gap-small">
+<span class="material-symbols-outlined text-sm">sort</span>
+                                Sort
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-large py-medium text-label-sm text-on-surface-variant uppercase font-semibold">Carrier Name</th>
+<th class="px-large py-medium text-label-sm text-on-surface-variant uppercase font-semibold">Asset Class</th>
+<th class="px-large py-medium text-label-sm text-on-surface-variant uppercase font-semibold text-right">Shipment Volume</th>
+<th class="px-large py-medium text-label-sm text-on-surface-variant uppercase font-semibold text-right">Avg. Transit Time</th>
+<th class="px-large py-medium text-label-sm text-on-surface-variant uppercase font-semibold">OTIF %</th>
+<th class="px-large py-medium text-label-sm text-on-surface-variant uppercase font-semibold">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-large py-large font-label-md text-on-surface">OceanBridge Logistics</td>
+<td class="px-large py-large text-body-sm text-on-surface-variant">Sea / Freight</td>
+<td class="px-large py-large text-body-sm text-on-surface text-right font-data-mono">14,202</td>
+<td class="px-large py-large text-body-sm text-on-surface text-right font-data-mono">22.4 Days</td>
+<td class="px-large py-large">
+<div class="flex items-center gap-small">
+<div class="flex-1 h-1.5 bg-surface-container rounded-full max-w-[80px]">
+<div class="h-full bg-on-tertiary-container rounded-full" style="width: 87%"></div>
+</div>
+<span class="text-body-sm font-semibold">87%</span>
+</div>
+</td>
+<td class="px-large py-large">
+<span class="px-medium py-1 bg-tertiary-fixed/40 text-on-tertiary-container rounded-full text-label-sm">Primary Partner</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-large py-large font-label-md text-on-surface">SkyWing Air Cargo</td>
+<td class="px-large py-large text-body-sm text-on-surface-variant">Air / Express</td>
+<td class="px-large py-large text-body-sm text-on-surface text-right font-data-mono">3,840</td>
+<td class="px-large py-large text-body-sm text-on-surface text-right font-data-mono">1.2 Days</td>
+<td class="px-large py-large">
+<div class="flex items-center gap-small">
+<div class="flex-1 h-1.5 bg-surface-container rounded-full max-w-[80px]">
+<div class="h-full bg-on-tertiary-container rounded-full" style="width: 98%"></div>
+</div>
+<span class="text-body-sm font-semibold">98%</span>
+</div>
+</td>
+<td class="px-large py-large">
+<span class="px-medium py-1 bg-tertiary-fixed/40 text-on-tertiary-container rounded-full text-label-sm">Premium</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-large py-large font-label-md text-on-surface">RapidRoad Trucking</td>
+<td class="px-large py-large text-body-sm text-on-surface-variant">Road / LTL</td>
+<td class="px-large py-large text-body-sm text-on-surface text-right font-data-mono">28,510</td>
+<td class="px-large py-large text-body-sm text-on-surface text-right font-data-mono">4.8 Days</td>
+<td class="px-large py-large">
+<div class="flex items-center gap-small">
+<div class="flex-1 h-1.5 bg-surface-container rounded-full max-w-[80px]">
+<div class="h-full bg-error rounded-full" style="width: 62%"></div>
+</div>
+<span class="text-body-sm font-semibold text-error">62%</span>
+</div>
+</td>
+<td class="px-large py-large">
+<span class="px-medium py-1 bg-error-container text-on-error-container rounded-full text-label-sm">Under Review</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-large py-large font-label-md text-on-surface">Global Rails Co.</td>
+<td class="px-large py-large text-body-sm text-on-surface-variant">Rail / Intermodal</td>
+<td class="px-large py-large text-body-sm text-on-surface text-right font-data-mono">9,200</td>
+<td class="px-large py-large text-body-sm text-on-surface text-right font-data-mono">12.5 Days</td>
+<td class="px-large py-large">
+<div class="flex items-center gap-small">
+<div class="flex-1 h-1.5 bg-surface-container rounded-full max-w-[80px]">
+<div class="h-full bg-secondary-container rounded-full" style="width: 78%"></div>
+</div>
+<span class="text-body-sm font-semibold">78%</span>
+</div>
+</td>
+<td class="px-large py-large">
+<span class="px-medium py-1 bg-surface-container-high text-on-surface-variant rounded-full text-label-sm">Standard</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-medium border-t border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<span class="text-body-sm text-on-surface-variant">Showing 1-4 of 12 carriers</span>
+<div class="flex gap-base">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction: Update timestamp in footer or header if needed
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Shipment Command Center Loaded');
+            
+            // Add a simple hover effect for bento cards
+            const cards = document.querySelectorAll('section');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.classList.add('transition-transform', 'duration-300');
+                });
+            });
+        });
+    </script>
+</body></html>

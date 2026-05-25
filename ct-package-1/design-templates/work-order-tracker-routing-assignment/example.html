@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Work Order Tracker - Routing &amp; Assignment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#001551",
+                        "secondary-fixed": "#dce1ff",
+                        "inverse-primary": "#bec6e0",
+                        "primary-fixed-dim": "#bec6e0",
+                        "inverse-surface": "#213145",
+                        "secondary": "#1d4ed8",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-tint": "#565e74",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-container": "#00201d",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-high": "#dce9ff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "background": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "tertiary": "#000000",
+                        "surface-container-low": "#eff4ff",
+                        "error-container": "#ffdad6",
+                        "outline": "#76777d",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-container": "#4069f2",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-secondary-container": "#fffbff",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-container": "#389189",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed": "#9cf2e8",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed-dim": "#80d5cb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Sora"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "technical-id": ["IBM Plex Mono"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "technical-id": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-20 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface hover:bg-surface-container-low p-2 rounded-full transition-colors" data-icon="menu">menu</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Work Order Tracker</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-on-surface hover:bg-surface-container-low p-2 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">
+                JD
+            </div>
+</div>
+</header>
+<main class="pt-20 px-4 md:px-margin-desktop max-w-[1440px] mx-auto">
+<!-- Header Section -->
+<div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<nav class="flex items-center gap-2 mb-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>Operations</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Routing</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Dispatch &amp; Assignment</h2>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-label-sm text-label-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    All Zones
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Request
+                </button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+<!-- Left Column: Map & Routing (8 Cols) -->
+<div class="md:col-span-8 flex flex-col gap-gutter">
+<!-- Map Panel -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col min-h-[420px]">
+<div class="bg-surface-container-low px-md py-sm border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="distance">distance</span>
+<span class="font-headline-md text-[16px] font-bold">Chennai DC Packaging Zone → Line 2</span>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-highest px-sm py-xs rounded text-on-surface-variant">
+<span class="font-technical-id text-technical-id">ETA: 8m 42s</span>
+</div>
+</div>
+<div class="relative flex-1 bg-surface-variant">
+<!-- Simulated Map UI -->
+<img class="w-full h-full object-cover grayscale-[0.2] contrast-[1.1]" data-alt="A highly detailed 3D isometric architectural floor plan and logistics map of a sprawling modern industrial warehouse facility in Chennai. The map features precise routing lines in vibrant blue connecting different packaging zones and production lines. The visual style is clean, technical, and high-contrast, utilizing a professional palette of cool grays, deep navies, and bright cyan highlights, with soft ambient occlusion shadows for depth." data-location="Chennai" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdcDVqNBRrG73fBQmNivxbitJd_2-8vY93BS742k5byiH7EBblg-r6fFSBRctLWku6IUr97OuzSHj7b5L2G0dmXwdGNL9MX5mf6mHG9DsNFUikqdvEepdy4pAPJeLnmVFozUQuqXfxxme0_BrXzQe1cxo8JEsyCRLclhGOhhhaxkeTELba6ADysNpvbB_JHTAKpGya_eAu_f1UikSYNo618FuSFHVU8XJ-QycX-9tDKTJJt7WLGxIdIxrAOCD9SH3NZX5rUy_G1PE"/>
+<!-- Route Overlay Simulation -->
+<div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+<div class="relative w-full h-full">
+<!-- Origin Pin -->
+<div class="absolute top-[30%] left-[20%] flex flex-col items-center">
+<div class="bg-secondary text-white p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined block text-[20px]">warehouse</span>
+</div>
+<div class="bg-on-surface text-white px-2 py-0.5 rounded text-[10px] mt-1 font-bold">START</div>
+</div>
+<!-- Destination Pin -->
+<div class="absolute bottom-[25%] right-[35%] flex flex-col items-center">
+<div class="bg-error text-white p-2 rounded-full shadow-lg animate-pulse">
+<span class="material-symbols-outlined block text-[20px]">precision_manufacturing</span>
+</div>
+<div class="bg-error text-white px-2 py-0.5 rounded text-[10px] mt-1 font-bold">DEST: LINE 2</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Scheduling Control -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md shadow-sm">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-[16px] font-bold">Scheduling Window</h3>
+<span class="font-technical-id text-technical-id text-secondary">ID: SCH-2024-88</span>
+</div>
+<div class="flex flex-col md:flex-row gap-gutter">
+<div class="flex-1 space-y-md">
+<label class="block font-label-sm text-label-sm text-on-surface-variant">Selected Timeframe</label>
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-sm">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider mb-1">Start</p>
+<p class="font-headline-md text-[18px]">2:00 PM</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-sm">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider mb-1">End</p>
+<p class="font-headline-md text-[18px]">6:00 PM</p>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex items-center gap-md">
+<div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[32px]">update</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Priority Window</p>
+<p class="text-[13px] text-on-surface-variant">Optimization engine suggests a 4-hour slot for maximum throughput.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Technician Assignment (4 Cols) -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<!-- Technician Skill Match Card -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="bg-on-surface-variant text-white px-md py-sm flex justify-between items-center">
+<span class="font-label-sm text-label-sm">Primary Match</span>
+<div class="flex items-center gap-1 bg-secondary px-2 py-0.5 rounded text-[10px] font-bold">
+                            97% MATCH
+                        </div>
+</div>
+<div class="p-md text-center border-b border-outline-variant">
+<div class="relative w-24 h-24 mx-auto mb-md">
+<img class="w-full h-full rounded-full object-cover border-4 border-surface shadow-md" data-alt="A professional headshot of Meera Iyer, a confident lead industrial technician with a focused and friendly expression. She is wearing a high-quality navy technician polo with a company emblem in a bright, modern corporate office environment. The lighting is soft and professional, emphasizing clarity and trust. The overall aesthetic is clean and high-fidelity, typical of a modern corporate portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyNq-idQ-V8MQ-JcBPGLCMl4B6Pf6YTPDE2E07cWhzH4yL_dMEcbxYyHm-TBxUr3w7sFyKuYEjVRcPx3h2E4aZrpmctvCSGcxqDxMGoxNREyRPpUOkdtm0SZa1Pwo2J4lZ-Pu3c1eCDL34p_jWNQfiBPe4MF8XeAH5QajZA8x9ZH5xi1BQXsgn14OpymvwhyfdPyjlKgs7Ps674PJDPqVo5iDDHlAXJIoN4Y2RJBagSXk73F5LAMYOzlmgZQAmK9Ppg-ojqt8hA1o"/>
+<div class="absolute bottom-1 right-1 w-6 h-6 bg-green-500 border-2 border-surface rounded-full"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Meera Iyer</h3>
+<p class="text-on-surface-variant text-[14px]">Lead Automation Specialist</p>
+</div>
+<div class="p-md space-y-md flex-1">
+<div class="bg-surface-container-low p-sm rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="event_available">event_available</span>
+<span class="font-label-sm text-label-sm">Availability</span>
+</div>
+<span class="font-technical-id text-technical-id text-secondary">After 12:30 PM</span>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between text-[12px]">
+<span class="text-on-surface-variant">Hydraulic Certification</span>
+<span class="text-on-surface font-bold">100%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full">
+<div class="bg-secondary h-full rounded-full w-[100%]"></div>
+</div>
+<div class="flex justify-between text-[12px]">
+<span class="text-on-surface-variant">Line 2 Familiarity</span>
+<span class="text-on-surface font-bold">92%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full">
+<div class="bg-secondary h-full rounded-full w-[92%]"></div>
+</div>
+</div>
+<!-- Notification Status Area -->
+<div class="hidden animate-in fade-in slide-in-from-top-2 bg-surface-container-high border border-outline rounded-lg p-sm flex items-center gap-3" id="statusNotification">
+<span class="material-symbols-outlined text-secondary text-[20px]">notifications_active</span>
+<div>
+<p class="text-[12px] font-bold">Dispatch Sent</p>
+<p class="text-[10px] text-on-surface-variant">Awaiting tech confirmation...</p>
+</div>
+</div>
+<button class="w-full bg-secondary text-white py-3 rounded-xl font-headline-md text-[16px] hover:bg-on-secondary-fixed-variant transition-all active:scale-95 shadow-md flex items-center justify-center gap-2" id="assignBtn">
+                            Quick Assign
+                            <span class="material-symbols-outlined text-[20px]">bolt</span>
+</button>
+</div>
+</div>
+<!-- Quick Stats / Secondary Options -->
+<div class="bg-surface-container-low rounded-xl p-md border border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface mb-sm">Other Recommendations</p>
+<div class="space-y-sm">
+<div class="flex items-center gap-3 p-sm bg-surface rounded-lg border border-outline-variant opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest"></div>
+<div class="flex-1">
+<p class="text-[12px] font-bold">Rajesh Kumar</p>
+<p class="text-[10px]">84% Match • Busy</p>
+</div>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</div>
+<div class="flex items-center gap-3 p-sm bg-surface rounded-lg border border-outline-variant opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest"></div>
+<div class="flex-1">
+<p class="text-[12px] font-bold">Sarah Chen</p>
+<p class="text-[10px]">79% Match • On-Leave</p>
+</div>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Execution Bar (Global Action) -->
+<div class="fixed bottom-20 md:bottom-0 left-0 w-full bg-surface/80 backdrop-blur-md border-t border-outline-variant px-4 h-14 z-40 flex items-center justify-between md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-error-container text-on-error-container rounded-full animate-pulse">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-technical-id text-[11px] font-bold">LIVE OPS</span>
+</div>
+<p class="hidden md:block text-[12px] text-on-surface-variant font-medium">Auto-dispatch optimization is active for Chennai DC</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="bg-on-surface text-surface px-4 py-1.5 rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-opacity">Emergency Stop</button>
+<button class="bg-surface border border-outline text-on-surface px-4 py-1.5 rounded-lg font-label-sm text-label-sm hover:bg-surface-container transition-colors">Signal Lead</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 pb-2 h-20 bg-surface border-t border-outline-variant shadow-lg backdrop-blur-md">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Overview</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-sm text-label-sm">Queue</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-3 py-1 scale-90 transition-all duration-200 cursor-default">
+<span class="material-symbols-outlined" data-icon="distance">distance</span>
+<span class="font-label-sm text-label-sm">Routing</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm">Materials</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-sm text-label-sm">More</span>
+</div>
+</nav>
+<!-- NavigationDrawer (Mobile Toggle Hidden) -->
+<div class="fixed inset-0 z-[100] hidden" id="drawer">
+<div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm" onclick="toggleDrawer()"></div>
+<aside class="fixed inset-y-0 left-0 z-[110] w-80 bg-surface flex flex-col p-4 rounded-r-xl shadow-xl transition-transform transform -translate-x-full" id="drawerContent">
+<div class="flex items-center gap-4 mb-xl">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="Technician Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYWrN3PZTGd387rBfIlLFG1yVdLbFs7i1ih3dDlxR1cnfOtRLe_g-Ph-_HfcgrQfeF1lxQvGJoPygRwDACkZ57MGmBeelZMqNTnLjoyf_sKxjmP47aJonTiWpCdSlPXaqGhNKOG6ZCZ7z0lH2A9APsICjSZGLZfDXNMgLSnpUbdIZHhrsnZLo6U4dL8YRm3NYVLEjzUWVoYrDxo_RxUCt0VTtD5yYVxZgxb3RIgsoANhamDrBqKh9vIwFM6V5Wr86SpsQIZfE503g"/>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Lead Technician</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">ID: TECH-9942</p>
+<p class="text-[10px] text-green-600 font-bold mt-0.5">Status: On-Duty</p>
+</div>
+</div>
+<nav class="space-y-sm flex-1 overflow-y-auto custom-scrollbar">
+<div class="flex items-center gap-4 p-md rounded-lg hover:bg-surface-container transition-all cursor-pointer text-on-surface-variant">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-body-md">Admin Panel</span>
+</div>
+<div class="flex items-center gap-4 p-md rounded-lg hover:bg-surface-container transition-all cursor-pointer text-on-surface-variant">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md">SLA Reports</span>
+</div>
+<div class="flex items-center gap-4 p-md rounded-lg hover:bg-surface-container transition-all cursor-pointer text-on-surface-variant">
+<span class="material-symbols-outlined">block</span>
+<span class="font-body-md">Blocked Work</span>
+</div>
+<div class="flex items-center gap-4 p-md rounded-lg hover:bg-surface-container transition-all cursor-pointer text-on-surface-variant">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md">Team Availability</span>
+</div>
+<div class="flex items-center gap-4 p-md rounded-lg bg-secondary-fixed text-on-secondary-fixed font-bold translate-x-1 transition-transform">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</div>
+</nav>
+</aside>
+</div>
+<script>
+        const assignBtn = document.getElementById('assignBtn');
+        const notification = document.getElementById('statusNotification');
+
+        assignBtn.addEventListener('click', () => {
+            assignBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Sending...';
+            assignBtn.disabled = true;
+            assignBtn.classList.add('opacity-50');
+
+            setTimeout(() => {
+                assignBtn.innerHTML = 'Assigned';
+                assignBtn.classList.remove('bg-secondary', 'opacity-50');
+                assignBtn.classList.add('bg-green-600');
+                notification.classList.remove('hidden');
+            }, 1200);
+        });
+
+        function toggleDrawer() {
+            const drawer = document.getElementById('drawer');
+            const content = document.getElementById('drawerContent');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                setTimeout(() => content.classList.remove('-translate-x-full'), 10);
+            } else {
+                content.classList.add('-translate-x-full');
+                setTimeout(() => drawer.classList.add('hidden'), 300);
+            }
+        }
+
+        // Connect global menu button
+        document.querySelector('[data-icon="menu"]').addEventListener('click', toggleDrawer);
+    </script>
+</body></html>

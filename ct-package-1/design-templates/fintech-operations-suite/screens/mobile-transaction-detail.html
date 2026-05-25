@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Transaction Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        
+        /* Custom Scrollbar for inner elements if needed */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c4c6ce; border-radius: 4px; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#4069f2",
+                        "background": "#f7f9fb",
+                        "on-primary-fixed": "#071c36",
+                        "secondary": "#1d4ed8",
+                        "primary": "#000615",
+                        "inverse-primary": "#b5c7ea",
+                        "on-surface": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary": "#00070a",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "outline": "#75777e",
+                        "on-tertiary-container": "#0c92b3",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "on-primary-container": "#7587a7",
+                        "on-primary-fixed-variant": "#364764",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "tertiary-container": "#00222c",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed-dim": "#b5c7ea",
+                        "on-secondary-fixed": "#001551",
+                        "on-surface-variant": "#44474d",
+                        "outline-variant": "#c4c6ce",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "primary-fixed": "#d6e3ff",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#4d5f7d",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "on-tertiary-fixed": "#001f28",
+                        "tertiary-fixed": "#b7eaff",
+                        "primary-container": "#0b1f3a",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px", /* Mobile gutter */
+                        "base": "4px",
+                        "rhythm": "8px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "panel-title": ["Inter", "sans-serif"],
+                        "section-title": ["Inter", "sans-serif"],
+                        "page-title": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "body-compact": ["Inter", "sans-serif"],
+                        "numeric-tabular": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "panel-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "section-title": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "page-title": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "body-compact": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "numeric-tabular": ["inherit", { "fontWeight": "inherit", "fontVariantNumeric": "tabular-nums" }],
+                        "label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-surface text-on-surface antialiased flex flex-col min-h-screen">
+<!-- Top Header (Task-Focused, suppresses main nav) -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant px-margin-mobile h-16 flex items-center justify-between shadow-sm">
+<button aria-label="Go back" class="p-2 -ml-2 text-primary active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-panel-title text-panel-title text-primary absolute left-1/2 -translate-x-1/2 whitespace-nowrap">Transaction Detail</h1>
+<button aria-label="More actions" class="p-2 -mr-2 text-primary active:opacity-80 transition-opacity" onclick="toggleBottomSheet()">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 pb-32"> <!-- Padding bottom for sticky action bar -->
+<!-- Hero Section: Amount & Status -->
+<section class="bg-surface-container-lowest px-margin-mobile py-8 flex flex-col items-center border-b border-outline-variant">
+<div class="mb-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-container rounded-lg font-label text-label text-on-surface-variant uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Processing
+                </span>
+</div>
+<h2 class="font-page-title text-[36px] leading-tight text-primary font-bold flex items-baseline gap-1 font-numeric-tabular tracking-tight">
+<span class="text-on-surface-variant text-xl font-normal">$</span>4,250,000.00
+            </h2>
+<p class="font-body-compact text-body-compact text-on-surface-variant mt-2 tracking-wide uppercase">Ref: TXN-89A2-4B1C</p>
+</section>
+<!-- Details Grid (Mobile Layout) -->
+<div class="p-margin-mobile space-y-4">
+<!-- Counterparty Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-panel-title text-panel-title text-primary">Counterparty</h3>
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">domain</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-panel-title text-panel-title">
+                        AC
+                    </div>
+<div>
+<p class="font-body text-body font-semibold text-primary">Acme Global Commodities</p>
+<p class="font-body-compact text-body-compact text-on-surface-variant">Vendor ID: V-499120-X</p>
+</div>
+</div>
+</div>
+<!-- Bank Details Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-panel-title text-panel-title text-primary">Bank Details</h3>
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">account_balance</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline border-b border-surface-container-high pb-2">
+<span class="font-body-compact text-body-compact text-on-surface-variant">Institution</span>
+<span class="font-body text-body text-primary font-medium">JPMorgan Chase &amp; Co.</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-surface-container-high pb-2">
+<span class="font-body-compact text-body-compact text-on-surface-variant">Account</span>
+<span class="font-body text-body text-primary font-medium font-numeric-tabular">**** **** 8912</span>
+</div>
+<div class="flex justify-between items-baseline">
+<span class="font-body-compact text-body-compact text-on-surface-variant">Routing (ABA)</span>
+<span class="font-body text-body text-primary font-medium font-numeric-tabular">021000021</span>
+</div>
+</div>
+</div>
+<!-- Settlement Path & Fees Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-panel-title text-panel-title text-primary">Settlement &amp; Fees</h3>
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">route</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline border-b border-surface-container-high pb-2">
+<span class="font-body-compact text-body-compact text-on-surface-variant">Method</span>
+<span class="font-body text-body text-primary font-medium">FedWire</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-surface-container-high pb-2">
+<span class="font-body-compact text-body-compact text-on-surface-variant">Expected Date</span>
+<span class="font-body text-body text-primary font-medium">Oct 26, 2023</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-surface-container-high pb-2">
+<span class="font-body-compact text-body-compact text-on-surface-variant">Base Fee</span>
+<span class="font-body text-body text-primary font-medium font-numeric-tabular">$25.00</span>
+</div>
+<div class="flex justify-between items-baseline">
+<span class="font-body-compact text-body-compact text-on-surface-variant">Total Debited</span>
+<span class="font-body text-body text-primary font-bold font-numeric-tabular">$4,250,025.00</span>
+</div>
+</div>
+</div>
+<!-- Status Journey Timeline -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm mt-6">
+<h3 class="font-panel-title text-panel-title text-primary mb-6">Status Journey</h3>
+<div class="relative pl-6 space-y-6 before:absolute before:inset-y-0 before:left-2.5 before:w-px before:bg-outline-variant before:z-0">
+<!-- Step 1: Initiated (Completed) -->
+<div class="relative z-10 flex items-start gap-4">
+<div class="absolute -left-[27px] w-5 h-5 rounded-full bg-secondary flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px; font-weight: 700;">check</span>
+</div>
+<div class="flex-1">
+<p class="font-panel-title text-panel-title text-primary">Initiated</p>
+<p class="font-body-compact text-body-compact text-on-surface-variant">Oct 25, 09:14 AM • System API</p>
+</div>
+</div>
+<!-- Step 2: AML Check (Completed) -->
+<div class="relative z-10 flex items-start gap-4">
+<div class="absolute -left-[27px] w-5 h-5 rounded-full bg-secondary flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px; font-weight: 700;">check</span>
+</div>
+<div class="flex-1">
+<p class="font-panel-title text-panel-title text-primary">AML Check Cleared</p>
+<p class="font-body-compact text-body-compact text-on-surface-variant">Oct 25, 09:16 AM • Auto-verification</p>
+</div>
+</div>
+<!-- Step 3: Processing (Current) -->
+<div class="relative z-10 flex items-start gap-4">
+<div class="absolute -left-[27px] w-5 h-5 rounded-full bg-surface-container-lowest border-2 border-secondary flex items-center justify-center ring-4 ring-surface-container-lowest">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<div class="flex-1">
+<p class="font-panel-title text-panel-title text-secondary">Awaiting Approval</p>
+<p class="font-body-compact text-body-compact text-on-surface-variant">Pending Secondary Authorization</p>
+</div>
+</div>
+<!-- Step 4: Settled (Future) -->
+<div class="relative z-10 flex items-start gap-4">
+<div class="absolute -left-[27px] w-5 h-5 rounded-full bg-surface-container-lowest border-2 border-outline-variant flex items-center justify-center ring-4 ring-surface-container-lowest">
+</div>
+<div class="flex-1">
+<p class="font-panel-title text-panel-title text-outline">Settled</p>
+<p class="font-body-compact text-body-compact text-outline-variant">Expected completion upon approval</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant px-margin-mobile pt-4 pb-safe z-40 shadow-[0_-4px_12px_rgba(11,31,58,0.08)]">
+<div class="flex gap-3 mb-4">
+<button class="flex-1 bg-surface border border-outline text-primary font-panel-title text-panel-title rounded-lg py-3.5 flex justify-center items-center hover:bg-surface-container-low active:bg-surface-container transition-colors">
+                Flag for Review
+            </button>
+<!-- Primary Action with gradient as per style guide -->
+<button class="flex-[1.5] bg-secondary text-on-primary font-panel-title text-panel-title rounded-lg py-3.5 flex justify-center items-center bg-gradient-to-b from-[#1D4ED8] to-[#0B1F3A] hover:brightness-110 active:translate-y-px transition-all shadow-md">
+                Approve
+            </button>
+</div>
+</div>
+<!-- Bottom Sheet (Secondary Actions) -->
+<div class="fixed inset-0 bg-primary/30 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-300" id="bottomSheetOverlay" onclick="toggleBottomSheet()">
+<div class="absolute bottom-0 w-full bg-surface-container-lowest rounded-t-2xl transform translate-y-full transition-transform duration-300 shadow-[0_12px_32px_rgba(11,31,58,0.15)] pb-safe" id="bottomSheet" onclick="event.stopPropagation()">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center pt-3 pb-2 cursor-pointer" onclick="toggleBottomSheet()">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full"></div>
+</div>
+<div class="px-margin-mobile pb-6 space-y-1">
+<div class="py-2 mb-2">
+<h3 class="font-section-title text-section-title text-primary">More Actions</h3>
+</div>
+<button class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-low active:bg-surface-container transition-colors text-left">
+<span class="material-symbols-outlined text-secondary">download</span>
+<span class="font-body text-body text-primary font-medium">Download Receipt</span>
+</button>
+<button class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-low active:bg-surface-container transition-colors text-left">
+<span class="material-symbols-outlined text-secondary">share</span>
+<span class="font-body text-body text-primary font-medium">Share Details</span>
+</button>
+<div class="h-px w-full bg-outline-variant my-2"></div>
+<button class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-error-container/50 active:bg-error-container transition-colors text-left">
+<span class="material-symbols-outlined text-error">cancel</span>
+<span class="font-body text-body text-error font-medium">Cancel Transaction</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+        function toggleBottomSheet() {
+            const overlay = document.getElementById('bottomSheetOverlay');
+            const sheet = document.getElementById('bottomSheet');
+            
+            if (overlay.classList.contains('hidden')) {
+                // Open
+                overlay.classList.remove('hidden');
+                // Small delay to allow display:block to apply before animating opacity
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    sheet.classList.remove('translate-y-full');
+                }, 10);
+            } else {
+                // Close
+                overlay.classList.add('opacity-0');
+                sheet.classList.add('translate-y-full');
+                // Wait for transition to finish before hiding completely
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+    </script>
+</body></html>

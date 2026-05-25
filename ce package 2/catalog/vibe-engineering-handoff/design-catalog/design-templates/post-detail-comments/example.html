@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Post Detail - Social Pulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "surface-container-highest": "#e0e3e5",
+                            "surface-container-lowest": "#ffffff",
+                            "on-error-container": "#93000a",
+                            "primary-fixed": "#eaddff",
+                            "primary-container": "#7c3aed",
+                            "on-tertiary-fixed-variant": "#003ea8",
+                            "surface-container-low": "#f2f4f6",
+                            "on-tertiary-container": "#e0e5ff",
+                            "on-primary": "#ffffff",
+                            "surface": "#f7f9fb",
+                            "tertiary": "#0045b9",
+                            "on-tertiary": "#ffffff",
+                            "error": "#ba1a1a",
+                            "inverse-primary": "#d2bbff",
+                            "surface-container": "#eceef0",
+                            "tertiary-fixed": "#dbe1ff",
+                            "on-surface-variant": "#4a4455",
+                            "primary": "#630ed4",
+                            "on-secondary-fixed-variant": "#8e0048",
+                            "on-error": "#ffffff",
+                            "on-primary-container": "#ede0ff",
+                            "secondary-fixed": "#ffd9e2",
+                            "outline-variant": "#ccc3d8",
+                            "surface-tint": "#732ee4",
+                            "error-container": "#ffdad6",
+                            "surface-variant": "#e0e3e5",
+                            "inverse-on-surface": "#eff1f3",
+                            "background": "#f7f9fb",
+                            "on-secondary-container": "#fffbff",
+                            "secondary-fixed-dim": "#ffb1c7",
+                            "on-surface": "#191c1e",
+                            "inverse-surface": "#2d3133",
+                            "surface-dim": "#d8dadc",
+                            "outline": "#7b7487",
+                            "on-secondary-fixed": "#3f001c",
+                            "surface-container-high": "#e6e8ea",
+                            "tertiary-fixed-dim": "#b4c5ff",
+                            "on-background": "#191c1e",
+                            "on-secondary": "#ffffff",
+                            "surface-bright": "#f7f9fb",
+                            "primary-fixed-dim": "#d2bbff",
+                            "secondary-container": "#da2676",
+                            "secondary": "#b5005d",
+                            "tertiary-container": "#185ce4",
+                            "on-primary-fixed": "#25005a",
+                            "on-primary-fixed-variant": "#5a00c6",
+                            "on-tertiary-fixed": "#00174b"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "xl": "40px",
+                            "max-width-feed": "680px",
+                            "margin-desktop": "32px",
+                            "sm": "8px",
+                            "base": "4px",
+                            "gutter": "20px",
+                            "xs": "4px",
+                            "lg": "24px",
+                            "md": "16px",
+                            "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                            "display-lg": ["Plus Jakarta Sans"],
+                            "headline-sm": ["Plus Jakarta Sans"],
+                            "body-sm": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "display-lg-mobile": ["Plus Jakarta Sans"],
+                            "headline-md": ["Plus Jakarta Sans"],
+                            "label-sm": ["Inter"],
+                            "body-md": ["Inter"],
+                            "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                            "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                            "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen">
+<!-- Container for Feed Alignment -->
+<div class="max-w-max-width-feed mx-auto w-full relative bg-surface-container-lowest min-h-screen shadow-[0_4px_40px_rgba(0,0,0,0.03)] border-x border-outline-variant/20">
+<!-- Contextual Header (Overrides Global Nav for Detail View) -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 h-16 flex items-center justify-between px-margin-mobile">
+<button aria-label="Go back" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Post</h1>
+<button aria-label="More options" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pb-32"> <!-- Padding bottom for sticky composer -->
+<!-- Post Section -->
+<article class="p-margin-mobile">
+<!-- Author Header -->
+<div class="flex items-center gap-md mb-md">
+<img alt="Maya Rao" class="w-12 h-12 rounded-full object-cover border border-outline-variant/20" data-alt="A close-up professional portrait of a modern, creative young woman with a warm smile, well-lit in a bright studio environment. Soft lighting highlights her features against a minimal light-grey background, conveying approachability and high status in a light-mode UI setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLFyQMWd85SoTCOVdhsInKwHg4-ftS9QfsFgGQMP6Hc-Rr6BxpsL5fITIZODr590uZrTE9h7jqZBSP_ueEetJyOvrS2wrUTQ2VUeO88GFeSxPXi-IKKFwZYsdb5huiBsuv3WzK-O6RJH41OU3GB2HdzrvOrs_zIhVRsnf0WS5l1KmMbb-GbOsmrwOET0tAtpFhgJba3C-u5Q8VOCqob7weDPY_ORQ6HTYqUojTz3uVooy0mzGJxDnM8MzWRg3C2GfN_gJVUKSlfe8"/>
+<div class="flex-1">
+<div class="flex items-center gap-sm">
+<h2 class="font-label-md text-label-md text-on-surface">Maya Rao</h2>
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">@mayarao • 2h ago</p>
+</div>
+<button class="font-label-sm text-label-sm text-primary bg-primary-fixed hover:bg-primary-fixed-dim px-sm py-xs rounded-full transition-colors">
+                        Follow
+                    </button>
+</div>
+<!-- Media Carousel (Single large item for this view, implying swipeability) -->
+<div class="relative w-full aspect-[4/5] bg-surface-container-high rounded-xl overflow-hidden mb-lg shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<img alt="Abstract visualization of speed" class="w-full h-full object-cover" data-alt="A dynamic, high-contrast abstract 3D render representing speed and decision-making. Streaks of vibrant social violet and deep indigo light slice through a pristine, light-mode environment with soft, ambient white illumination. Geometric glass-like spheres blur in motion against a clean minimalist background. The mood is energetic, modern, and conceptually rich." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxwldL1PbXlkhtZOXqZcktadEwYATBAi2zH3AjPKYWaMm1AtAl0nDV_rk1uKaOk5n5KYRGhCGHTfB3KyGiDeonTnmAAMvdkfkL3vJhZ3g0WbNnlo5lHN6L7k0EyATzp7yzAOUTo0yw46Umyi1auDcboUvoVJRJlyfQDAwQDeOj12WvKt3bTdCEKu9kWg4VOh9q7z-zgEYv0LGG5WIHU-grVq7SQYmT5nghqUtcY0z50a8bC9jPf5C0WxEbb3g4mQlLg-ayuGliujs"/>
+<!-- Carousel Indicators -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+<div class="w-2 h-2 rounded-full bg-white shadow-sm"></div>
+<div class="w-2 h-2 rounded-full bg-white/50 shadow-sm"></div>
+<div class="w-2 h-2 rounded-full bg-white/50 shadow-sm"></div>
+</div>
+</div>
+<!-- Post Text -->
+<div class="font-body-lg text-body-lg text-on-surface mb-lg">
+<p class="mb-sm">Decision latency is the silent killer of creative momentum. We spend 80% of our time agonizing over the "right" choice, and 20% executing.</p>
+<p>What if we flipped that? Make the call, ship it, learn, iterate. Speed is a feature. ⚡️</p>
+<div class="mt-md flex gap-sm flex-wrap">
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-3 py-1 rounded-full cursor-pointer hover:bg-surface-container transition-colors">#creativity</span>
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-3 py-1 rounded-full cursor-pointer hover:bg-surface-container transition-colors">#leadership</span>
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-3 py-1 rounded-full cursor-pointer hover:bg-surface-container transition-colors">#momentum</span>
+</div>
+</div>
+<!-- Engagement Action Bar -->
+<div class="flex items-center justify-between border-t border-b border-outline-variant/20 py-sm mb-lg">
+<div class="flex items-center gap-lg">
+<button class="flex items-center gap-xs text-secondary hover:opacity-80 transition-opacity group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-md text-label-md">18.4K</span>
+</button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-on-surface transition-colors group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">chat_bubble</span>
+<span class="font-label-md text-label-md">1.2K</span>
+</button>
+</div>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-on-surface transition-colors group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">share</span>
+<span class="font-label-md text-label-md">Share</span>
+</button>
+</div>
+</article>
+<!-- Comments Section -->
+<section class="px-margin-mobile">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Comments</h3>
+<!-- Thread Container -->
+<div class="flex flex-col gap-lg">
+<!-- Highlighted Creator Reply Thread -->
+<div class="flex gap-md">
+<img alt="Commenter avatar" class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="A clean, bright headshot of a smiling young man wearing a casual stylish jacket against a pure white background. The lighting is soft and flattering, fitting perfectly into a light-mode interface's user avatar system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZMkf7tGsaUHsV4_dEdEDlnrgHQyhdsF7wNO_4JzLz1LSnsU_XbSLcjMlT6PVlIymK6x1HvnvK6z4CRpBox0rrU1HAt9O4Zd4e2PL-7WBU4JK33LlESr_LjeIWndlr20zVeJygThmVBr_Hp7eaXFqzhV1bKr7RpDAQbuILY0d4gDa-9POS7nwqAu0TFGkbbvUXE3jt5jOx1q102tOQ_jTWoYGdW3Qr0qTJLUS41-J6nXJ8K9AAlY2e7RAQhed7v5zL4OZG6f5vsG4"/>
+<div class="flex-1">
+<!-- Comment Body -->
+<div class="bg-surface-container-low p-md rounded-xl rounded-tl-none">
+<div class="flex items-center justify-between mb-xs">
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-on-surface">Alex Chen</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30m</span>
+</div>
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]">favorite</span></button>
+</div>
+<p class="font-body-md text-body-md text-on-surface">But how do you balance speed with quality when the stakes are high? Genuine question.</p>
+</div>
+<!-- Reply Action -->
+<div class="flex items-center gap-md mt-sm ml-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">42 likes</span>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Reply</button>
+</div>
+<!-- Nested Reply (Highlighted Creator) -->
+<div class="flex gap-md mt-md relative">
+<!-- Thread Line -->
+<div class="absolute -left-[28px] top-0 bottom-0 w-px bg-outline-variant/30"></div>
+<div class="absolute -left-[28px] top-5 w-4 h-px bg-outline-variant/30"></div>
+<img alt="Maya Rao" class="w-8 h-8 rounded-full object-cover shrink-0 border border-primary" data-alt="A close-up professional portrait of a modern, creative young woman with a warm smile, well-lit in a bright studio environment. Soft lighting highlights her features against a minimal light-grey background, conveying approachability and high status in a light-mode UI setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgNHSi4Z81eRSvd8hXtQ0DoEexO74frKzjMhIL9q5-1G4cE_ZdODE_DV0-CCyLKDQjgt4q3lWhpSUBVDJcWJVQSxx73v7qPlXd5gA4A0EYp7oRKvs82g5mR6dJnJGuEk5kejMCsSQsZH0sRHwPuuQQ7lusEZVkWXEL_3A3Oz9jDU4r6434aNo15g-xpkAE9IjsRXQk5fcV-l_-x6LZvphgpB_AcReYctxsqlWWj_A_tqM8EmAsYoJX4AZvr4hUzxaKc7lLgmidgWk"/>
+<div class="flex-1">
+<div class="bg-primary-fixed/30 border border-primary/20 p-md rounded-xl rounded-tl-none relative overflow-hidden">
+<!-- Highlight Badge -->
+<div class="absolute top-0 right-0 bg-primary text-on-primary font-label-sm text-label-sm px-2 py-1 rounded-bl-lg">Creator</div>
+<div class="flex items-center justify-between mb-xs">
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-on-surface">Maya Rao</span>
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface pr-8">Great point! Reversible vs. Irreversible decisions (Jeff Bezos framework). If it's reversible, move fast. If irreversible, slow down and gather data.</p>
+</div>
+<div class="flex items-center gap-md mt-sm ml-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">128 likes</span>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Reply</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Regular Comment -->
+<div class="flex gap-md">
+<img alt="Commenter avatar" class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="An artistic, slightly desaturated portrait photo of a person wearing minimalist glasses, looking thoughtfully off-camera. The lighting is soft studio light, blending smoothly into the clean UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6F218iPAORnv9-d_33osfKqh5xQcNXTV1-XI9K9WnvN-YPSPZJ8c9Ohl95kxncC9SXYPqmZeqPCqSRb9OiFTQe7ClUHCpUK2dVvzBeKwqAzRRYxCHb5WQXGeb49w5jLGFDbSWV5Aca0Pwsz1nv44yrwOb8bHqYsl3J1yJUOp7GiN9nh8YiFfGAn3LlajXk-3E3Bszo7uiGFu-xKdKt6N89TehTh6-MjVJ6xKDeTLsa641aVQfdNjWPJfx52aHx-tMW-CzP2W9VRA"/>
+<div class="flex-1">
+<div class="bg-surface-container-low p-md rounded-xl rounded-tl-none">
+<div class="flex items-center justify-between mb-xs">
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-on-surface">Jordan Lee</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1h</span>
+</div>
+<button class="text-secondary"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span></button>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Needed to hear this today. Sticking 'Speed is a feature' on my monitor.</p>
+</div>
+<div class="flex items-center gap-md mt-sm ml-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">8 likes</span>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Reply</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Sheet Style Composer -->
+<div class="fixed bottom-0 left-0 w-full z-50 pointer-events-none flex justify-center">
+<div class="w-full max-w-max-width-feed pointer-events-auto bg-surface/90 backdrop-blur-2xl border-t border-outline-variant/30 rounded-t-2xl shadow-[0_-10px_40px_rgba(0,0,0,0.05)] pb-safe p-md">
+<!-- Decorative pull handle -->
+<div class="w-12 h-1.5 bg-outline-variant/50 rounded-full mx-auto mb-md"></div>
+<div class="flex items-end gap-md">
+<img alt="Your avatar" class="w-10 h-10 rounded-full object-cover mb-1 shrink-0" data-alt="A bright, cheerful headshot of a user against a light pastel background, perfectly suited for a small circular avatar in a modern messaging or commenting interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGqmmXOe1yzNmDaI7TDTZyTBquabZreBCthgB9PUz_ubZRr9YSvbP6UwWTblCOtPRUoRmA7bLVxQXGZ5O9VJQ2s1DH80eJuGlsOKbSS3gZwHAdvPgoFl78_lZaNa1BMAbaLcZX_7qya2rvxmz7bbJjV9inOcAZa2GonCPcJS1vkXM2abyiB7fsqAplkzjjdvACtnK9T7wQdmNpI_yEVZBscnsNvYDHEWvnl4pFuMRaMm1X1dUOteS0jOvxCKvGOEmQot-XeJMIJ-k"/>
+<div class="flex-1 relative">
+<textarea class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-md py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none placeholder:text-on-surface-variant overflow-hidden" placeholder="Add a comment..." rows="1"></textarea>
+</div>
+<button class="w-10 h-10 shrink-0 bg-primary text-on-primary rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors shadow-sm mb-1">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Optional JS for auto-expanding textarea -->
+<script>
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight < 120 ? this.scrollHeight : 120) + 'px';
+            if(this.scrollHeight >= 120) {
+                this.style.overflowY = 'auto';
+            } else {
+                this.style.overflowY = 'hidden';
+            }
+        });
+    </script>
+</body></html>

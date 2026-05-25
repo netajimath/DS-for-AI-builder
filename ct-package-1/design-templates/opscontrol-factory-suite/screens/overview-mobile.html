@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Factory Operations - Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;family=IBM+Plex+Mono:wght@450&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f2f4f6",
+                    "primary-container": "#131b2e",
+                    "primary-fixed": "#dae2fd",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "tertiary-container": "#00201d",
+                    "on-background": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "secondary": "#1d4ed8",
+                    "primary": "#000000",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-tertiary-fixed": "#00201d",
+                    "background": "#f7f9fb",
+                    "on-surface-variant": "#45464d",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d8dadc",
+                    "tertiary-fixed": "#9cf2e8",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#7c839b",
+                    "on-secondary-fixed": "#001551",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#000000",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-primary": "#bec6e0",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-container": "#389189",
+                    "tertiary-fixed-dim": "#80d5cb",
+                    "surface-tint": "#565e74",
+                    "secondary-container": "#4069f2",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "outline": "#76777d",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "inverse-surface": "#2d3133",
+                    "on-surface": "#191c1e",
+                    "surface": "#f7f9fb",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container-highest": "#e0e3e5",
+                    "secondary-fixed": "#dce1ff",
+                    "surface-bright": "#f7f9fb",
+                    "primary-fixed-dim": "#bec6e0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "rhythm": "8px",
+                    "gutter": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "data-mono": ["IBM Plex Mono"],
+                    "page-title": ["Inter"],
+                    "compact": ["Inter"],
+                    "body": ["Inter"],
+                    "hero": ["Inter"],
+                    "label": ["Inter"],
+                    "section-title": ["Inter"],
+                    "panel-header": ["Inter"],
+                    "hero-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "data-mono": ["14px", {"lineHeight": "1.5", "fontWeight": "450"}],
+                    "page-title": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "compact": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body": ["14px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "hero": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "750"}],
+                    "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "section-title": ["22px", {"lineHeight": "1.4", "fontWeight": "650"}],
+                    "panel-header": ["16px", {"lineHeight": "1.5", "fontWeight": "600"}],
+                    "hero-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "750"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-surface text-on-surface antialiased min-h-screen pb-24 pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center h-16 px-margin-mobile">
+<div class="flex items-center gap-2 cursor-pointer active:opacity-70 transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-on-surface">factory</span>
+<h1 class="font-page-title text-page-title text-primary dark:text-on-surface tracking-tight">Overview</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden cursor-pointer active:opacity-70">
+<img alt="User avatar profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7TXbrCmlPFAGZUszlf7Iky73F8kLqhhsa6lruWdTSq863VVn-J5RHUrR1vCnMgjuLgzXZcFuTwwhVMEQ2bixNgZW1F963kGrTJHfK3zjGeRgH3dVHOEeBOZsbdjTEsJAiss7kBXSu-MUcjR_gxDXzR-IgaIofHmoJ5ihXN702sKmEdJ4MF_70-HIaWglCqlUpy2y-zm4Xjp7elV_gr-sRaNyhhU2Q156bVVaIFIq3_-WuBd9G8UGRAObfVx2lswlPzhT0-o-vTAg"/>
+</div>
+</header>
+<main class="px-margin-mobile py-6 flex flex-col gap-6">
+<!-- Summary Cards Bento Grid -->
+<section class="grid grid-cols-2 gap-4">
+<!-- OEE Card -->
+<div class="col-span-2 bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] border border-outline-variant relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-secondary-container to-tertiary-container opacity-80"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-label text-on-surface-variant uppercase tracking-wider">Overall Equipment Effectiveness</span>
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<div class="flex items-end gap-2 mt-2">
+<span class="font-hero-mobile text-hero-mobile text-primary">84.2%</span>
+<span class="font-compact text-compact text-on-tertiary-container bg-tertiary-fixed-dim/20 px-2 py-0.5 rounded flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +2.1%
+                    </span>
+</div>
+</div>
+<!-- Active Lines Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] border border-outline-variant">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-label text-on-surface-variant uppercase tracking-wider">Active Lines</span>
+<span class="material-symbols-outlined text-outline">precision_manufacturing</span>
+</div>
+<div class="mt-2">
+<span class="font-section-title text-section-title text-primary">12 <span class="font-panel-header text-panel-header text-on-surface-variant">/ 14</span></span>
+</div>
+</div>
+<!-- Throughput Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] border border-outline-variant">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-label text-on-surface-variant uppercase tracking-wider">Total Throughput</span>
+<span class="material-symbols-outlined text-outline">conveyor_belt</span>
+</div>
+<div class="mt-2">
+<span class="font-section-title text-section-title text-primary">1.2k <span class="font-panel-header text-panel-header text-on-surface-variant">units</span></span>
+</div>
+</div>
+</section>
+<!-- Lines at Risk -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-section-title text-section-title text-primary">Lines at Risk</h2>
+<span class="font-compact text-compact text-secondary cursor-pointer hover:underline">View All</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- At Risk Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] border border-outline-variant flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-[#D97706]/10 flex items-center justify-center shrink-0 border border-[#D97706]/20">
+<span class="material-symbols-outlined text-[#D97706]">warning</span>
+</div>
+<div class="flex-1">
+<h3 class="font-panel-header text-panel-header text-primary">Assembly Line A</h3>
+<p class="font-compact text-compact text-on-surface-variant mt-0.5">Vibration anomaly detected in Motor M3</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="bg-[#D97706]/10 text-[#D97706] font-label text-label px-2 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#D97706]"></span> At Risk
+                        </span>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[12px]">T-15m</span>
+</div>
+</div>
+<!-- Delayed Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] border border-outline-variant flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-[#DC2626]/10 flex items-center justify-center shrink-0 border border-[#DC2626]/20">
+<span class="material-symbols-outlined text-[#DC2626]">error</span>
+</div>
+<div class="flex-1">
+<h3 class="font-panel-header text-panel-header text-primary">Packaging Unit 4</h3>
+<p class="font-compact text-compact text-on-surface-variant mt-0.5">Conveyor jam causing bottleneck</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="bg-[#DC2626]/10 text-[#DC2626] font-label text-label px-2 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#DC2626]"></span> Delayed
+                        </span>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[12px]">T-32m</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Alerts -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-section-title text-section-title text-primary">Recent Alerts</h2>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">filter_list</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] border border-outline-variant overflow-hidden">
+<ul class="divide-y divide-outline-variant">
+<li class="p-4 hover:bg-surface-container-low transition-colors cursor-pointer flex gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5">power_off</span>
+<div>
+<p class="font-panel-header text-panel-header text-primary">Power Dip Detected</p>
+<p class="font-compact text-compact text-on-surface-variant mt-0.5">Sector B experienced a brief power fluctuation. Systems auto-recovered.</p>
+<p class="font-data-mono text-data-mono text-outline text-[12px] mt-1">08:42 AM - Maintenance Logged</p>
+</div>
+</li>
+<li class="p-4 hover:bg-surface-container-low transition-colors cursor-pointer flex gap-3">
+<span class="material-symbols-outlined text-[#D97706] mt-0.5">thermostat</span>
+<div>
+<p class="font-panel-header text-panel-header text-primary">Temperature Warning</p>
+<p class="font-compact text-compact text-on-surface-variant mt-0.5">Coolant temp exceeds nominal threshold on Lathe 2.</p>
+<p class="font-data-mono text-data-mono text-outline text-[12px] mt-1">07:15 AM - Auto-throttle engaged</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-low shadow-[0_-4px_6px_-1px_rgba(15,23,42,0.05)] fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe px-2">
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-95 duration-150 ease-in-out cursor-pointer hover:text-secondary dark:hover:text-secondary-fixed transition-all group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label text-label mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 active:scale-95 duration-150 ease-in-out cursor-pointer hover:text-secondary dark:hover:text-secondary-fixed transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:font-variation-settings-'FILL'-1">search</span>
+<span class="font-label text-label mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 active:scale-95 duration-150 ease-in-out cursor-pointer hover:text-secondary dark:hover:text-secondary-fixed transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:font-variation-settings-'FILL'-1">analytics</span>
+<span class="font-label text-label mt-1">Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 active:scale-95 duration-150 ease-in-out cursor-pointer hover:text-secondary dark:hover:text-secondary-fixed transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:font-variation-settings-'FILL'-1">notifications</span>
+<span class="font-label text-label mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 active:scale-95 duration-150 ease-in-out cursor-pointer hover:text-secondary dark:hover:text-secondary-fixed transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:font-variation-settings-'FILL'-1">person</span>
+<span class="font-label text-label mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

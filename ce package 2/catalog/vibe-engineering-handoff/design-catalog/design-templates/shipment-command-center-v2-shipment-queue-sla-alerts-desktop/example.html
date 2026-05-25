@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shipment Command Center | Shipment Queue</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "on-surface-variant": "#45464d",
+                    "surface": "#f8f9ff",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "surface-tint": "#565e74",
+                    "tertiary-fixed": "#9cf2e8",
+                    "surface-bright": "#f8f9ff",
+                    "on-secondary-fixed": "#001551",
+                    "inverse-surface": "#213145",
+                    "tertiary": "#000000",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c6c6cd",
+                    "outline": "#76777d",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#00201d",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-primary-container": "#7c839b",
+                    "on-background": "#0b1c30",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#bec6e0",
+                    "secondary-fixed": "#dce1ff",
+                    "primary": "#000000",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#4069f2",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "error": "#ba1a1a",
+                    "surface-container": "#e5eeff",
+                    "tertiary-fixed-dim": "#80d5cb",
+                    "primary-fixed": "#dae2fd",
+                    "primary-container": "#131b2e",
+                    "secondary": "#1d4ed8",
+                    "on-surface": "#0b1c30",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "on-tertiary-container": "#389189",
+                    "on-tertiary-fixed": "#00201d",
+                    "surface-variant": "#d3e4fe",
+                    "primary-fixed-dim": "#bec6e0",
+                    "background": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "x-small": "4px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "container-margin": "24px",
+                    "large": "24px",
+                    "small": "8px",
+                    "x-large": "32px",
+                    "medium": "16px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "data-mono": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .swipe-to-dispatch {
+            mask-image: linear-gradient(to right, black 80%, transparent);
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden flex h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 flex flex-col py-large bg-primary-container shadow-lg">
+<div class="px-6 mb-8">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-primary-container">Shipment Command</h1>
+<p class="text-xs text-on-primary-container/60 mt-1">Logistics Ops v2.0</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all hover:bg-on-primary-fixed-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Command Center</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container font-semibold rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 shadow-md" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-md text-label-md">Shipment Queue</span>
+</a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all hover:bg-on-primary-fixed-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Map View</span>
+</a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all hover:bg-on-primary-fixed-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+<span class="font-label-md text-label-md">Exceptions</span>
+</a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all hover:bg-on-primary-fixed-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-4">
+<button class="w-full bg-secondary text-white py-3 px-4 rounded-xl font-label-md flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Shipment
+            </button>
+<div class="border-t border-on-primary-container/10 pt-4">
+<a class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-2 flex items-center gap-3 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-2 flex items-center gap-3 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-container-margin h-16 sticky top-0 z-50 bg-surface-container-lowest shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all" placeholder="Search by ID, Origin, or Client..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer hover:bg-surface-container-low px-2 py-1 rounded-lg transition-colors">
+<div class="text-right">
+<p class="font-label-md text-on-surface">Alex Chen</p>
+<p class="text-xs text-on-surface-variant">Logistics Director</p>
+</div>
+<img alt="User Profile Avatar" class="w-10 h-10 rounded-full border-2 border-surface-container-high object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN36c8wuUfKMebiY8B8DXmEJ3BmyftAF0yadGgpww3cish1OWoHX9Gk28nSDst9h-okhtf4YH4y9IXdMnNLvI9tw0juNwBb9pY5xHD8MJrhwLJ_nQchrhnKsjpwCOkk1mL_9-cMQYxJeuFfWnu0RChFMpqcWPnQusLalmVj0irVF5pYfif10Gg6_BpItmehCcwlR1L4PaWK1DxdfLtTiTSw6uQEb6aO7f32_C603paP8rMKsiClmXW4LpKUnhQ1qZ5HwLLaMAXyjI"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Table Section -->
+<section class="flex-1 flex flex-col p-large space-y-6 overflow-hidden">
+<!-- Page Header & Filters -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Shipment Queue</h2>
+<p class="text-body-sm text-on-surface-variant">Monitoring 1,284 active shipments across global networks.</p>
+</div>
+<div class="flex gap-2 p-1 bg-surface-container rounded-xl">
+<button class="px-4 py-2 rounded-lg text-label-md bg-surface-container-lowest shadow-sm text-secondary font-bold">All Shipments</button>
+<button class="px-4 py-2 rounded-lg text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors">Delayed</button>
+<button class="px-4 py-2 rounded-lg text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors">Near Breach</button>
+</div>
+</div>
+<div class="flex items-center gap-4 py-2">
+<div class="flex -space-x-2">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full text-xs font-semibold border border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="filter_list">filter_list</span>
+                                High Priority
+                                <span class="material-symbols-outlined text-[14px] cursor-pointer" data-icon="close">close</span>
+</span>
+</div>
+<button class="text-secondary text-label-sm font-semibold flex items-center gap-1 hover:underline">
+                            Clear all filters
+                        </button>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col flex-1 overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-low z-10 border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Priority</th>
+<th class="px-6 py-4 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">ID / Reference</th>
+<th class="px-6 py-4 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Route (Origin → Dest)</th>
+<th class="px-6 py-4 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">SLA Status</th>
+<th class="px-6 py-4 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1: Delayed/Critical -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-error-container text-on-error-container text-label-sm rounded-full font-bold">Priority Express</span>
+</td>
+<td class="px-6 py-4">
+<p class="font-data-mono text-data-mono text-on-surface font-semibold">SHP-2026-77291</p>
+<p class="text-[10px] text-on-surface-variant">Updated 4m ago</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div>
+<p class="font-label-md text-on-surface">Chicago (ORD)</p>
+<p class="text-xs text-on-surface-variant">Terminal A</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="trending_flat">trending_flat</span>
+<div>
+<p class="font-label-md text-on-surface">London (LHR)</p>
+<p class="text-xs text-on-surface-variant">Customs Hold</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="flex items-center gap-1.5 text-error font-semibold text-body-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="error">error</span>
+                                                Delayed
+                                            </span>
+<p class="text-xs bg-error/10 text-error px-2 py-1 rounded inline-block animate-pulse-soft font-bold">
+                                                SLA Alert: due in 2h 20m
+                                            </p>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-secondary transition-colors" title="Reroute">
+<span class="material-symbols-outlined" data-icon="alt_route">alt_route</span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors" title="View Details">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Ground / Unassigned -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-label-sm rounded-full font-bold">Ground</span>
+</td>
+<td class="px-6 py-4">
+<p class="font-data-mono text-data-mono text-on-surface">SHP-2026-88102</p>
+<p class="text-[10px] text-on-surface-variant">Created 12m ago</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div>
+<p class="font-label-md text-on-surface">Austin (AUS)</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="trending_flat">trending_flat</span>
+<div>
+<p class="font-label-md text-on-surface">New York (JFK)</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-on-tertiary-container font-semibold text-body-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="pending">pending</span>
+                                            Processing
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<button class="swipe-to-dispatch group relative bg-secondary hover:bg-secondary/90 text-white font-label-md px-6 py-2 rounded-full overflow-hidden flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="double_arrow">double_arrow</span>
+                                            Swipe to Dispatch
+                                            <div class="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></div>
+</button>
+</td>
+</tr>
+<!-- Row 3: Sea Freight / On Track -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-label-sm rounded-full font-bold">Sea Freight</span>
+</td>
+<td class="px-6 py-4">
+<p class="font-data-mono text-data-mono text-on-surface">SHP-2026-11405</p>
+<p class="text-[10px] text-on-surface-variant">In Transit - Day 14/22</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div>
+<p class="font-label-md text-on-surface">Shanghai (PVG)</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="trending_flat">trending_flat</span>
+<div>
+<p class="font-label-md text-on-surface">Los Angeles (LAX)</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-on-tertiary-container font-semibold text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container" data-icon="check_circle">check_circle</span>
+                                            On Track
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Priority Express -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-error-container text-on-error-container text-label-sm rounded-full font-bold">Priority Express</span>
+</td>
+<td class="px-6 py-4">
+<p class="font-data-mono text-data-mono text-on-surface font-semibold">SHP-2026-99032</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div>
+<p class="font-label-md text-on-surface">Berlin (BER)</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="trending_flat">trending_flat</span>
+<div>
+<p class="font-label-md text-on-surface">Paris (CDG)</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-on-tertiary-container font-semibold text-body-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+                                            On Track
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="mt-auto px-6 py-4 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<span class="text-body-sm text-on-surface-variant">Showing 1-10 of 1,284 shipments</span>
+<div class="flex gap-1">
+<button class="p-2 hover:bg-surface-container rounded-lg disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-3 py-1 bg-secondary text-white rounded-lg font-label-md">1</button>
+<button class="px-3 py-1 hover:bg-surface-container rounded-lg font-label-md">2</button>
+<button class="px-3 py-1 hover:bg-surface-container rounded-lg font-label-md">3</button>
+<button class="p-2 hover:bg-surface-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Network Alert Sidebar -->
+<aside class="w-80 bg-surface border-l border-outline-variant flex flex-col p-container-margin gap-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Network Alerts</h3>
+<span class="bg-error text-white text-[10px] font-bold px-2 py-0.5 rounded-full">3 LIVE</span>
+</div>
+<div class="space-y-4 overflow-y-auto custom-scrollbar flex-1 pr-2">
+<!-- Alert Item 1 -->
+<div class="p-4 bg-surface-container-low rounded-xl border-l-4 border-error space-y-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-error font-bold">ORD Terminal Delay</span>
+<span class="text-[10px] text-on-surface-variant">2m ago</span>
+</div>
+<p class="text-body-sm text-on-surface font-medium">Congestion at ORD Terminal A is affecting Priority processing by +45m.</p>
+<div class="flex items-center gap-2 pt-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="info">info</span>
+<span class="text-xs text-on-surface-variant underline cursor-pointer">View bypass routes</span>
+</div>
+</div>
+<!-- Alert Item 2 -->
+<div class="p-4 bg-surface-container-low rounded-xl border-l-4 border-secondary-container space-y-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-secondary font-bold">Weather Warning</span>
+<span class="text-[10px] text-on-surface-variant">14m ago</span>
+</div>
+<p class="text-body-sm text-on-surface">Storm front moving through North Atlantic. Potential Sea Freight rerouting required for vessels TF-912 and TF-880.</p>
+</div>
+<!-- Alert Item 3 -->
+<div class="p-4 bg-surface-container-low rounded-xl border-l-4 border-on-tertiary-container space-y-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-on-tertiary-container font-bold">LHR Clearance Clear</span>
+<span class="text-[10px] text-on-surface-variant">1h ago</span>
+</div>
+<p class="text-body-sm text-on-surface">London Customs backlogs have cleared. Normal processing speeds resumed.</p>
+</div>
+</div>
+<!-- Live Map Mini-View -->
+<div class="mt-auto">
+<div class="relative h-48 rounded-xl overflow-hidden border border-outline-variant">
+<div class="absolute inset-0 bg-slate-200" data-location="Chicago" style="">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution satellite-style map showing the city of Chicago with logistics data overlays like glowing red hubs and teal connection lines. The visual style is a dark, sophisticated terminal map with high contrast and clean typography. Bright pulse indicators represent active shipments moving across the grid." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfTGOm03BsS1sfjrjTkhiAiljkMM1DxHBPk7ofFNHyUkJSltvrD_6s67zCZC-ocSLCHW8FXwH2QPnc7uTZ7J3hwCfERQ0ZzPYLkCQo-yQKp8v3fj3yubiPMjP1gU-vMhzTHD-dOs_JAfU-B7TGmrr0agn3HsDmGTOIMmIUa5Gv1LfDqB92a-jP_F3sVUcgOfuPm-29ekcgsRHSCiE0G9XwG4u4oR0VwcGR7PlhA_1lPODHd2eiW6ECqvy0-IL7VZ04m3WXXvYOqqU"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-3">
+<p class="text-white font-label-md flex items-center gap-1">
+<span class="w-2 h-2 bg-error rounded-full animate-pulse"></span>
+                                ORD Live Ops
+                            </p>
+</div>
+<button class="absolute top-3 right-3 p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white/40 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="fullscreen">fullscreen</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+        // Simple Interaction: Mock Dispatch Swipe
+        document.querySelectorAll('.swipe-to-dispatch').forEach(button => {
+            button.addEventListener('click', function() {
+                const row = this.closest('tr');
+                this.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Dispatching...';
+                this.classList.remove('bg-secondary');
+                this.classList.add('bg-on-tertiary-container');
+                
+                setTimeout(() => {
+                    row.style.opacity = '0.5';
+                    row.style.transform = 'translateX(20px)';
+                    row.style.transition = 'all 0.5s ease-out';
+                    setTimeout(() => {
+                        row.remove();
+                    }, 500);
+                }, 1500);
+            });
+        });
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('max-w-xl');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('max-w-xl');
+        });
+    </script>
+</body></html>

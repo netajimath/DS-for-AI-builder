@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Fleet Overview - AgentOS</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#155dfc",
+                      "primary-container": "#155dfc",
+                      "surface-dim": "#0f172a",
+                      "on-secondary-fixed-variant": "#d1d5db",
+                      "surface-bright": "#1e293b",
+                      "on-tertiary-fixed-variant": "#d1d5db",
+                      "on-tertiary-fixed": "#ffffff",
+                      "inverse-primary": "#155dfc",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#1e293b",
+                      "on-primary-fixed": "#ffffff",
+                      "on-tertiary-container": "#ffffff",
+                      "outline-variant": "#334155",
+                      "surface-container": "#1e293b",
+                      "on-error": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#155dfc",
+                      "error-container": "#7f1d1d",
+                      "inverse-surface": "#f1f5f9",
+                      "tertiary-container": "#c33e00",
+                      "error": "#f87171",
+                      "on-primary-fixed-variant": "#ffffff",
+                      "on-primary-container": "#ffffff",
+                      "outline": "#475569",
+                      "on-surface": "#ffffff",
+                      "on-secondary-container": "#ffffff",
+                      "secondary": "#94a3b8",
+                      "on-surface-variant": "#d1d5db",
+                      "tertiary-fixed": "#ffdbd0",
+                      "surface-container-low": "#1e293b",
+                      "surface-container-lowest": "#1e293b",
+                      "background": "#0f172a",
+                      "tertiary-fixed-dim": "#ffb59c",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed": "#155dfc",
+                      "surface": "#1e293b",
+                      "tertiary": "#992f00",
+                      "secondary-fixed": "#334155",
+                      "surface-container-highest": "#334155",
+                      "on-background": "#ffffff",
+                      "primary": "#155dfc",
+                      "on-error-container": "#fca5a5",
+                      "secondary-fixed-dim": "#475569",
+                      "on-secondary-fixed": "#ffffff",
+                      "surface-variant": "#334155",
+                      "inverse-on-surface": "#0f172a",
+                      "secondary-container": "#334155"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "xl": "32px",
+                      "gutter": "16px",
+                      "base": "4px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "label-sm": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background min-h-screen flex flex-row">
+<!-- Shared Component: SideNavBar -->
+<nav class="bg-surface-container h-screen w-64 fixed left-0 top-0 bg-surface-container-high border-r border-outline-variant flex flex-col h-full py-lg z-50">
+<!-- Brand Header -->
+<div class="px-md mb-xl flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px]">smart_toy</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">AgentOS</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise Console</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<ul class="flex-1 flex flex-col gap-xs w-full">
+<!-- Active Tab: Fleet -->
+<li class="w-full">
+<a class="flex items-center gap-md px-md py-sm text-primary font-bold border-r-2 border-primary bg-primary-container/10 transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">vibration</span>
+<span class="font-label-md text-label-md">Fleet</span>
+</a>
+</li>
+<!-- Inactive Tabs -->
+<li class="w-full">
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+<span class="font-label-md text-label-md font-medium">Runs</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md font-medium">Approvals</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="font-label-md text-label-md font-medium">Tools</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-label-md text-label-md font-medium">Incidents</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen w-full">
+<!-- Shared Component: TopAppBar -->
+<header class="bg-surface docked full-width top-0 sticky z-40 h-14 border-b border-outline-variant flex justify-between items-center w-full px-margin-desktop">
+<!-- Left: Search -->
+<div class="flex-1 max-w-md">
+<div class="relative h-[32px] rounded-[8px] flex items-center bg-surface-container-low text-on-surface-variant hover:bg-surface-container border border-transparent focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined pl-sm pr-xs text-[20px]">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md font-body-md placeholder:text-on-surface-variant/70 h-full py-0" placeholder="Search agents, runs, or logs..." type="text"/>
+</div>
+</div>
+<!-- Center: Product Name (Optional visual balance) -->
+<div class="hidden lg:flex flex-1 justify-center">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">AgentOS Console</span>
+</div>
+<!-- Right: Actions -->
+<div class="flex-1 flex justify-end items-center gap-sm">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center ml-sm font-label-md font-bold shadow-sm">
+                    OP
+                </div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-margin-desktop space-y-xl bg-background">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Agent Fleet Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Monitoring 12 autonomous agents across 4 departments.</p>
+</div>
+<div class="flex gap-sm">
+<button class="h-[32px] rounded-[8px] px-md bg-secondary-container text-on-secondary-container font-label-md text-label-md flex items-center gap-xs hover:bg-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+<button class="h-[32px] rounded-[8px] px-md bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-xs hover:bg-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Deploy Agent
+                    </button>
+</div>
+</div>
+<!-- Overview Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Stat Card: Total -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-md flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Agents</span>
+<span class="material-symbols-outlined text-outline">group</span>
+</div>
+<div>
+<span class="font-display-lg text-display-lg text-on-surface">12</span>
+<div class="flex items-center gap-xs text-primary mt-xs">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-label-sm text-label-sm">+2 this week</span>
+</div>
+</div>
+</div>
+<!-- Stat Card: Active -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-md flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="absolute right-0 bottom-0 w-24 h-24 bg-primary-container/5 rounded-tl-full -mr-4 -mb-4 pointer-events-none"></div>
+<div class="flex justify-between items-start relative z-10">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Active Now</span>
+<span class="material-symbols-outlined text-primary">radio_button_checked</span>
+</div>
+<div class="relative z-10">
+<span class="font-display-lg text-display-lg text-on-surface">8</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Currently processing tasks</p>
+</div>
+</div>
+<!-- Stat Card: Failed/Idle -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-md flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Issues &amp; Idle</span>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div class="flex items-end gap-md">
+<div>
+<span class="font-headline-md text-headline-md text-error">1</span>
+<p class="font-label-sm text-label-sm text-error/80 mt-xs">Failed</p>
+</div>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+<div>
+<span class="font-headline-md text-headline-md text-on-surface-variant">3</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Idle</p>
+</div>
+</div>
+</div>
+<!-- Stat Card: Success Rate -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-md flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Avg Success Rate</span>
+<span class="material-symbols-outlined text-outline">check_circle</span>
+</div>
+<div>
+<span class="font-display-lg text-display-lg text-on-surface">98.4%</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Across 45k runs (24h)</p>
+</div>
+</div>
+</div>
+<!-- Agent Fleet Grid -->
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Active Deployments</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Agent Card 1 (Active) -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-md flex flex-col group hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Sales Outreach Alpha</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">Dept: Sales &amp; Marketing</span>
+</div>
+<div class="h-[24px] rounded-[4px] px-2 bg-primary-container/10 text-primary border border-primary/20 flex items-center gap-xs">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm font-semibold">Active</span>
+</div>
+</div>
+<div class="flex-1 space-y-sm mb-md">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Success Rate</span>
+<span class="text-on-surface font-medium">99.1%</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Tokens Used (24h)</span>
+<span class="text-on-surface font-medium">1.2M</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="mt-auto flex gap-sm pt-sm border-t border-outline-variant/20">
+<button class="h-[32px] flex-1 rounded-[8px] bg-secondary-container text-on-secondary-container font-label-md text-label-md hover:bg-secondary-fixed-dim transition-colors">
+                                View Logs
+                            </button>
+<button class="h-[32px] w-8 rounded-[8px] flex items-center justify-center border border-outline-variant text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Agent Card 2 (Active) -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-md flex flex-col group hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Support Triage Bot</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">Dept: Customer Success</span>
+</div>
+<div class="h-[24px] rounded-[4px] px-2 bg-primary-container/10 text-primary border border-primary/20 flex items-center gap-xs">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm font-semibold">Active</span>
+</div>
+</div>
+<div class="flex-1 space-y-sm mb-md">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Success Rate</span>
+<span class="text-on-surface font-medium">96.5%</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Tokens Used (24h)</span>
+<span class="text-on-surface font-medium">3.4M</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 90%"></div>
+</div>
+</div>
+<div class="mt-auto flex gap-sm pt-sm border-t border-outline-variant/20">
+<button class="h-[32px] flex-1 rounded-[8px] bg-secondary-container text-on-secondary-container font-label-md text-label-md hover:bg-secondary-fixed-dim transition-colors">
+                                View Logs
+                            </button>
+<button class="h-[32px] w-8 rounded-[8px] flex items-center justify-center border border-outline-variant text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Agent Card 3 (Failed) -->
+<div class="bg-surface-container-lowest rounded-lg border border-error/50 p-md flex flex-col shadow-[0_0_0_1px_rgba(248,113,113,0.1)] relative">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Data Sync Engine</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">Dept: Operations</span>
+</div>
+<div class="h-[24px] rounded-[4px] px-2 bg-error-container text-on-error-container border border-error/20 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span class="font-label-sm text-label-sm font-semibold">Failed</span>
+</div>
+</div>
+<div class="flex-1 space-y-sm mb-md">
+<div class="p-xs bg-error-container/50 rounded text-on-error-container font-label-sm text-label-sm mb-sm border border-error/10">
+                                Error: API Rate Limit Exceeded at endpoint /v1/sync
+                            </div>
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Success Rate</span>
+<span class="text-error font-medium">42.0%</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Tokens Used (24h)</span>
+<span class="text-on-surface font-medium">850K</span>
+</div>
+</div>
+<div class="mt-auto flex gap-sm pt-sm border-t border-outline-variant/20">
+<button class="h-[32px] flex-1 rounded-[8px] bg-error text-on-error font-label-md text-label-md hover:bg-error/90 transition-colors">
+                                Restart Agent
+                            </button>
+<button class="h-[32px] w-8 rounded-[8px] flex items-center justify-center border border-outline-variant text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Agent Card 4 (Idle) -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-md flex flex-col group hover:border-outline-variant transition-colors opacity-80">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Weekly Report Gen</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">Dept: Finance</span>
+</div>
+<div class="h-[24px] rounded-[4px] px-2 bg-surface-variant text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">bedtime</span>
+<span class="font-label-sm text-label-sm font-semibold">Idle</span>
+</div>
+</div>
+<div class="flex-1 space-y-sm mb-md">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Success Rate</span>
+<span class="text-on-surface font-medium">100%</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Tokens Used (24h)</span>
+<span class="text-on-surface font-medium">0</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2 italic">Awaiting scheduled trigger (Friday 17:00)</p>
+</div>
+<div class="mt-auto flex gap-sm pt-sm border-t border-outline-variant/20">
+<button class="h-[32px] flex-1 rounded-[8px] bg-secondary-container text-on-secondary-container font-label-md text-label-md hover:bg-secondary-fixed-dim transition-colors">
+                                Trigger Manually
+                            </button>
+<button class="h-[32px] w-8 rounded-[8px] flex items-center justify-center border border-outline-variant text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Agent Card 5 (Active) -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-md flex flex-col group hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Code Review Assistant</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">Dept: Engineering</span>
+</div>
+<div class="h-[24px] rounded-[4px] px-2 bg-primary-container/10 text-primary border border-primary/20 flex items-center gap-xs">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm font-semibold">Active</span>
+</div>
+</div>
+<div class="flex-1 space-y-sm mb-md">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Success Rate</span>
+<span class="text-on-surface font-medium">98.8%</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Tokens Used (24h)</span>
+<span class="text-on-surface font-medium">5.1M</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="mt-auto flex gap-sm pt-sm border-t border-outline-variant/20">
+<button class="h-[32px] flex-1 rounded-[8px] bg-secondary-container text-on-secondary-container font-label-md text-label-md hover:bg-secondary-fixed-dim transition-colors">
+                                View Logs
+                            </button>
+<button class="h-[32px] w-8 rounded-[8px] flex items-center justify-center border border-outline-variant text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Agent Card 6 (Active) -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-md flex flex-col group hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Lead Scraper Node</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">Dept: Sales &amp; Marketing</span>
+</div>
+<div class="h-[24px] rounded-[4px] px-2 bg-primary-container/10 text-primary border border-primary/20 flex items-center gap-xs">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm font-semibold">Active</span>
+</div>
+</div>
+<div class="flex-1 space-y-sm mb-md">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Success Rate</span>
+<span class="text-on-surface font-medium">92.4%</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Tokens Used (24h)</span>
+<span class="text-on-surface font-medium">8.9M</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="mt-auto flex gap-sm pt-sm border-t border-outline-variant/20">
+<button class="h-[32px] flex-1 rounded-[8px] bg-secondary-container text-on-secondary-container font-label-md text-label-md hover:bg-secondary-fixed-dim transition-colors">
+                                View Logs
+                            </button>
+<button class="h-[32px] w-8 rounded-[8px] flex items-center justify-center border border-outline-variant text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

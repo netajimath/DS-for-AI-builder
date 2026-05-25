@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payouts &amp; Finance | Marketplace OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#8a4cfc",
+                      "surface": "#faf8ff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "secondary-fixed": "#eaddff",
+                      "on-tertiary-fixed": "#360f00",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "inverse-primary": "#b4c5ff",
+                      "primary-fixed": "#dbe1ff",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "outline-variant": "#c3c6d7",
+                      "surface-tint": "#0053db",
+                      "primary-container": "#2563eb",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#191b23",
+                      "inverse-surface": "#2e3039",
+                      "on-surface-variant": "#434655",
+                      "on-tertiary-container": "#ffede6",
+                      "on-secondary": "#ffffff",
+                      "outline": "#737686",
+                      "on-primary-fixed": "#00174b",
+                      "surface-container-high": "#e7e7f3",
+                      "error-container": "#ffdad6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#fffbff",
+                      "primary": "#004ac6",
+                      "surface-container": "#ededf9",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "on-secondary-fixed": "#25005a",
+                      "tertiary": "#943700",
+                      "inverse-on-surface": "#f0f0fb",
+                      "tertiary-container": "#bc4800",
+                      "surface-dim": "#d9d9e5",
+                      "tertiary-fixed": "#ffdbcd",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "surface-container-highest": "#e1e2ed",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#eeefff",
+                      "secondary": "#712ae2",
+                      "error": "#ba1a1a",
+                      "background": "#faf8ff",
+                      "surface-container-low": "#f3f3fe",
+                      "on-background": "#191b23",
+                      "surface-bright": "#faf8ff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e1e2ed"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px",
+                      "margin-tablet": "24px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "display-hero": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-lg": ["Inter"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-hero": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] z-50 flex flex-col border-r border-outline-variant py-gutter bg-surface-container shadow-md">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container font-bold text-xl">M</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-secondary">Global Vendor</h2>
+<p class="font-label-sm text-label-sm text-outline">Enterprise Tier</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Payouts</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-[280px] min-h-screen">
+<!-- Top Bar -->
+<header class="w-full h-16 sticky top-0 flex items-center justify-between px-margin-desktop z-40 bg-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Marketplace OS</h1>
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Search transactions, invoices..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md hover:bg-opacity-90 transition-all">Switch Store</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="Seller Profile Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling executive in a high-key studio environment. The lighting is bright and modern, highlighting the clean and corporate aesthetic. The background is a soft, blurred office interior with neutral gray and blue tones, reflecting a professional marketplace operation setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPzE4vjsMSi78EcjEao5ev4ufm8dP6m7AyfqONKupOx6hHUIUOCWrsgHyvSmNjm_Pb2XLpccz7ci_pmVHXtSJeqtFJLXCJ-Q8PEDyYjPBxaj3KpC2wxd7yIqgwwa63w58BfYfv07PQVpqldPHYb-j0dvj_km5FFk6cO-xqHH0KlZk2A76nwU2faVY2weIBNGuXIuqIhqEN6kzE5t9b3O3v9-LgzDer-PYnCChuv8upDKZ9ZkdBSRP7xdNP-EgKUUDVA276ZCB9u-E"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-desktop max-w-container-max mx-auto space-y-gutter">
+<!-- Hero Stats Bento Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Next Payout Card -->
+<div class="col-span-6 bg-gradient-to-br from-primary to-secondary-container p-gutter rounded-[24px] text-white shadow-lg relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[200px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-md text-label-md opacity-80 mb-2">Next Scheduled Payout</p>
+<h2 class="font-display-hero text-display-hero mb-4">₹4,28,600</h2>
+<div class="flex items-center gap-2 bg-white/10 backdrop-blur-md rounded-full px-4 py-2 w-fit">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">26 May, 2024</span>
+</div>
+<p class="mt-8 font-body-sm text-body-sm opacity-90">Expected arrival: Next Monday by 10:00 AM</p>
+</div>
+</div>
+<!-- Secondary Stats -->
+<div class="col-span-3 bg-white p-gutter rounded-[16px] border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-tertiary-fixed rounded-lg text-tertiary">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</span>
+<span class="font-label-sm text-label-sm text-tertiary">+12% vs last month</span>
+</div>
+<p class="font-label-md text-label-md text-outline mb-1">Funds on Hold</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">₹38,200</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Releasing after 14-day verification period</p>
+</div>
+<div class="col-span-3 bg-white p-gutter rounded-[16px] border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="percent">percent</span>
+</span>
+<button class="text-primary font-label-sm text-label-sm hover:underline">View Policy</button>
+</div>
+<p class="font-label-md text-label-md text-outline mb-1">Marketplace Fees</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">₹82,400</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Includes taxes and service commissions</p>
+</div>
+</div>
+<!-- Payout Timeline Visualization & Breakdown -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Timeline Visualization -->
+<div class="col-span-8 bg-white p-gutter rounded-[16px] border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Payout Lifecycle</h3>
+<p class="font-body-sm text-body-sm text-outline">Real-time status of current payment cycle</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-label-md hover:bg-surface-container-high transition-colors">Week</button>
+<button class="px-4 py-2 bg-primary-container text-on-primary-container rounded-lg font-label-md">Month</button>
+</div>
+</div>
+<div class="relative h-64 flex items-end justify-between px-8">
+<!-- Simplified Timeline Chart -->
+<div class="absolute inset-0 flex items-center justify-center opacity-5">
+<span class="material-symbols-outlined text-[300px]" data-icon="show_chart">show_chart</span>
+</div>
+<!-- Visual Steps -->
+<div class="w-full flex justify-between items-start relative z-10">
+<div class="flex flex-col items-center text-center w-1/4">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white mb-3">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Order Shipped</span>
+<span class="font-label-sm text-label-sm text-outline">12 May</span>
+</div>
+<div class="flex-1 h-1 bg-primary mt-5"></div>
+<div class="flex flex-col items-center text-center w-1/4">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white mb-3">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Delivered</span>
+<span class="font-label-sm text-label-sm text-outline">15 May</span>
+</div>
+<div class="flex-1 h-1 bg-primary mt-5"></div>
+<div class="flex flex-col items-center text-center w-1/4">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white mb-3 relative">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+<div class="absolute inset-0 animate-ping rounded-full bg-primary opacity-20"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Audit Period</span>
+<span class="font-label-sm text-label-sm text-outline text-primary">In Progress</span>
+</div>
+<div class="flex-1 h-1 bg-surface-variant mt-5"></div>
+<div class="flex flex-col items-center text-center w-1/4">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-outline mb-3">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</div>
+<span class="font-label-md text-label-md text-outline">Payout Sent</span>
+<span class="font-label-sm text-label-sm text-outline">26 May</span>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant flex justify-between text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Settled Funds: ₹3,90,400</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Awaiting Delivery: ₹38,200</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Deductions: ₹82,400</span>
+</div>
+</div>
+</div>
+<!-- Deduction Breakdown -->
+<div class="col-span-4 bg-white p-gutter rounded-[16px] border border-outline-variant shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Fee Breakdown</h3>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-surface-container-high rounded-xl">
+<span class="material-symbols-outlined text-secondary" data-icon="storefront">storefront</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<p class="font-label-md text-label-md">Platform Commission</p>
+<p class="font-label-md text-label-md text-on-surface">₹42,500</p>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 52%"></div>
+</div>
+<p class="text-[10px] text-outline mt-2">10% of Gross Sales</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="p-3 bg-surface-container-high rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="local_shipping">local_shipping</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<p class="font-label-md text-label-md">Logistics Fees</p>
+<p class="font-label-md text-label-md text-on-surface">₹28,100</p>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 34%"></div>
+</div>
+<p class="text-[10px] text-outline mt-2">Shipping &amp; Warehousing</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="p-3 bg-surface-container-high rounded-xl">
+<span class="material-symbols-outlined text-tertiary" data-icon="campaign">campaign</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<p class="font-label-md text-label-md">Ad Marketing</p>
+<p class="font-label-md text-label-md text-on-surface">₹11,800</p>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full">
+<div class="bg-tertiary h-1.5 rounded-full" style="width: 14%"></div>
+</div>
+<p class="text-[10px] text-outline mt-2">Sponsored Listings</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-surface-container-highest text-on-surface font-label-md rounded-xl hover:bg-opacity-80 transition-all">Detailed Analysis</button>
+</div>
+</div>
+<!-- Transaction Table & Invoice Center -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Recent Transactions -->
+<div class="col-span-9 bg-white rounded-[16px] border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-gutter border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Payout History</h3>
+<div class="flex gap-4">
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1.5 bg-white shadow-sm rounded-md font-label-sm">Completed</button>
+<button class="px-4 py-1.5 font-label-sm text-outline">Pending</button>
+</div>
+</div>
+</div>
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-md text-outline">Transaction ID</th>
+<th class="px-6 py-4 font-label-md text-outline">Date</th>
+<th class="px-6 py-4 font-label-md text-outline">Gross Sales</th>
+<th class="px-6 py-4 font-label-md text-outline">Deductions</th>
+<th class="px-6 py-4 font-label-md text-outline">Net Payout</th>
+<th class="px-6 py-4 font-label-md text-outline">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-label-md">#PAY-2024-8831</td>
+<td class="px-6 py-4 text-body-sm">12 May, 2024</td>
+<td class="px-6 py-4 text-body-sm font-semibold">₹3,12,000</td>
+<td class="px-6 py-4 text-body-sm text-error">-₹45,200</td>
+<td class="px-6 py-4 text-body-sm font-bold text-on-surface">₹2,66,800</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full font-label-sm">Paid</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-label-md">#PAY-2024-8722</td>
+<td class="px-6 py-4 text-body-sm">05 May, 2024</td>
+<td class="px-6 py-4 text-body-sm font-semibold">₹2,84,500</td>
+<td class="px-6 py-4 text-body-sm text-error">-₹41,100</td>
+<td class="px-6 py-4 text-body-sm font-bold text-on-surface">₹2,43,400</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full font-label-sm">Paid</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-label-md">#PAY-2024-8610</td>
+<td class="px-6 py-4 text-body-sm">28 Apr, 2024</td>
+<td class="px-6 py-4 text-body-sm font-semibold">₹4,10,000</td>
+<td class="px-6 py-4 text-body-sm text-error">-₹58,400</td>
+<td class="px-6 py-4 text-body-sm font-bold text-on-surface">₹3,51,600</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full font-label-sm">Paid</span>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 bg-surface-container-low text-center">
+<button class="text-primary font-label-md hover:underline">View All Payouts</button>
+</div>
+</div>
+<!-- Invoice Center -->
+<div class="col-span-3 bg-surface-container-low p-gutter rounded-[16px] border border-outline-variant shadow-sm flex flex-col">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+<h3 class="font-headline-sm text-headline-sm">Invoice Center</h3>
+</div>
+<div class="flex-1 space-y-4">
+<div class="p-4 bg-white rounded-xl border border-outline-variant">
+<p class="font-label-md text-label-md mb-2">GST Invoices (May)</p>
+<div class="flex items-center justify-between">
+<span class="text-body-sm text-outline">Available now</span>
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<div class="p-4 bg-white rounded-xl border border-outline-variant">
+<p class="font-label-md text-label-md mb-2">Commission Invoices</p>
+<div class="flex items-center justify-between">
+<span class="text-body-sm text-outline">Cycle: 15 May</span>
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<div class="p-4 bg-white rounded-xl border border-outline-variant opacity-60">
+<p class="font-label-md text-label-md mb-2">Tax Reports (FY24)</p>
+<div class="flex items-center justify-between">
+<span class="text-body-sm text-outline italic">Processing...</span>
+<span class="material-symbols-outlined text-outline" data-icon="schedule">schedule</span>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full py-3 bg-primary text-on-primary rounded-xl font-label-md hover:bg-opacity-90 shadow-md transition-all">Generate Custom Report</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for active nav states
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                document.querySelectorAll('nav a').forEach(l => {
+                    l.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+                    l.classList.add('text-on-surface-variant', 'hover:bg-surface-container-highest');
+                });
+                this.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-highest');
+                this.classList.add('bg-secondary-container', 'text-on-secondary-container');
+            });
+        });
+
+        // Hover effect for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => row.style.transform = 'scale(1.002)');
+            row.addEventListener('mouseleave', () => row.style.transform = 'scale(1)');
+        });
+    </script>
+</body></html>

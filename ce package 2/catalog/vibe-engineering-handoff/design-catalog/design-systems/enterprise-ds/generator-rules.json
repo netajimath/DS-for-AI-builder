@@ -1,0 +1,635 @@
+{
+  "$schema":      "https://enterprise-ds.example.com/schema/generator-rules.json",
+  "$description": "Machine-readable rule set for the Enterprise DS Vibe Code resolver + validator. The resolver reads these before generation; the validator runs them against LLM output before passing it to the renderer. P0 rules block output. P1 rules emit warnings. P2 rules are advisory hints.",
+  "$version":     "1.0.0",
+  "$source":      "generator-rules.md",
+  "$generatedAt": "2026-05-21T00:00:00Z",
+
+  "severity_levels": {
+    "P0": "Blocking — validator rejects output; must fix before rendering",
+    "P1": "Warning  — validator flags but passes through; should fix before shipping",
+    "P2": "Advisory — hint surfaced in dev console; fix before handoff"
+  },
+
+  "categories": [
+    "tokens",
+    "color",
+    "typography",
+    "components",
+    "layout",
+    "responsive",
+    "platform",
+    "density",
+    "accessibility",
+    "ai-surfaces"
+  ],
+
+  "rules": [
+
+    {
+      "id":          "GR-T01",
+      "category":    "tokens",
+      "severity":    "P0",
+      "title":       "No raw values in component markup",
+      "description": "Every color, spacing, radius, shadow, font stack, duration, and easing value that exists as a token must be referenced via var(--*). Raw values in component markup break theme switching and platform overrides.",
+      "when":        "Generating any HTML/CSS markup outside the :root {} block",
+      "detect": {
+        "type": "regex",
+        "patterns": [
+          "(?<!:root[^{]*){[^}]*(?:color|background|border-color|fill|stroke):\\s*#[0-9a-fA-F]{3,8}",
+          "(?<!:root[^{]*){[^}]*(?:padding|margin|gap|width|height):\\s*\\d+px(?![^)]*\\))",
+          "(?<!:root[^{]*){[^}]*border-radius:\\s*\\d+px",
+          "(?<!:root[^{]*){[^}]*box-shadow:\\s*\\d"
+        ],
+        "note": "Patterns match raw hex colors, raw px spacing, radius, and shadow values outside :root"
+      },
+      "bad_examples": [
+        "color: #5c2fcf",
+        "padding: 16px",
+        "border-radius: 12px",
+        "box-shadow: 0 4px 14px rgba(15,23,42,.08)"
+      ],
+      "good_examples": [
+        "color: var(--brand)",
+        "padding: var(--space-16)",
+        "border-radius: var(--radius-card)",
+        "box-shadow: var(--elev-raised)"
+      ],
+      "rationale": "Raw values do not respond to data-theme, data-platform, or data-density attribute changes."
+    },
+
+    {
+      "id":          "GR-T02",
+      "category":    "tokens",
+      "severity":    "P0",
+      "title":       "Use semantic tokens in components, not primitive tokens",
+      "description": "Components must use semantic tokens (--brand, --border, --muted). Primitive tokens (--ref-color-violet-500) are for the resolver and theme engine only.",
+      "when":        "Generating component CSS",
+      "detect": {
+        "type": "string_contains",
+        "patterns": ["var(--ref-color-", "var(--ref-shadow-", "var(--ref-space-"],
+        "scope": "component markup (not tokens.css :root block)"
+      },
+      "bad_examples": [
+        "background: var(--ref-color-violet-50)",
+        "border-color: var(--ref-color-neutral-300)"
+      ],
+      "good_examples": [
+        "background: var(--brand-subtle)",
+        "border-color: var(--border)"
+      ],
+      "rationale": "Primitive tokens do not change with data-theme; semantic tokens do."
+    },
+
+    {
+      "id":          "GR-T03",
+      "category":    "tokens",
+      "severity":    "P1",
+      "title":       "Component tokens before semantic tokens",
+      "description": "When a component-tier token exists for the element being built, prefer it over the equivalent semantic token.",
+      "when":        "Building button, input, card, modal, or toast elements",
+      "guidance": {
+        "button": ["--btn-h", "--btn-h-sm", "--btn-px", "--btn-px-sm", "--btn-radius"],
+        "input":  ["--input-h", "--input-px", "--input-radius"],
+        "card":   ["--card-padding", "--radius-card"],
+        "modal":  ["--modal-max-w", "--radius-overlay"]
+      }
+    },
+
+    {
+      "id":          "GR-T04",
+      "category":    "tokens",
+      "severity":    "P1",
+      "title":       "Use semantic gradient aliases, not primitive gradient refs",
+      "when":        "Applying a named gradient in component markup",
+      "bad_examples":  ["background: var(--ref-gradient-brand-hero)"],
+      "good_examples": ["background: var(--gradient-brand-hero)"]
+    },
+
+    {
+      "id":          "GR-C01",
+      "category":    "color",
+      "severity":    "P0",
+      "title":       "Maximum three --brand uses per viewport",
+      "description": "Count occurrences of --brand as a fill, text-color, or border in the generated viewport. Three is the ceiling.",
+      "when":        "After generating a complete screen layout",
+      "detect": {
+        "type": "count",
+        "token": "--brand",
+        "max":   3,
+        "note":  "Count fill + text + border uses separately. --brand-subtle and --brand-hover do not count toward the limit."
+      },
+      "rationale": "More than three brand-color uses dilutes hierarchy until nothing reads as primary.",
+      "distribution": {
+        "primary_cta":           "1 use  — button fill",
+        "active_nav_item":       "1 use  — left border or text",
+        "optional_accent_moment":"1 use  — at most one additional (active tab underline, focus ring visible)"
+      }
+    },
+
+    {
+      "id":          "GR-C02",
+      "category":    "color",
+      "severity":    "P0",
+      "title":       "No second accent color alongside --brand",
+      "description": "Do not introduce a second chromatic accent (e.g. teal buttons, orange headings) that competes with --brand violet for attention.",
+      "when":        "Generating any non-status, non-chart colored element",
+      "exceptions":  ["Chart series colors — data encoding, not brand accent", "Status colors (ok/warn/err/crit/info) — semantic, not brand"]
+    },
+
+    {
+      "id":          "GR-C03",
+      "category":    "color",
+      "severity":    "P0",
+      "title":       "Status must use the three-token triplet",
+      "description": "Every status-bearing element must use the matching fg + bg + bd token set.",
+      "when":        "Generating badges, alerts, banners, table cells with status",
+      "detect": {
+        "type":    "pattern_check",
+        "pattern": "When --{prefix}-fg or --{prefix}-bg is used, --{prefix}-bd must also be present",
+        "prefixes": ["ok", "warn", "err", "crit", "info"]
+      },
+      "triplets": {
+        "ok":   {"fg": "--ok-fg",   "bg": "--ok-bg",   "bd": "--ok-bd"},
+        "warn": {"fg": "--warn-fg", "bg": "--warn-bg", "bd": "--warn-bd"},
+        "err":  {"fg": "--err-fg",  "bg": "--err-bg",  "bd": "--err-bd"},
+        "crit": {"fg": "--crit-fg", "bg": "--crit-bg", "bd": "--crit-bd"},
+        "info": {"fg": "--info-fg", "bg": "--info-bg", "bd": "--info-bd"}
+      }
+    },
+
+    {
+      "id":          "GR-C04",
+      "category":    "color",
+      "severity":    "P0",
+      "title":       "Status never communicated by color alone",
+      "description": "Every status indicator must include at least one non-color differentiator: an icon, a text label, or a ARIA role.",
+      "wcag":        "1.4.1 Use of Color",
+      "when":        "Generating status badges, alerts, indicators",
+      "require":     "status color + (icon OR text label OR aria-label)"
+    },
+
+    {
+      "id":          "GR-C05",
+      "category":    "color",
+      "severity":    "P1",
+      "title":       "--crit-* tokens are reserved for breach / P0 incidents",
+      "description": "Use --err-* for validation failures and failed operations. Use --crit-* only for SLA breach, P0/SEV-1 incidents, and destructive action confirms.",
+      "when":        "Assigning status severity",
+      "severity_ladder": {
+        "--info-*":  "Informational, neutral in-progress",
+        "--ok-*":    "Success, completed, within threshold",
+        "--warn-*":  "Approaching threshold, pending action",
+        "--err-*":   "Validation failure, failed operation",
+        "--crit-*":  "SLA breach, P0 incident, irreversible destructive action"
+      }
+    },
+
+    {
+      "id":          "GR-C06",
+      "category":    "color",
+      "severity":    "P1",
+      "title":       "Surface hierarchy must be page → surface → sunken",
+      "description": "The three-level surface stack must not be inverted: bg-page is the lowest (shell), bg-surface is the content plane, bg-sunken recesses secondary content.",
+      "hierarchy": {
+        "1_lowest":  {"token": "--bg",    "use": "App shell, sidebar, page background"},
+        "2_middle":  {"token": "--surface",  "use": "Cards, panels, modals"},
+        "3_sunken":  {"token": "--bg-sunken",   "use": "Table headers, code wells, secondary panels"}
+      }
+    },
+
+    {
+      "id":          "GR-Y01",
+      "category":    "typography",
+      "severity":    "P0",
+      "title":       "JetBrains Mono for all numeric data",
+      "description": "All numeric, ID, timestamp, price, percentage-in-column, hash, and code values must use var(--font-mono). This is brand identity, not optional formatting.",
+      "when":        "Generating table cells, KPI figures, receipts, order references",
+      "detect": {
+        "type": "heuristic",
+        "note": "If a <td> or <span> contains only digits, currency, a percentage, a timestamp, or a reference code pattern (letters+digits), it should use --font-mono"
+      },
+      "must_use_mono": [
+        "Shipment references, order IDs, tracking codes",
+        "Prices, totals, subtotals, discounts in table columns",
+        "Percentages in table columns (e.g. SLA%, on-time%)",
+        "Timestamps and dates in table cells",
+        "IP addresses, hashes, version strings, code blocks",
+        "KPI large figures (the primary number in a KPI card)"
+      ],
+      "good_examples": [
+        "<td style=\"font-family:var(--font-mono)\">FF-2026-00481</td>",
+        "<td style=\"font-family:var(--font-mono);text-align:right\">$112,400</td>",
+        "<div class=\"value\" style=\"font-family:var(--font-mono);font-size:28px;font-weight:700\">284</div>"
+      ]
+    },
+
+    {
+      "id":          "GR-Y02",
+      "category":    "typography",
+      "severity":    "P1",
+      "title":       "Manrope only at heading scale (heading-s and above)",
+      "description": "var(--font-display) [Manrope] must not be used below title-M (18px). Use var(--font-body) [Inter] for all UI text below that threshold.",
+      "font_assignments": {
+        "--font-display [Manrope]": "display-l, display-m, heading-l, heading-m, heading-s",
+        "--font-body [Inter]":      "title-l, title-m, body-l, body-m, body-s, label-m, caption, all UI",
+        "--font-mono [JetBrains]":  "all numeric data, code, IDs, timestamps"
+      }
+    },
+
+    {
+      "id":          "GR-Y03",
+      "category":    "typography",
+      "severity":    "P1",
+      "title":       "Sentence case everywhere",
+      "description": "All UI text uses sentence case. Exceptions: short badge/chip labels (≤2 words) with letter-spacing, dense table column headers, proper nouns and brand names.",
+      "detect": {
+        "type": "heuristic",
+        "note": "Look for text-transform: uppercase on headings, body copy, or descriptions"
+      }
+    },
+
+    {
+      "id":          "GR-Y04",
+      "category":    "typography",
+      "severity":    "P2",
+      "title":       "Font weight floor is 400",
+      "description": "font-weight below 400 is not in the token set. The minimum is --font-w-regular (400).",
+      "allowed_weights": [400, 500, 600, 700, 800]
+    },
+
+    {
+      "id":          "GR-K01",
+      "category":    "components",
+      "severity":    "P0",
+      "title":       "Use existing components — do not invent",
+      "description": "Before building any UI element, check component-library.json. If the component exists, use it. If it does not exist, flag the gap rather than improvising an off-system element.",
+      "when":        "Any time a new visual element is introduced",
+      "check_source": "component-library.json",
+      "on_missing":  "Flag: 'Component <name> not found in component-library.json. Raise as gap rather than improvising.'"
+    },
+
+    {
+      "id":          "GR-K02",
+      "category":    "components",
+      "severity":    "P0",
+      "title":       "One primary action per viewport",
+      "description": "A single .ds-btn.primary (brand fill, white text) per viewport. All other actions use secondary, ghost, or danger.",
+      "detect": {
+        "type":  "count",
+        "class": ".ds-btn.primary",
+        "max":   1,
+        "scope": "viewport / screen"
+      }
+    },
+
+    {
+      "id":          "GR-K03",
+      "category":    "components",
+      "severity":    "P1",
+      "title":       "Button sizing follows context tokens",
+      "description": "Use --btn-h for standard contexts, --btn-h-sm for compact/toolbar contexts. Never hard-code button heights.",
+      "size_map": {
+        "default":     {"height": "--btn-h",    "padding": "--btn-px"},
+        "compact":     {"height": "--btn-h-sm", "padding": "--btn-px-sm"},
+        "inline/icon": {"height": "--btn-h-sm", "padding": "0"}
+      }
+    },
+
+    {
+      "id":          "GR-K04",
+      "category":    "components",
+      "severity":    "P1",
+      "title":       "Every input has a visible label above it",
+      "description": "All form inputs require a visible <label> above the input, required-field markers, and focus state (border-focus + focus-ring).",
+      "require": [
+        "<label> element with appropriate for/id pairing",
+        "Required fields: <span style='color:var(--err-fg)'>*</span> in the label",
+        "focus-visible: border-color: var(--border-focus); box-shadow: var(--focus-ring)"
+      ]
+    },
+
+    {
+      "id":          "GR-K05",
+      "category":    "components",
+      "severity":    "P1",
+      "title":       "Tables default to compact density",
+      "description": "Data tables default to compact row heights. Use comfortable only for reading-first contexts or when data-density='comfortable' is set.",
+      "compact_defaults": {
+        "row_height":     "36px",
+        "header_height":  "36px",
+        "font_size":      "13px (var(--type-body-m-size))",
+        "font_family":    "var(--font-body) for labels; var(--font-mono) for data"
+      }
+    },
+
+    {
+      "id":          "GR-K06",
+      "category":    "components",
+      "severity":    "P1",
+      "title":       "Numeric columns: right-align + mono",
+      "description": "Any data table column containing numbers must be right-aligned AND use --font-mono. Both rules together, always.",
+      "require": {
+        "text-align":   "right",
+        "font-family":  "var(--font-mono)"
+      }
+    },
+
+    {
+      "id":          "GR-K07",
+      "category":    "components",
+      "severity":    "P2",
+      "title":       "Shadow depth matches elevation level",
+      "shadow_map": {
+        "flat card on page":              "--elev-raised",
+        "floating dropdown / popover":    "--shadow-2",
+        "modal / full overlay":           "--shadow-3",
+        "card nested inside another":     "none — use --border-subtle"
+      }
+    },
+
+    {
+      "id":          "GR-L01",
+      "category":    "layout",
+      "severity":    "P0",
+      "title":       "All spacing from the scale",
+      "description": "Every margin, padding, gap, and positional offset must come from --space-{n} tokens. No arbitrary values outside the 4px-based scale.",
+      "scale": ["--space-2","--space-4","--space-8","--space-12","--space-16","--space-20","--space-24","--space-32","--space-40","--space-48","--space-64","--space-96"]
+    },
+
+    {
+      "id":          "GR-L02",
+      "category":    "layout",
+      "severity":    "P1",
+      "title":       "Radius by component class",
+      "radius_map": {
+        "inputs, buttons, chips":         "--radius-control (8px)",
+        "cards, panels, tables":          "--radius-card (12px)",
+        "modals, drawers, bottom sheets": "--radius-overlay (16px)",
+        "badges, pills, dots":            "--radius-pill (9999px)"
+      }
+    },
+
+    {
+      "id":          "GR-L03",
+      "category":    "layout",
+      "severity":    "P1",
+      "title":       "12-column grid, predictable collapse",
+      "grid_splits": {
+        "4-up KPIs":        "3/3/3/3",
+        "main + sidebar":   "8/4 or 9/3",
+        "2-up cards":       "6/6",
+        "full-width table": "12"
+      },
+      "collapse": {
+        "tablet (768px)": "8 columns, 2-up KPIs",
+        "mobile (360px)": "4 columns, single-column stack"
+      }
+    },
+
+    {
+      "id":          "GR-R01",
+      "category":    "responsive",
+      "severity":    "P0",
+      "title":       "Mobile-first declarations",
+      "description": "Write default styles for 380px mobile, then layer overrides with min-width media queries. Never desktop-first.",
+      "good_example": "@media (min-width: 1024px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }"
+    },
+
+    {
+      "id":          "GR-R02",
+      "category":    "responsive",
+      "severity":    "P0",
+      "title":       "Component reflow table must apply at mobile breakpoint",
+      "reflow_table": {
+        "data-table (multi-col)":         "vertical card list",
+        "modal (centred dialog)":         "bottom sheet",
+        "side-nav (240px fixed)":         "drawer (off-canvas)",
+        "multi-column form":              "single column, full-width fields",
+        "KPI row (4-up)":                 "stacked 1 column",
+        "chart (8/12 col)":               "horizontal-scroll container",
+        "carousel (6+ tiles)":            "2.5 tiles with peek-next",
+        "mega-menu":                      "collapsed accordion or off-canvas",
+        "footer (multi-col)":             "single-column stack"
+      }
+    },
+
+    {
+      "id":          "GR-R03",
+      "category":    "responsive",
+      "severity":    "P1",
+      "title":       "Touch targets minimum 44×44px on mobile/tablet",
+      "description": "On data-platform ios/android, all interactive elements must have a 44×44px minimum hit area. Visual size may be smaller if invisible padding extends the hit area.",
+      "wcag":        "2.5.5 Target Size"
+    },
+
+    {
+      "id":          "GR-P01",
+      "category":    "platform",
+      "severity":    "P1",
+      "title":       "iOS: use data-platform='ios' for automatic overrides",
+      "ios_tokens": {
+        "--btn-h":          "44px (Apple HIG)",
+        "--radius-control": "10px (squircle)",
+        "--input-h":        "44px"
+      },
+      "ios_components": {
+        "topbar":       "nav-title (large title with breadcrumb)",
+        "dropdown menu":"action-sheet",
+        "date input":   "picker-wheel",
+        "share flow":   "share-sheet",
+        "main nav":     "bottom-nav (4-5 items max)"
+      }
+    },
+
+    {
+      "id":          "GR-P02",
+      "category":    "platform",
+      "severity":    "P1",
+      "title":       "Android: use data-platform='android' for M3 overrides",
+      "android_tokens": {
+        "--btn-h":          "40dp",
+        "--radius-control": "20px (M3 full-round)",
+        "--input-h":        "56dp (M3 filled text field)"
+      },
+      "android_components": {
+        "main nav":         "bottom-nav (M3 navigation bar)",
+        "primary action":   "fab (floating action button)",
+        "list refresh":     "pull-refresh at top of scrollable lists",
+        "feedback":         "ripple (not opacity)"
+      }
+    },
+
+    {
+      "id":          "GR-D01",
+      "category":    "density",
+      "severity":    "P1",
+      "title":       "Compact density default for data-heavy screens",
+      "description": "Operational dashboards, tables, admin panels, and forms default to compact density. Override to comfortable only for reading-first contexts.",
+      "compact_profile": {
+        "--btn-h":    "32px",
+        "--input-h":  "30px",
+        "row_height": "36px",
+        "body_size":  "13px (body-m)"
+      }
+    },
+
+    {
+      "id":          "GR-D02",
+      "category":    "density",
+      "severity":    "P2",
+      "title":       "Never mix densities in one layout",
+      "description": "All interactive controls within one screen must share the same density profile."
+    },
+
+    {
+      "id":          "GR-A01",
+      "category":    "accessibility",
+      "severity":    "P0",
+      "title":       "Every interactive element has a visible focus state",
+      "description": "All focusable elements must show a focus ring via box-shadow: var(--focus-ring) on :focus-visible. Do not use outline: none without the shadow alternative.",
+      "wcag":        "2.4.11 Focus Appearance",
+      "required_css": ":focus-visible { outline: none; border-color: var(--border-focus); box-shadow: var(--focus-ring); }"
+    },
+
+    {
+      "id":          "GR-A02",
+      "category":    "accessibility",
+      "severity":    "P0",
+      "title":       "Text contrast meets WCAG AA",
+      "wcag":        "1.4.3 Contrast (Minimum)",
+      "contrast_ratios": {
+        "--fg on --surface":   "12.6:1 ✓",
+        "--muted on --surface": "5.3:1 ✓",
+        "--text-tertiary on --surface":  "2.8:1 — only for non-interactive metadata",
+        "--text-on-brand on --brand":       "7.1:1 ✓"
+      },
+      "rule": "--text-tertiary must never be used for interactive elements, labels, or instructional text"
+    },
+
+    {
+      "id":          "GR-A03",
+      "category":    "accessibility",
+      "severity":    "P0",
+      "title":       "Status never communicated by color alone (=GR-C04)",
+      "alias_of":    "GR-C04"
+    },
+
+    {
+      "id":          "GR-A04",
+      "category":    "accessibility",
+      "severity":    "P1",
+      "title":       "44×44px touch targets (=GR-R03)",
+      "alias_of":    "GR-R03"
+    },
+
+    {
+      "id":          "GR-A05",
+      "category":    "accessibility",
+      "severity":    "P1",
+      "title":       "Inputs have explicit <label> elements",
+      "wcag":        "1.3.1 Info and Relationships",
+      "rule": "placeholder attribute is hint text only, never a substitute for a visible <label>"
+    },
+
+    {
+      "id":          "GR-AI01",
+      "category":    "ai-surfaces",
+      "severity":    "P1",
+      "title":       "Use AI components for AI features",
+      "description": "When building surfaces with AI functionality, use components from the AI · core and AI builder categories. Do not improvise chat bubbles or streaming containers.",
+      "ai_component_map": {
+        "assistant entry":     "ai-entry",
+        "chat / conversation": "ai-chat",
+        "streaming output":    "streaming-indicator",
+        "AI suggestions":      "ai-suggest",
+        "reasoning trace":     "reasoning",
+        "tool use in flight":  "tool-call",
+        "source citations":    "citation",
+        "thumbs feedback":     "ai-feedback",
+        "guardrail notice":    "safety-notice",
+        "model picker":        "model-selector"
+      }
+    },
+
+    {
+      "id":          "GR-AI02",
+      "category":    "ai-surfaces",
+      "severity":    "P2",
+      "title":       "No partial markdown during streaming",
+      "description": "When streaming-indicator is active, do not render partial markdown. Show a neutral container with streaming animation. Render markdown only when stream is complete."
+    },
+
+    {
+      "id":          "GR-AI03",
+      "category":    "ai-surfaces",
+      "severity":    "P2",
+      "title":       "Safety notice before destructive AI actions",
+      "description": "When an AI-driven action is irreversible (delete, send, execute), show a safety-notice or confirmation component before proceeding. Never let AI execute a destructive action without explicit human confirmation."
+    }
+
+  ],
+
+  "antipatterns": [
+    {"pattern": "Raw hex in component markup",            "rule": "GR-T01", "fix": "var(--brand), var(--fg), etc."},
+    {"pattern": "Two primary buttons in one view",        "rule": "GR-K02", "fix": "One primary, demote the other to secondary"},
+    {"pattern": "Status badge with color only",           "rule": "GR-C04", "fix": "Add icon or text label alongside color"},
+    {"pattern": "Arbitrary border-radius values",         "rule": "GR-L02", "fix": "Use --radius-control/card/overlay/pill"},
+    {"pattern": "Manrope for body text",                  "rule": "GR-Y02", "fix": "var(--font-body) below title-M scale"},
+    {"pattern": "Numeric data in body font",              "rule": "GR-Y01", "fix": "var(--font-mono) for all data columns"},
+    {"pattern": "--crit-* for ordinary errors",           "rule": "GR-C05", "fix": "Use --err-* for validation/ops errors"},
+    {"pattern": "--shadow-3 on flat cards",               "rule": "GR-K07", "fix": "--elev-raised for flat cards, --shadow-3 for modals"},
+    {"pattern": "Left-aligned numeric columns",           "rule": "GR-K06", "fix": "text-align: right + --font-mono"},
+    {"pattern": "Desktop table on mobile",                "rule": "GR-R02", "fix": "Table → card list at max-width 767px"},
+    {"pattern": "Placeholder as sole label",              "rule": "GR-A05", "fix": "Visible <label> above the input"},
+    {"pattern": "font-weight: 300",                       "rule": "GR-Y04", "fix": "Floor is 400 (--font-w-regular)"},
+    {"pattern": "Inverted surface hierarchy",             "rule": "GR-C06", "fix": "page → surface → sunken ordering"},
+    {"pattern": "Comfortable density on data tables",     "rule": "GR-D01", "fix": "Compact density default for all data surfaces"},
+    {"pattern": "Stacking shadows on nested elements",    "rule": "GR-K07", "fix": "Shadow only on outermost elevated element"},
+    {"pattern": "outline: none without box-shadow ring",  "rule": "GR-A01", "fix": "outline:none + box-shadow: var(--focus-ring)"},
+    {"pattern": "--text-tertiary for interactive text",   "rule": "GR-A02", "fix": "Use --muted or --fg"},
+    {"pattern": "Second accent color alongside --brand",  "rule": "GR-C02", "fix": "Only one accent; others are status or chart series"},
+    {"pattern": "Primitive ref token in component CSS",   "rule": "GR-T02", "fix": "Map to semantic token (--brand not --ref-color-violet-600)"}
+  ],
+
+  "context_rules": {
+    "enterprise_operations": {
+      "trigger": ["dashboard", "detail record", "admin panel", "approval flow", "audit log"],
+      "enforce_additionally": ["GR-D01", "GR-Y01", "GR-K05", "GR-K06", "GR-C05"]
+    },
+    "entertainment": {
+      "trigger": ["streaming home", "title detail", "player", "channel guide", "live content"],
+      "enforce_additionally": ["GR-K01 (hero-tile, live-indicator)", "GR-R02 (2.5 tiles on mobile)"],
+      "preferred_theme": "violet-dark or neutral-dark"
+    },
+    "commerce": {
+      "trigger": ["plp", "pdp", "cart", "checkout", "order tracking", "account"],
+      "enforce_additionally": ["GR-Y01 (prices in mono)", "GR-K01 (shipping-calc, coupon-input, stepper)"]
+    }
+  },
+
+  "pre_generation_checklist": [
+    "1. Which pattern fits? → Check patterns.json, use matching pattern composition",
+    "2. Which components exist? → Check component-library.json before building any element",
+    "3. Which tokens apply? → Identify tokens for all colors/spacing/radius/shadow before writing CSS",
+    "4. Which platform + density? → Read data-platform and data-density from target context"
+  ],
+
+  "p0_summary": [
+    "GR-T01 · No raw values in component markup",
+    "GR-T02 · Semantic tokens in components (not primitives)",
+    "GR-C01 · Max 3 --brand uses per viewport",
+    "GR-C02 · No second accent alongside --brand",
+    "GR-C03 · Status uses three-token triplet",
+    "GR-C04 · Status never communicated by color alone",
+    "GR-Y01 · JetBrains Mono for all numeric data",
+    "GR-K01 · Use existing components — do not invent",
+    "GR-K02 · One primary action per viewport",
+    "GR-L01 · All spacing from the scale",
+    "GR-R01 · Mobile-first declarations",
+    "GR-R02 · Component reflow table at mobile breakpoint",
+    "GR-A01 · Every interactive element has a focus state",
+    "GR-A02 · Text contrast meets WCAG AA",
+    "GR-A03 · Status never by color alone (=GR-C04)"
+  ]
+}

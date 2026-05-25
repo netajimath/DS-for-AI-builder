@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OpsCommand - Maintenance Command Center</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "primary-fixed": "#dae2fd",
+                        "surface-variant": "#353436",
+                        "on-tertiary": "#003733",
+                        "on-secondary-fixed": "#001551",
+                        "surface-dim": "#131315",
+                        "on-error-container": "#ffdad6",
+                        "outline": "#909097",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "on-primary": "#283044",
+                        "tertiary": "#80d5cb",
+                        "secondary-container": "#0040cb",
+                        "surface-container-low": "#1b1b1d",
+                        "on-primary-fixed": "#131b2e",
+                        "background": "#131315",
+                        "outline-variant": "#45464d",
+                        "on-tertiary-fixed": "#00201d",
+                        "inverse-primary": "#565e74",
+                        "on-secondary-container": "#b2c0ff",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-bright": "#39393b",
+                        "on-surface": "#e4e2e4",
+                        "tertiary-fixed": "#9cf2e8",
+                        "inverse-surface": "#e4e2e4",
+                        "on-secondary": "#002682",
+                        "surface": "#131315",
+                        "secondary": "#b7c4ff",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-tint": "#bec6e0",
+                        "secondary-fixed": "#dce1ff",
+                        "on-primary-container": "#798098",
+                        "on-tertiary-container": "#358e86",
+                        "on-surface-variant": "#c6c6cd",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "primary": "#bec6e0",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1f1f21",
+                        "tertiary-container": "#001c19",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "primary-container": "#0f172a",
+                        "inverse-on-surface": "#303032",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "on-background": "#e4e2e4",
+                        "surface-container-highest": "#353436"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-mono": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-mono": ["13px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #131315; color: #e4e2e4; } /* surface and on-surface */
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+        .sparkline-svg { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: dash 2s ease-out forwards; }
+        @keyframes dash { to { stroke-dashoffset: 0; } }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md antialiased min-h-screen pb-24 md:hidden">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 border-b border-outline-variant dark:border-outline-variant bg-surface dark:bg-surface flex items-center justify-between px-margin-mobile h-16 z-40 flat no shadows">
+<button class="text-primary dark:text-primary active:scale-95 duration-100 flex items-center justify-center p-sm rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">OpsCommand</div>
+<button class="text-primary dark:text-primary active:scale-95 duration-100 flex items-center justify-center p-sm rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin-mobile py-md flex flex-col gap-md">
+<!-- Welcome & Context -->
+<div class="flex flex-col gap-xs mb-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Maintenance Command Center</span>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Supervisor Overview</h1>
+</div>
+<!-- KPI Grid (Bento Style) -->
+<div class="grid grid-cols-2 gap-sm">
+<!-- Health Score -->
+<div class="bg-surface-container rounded-xl p-md border border-outline-variant flex flex-col justify-between h-28 relative overflow-hidden">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Asset Health</span>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary">84%</div>
+<!-- Mini Gauge decoration -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-container-high">
+<div class="h-full bg-primary w-[84%]"></div>
+</div>
+</div>
+<!-- Critical Assets -->
+<div class="bg-error-container rounded-xl p-md border border-error flex flex-col justify-between h-28">
+<span class="font-label-sm text-label-sm text-on-error-container">Critical Risk</span>
+<div class="flex items-end gap-2">
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-error-container">18</div>
+<span class="material-symbols-outlined text-error mb-1" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<!-- Work Orders -->
+<div class="bg-surface-container rounded-xl p-md border border-outline-variant flex flex-col justify-between h-28">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Open WO</span>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">246</div>
+</div>
+<!-- Downtime Cost -->
+<div class="bg-surface-container rounded-xl p-md border border-outline-variant flex flex-col justify-between h-28">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Downtime MTD</span>
+<div class="font-headline-sm text-headline-sm text-error mt-auto">₹42.8L</div>
+</div>
+</div>
+<!-- AI Recommendations (High Priority Module) -->
+<section class="mt-sm">
+<div class="bg-surface-container-high rounded-xl p-md border border-tertiary flex flex-col gap-sm shadow-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Predictive Alert</span>
+</div>
+<div class="flex flex-col gap-xs">
+<div class="font-label-mono text-label-mono text-on-surface">CMP-PUN-0042</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Bearing temperature exceeding threshold limits. Estimated failure within 48 hours.</p>
+</div>
+<div class="flex gap-sm mt-xs">
+<button class="bg-primary text-on-primary font-label-sm text-label-sm px-4 py-2 rounded flex-1 text-center font-bold">Create WO</button>
+<button class="border border-outline-variant text-on-surface font-label-sm text-label-sm px-4 py-2 rounded flex-1 text-center">View Telemetry</button>
+</div>
+</div>
+</section>
+<!-- Critical Assets Queue -->
+<section class="mt-md flex flex-col gap-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Critical Assets Queue</h2>
+<!-- Asset Card 1 -->
+<div class="bg-surface-container rounded-lg p-md border border-outline-variant flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="font-label-mono text-label-mono text-on-surface">CNV-CHE-0118</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Main Conveyor Belt Alpha</span>
+</div>
+<span class="bg-error text-on-error font-label-sm text-label-sm px-2 py-1 rounded-sm uppercase font-bold tracking-wide">Critical</span>
+</div>
+<!-- Telemetry Sparkline Placeholder -->
+<div class="w-full h-10 mt-xs relative">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 20">
+<path class="sparkline-svg" d="M0,15 Q10,5 20,10 T40,18 T60,8 T80,12 T100,2" fill="none" stroke="#ffb4ab" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+<!-- Asset Card 2 -->
+<div class="bg-surface-container rounded-lg p-md border border-outline-variant flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="font-label-mono text-label-mono text-on-surface">PMP-MUM-0092</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Cooling Pump Station B</span>
+</div>
+<span class="bg-error text-on-error font-label-sm text-label-sm px-2 py-1 rounded-sm uppercase font-bold tracking-wide">Critical</span>
+</div>
+<!-- Telemetry Sparkline Placeholder -->
+<div class="w-full h-10 mt-xs relative">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 20">
+<path class="sparkline-svg" d="M0,10 L20,12 L40,8 L60,15 L80,5 L100,10" fill="none" stroke="#ffb4ab" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- Defect Severity Queue -->
+<section class="mt-md flex flex-col gap-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Defect Severity</h2>
+<div class="bg-surface-container rounded-xl p-md border border-outline-variant flex flex-col gap-md">
+<!-- P1 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm w-24">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="font-label-sm text-label-sm text-on-surface">P1 (High)</span>
+</div>
+<div class="flex-1 mx-sm h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error w-[45%]"></div>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface w-6 text-right">42</span>
+</div>
+<!-- P2 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm w-24">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface">P2 (Med)</span>
+</div>
+<div class="flex-1 mx-sm h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[75%]"></div>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface w-6 text-right">86</span>
+</div>
+<!-- P3 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm w-24">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-on-surface">P3 (Low)</span>
+</div>
+<div class="flex-1 mx-sm h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[30%]"></div>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface w-6 text-right">118</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 flex justify-around items-center h-16 pb-safe w-full z-50 border-t border-outline-variant bg-surface-container-lowest dark:bg-surface-container-lowest flat no shadows">
+<!-- Home (Active) -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-150 w-16">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1 hidden">Home</span>
+</button>
+<!-- Work -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-transform duration-150 w-16">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-sm text-label-sm mt-1">Work</span>
+</button>
+<!-- Assets -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-transform duration-150 w-16">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="font-label-sm text-label-sm mt-1">Assets</span>
+</button>
+<!-- Defects -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-transform duration-150 w-16">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+<span class="font-label-sm text-label-sm mt-1">Defects</span>
+</button>
+</nav>
+</body></html>

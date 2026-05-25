@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conversion Studio | Optimization Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#233143",
+                    "surface-container-highest": "#273647",
+                    "tertiary-fixed": "#eaddff",
+                    "surface-dim": "#051424",
+                    "secondary-container": "#0053db",
+                    "primary": "#c0c6da",
+                    "surface-tint": "#c0c6da",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "tertiary": "#d2bbff",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#585e6f",
+                    "on-background": "#d4e4fa",
+                    "background": "#051424",
+                    "on-tertiary-fixed-variant": "#5a00c6",
+                    "on-primary-container": "#777d8f",
+                    "surface-container-low": "#0d1c2d",
+                    "on-tertiary": "#3f008e",
+                    "inverse-surface": "#d4e4fa",
+                    "surface-variant": "#273647",
+                    "on-primary": "#2a3040",
+                    "tertiary-fixed-dim": "#d2bbff",
+                    "on-secondary-fixed": "#00174b",
+                    "surface-container-high": "#1c2b3c",
+                    "surface-container-lowest": "#010f1f",
+                    "on-error": "#690005",
+                    "error-container": "#93000a",
+                    "on-primary-fixed-variant": "#404757",
+                    "on-secondary-container": "#cdd7ff",
+                    "outline": "#909096",
+                    "secondary": "#b4c5ff",
+                    "surface-container": "#122131",
+                    "on-tertiary-fixed": "#25005a",
+                    "on-primary-fixed": "#151b2a",
+                    "surface-bright": "#2c3a4c",
+                    "secondary-fixed": "#dbe1ff",
+                    "error": "#ffb4ab",
+                    "primary-container": "#0b1220",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-secondary": "#002a78",
+                    "outline-variant": "#45474c",
+                    "primary-fixed": "#dce2f6",
+                    "on-tertiary-container": "#9359ff",
+                    "surface": "#051424",
+                    "primary-fixed-dim": "#c0c6da",
+                    "on-surface": "#d4e4fa",
+                    "on-surface-variant": "#c6c6cc",
+                    "tertiary-container": "#190042"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap-desktop": "120px",
+                    "container-max": "1280px",
+                    "grid-gutter": "24px",
+                    "section-gap-mobile": "64px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-xl-mobile": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "display-xl-mobile": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(22, 31, 48, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(144, 144, 150, 0.1);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #0053db 0%, #7c3aed 100%);
+        }
+        .hero-glow {
+            box-shadow: 0 0 40px rgba(124, 58, 237, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="min-h-screen pb-24">
+<!-- Top AppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Conversion Studio</h1>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-container-highest transition-colors active:scale-95 duration-150">
+            Publish
+        </button>
+</header>
+<main class="mt-20 px-4 md:px-grid-gutter max-w-container-max mx-auto space-y-8">
+<!-- Hero Header -->
+<section class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="bg-on-tertiary-container/10 text-on-tertiary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Live Analysis</span>
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Optimization Dashboard</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl">Real-time performance metrics and AI-driven growth experiments across your conversion funnel.</p>
+</section>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Visitors -->
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:border-primary/30 transition-all duration-300">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary" data-icon="group">group</span>
+<span class="text-green-400 font-label-sm text-label-sm flex items-center">+14% <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span></span>
+</div>
+<div class="mt-4">
+<p class="font-label-md text-label-md text-on-surface-variant">Visitors</p>
+<h3 class="font-display-xl-mobile text-display-xl-mobile text-primary">48,240</h3>
+</div>
+</div>
+<!-- Conversion Rate -->
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:border-primary/30 transition-all duration-300">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-tertiary" data-icon="analytics">analytics</span>
+<span class="text-green-400 font-label-sm text-label-sm flex items-center">+2.1% <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span></span>
+</div>
+<div class="mt-4">
+<p class="font-label-md text-label-md text-on-surface-variant">Conversion Rate</p>
+<h3 class="font-display-xl-mobile text-display-xl-mobile text-primary">7.8%</h3>
+</div>
+</div>
+<!-- Demo Requests -->
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:border-primary/30 transition-all duration-300">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="ads_click">ads_click</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Steady</span>
+</div>
+<div class="mt-4">
+<p class="font-label-md text-label-md text-on-surface-variant">Demo Requests</p>
+<h3 class="font-display-xl-mobile text-display-xl-mobile text-primary">3,762</h3>
+</div>
+</div>
+<!-- A/B Test Insight (Large Card) -->
+<div class="glass-card p-6 rounded-2xl md:row-span-2 primary-gradient relative overflow-hidden group">
+<div class="relative z-10 h-full flex flex-col">
+<div class="bg-white/10 w-fit p-2 rounded-lg mb-4">
+<span class="material-symbols-outlined text-white" data-icon="experiment">experiment</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-white mb-2">A/B Test Insight</h4>
+<div class="mt-auto space-y-4">
+<div class="bg-black/20 p-4 rounded-xl border border-white/10">
+<p class="text-white/70 text-sm mb-1 uppercase tracking-tighter">Winning Variant</p>
+<p class="font-bold text-white text-lg italic">"Book a demo"</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-green-300 font-extrabold text-2xl">+12%</span>
+<span class="text-white/60 text-xs">conversion lift</span>
+</div>
+</div>
+<p class="text-white/80 text-sm leading-relaxed">Hypothesis: Action-oriented direct verbs reduce cognitive friction in decision making.</p>
+</div>
+</div>
+<!-- Abstract visual element -->
+<div class="absolute top-0 right-0 -mr-12 -mt-12 w-48 h-48 bg-white/5 rounded-full blur-3xl"></div>
+</div>
+<!-- Traffic Source Visual -->
+<div class="glass-card p-6 rounded-2xl md:col-span-2 h-64 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-md text-headline-md text-on-surface">Traffic Source</h4>
+<span class="text-on-secondary-container bg-secondary-container px-3 py-1 rounded-full text-xs font-bold">LinkedIn Ads (Best Channel)</span>
+</div>
+<div class="flex-grow flex items-end gap-4 h-full pt-4">
+<div class="flex-grow bg-surface-container-highest rounded-t-lg relative group h-[40%]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-surface-bright p-1 rounded">Search</div>
+</div>
+<div class="flex-grow bg-surface-container-highest rounded-t-lg relative group h-[60%]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-surface-bright p-1 rounded">Direct</div>
+</div>
+<div class="flex-grow primary-gradient rounded-t-lg relative group h-[95%] shadow-lg shadow-secondary-container/20">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-100 transition-opacity text-xs bg-secondary-container text-white px-2 py-1 rounded-full font-bold">LinkedIn</div>
+</div>
+<div class="flex-grow bg-surface-container-highest rounded-t-lg relative group h-[30%]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-surface-bright p-1 rounded">Email</div>
+</div>
+<div class="flex-grow bg-surface-container-highest rounded-t-lg relative group h-[45%]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-surface-bright p-1 rounded">Social</div>
+</div>
+</div>
+</div>
+<!-- AI Optimization Recommendation -->
+<div class="glass-card p-6 rounded-2xl md:col-span-1 border-tertiary/20 flex flex-col justify-center items-center text-center space-y-4">
+<div class="relative">
+<div class="absolute inset-0 bg-tertiary blur-2xl opacity-20"></div>
+<span class="material-symbols-outlined text-tertiary text-4xl relative" data-icon="psychology">psychology</span>
+</div>
+<h4 class="font-label-md text-label-md text-tertiary-fixed font-bold uppercase tracking-widest">AI Recommendation</h4>
+<p class="font-body-md text-on-surface italic">"Increase font weight on mobile CTA to improve legibility and click-through velocity."</p>
+<button class="text-tertiary-fixed-dim font-label-md text-label-md hover:underline flex items-center gap-1">Apply optimization <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span></button>
+</div>
+</div>
+<!-- Performance Graph Section -->
+<section class="glass-card p-8 rounded-3xl">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Conversion Velocity</h3>
+<p class="text-on-surface-variant font-body-md">Aggregated data across all active variants</p>
+</div>
+<div class="flex gap-2 bg-surface-container rounded-xl p-1">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md">7 Days</button>
+<button class="px-4 py-2 rounded-lg text-on-surface-variant font-label-md text-label-md hover:text-on-surface">30 Days</button>
+<button class="px-4 py-2 rounded-lg text-on-surface-variant font-label-md text-label-md hover:text-on-surface">90 Days</button>
+</div>
+</div>
+<div class="w-full h-80 relative overflow-hidden flex items-end">
+<!-- Decorative SVG Graph -->
+<svg class="w-full h-full preserve-3d" style="filter: drop-shadow(0 0 10px rgba(0, 83, 219, 0.3));" viewbox="0 0 1000 300">
+<path d="M0,250 Q100,240 200,180 T400,150 T600,100 T800,120 T1000,50" fill="none" stroke="url(#lineGradient)" stroke-linecap="round" stroke-width="4"></path>
+<path d="M0,250 Q100,240 200,180 T400,150 T600,100 T800,120 T1000,50 V300 H0 Z" fill="url(#areaGradient)" opacity="0.1"></path>
+<defs>
+<lineargradient id="lineGradient" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#0053db"></stop>
+<stop offset="100%" stop-color="#7c3aed"></stop>
+</lineargradient>
+<lineargradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0053db"></stop>
+<stop offset="100%" stop-color="transparent"></stop>
+</lineargradient>
+</defs>
+<!-- Data Points -->
+<circle cx="200" cy="180" fill="#0053db" r="6"></circle>
+<circle cx="600" cy="100" fill="#7c3aed" r="6"></circle>
+<circle cx="1000" cy="50" fill="#7c3aed" r="6"></circle>
+</svg>
+<div class="absolute inset-0 grid grid-cols-5 pointer-events-none opacity-5">
+<div class="border-l border-on-surface-variant"></div>
+<div class="border-l border-on-surface-variant"></div>
+<div class="border-l border-on-surface-variant"></div>
+<div class="border-l border-on-surface-variant"></div>
+<div class="border-l border-on-surface-variant"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-on-surface-variant font-label-sm text-label-sm px-2">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</section>
+<!-- Bottom Spacing for Nav -->
+<div class="h-20"></div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container/90 dark:bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+<span class="font-label-sm text-label-sm">Preview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="edit_square">edit_square</span>
+<span class="font-label-sm text-label-sm">Edit</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm">Leads</span>
+</a>
+<!-- Active Tab: Stats -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+<span class="font-label-sm text-label-sm">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the graph data points
+        document.querySelectorAll('circle').forEach(circle => {
+            circle.addEventListener('mouseover', function() {
+                this.setAttribute('r', '10');
+                this.style.transition = 'all 0.3s ease';
+                this.style.filter = 'drop-shadow(0 0 10px white)';
+            });
+            circle.addEventListener('mouseout', function() {
+                this.setAttribute('r', '6');
+                this.style.filter = 'none';
+            });
+        });
+    </script>
+</body></html>

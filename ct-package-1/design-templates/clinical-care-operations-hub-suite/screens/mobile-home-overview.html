@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HealthOps Central - Mobile Overview</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#0053db",
+                        "secondary-fixed-dim": "#80d5cb",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-surface-variant": "#434655",
+                        "tertiary": "#943700",
+                        "on-secondary-fixed": "#00201d",
+                        "inverse-surface": "#2d3133",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed": "#ffdbcd",
+                        "outline": "#737686",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c3c6d7",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#9cf2e8",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-low": "#f2f4f6",
+                        "inverse-primary": "#b4c5ff",
+                        "on-background": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-container": "#bc4800",
+                        "surface-container": "#eceef0",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#99efe5",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "on-primary": "#ffffff",
+                        "secondary": "#006a63",
+                        "on-surface": "#191c1e",
+                        "primary-container": "#2563eb",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-secondary-container": "#006f67",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-error": "#ffffff",
+                        "background": "#f7f9fb",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-tertiary-container": "#ffede6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "margin-desktop": "40px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "rhythm": "8px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "safe": "env(safe-area-inset-bottom)"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "technical-sm": ["IBM Plex Mono"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "technical-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Utilities for smooth interactions */
+        .tap-highlight-transparent { -webkit-tap-highlight-color: transparent; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex flex-col selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed z-40 flex justify-between items-center px-margin-mobile w-full h-16 bg-surface-container-lowest border-b border-outline-variant transition-transform duration-300" id="topAppBar">
+<div class="flex items-center gap-sm scale-95 transition-transform hover:bg-surface-container-high p-1 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<h1 class="font-headline-md text-[20px] font-bold text-primary tracking-tight">HealthOps Central</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant hover:border-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface-container-lowest">
+<img alt="Clinical Administrator Profile" class="w-full h-full object-cover" data-alt="A professional corporate headshot of a female clinical administrator. She is smiling warmly in a bright, modern healthcare facility. The lighting is soft and clinical, emphasizing a clean and trustworthy atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm8j_yq1vf3NaH7a6E4ZsIjNmSfq3JDPOQo9WXqzXUeTsY0m6U8aBFNY34NYYZpYuHgkzDxIbtd7INAkNk5OkK9zbgdaY62u9sZHwd8PKZNSDWP-H5Fk3mKtV2gcmEH2RivCFVZv3F7i3WQcPlOAD0O11Vvm4Pwo2NaxvMTWIj0p-KieGaL7I4-5dQe10dvRjbWdb_lo-WsNVLlbLkQTj8r0rBXI2JBhroegNB5SkoxiqnNSPuhomKAn1kG3FlwuntqYTvi0qB35_P"/>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin-mobile pt-20 pb-[100px] flex flex-col gap-lg">
+<!-- Welcome & Search Section -->
+<section class="flex flex-col gap-md pt-sm">
+<div>
+<p class="font-body-sm text-on-surface-variant">Welcome back,</p>
+<h2 class="font-headline-lg text-[28px] text-on-surface leading-tight">Dr. Sarah Chen</h2>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-xl font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search patients, cases, or IDs..." type="text"/>
+</div>
+</section>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-2 gap-md">
+<!-- Primary Metric -->
+<div class="col-span-2 relative overflow-hidden rounded-[20px] bg-gradient-to-br from-primary to-primary-fixed-dim text-on-primary p-md shadow-[0_8px_16px_rgba(0,74,198,0.15)] flex flex-col justify-between min-h-[140px] group cursor-pointer active:scale-[0.98] transition-transform">
+<div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-start z-10">
+<h3 class="font-label-md text-on-primary/90 uppercase tracking-wider">Active Patients</h3>
+<div class="bg-white/20 p-1.5 rounded-full backdrop-blur-sm">
+<span class="material-symbols-outlined text-on-primary text-sm">monitor_heart</span>
+</div>
+</div>
+<div class="z-10 mt-auto">
+<p class="font-display-lg text-[56px] leading-none">24</p>
+<p class="font-body-sm text-on-primary/80 mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                        +3 since yesterday
+                    </p>
+</div>
+</div>
+<!-- Secondary Metrics -->
+<div class="rounded-xl bg-error-container text-on-error-container p-md border border-error/10 shadow-sm flex flex-col justify-between min-h-[110px] cursor-pointer hover:bg-[#ffcdc9] active:scale-[0.98] transition-all">
+<div class="flex justify-between items-start">
+<h3 class="font-label-md opacity-90 uppercase tracking-wider">Pending Cases</h3>
+<span class="material-symbols-outlined opacity-70 text-[20px]">pending_actions</span>
+</div>
+<p class="font-headline-lg text-[32px] mt-2">8</p>
+</div>
+<div class="rounded-xl bg-secondary-container text-on-secondary-container p-md border border-secondary/10 shadow-sm flex flex-col justify-between min-h-[110px] cursor-pointer hover:bg-[#8ee1d8] active:scale-[0.98] transition-all">
+<div class="flex justify-between items-start">
+<h3 class="font-label-md opacity-90 uppercase tracking-wider">Scheduled</h3>
+<span class="material-symbols-outlined opacity-70 text-[20px]">event_available</span>
+</div>
+<p class="font-headline-lg text-[32px] mt-2">12</p>
+</div>
+</section>
+<!-- Recent Activity Asymmetric Layout -->
+<section class="flex flex-col gap-sm">
+<div class="flex justify-between items-end mb-2">
+<h3 class="font-headline-md text-[20px] text-on-surface">Recent Activity</h3>
+<button class="font-label-md text-primary hover:text-primary-fixed-variant transition-colors">View All</button>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Activity Item 1: High Priority -->
+<div class="group bg-surface-container-lowest rounded-xl p-3 border-l-4 border-l-primary border border-y-outline-variant border-r-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex gap-3 items-start relative overflow-hidden">
+<div class="absolute right-0 top-0 w-16 h-full bg-gradient-to-l from-surface-container-low/50 to-transparent pointer-events-none"></div>
+<div class="w-10 h-10 rounded-full bg-primary-container/30 flex-shrink-0 flex items-center justify-center text-primary mt-1">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-on-surface font-medium pr-6">New case assigned: Patient #8291</p>
+<p class="font-body-sm text-on-surface-variant mt-0.5">Cardiology Wing • Dr. Evans</p>
+<p class="font-technical-sm text-outline mt-1 text-[11px]">Just now</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="group bg-surface-container-lowest rounded-xl p-3 border border-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex gap-3 items-start transition-colors hover:bg-surface-container-low/50">
+<div class="w-10 h-10 rounded-full bg-secondary-container/40 flex-shrink-0 flex items-center justify-center text-secondary mt-1">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-on-surface">Shift report submitted</p>
+<p class="font-body-sm text-on-surface-variant mt-0.5">Morning Operations Summary</p>
+<p class="font-technical-sm text-outline mt-1 text-[11px]">45m ago</p>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="group bg-surface-container-lowest rounded-xl p-3 border border-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex gap-3 items-start transition-colors hover:bg-surface-container-low/50">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[20px]">science</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-on-surface">Message from Lab A</p>
+<p class="font-body-sm text-on-surface-variant mt-0.5">Results ready for Review Queue</p>
+<p class="font-technical-sm text-outline mt-1 text-[11px]">2h ago</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Strict adherence to JSON) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-[88px] px-2 pb-[env(safe-area-inset-bottom)] bg-surface-container-lowest border-t-0 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] rounded-t-2xl">
+<!-- Home (Active) -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-[16px] px-5 py-2 tap-highlight-transparent active:scale-95 transition-all duration-200 w-16">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-[11px] mt-1 font-semibold">Home</span>
+</button>
+<!-- Patients -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant tap-highlight-transparent active:scale-95 transition-all duration-200 active:bg-surface-container-high rounded-[16px] px-4 py-2 w-16">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-[11px] mt-1">Patients</span>
+</button>
+<!-- Schedule -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant tap-highlight-transparent active:scale-95 transition-all duration-200 active:bg-surface-container-high rounded-[16px] px-4 py-2 w-16">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-md text-[11px] mt-1">Schedule</span>
+</button>
+<!-- Queues -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant tap-highlight-transparent active:scale-95 transition-all duration-200 active:bg-surface-container-high rounded-[16px] px-4 py-2 w-16">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-md text-[11px] mt-1">Queues</span>
+</button>
+<!-- Mail (Mapping to JSON 'Mail' instead of requested 'More') -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant tap-highlight-transparent active:scale-95 transition-all duration-200 active:bg-surface-container-high rounded-[16px] px-4 py-2 w-16">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-label-md text-[11px] mt-1">Mail</span>
+</button>
+</nav>
+<!-- Subtle background pattern to enhance premium feel without being distracting -->
+<div class="fixed inset-0 z-[-1] pointer-events-none opacity-[0.015]" style="background-image: radial-gradient(#004ac6 1px, transparent 1px); background-size: 24px 24px;"></div>
+<script>
+        // Simple script to handle scroll effect on top app bar for a premium feel
+        const topAppBar = document.getElementById('topAppBar');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                topAppBar.classList.add('shadow-[0_4px_16px_rgba(0,0,0,0.05)]');
+                topAppBar.classList.replace('bg-surface-container-lowest', 'glass-panel');
+            } else {
+                topAppBar.classList.remove('shadow-[0_4px_16px_rgba(0,0,0,0.05)]');
+                topAppBar.classList.replace('glass-panel', 'bg-surface-container-lowest');
+            }
+            lastScrollY = window.scrollY;
+        });
+    </script>
+</body></html>

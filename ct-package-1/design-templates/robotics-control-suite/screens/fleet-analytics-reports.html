@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fleet Analytics &amp; Reports</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "inverse-on-surface": "#eff1f3",
+                            "primary": "#000000",
+                            "surface-container-highest": "#e0e3e5",
+                            "on-tertiary-container": "#389189",
+                            "tertiary-fixed-dim": "#80d5cb",
+                            "surface-dim": "#d8dadc",
+                            "tertiary-fixed": "#9cf2e8",
+                            "on-secondary": "#ffffff",
+                            "surface-variant": "#e0e3e5",
+                            "on-primary-container": "#7c839b",
+                            "on-primary": "#ffffff",
+                            "outline-variant": "#c6c6cd",
+                            "error": "#ba1a1a",
+                            "on-error-container": "#93000a",
+                            "outline": "#76777d",
+                            "surface": "#f7f9fb",
+                            "on-secondary-container": "#fffbff",
+                            "on-primary-fixed-variant": "#3f465c",
+                            "on-tertiary-fixed": "#00201d",
+                            "secondary-container": "#4069f2",
+                            "on-secondary-fixed-variant": "#0039b5",
+                            "background": "#f7f9fb",
+                            "primary-container": "#131b2e",
+                            "surface-container": "#eceef0",
+                            "tertiary": "#000000",
+                            "surface-container-low": "#f2f4f6",
+                            "error-container": "#ffdad6",
+                            "surface-bright": "#f7f9fb",
+                            "tertiary-container": "#00201d",
+                            "surface-container-high": "#e6e8ea",
+                            "on-primary-fixed": "#131b2e",
+                            "on-error": "#ffffff",
+                            "surface-tint": "#565e74",
+                            "secondary-fixed-dim": "#b7c4ff",
+                            "on-surface-variant": "#45464d",
+                            "on-tertiary": "#ffffff",
+                            "on-background": "#191c1e",
+                            "on-surface": "#191c1e",
+                            "primary-fixed": "#dae2fd",
+                            "secondary": "#1d4ed8",
+                            "surface-container-lowest": "#ffffff",
+                            "on-tertiary-fixed-variant": "#00504a",
+                            "inverse-primary": "#bec6e0",
+                            "primary-fixed-dim": "#bec6e0",
+                            "secondary-fixed": "#dce1ff",
+                            "on-secondary-fixed": "#001551",
+                            "inverse-surface": "#2d3133"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "unit": "4px",
+                            "panel-gap": "24px",
+                            "margin-desktop": "32px",
+                            "gutter": "16px",
+                            "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                            "mono-label": ["IBM Plex Mono"],
+                            "headline-lg": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "body-sm": ["Inter"],
+                            "headline-lg-mobile": ["Inter"],
+                            "headline-sm": ["Inter"],
+                            "mono-data": ["IBM Plex Mono"],
+                            "body-md": ["Inter"],
+                            "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                            "mono-label": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                            "mono-data": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for horizontal scrolling zones */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen relative pb-[80px]">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile py-unit max-w-7xl mx-auto shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">Bengaluru Center</h1>
+</div>
+<button class="bg-error text-on-error rounded-DEFAULT px-3 py-1.5 font-mono-label text-mono-label font-bold tracking-wider uppercase border border-on-error-container hover:bg-error-container hover:text-on-error-container transition-colors shadow-sm">
+            E-STOP
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full px-margin-mobile py-gutter flex flex-col gap-gutter">
+<!-- Page Title -->
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Fleet Analytics</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Live performance tracking &amp; site management</p>
+</div>
+<!-- KPI Band -->
+<div class="grid grid-cols-3 gap-unit">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex flex-col justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant mb-2">Uptime</span>
+<span class="font-mono-label text-mono-label text-on-surface text-lg">96.4%</span>
+<div class="w-full bg-surface-container h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-on-tertiary-container h-full w-[96.4%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex flex-col justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant mb-2">Utilization</span>
+<span class="font-mono-label text-mono-label text-on-surface text-lg">78%</span>
+<div class="w-full bg-surface-container h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary-container h-full w-[78%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex flex-col justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant mb-2">Throughput</span>
+<span class="font-mono-label text-mono-label text-on-surface text-lg">1,842</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant mt-2 text-[9px] uppercase">Tasks/Hr</span>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="flex flex-col gap-gutter">
+<!-- Utilization Chart Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="px-3 py-2 border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-mono-label text-mono-label text-on-surface">Utilization by Type</h3>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="bar_chart">bar_chart</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-body-sm text-body-sm">
+<span class="text-on-surface">AMR Fleet</span>
+<span class="font-mono-data text-mono-data">82%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[82%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-body-sm text-body-sm">
+<span class="text-on-surface">Forklift Fleet</span>
+<span class="font-mono-data text-mono-data">64%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed-variant h-full w-[64%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Safety Events Card (AI Insight styled) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden relative">
+<!-- Subtle signal teal left border for insight -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-on-tertiary-container"></div>
+<div class="px-3 py-2 border-b border-outline-variant flex justify-between items-center bg-surface ml-1">
+<h3 class="font-mono-label text-mono-label text-on-surface">Safety Events by Zone</h3>
+<span class="material-symbols-outlined text-on-tertiary-container text-sm" data-icon="warning">warning</span>
+</div>
+<div class="p-4 ml-1 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span> Zone A (Receiving)
+                        </span>
+<span class="font-mono-data text-mono-data bg-error-container text-on-error-container px-2 py-0.5 rounded-full">3 Events</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span> Zone C (Storage)
+                        </span>
+<span class="font-mono-data text-mono-data bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full">1 Event</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Robot Registry -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="px-3 py-2 border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-mono-label text-mono-label text-on-surface">Robot Registry</h3>
+<span class="font-mono-data text-mono-data bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full">84 Total</span>
+</div>
+<div class="flex flex-col">
+<!-- List Item 1 -->
+<div class="px-3 py-2 flex justify-between items-center border-b border-surface-container-highest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="smart_toy">smart_toy</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">AMR-102</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">v2.4.1</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span class="font-mono-data text-mono-data text-on-surface">Active</span>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="px-3 py-2 flex justify-between items-center border-b border-surface-container-highest hover:bg-surface-container-low transition-colors bg-surface-container-low">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="smart_toy">smart_toy</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">FLT-04</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">v1.9.0</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+<span class="font-mono-data text-mono-data text-on-surface">Charging</span>
+</div>
+</div>
+<!-- View All Action -->
+<button class="w-full py-2 font-body-sm text-body-sm text-secondary hover:bg-surface-container transition-colors text-center">
+                    View Full Registry
+                </button>
+</div>
+</div>
+<!-- Reports & Admin Section (Bento grid style) -->
+<div class="grid grid-cols-2 gap-unit mt-2">
+<!-- Reports -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex flex-col gap-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="description">description</span>
+<h3 class="font-mono-label text-mono-label text-on-surface">Reports</h3>
+</div>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary truncate block" href="#">Safety Incident Report</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary truncate block" href="#">SLA Compliance</a>
+<a class="font-body-sm text-body-sm text-secondary mt-1 block" href="#">Generate New +</a>
+</div>
+<!-- Admin -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex flex-col gap-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="settings">settings</span>
+<h3 class="font-mono-label text-mono-label text-on-surface">Admin</h3>
+</div>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary truncate block" href="#">User Roles</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary truncate block" href="#">Safety Policy</a>
+<a class="font-body-sm text-body-sm text-secondary mt-1 block" href="#">Site Settings →</a>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe bg-surface border-t border-outline-variant h-[64px] shadow-lg md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm text-body-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="map">map</span>
+<span class="font-body-sm text-body-sm">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-body-sm text-body-sm">Tasks</span>
+</a>
+<!-- Active Nav Item based on JSON logic -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-3 py-1 scale-95 duration-100" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="smart_toy" data-weight="fill">smart_toy</span>
+<span class="font-body-sm text-body-sm font-medium">Robots</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="more_horiz">more_horiz</span>
+<span class="font-body-sm text-body-sm">More</span>
+</a>
+</nav>
+</body></html>

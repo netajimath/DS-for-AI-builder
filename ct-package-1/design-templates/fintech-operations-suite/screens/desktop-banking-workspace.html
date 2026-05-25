@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Institutional Finance - Banking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#4069f2",
+                      "background": "#f7f9fb",
+                      "on-primary-fixed": "#071c36",
+                      "secondary": "#1d4ed8",
+                      "primary": "#000615",
+                      "inverse-primary": "#b5c7ea",
+                      "on-surface": "#191c1e",
+                      "surface-container-highest": "#e0e3e5",
+                      "inverse-surface": "#2d3133",
+                      "on-tertiary-fixed-variant": "#004e61",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "surface-bright": "#f7f9fb",
+                      "tertiary": "#00070a",
+                      "surface-dim": "#d8dadc",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "inverse-on-surface": "#eff1f3",
+                      "outline": "#75777e",
+                      "on-tertiary-container": "#0c92b3",
+                      "on-secondary-fixed-variant": "#0039b5",
+                      "on-primary-container": "#7587a7",
+                      "on-primary-fixed-variant": "#364764",
+                      "on-error": "#ffffff",
+                      "surface-container": "#eceef0",
+                      "tertiary-container": "#00222c",
+                      "on-secondary-container": "#fffbff",
+                      "primary-fixed-dim": "#b5c7ea",
+                      "on-secondary-fixed": "#001551",
+                      "on-surface-variant": "#44474d",
+                      "outline-variant": "#c4c6ce",
+                      "tertiary-fixed-dim": "#6cd3f7",
+                      "primary-fixed": "#d6e3ff",
+                      "secondary-fixed": "#dce1ff",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-background": "#191c1e",
+                      "surface-container-high": "#e6e8ea",
+                      "surface": "#f7f9fb",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#4d5f7d",
+                      "secondary-fixed-dim": "#b7c4ff",
+                      "on-tertiary-fixed": "#001f28",
+                      "tertiary-fixed": "#b7eaff",
+                      "primary-container": "#0b1f3a",
+                      "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "base": "4px",
+                      "rhythm": "8px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "panel-title": [
+                              "Inter"
+                      ],
+                      "section-title": [
+                              "Inter"
+                      ],
+                      "page-title": [
+                              "Inter"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "body-compact": [
+                              "Inter"
+                      ],
+                      "numeric-tabular": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "panel-title": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "section-title": [
+                              "22px",
+                              {
+                                      "lineHeight": "30px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "page-title": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body": [
+                              "14px",
+                              {
+                                      "lineHeight": "22px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-compact": [
+                              "13px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "numeric-tabular": [
+                              "inherit",
+                              {
+                                      "fontWeight": "inherit"
+                              }
+                      ],
+                      "label": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="w-64 h-full fixed left-0 top-0 hidden lg:flex flex-col bg-surface-container-lowest border-r border-outline-variant z-50">
+<div class="flex flex-col h-full py-rhythm">
+<div class="px-6 py-4 mb-4">
+<h1 class="font-page-title text-page-title text-primary">Institutional Finance</h1>
+<p class="font-label text-label text-on-surface-variant uppercase tracking-wider mt-1">Enterprise Suite</p>
+</div>
+<div class="flex-1 overflow-y-auto px-4 space-y-1">
+<a class="flex items-center px-4 py-2 rounded-lg bg-surface-container text-secondary border-l-4 border-secondary hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="payments">payments</span>
+<span class="font-panel-title text-panel-title">Banking</span>
+</a>
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="security">security</span>
+<span class="font-panel-title text-panel-title">Risk</span>
+</a>
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="pie_chart">pie_chart</span>
+<span class="font-panel-title text-panel-title">Portfolio</span>
+</a>
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="receipt_long">receipt_long</span>
+<span class="font-panel-title text-panel-title">Transactions</span>
+</a>
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="verified_user">verified_user</span>
+<span class="font-panel-title text-panel-title">Compliance</span>
+</a>
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-panel-title text-panel-title">Billing</span>
+</a>
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_tree">account_tree</span>
+<span class="font-panel-title text-panel-title">Workflows</span>
+</a>
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_balance">account_balance</span>
+<span class="font-panel-title text-panel-title">Accounts</span>
+</a>
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-panel-title text-panel-title">Approvals</span>
+</a>
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="assessment">assessment</span>
+<span class="font-panel-title text-panel-title">Reports</span>
+</a>
+</div>
+<div class="px-4 pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+<span class="font-panel-title text-panel-title">Settings</span>
+</a>
+<a class="flex items-center px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="help_outline">help_outline</span>
+<span class="font-panel-title text-panel-title">Support</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col lg:ml-64 relative min-w-0">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-40 border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex justify-between items-center px-gutter h-16 w-full">
+<div class="flex-1 flex items-center">
+<div class="relative w-96 hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface pl-10 pr-4 py-2 rounded-lg border border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all font-body text-body text-on-surface placeholder-on-surface-variant" placeholder="Search accounts, transactions, entities..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg active:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg active:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg active:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-panel-title text-panel-title ml-4 cursor-pointer">
+                        UA
+                    </div>
+</div>
+</div>
+</header>
+<!-- Workspace & Detail Panel -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Main Canvas -->
+<div class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop bg-background scrollbar-hide">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-page-title text-page-title text-on-background mb-1">Banking Operations</h2>
+<p class="font-body text-body text-on-surface-variant">Overview and recent activity for institutional accounts.</p>
+</div>
+<div class="flex gap-4">
+<button class="px-4 py-2 rounded-lg border border-outline text-on-surface font-panel-title text-panel-title hover:bg-surface-container-low active:translate-y-px transition-all">Export Report</button>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-panel-title text-panel-title hover:bg-on-primary-fixed-variant active:translate-y-px transition-all bg-gradient-to-b from-secondary to-primary-container shadow-md">New Transfer</button>
+</div>
+</div>
+<!-- Summary Band -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0_4px_12px_rgba(11,31,58,0.02)]">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-label text-on-surface-variant uppercase tracking-wider">Total Liquidity</span>
+<span class="material-symbols-outlined text-secondary" data-icon="account_balance">account_balance</span>
+</div>
+<div class="font-page-title text-page-title font-numeric-tabular text-on-background">$4,285,100.00</div>
+<div class="flex items-center mt-2 font-body-compact text-body-compact">
+<span class="text-[#16A34A] flex items-center"><span class="material-symbols-outlined text-[16px] mr-1" data-icon="trending_up">trending_up</span>+1.2%</span>
+<span class="text-on-surface-variant ml-2">vs last week</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0_4px_12px_rgba(11,31,58,0.02)]">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-label text-on-surface-variant uppercase tracking-wider">Pending Transfers</span>
+<span class="material-symbols-outlined text-[#F59E0B]" data-icon="schedule">schedule</span>
+</div>
+<div class="font-page-title text-page-title font-numeric-tabular text-on-background">14</div>
+<div class="flex items-center mt-2 font-body-compact text-body-compact text-on-surface-variant">
+<span>Requires approval</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0_4px_12px_rgba(11,31,58,0.02)]">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-label text-on-surface-variant uppercase tracking-wider">Risk Exposure</span>
+<span class="material-symbols-outlined text-[#DC2626]" data-icon="warning">warning</span>
+</div>
+<div class="font-page-title text-page-title font-numeric-tabular text-on-background">Low</div>
+<div class="flex items-center mt-2 font-body-compact text-body-compact text-on-surface-variant">
+<span>Within compliance thresholds</span>
+</div>
+</div>
+</div>
+<!-- Recent Activity Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(11,31,58,0.02)] overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-panel-title text-panel-title text-on-background">Recent Banking Activity</h3>
+<button class="p-1 rounded hover:bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-lowest font-label text-label text-on-surface-variant uppercase tracking-wider">
+<th class="px-6 py-3 font-medium">Txn ID</th>
+<th class="px-6 py-3 font-medium">Entity</th>
+<th class="px-6 py-3 font-medium">Type</th>
+<th class="px-6 py-3 font-medium text-right">Amount</th>
+<th class="px-6 py-3 font-medium">Status</th>
+<th class="px-6 py-3 font-medium">Date</th>
+</tr>
+</thead>
+<tbody class="font-body-compact text-body-compact text-on-background">
+<!-- Row 1 - Selected -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-low cursor-pointer bg-secondary/5 transition-colors">
+<td class="px-6 py-4 font-numeric-tabular text-secondary">#TX-9824</td>
+<td class="px-6 py-4 font-medium">Apex Global Partners</td>
+<td class="px-6 py-4">Wire Transfer</td>
+<td class="px-6 py-4 font-numeric-tabular text-right">$1,250,000.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-[#F59E0B]/15 text-[#D97706]">Pending</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">Oct 24, 2023 10:45 AM</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors">
+<td class="px-6 py-4 font-numeric-tabular">#TX-9823</td>
+<td class="px-6 py-4 font-medium">Meridian Capital</td>
+<td class="px-6 py-4">ACH Credit</td>
+<td class="px-6 py-4 font-numeric-tabular text-right">$45,000.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-[#16A34A]/15 text-[#16A34A]">Cleared</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">Oct 24, 2023 09:12 AM</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors">
+<td class="px-6 py-4 font-numeric-tabular">#TX-9822</td>
+<td class="px-6 py-4 font-medium">Lumina Tech Solutions</td>
+<td class="px-6 py-4">Internal Transfer</td>
+<td class="px-6 py-4 font-numeric-tabular text-right">$8,500.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-[#16A34A]/15 text-[#16A34A]">Cleared</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">Oct 23, 2023 04:30 PM</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors">
+<td class="px-6 py-4 font-numeric-tabular">#TX-9821</td>
+<td class="px-6 py-4 font-medium">Vanguard Securities</td>
+<td class="px-6 py-4">Wire Transfer</td>
+<td class="px-6 py-4 font-numeric-tabular text-right">$500,000.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-[#DC2626]/15 text-[#DC2626]">Rejected</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">Oct 23, 2023 02:15 PM</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low cursor-pointer transition-colors">
+<td class="px-6 py-4 font-numeric-tabular">#TX-9820</td>
+<td class="px-6 py-4 font-medium">Apex Global Partners</td>
+<td class="px-6 py-4">Wire Transfer</td>
+<td class="px-6 py-4 font-numeric-tabular text-right">$250,000.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-[#16A34A]/15 text-[#16A34A]">Cleared</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">Oct 22, 2023 11:00 AM</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Detail Drawer (Right Panel) -->
+<div class="w-96 bg-surface-container-lowest border-l border-outline-variant hidden xl:flex flex-col h-full shadow-[-4px_0_12px_rgba(11,31,58,0.05)] z-30">
+<div class="px-6 py-5 border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-panel-title text-panel-title text-on-background">Transfer Details</h3>
+<button class="p-1 rounded hover:bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 scrollbar-hide">
+<!-- Header Info -->
+<div class="mb-6">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-label text-on-surface-variant uppercase tracking-wider">Transaction ID</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-[#F59E0B]/15 text-[#D97706]">Pending Approval</span>
+</div>
+<div class="font-section-title text-section-title font-numeric-tabular text-secondary mb-1">#TX-9824</div>
+<div class="font-page-title text-page-title font-numeric-tabular text-on-background">$1,250,000.00</div>
+</div>
+<!-- Key Details -->
+<div class="bg-surface rounded-lg p-4 mb-6 border border-outline-variant space-y-4">
+<div>
+<div class="font-label text-label text-on-surface-variant uppercase tracking-wider mb-1">Originator</div>
+<div class="font-body text-body font-medium text-on-background">Apex Global Partners</div>
+<div class="font-body-compact text-body-compact text-on-surface-variant font-numeric-tabular">Acct: ****4592</div>
+</div>
+<div class="h-px bg-outline-variant/50 w-full"></div>
+<div>
+<div class="font-label text-label text-on-surface-variant uppercase tracking-wider mb-1">Beneficiary</div>
+<div class="font-body text-body font-medium text-on-background">Crestview Holdings Ltd.</div>
+<div class="font-body-compact text-body-compact text-on-surface-variant font-numeric-tabular">Acct: ****8831 (JPMorgan Chase)</div>
+</div>
+<div class="h-px bg-outline-variant/50 w-full"></div>
+<div>
+<div class="font-label text-label text-on-surface-variant uppercase tracking-wider mb-1">Purpose</div>
+<div class="font-body text-body text-on-background">Q3 Capital Call Fulfillment - Tranche B</div>
+</div>
+</div>
+<!-- Audit History -->
+<div>
+<h4 class="font-panel-title text-panel-title text-on-background mb-4">Audit History</h4>
+<div class="relative border-l border-outline-variant ml-3 space-y-6 pb-4">
+<!-- Timeline Item 1 -->
+<div class="relative pl-6">
+<div class="absolute w-2 h-2 bg-secondary rounded-full -left-[4.5px] top-1.5 ring-4 ring-surface-container-lowest"></div>
+<div class="font-body-compact text-body-compact font-medium text-on-background mb-0.5">Awaiting L2 Approval</div>
+<div class="font-body-compact text-body-compact text-on-surface-variant mb-1">Assigned to Risk Committee</div>
+<div class="font-label text-label text-on-surface-variant">Oct 24, 2023 - 10:45 AM</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-6">
+<div class="absolute w-2 h-2 bg-outline-variant rounded-full -left-[4.5px] top-1.5 ring-4 ring-surface-container-lowest"></div>
+<div class="font-body-compact text-body-compact font-medium text-on-background mb-0.5">L1 Approved</div>
+<div class="font-body-compact text-body-compact text-on-surface-variant mb-1">Approved by S. Jenkins (Ops)</div>
+<div class="font-label text-label text-on-surface-variant">Oct 24, 2023 - 09:30 AM</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-6">
+<div class="absolute w-2 h-2 bg-outline-variant rounded-full -left-[4.5px] top-1.5 ring-4 ring-surface-container-lowest"></div>
+<div class="font-body-compact text-body-compact font-medium text-on-background mb-0.5">Transfer Initiated</div>
+<div class="font-body-compact text-body-compact text-on-surface-variant mb-1">System User / API</div>
+<div class="font-label text-label text-on-surface-variant">Oct 24, 2023 - 09:15 AM</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-6 border-t border-outline-variant bg-surface-container-lowest mt-auto">
+<div class="flex gap-3">
+<button class="flex-1 py-2 rounded-lg border border-error text-error font-panel-title text-panel-title hover:bg-error/5 active:translate-y-px transition-all">Reject</button>
+<button class="flex-1 py-2 rounded-lg bg-primary text-on-primary font-panel-title text-panel-title hover:bg-on-primary-fixed-variant active:translate-y-px transition-all bg-gradient-to-b from-secondary to-primary-container shadow-md">Approve</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

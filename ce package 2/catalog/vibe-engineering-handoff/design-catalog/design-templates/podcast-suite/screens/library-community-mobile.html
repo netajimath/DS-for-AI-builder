@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pulse - Library &amp; Community</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#b4c5ff",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-surface-variant": "#ccc3d8",
+                        "background": "#0d1228",
+                        "surface-bright": "#333850",
+                        "on-secondary-container": "#ffd0dc",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-variant": "#2f334b",
+                        "secondary": "#ffb1c7",
+                        "outline-variant": "#4a4455",
+                        "surface-container-low": "#151a31",
+                        "on-primary": "#3f008e",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#e0e5ff",
+                        "surface-container-highest": "#2f334b",
+                        "on-background": "#dde1ff",
+                        "surface-container": "#191e35",
+                        "surface-tint": "#d2bbff",
+                        "outline": "#958da1",
+                        "on-primary-container": "#ede0ff",
+                        "surface": "#0d1228",
+                        "surface-container-lowest": "#080d22",
+                        "secondary-container": "#be0062",
+                        "surface-dim": "#0d1228",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#00174b",
+                        "surface-container-high": "#242940",
+                        "secondary-fixed": "#ffd9e2",
+                        "inverse-on-surface": "#2a2f47",
+                        "on-primary-fixed": "#25005a",
+                        "on-secondary": "#650031",
+                        "primary-container": "#7c3aed",
+                        "on-secondary-fixed": "#3f001c",
+                        "on-surface": "#dde1ff",
+                        "inverse-surface": "#dde1ff",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "primary": "#d2bbff",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#002a78",
+                        "primary-fixed": "#eaddff",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#732ee4",
+                        "tertiary-container": "#185ce4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "20px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel { background: rgba(11, 16, 38, 0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .glass-nav { background: rgba(25, 30, 53, 0.9); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+        .text-gradient { background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="antialiased font-body-md text-[#F8FAFC] min-h-screen flex flex-col pb-[120px] bg-[#050816]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#050816]/80 backdrop-blur-xl flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-[#111827] flex-shrink-0">
+<img alt="Aarav Mehta profile" class="w-full h-full object-cover" data-alt="A close-up portrait of a young man of South Asian descent with short dark hair and a neat beard, looking directly at the camera with a friendly expression. He is wearing a dark, textured sweater. The background is a soft, out-of-focus blur of warm, neutral tones, creating a professional and approachable aesthetic suitable for a user profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1qcq4e6_KpJFhk0ziE_h7-2yws46hRdVQ3GvFSQK-O4PHE0CVRv5uRed3mn0IixDQ0DO6vDU_QDF5t-912plj8mQgpKh0CqkedWgCmvudldRMlZx78fh7tyv_acbwTRMfCFrkfmXm0wm-D7Bmo6aXYkRk06Md1w4sL0Q5HnShwHvq27JHEqk2-bEt8H1Wqo_s6FRkdCUxOHJVd-IlB4g6Qi1TXnHyF1C8jhg7WtNAQLoj1M5sYmQThvo_YNl6jQu_Xksz2p059R0"/>
+</div>
+<span class="font-display-lg text-headline-md-mobile font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#7C3AED] to-[#DB2777]">Pulse</span>
+</div>
+<button class="text-[#7C3AED] hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow pt-[80px] px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full flex flex-col gap-8">
+<!-- Search Bar -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#CBD5E1]/70">search</span>
+<input class="w-full bg-[#0B1026] border border-[#111827] rounded-full py-3 pl-12 pr-4 text-[#F8FAFC] focus:outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] transition-colors placeholder:text-[#CBD5E1]/70" placeholder="Search your library..." type="text"/>
+</div>
+<!-- User Progress Widget -->
+<section class="bg-[#0B1026] border border-[#111827] rounded-xl p-gutter relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#7C3AED]/20 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<h2 class="font-headline-md text-headline-md-mobile text-[#F8FAFC] mb-1">Aarav Mehta</h2>
+<span class="inline-block px-2 py-0.5 rounded text-xs font-label-sm font-semibold bg-[#7C3AED]/20 text-[#7C3AED] border border-[#7C3AED]/20">Premium Annual</span>
+</div>
+<div class="w-12 h-12 rounded-full border-2 border-[#7C3AED]/30 flex items-center justify-center p-0.5">
+<img alt="Profile" class="w-full h-full rounded-full object-cover" data-alt="A close-up portrait of a young man of South Asian descent with short dark hair and a neat beard, looking directly at the camera with a friendly expression. He is wearing a dark, textured sweater. The background is a soft, out-of-focus blur of warm, neutral tones, creating a professional and approachable aesthetic suitable for a user profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjwJOHIhEENndjDmn-8B1gVs7nTyrR1tGgsGgmLHsKyJfO9Xr9FF7nYjNthjeewOcjfzJu6b6DjbaK81EDIQkUeGZ4PwKSuRVzTDmmvMeJQTXqE32-WdaIZew2AU7-f_is6fQiBx4MyAiTPTMO90QcFV0Hyhv63W1329lOq-sHy89vPGDrhVqHpznZ0a0leUPpHNJOZsuunr8ZB8xVF84hklYLgBVc9TeCDq9eA79AD6RCC--CiKYalu-8xCu-53JdFZVEsDdauag"/>
+</div>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between font-label-sm text-label-sm text-[#CBD5E1] mb-2">
+<span>Listening Goal</span>
+<span class="text-[#7C3AED] font-semibold">12h / 20h</span>
+</div>
+<div class="h-2 w-full bg-[#111827] rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-[#7C3AED] to-[#DB2777] w-[60%] rounded-full shadow-[0_0_10px_rgba(124,58,237,0.5)]"></div>
+</div>
+</div>
+</section>
+<!-- Tabs -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0 pb-2">
+<button class="px-5 py-2 rounded-full bg-[#7C3AED] text-white font-label-md text-label-md whitespace-nowrap active:scale-95 transition-transform shadow-[0_0_15px_rgba(124,58,237,0.3)]">Library</button>
+<button class="px-5 py-2 rounded-full bg-[#0B1026] text-[#CBD5E1] border border-[#111827] font-label-md text-label-md whitespace-nowrap hover:bg-[#111827] transition-colors active:scale-95 transition-transform">Downloads</button>
+<button class="px-5 py-2 rounded-full bg-[#0B1026] text-[#CBD5E1] border border-[#111827] font-label-md text-label-md whitespace-nowrap hover:bg-[#111827] transition-colors active:scale-95 transition-transform flex items-center gap-2">
+                Community
+                <span class="w-2 h-2 rounded-full bg-[#DB2777] shadow-[0_0_8px_rgba(219,39,119,0.8)]"></span>
+</button>
+</div>
+<!-- Library Content (Bento Grid Style) -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Followed Shows (Takes full width) -->
+<div class="col-span-2">
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-headline-md text-headline-md-mobile text-[#F8FAFC]">Followed Shows</h3>
+<button class="text-[#7C3AED] font-label-sm text-label-sm hover:opacity-80">See All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0 pb-4">
+<!-- Show Card 1 -->
+<div class="min-w-[140px] flex flex-col gap-2 group cursor-pointer">
+<div class="w-[140px] h-[140px] rounded-xl overflow-hidden relative shadow-lg group-hover:scale-105 transition-transform duration-300">
+<img alt="Signal &amp; Noise Cover" class="w-full h-full object-cover" data-alt="Abstract, vibrant 3D rendering of interconnected metallic orbs and flowing neon light trails in deep sonic purple and electric pink. The composition suggests sound waves and data networks in a futuristic, dark void, representing a podcast cover art for a tech or audio-focused show." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJxQF6sb7gN2iMzf2_kTJIP4QDiBkTEhG-ZmBzHLXZG70ZYNK5dVrKrosfpzyUkXWkqKVNCjeHgTle69yxlfqilsCNGTv-b8WM-wntCO8h8Q-O8AFIzxbXO8LkwaPHEDLeE_3ourP4PqLqlPLPlbgdtoN83LmlDM2y1bonc2KQdU-NX2UhCQdyhsVWlxQRQ6ztJP5eDPFG5R8jQzbscisWOH71cDNHk_jBGXqn9qKHgxV0Wa1wJjjZ5jimQ-QrnayjFEa61RjjD-M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#050816]/90 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-2 left-2 right-2">
+<span class="bg-[#DB2777]/80 text-white text-[10px] px-1.5 py-0.5 rounded font-bold uppercase backdrop-blur-sm">New</span>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-[#F8FAFC] truncate">Signal &amp; Noise</p>
+<p class="font-label-sm text-label-sm text-[#CBD5E1] truncate">Tech &amp; Culture</p>
+</div>
+</div>
+<!-- Show Card 2 -->
+<div class="min-w-[140px] flex flex-col gap-2 group cursor-pointer">
+<div class="w-[140px] h-[140px] rounded-xl overflow-hidden relative shadow-lg group-hover:scale-105 transition-transform duration-300">
+<img alt="Deep Focus Cover" class="w-full h-full object-cover" data-alt="A moody, atmospheric photograph of a vintage microphone silhouetted against a dark, textured background illuminated by a single, soft spotlight. The overall tone is calm and intimate, suitable for an ambient or interview podcast cover art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7b0y3YwHCboV0x_GXlsrq-sNBe57pYDm2fcBMGyhheoRYFOrKNF3FWLvxowJv_Wty9v9N9EKZZQTr28edWc-4oODcA32v8Ae8cZmQ2xuFEx0YqD01yzWGsC1eRjVaF8S_puhX2BxqrBt_fBYuJXBEJGeLJ-uVpXrfdzLhd8LTldU245VPrKT5fnQvWlCWzCVdUQA_KyBxOgvhw3939v_zn1bTeolVo1pN10H4L25j3J-kuj0VjPWyfnq6-SO4n1Cy710iywSch9Y"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-[#F8FAFC] truncate">Deep Focus</p>
+<p class="font-label-sm text-label-sm text-[#CBD5E1] truncate">Ambient Audio</p>
+</div>
+</div>
+<!-- Show Card 3 -->
+<div class="min-w-[140px] flex flex-col gap-2 group cursor-pointer">
+<div class="w-[140px] h-[140px] rounded-xl overflow-hidden relative shadow-lg group-hover:scale-105 transition-transform duration-300">
+<img alt="The Daily Grind Cover" class="w-full h-full object-cover" data-alt="A high-contrast, black and white photograph of an urban street scene with motion blur, capturing the frantic energy of city life. The image is gritty and dynamic, fitting for a business or lifestyle podcast cover art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHTQee4NFdpefH2TcNVNb-p5_98OjHubVzKVLMvMibMTDeNbKlzyG4dNRTclEv5F3_Ul-BGtsIGDGxjoke5I9A2yhTfXuHiGUnkQqgr1LBtReK3c28HeiFeLToP_dxbD8H9t_e_gMo962sW_Nb_rj6YsGy54zAspQtqZVeV3nnYYgoyx5kaxnj8Y4YOttoVpndUAzbMGlsIEis4TmKv-cBeKkTtCLwihUYqanNvwSD19AH7GvdSNIdc1ebyDNF4ddFqUCyAfgQm9k"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-[#F8FAFC] truncate">The Daily Grind</p>
+<p class="font-label-sm text-label-sm text-[#CBD5E1] truncate">Business</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Saved Episodes (Bento Items) -->
+<div class="col-span-2">
+<h3 class="font-headline-md text-headline-md-mobile text-[#F8FAFC] mb-4">Saved Episodes</h3>
+<div class="flex flex-col gap-3">
+<!-- Episode List Item -->
+<div class="bg-[#0B1026] p-3 rounded-lg flex gap-4 items-center group cursor-pointer hover:bg-[#111827] border border-[#111827] transition-colors">
+<div class="w-16 h-16 rounded-md overflow-hidden relative flex-shrink-0">
+<img alt="Episode Cover" class="w-full h-full object-cover" data-alt="Abstract, vibrant 3D rendering of interconnected metallic orbs and flowing neon light trails in deep sonic purple and electric pink. The composition suggests sound waves and data networks in a futuristic, dark void, representing a podcast cover art for a tech or audio-focused show." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE2v3N8-l4XrSztZpLEgoP2DTfabueDdwUpmvFi06A591fT4F9L5LnjKpppVNmQ8PQBhM3oJX7_BHLn4ZcFULcKGTrPiinc00I5tkKy0MIAKsJMPt9Iwm4uKmE0CJeaNOAhFOTEeIWYK_zPmB20tHbR2NvD-rYkMy-41hsON6h9buL2oXbBcXpreVMon9xguvzH94nTnEmWFrPrCPtnljtlHyrWvN_ZSHPxMQzStqJbX7C8BWcXazqmIXYa0084PJ5Iu2ggpxJR64"/>
+<div class="absolute inset-0 bg-[#050816]/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="flex-grow min-w-0">
+<p class="font-label-sm text-label-sm text-[#7C3AED] mb-1">Signal &amp; Noise</p>
+<h4 class="font-label-md text-label-md text-[#F8FAFC] truncate mb-1">Ep 42: The Future of Spatial Audio</h4>
+<p class="font-label-sm text-label-sm text-[#CBD5E1] text-xs flex items-center gap-2">
+<span>45 min</span>
+<span class="w-1 h-1 rounded-full bg-[#111827]"></span>
+<span>Added yesterday</span>
+</p>
+</div>
+<button class="text-[#CBD5E1] hover:text-[#7C3AED] transition-colors p-2">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Episode List Item -->
+<div class="bg-[#0B1026] p-3 rounded-lg flex gap-4 items-center group cursor-pointer hover:bg-[#111827] border border-[#111827] transition-colors">
+<div class="w-16 h-16 rounded-md overflow-hidden relative flex-shrink-0">
+<img alt="Episode Cover" class="w-full h-full object-cover" data-alt="A moody, atmospheric photograph of a vintage microphone silhouetted against a dark, textured background illuminated by a single, soft spotlight. The overall tone is calm and intimate, suitable for an ambient or interview podcast cover art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0I94aVLUApfk2SVBZ7LZdrHVFcwW0uAZ5di51XQe1zLamTiQjpk-6dhQ8hVYCWVos8PcLiHEBxRvrVHX-T3cguIE9Hg7v58cPYHlfkoiI178C_3sXp70jfIJbZn4UPpTflnmeJSw9YWyYcs0lN0QBd1qK_2hPzHnsC3fpqFJdbpBCl2bL4d9Q18Hd-yRK1D6_N33yBHYtU9dSUYuYzMXWM3nfu8eMFP-hvUGNj1db4aCNdohFnokS4eGVlx8RCB1gFYdcVRp3U78"/>
+<div class="absolute inset-0 bg-[#050816]/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="flex-grow min-w-0">
+<p class="font-label-sm text-label-sm text-[#7C3AED] mb-1">Deep Focus</p>
+<h4 class="font-label-md text-label-md text-[#F8FAFC] truncate mb-1">Binaural Beats for Coding</h4>
+<p class="font-label-sm text-label-sm text-[#CBD5E1] text-xs flex items-center gap-2">
+<span>1h 20m</span>
+<span class="w-1 h-1 rounded-full bg-[#111827]"></span>
+<span>Added 3 days ago</span>
+</p>
+</div>
+<button class="text-[#CBD5E1] hover:text-[#7C3AED] transition-colors p-2">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe pt-2 bg-[#0B1026]/90 backdrop-blur-2xl shadow-lg rounded-t-xl md:hidden border-t border-[#111827]">
+<button class="flex flex-col items-center justify-center text-[#CBD5E1] hover:text-[#7C3AED] transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#CBD5E1] hover:text-[#7C3AED] transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+<span class="font-label-sm text-label-sm mt-1">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#CBD5E1] hover:text-[#7C3AED] transition-colors active:scale-90 transition-all duration-200 relative -top-3">
+<div class="w-12 h-12 bg-gradient-to-br from-[#7C3AED] to-[#DB2777] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(124,58,237,0.4)]">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+<span class="font-label-sm text-label-sm mt-1">Player</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-[#7C3AED] text-white rounded-full px-4 py-1 active:scale-90 transition-all duration-200 shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">subscriptions</span>
+<span class="font-label-sm text-label-sm mt-1 font-semibold">Library</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#CBD5E1] hover:text-[#7C3AED] transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

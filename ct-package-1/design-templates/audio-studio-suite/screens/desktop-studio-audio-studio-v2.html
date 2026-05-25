@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audio Studio - Full Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container-highest": "#353437",
+                "on-primary": "#00363a",
+                "surface": "#131315",
+                "background": "#131315",
+                "on-tertiary-fixed-variant": "#554500",
+                "on-secondary-fixed": "#320046",
+                "surface-dim": "#131315",
+                "on-error-container": "#ffdad6",
+                "on-error": "#690005",
+                "inverse-on-surface": "#313032",
+                "on-primary-fixed": "#002022",
+                "primary-fixed": "#74f5ff",
+                "on-tertiary-fixed": "#221b00",
+                "on-tertiary": "#3b2f00",
+                "surface-bright": "#39393b",
+                "inverse-primary": "#00696f",
+                "primary": "#e1fdff",
+                "outline-variant": "#3a494b",
+                "on-surface-variant": "#b9cacb",
+                "inverse-surface": "#e5e1e4",
+                "primary-fixed-dim": "#00dbe7",
+                "secondary-fixed": "#f9d8ff",
+                "secondary": "#ecb1ff",
+                "on-background": "#e5e1e4",
+                "error": "#ffb4ab",
+                "tertiary": "#fff6e4",
+                "secondary-fixed-dim": "#ecb1ff",
+                "on-secondary": "#520070",
+                "surface-tint": "#00dbe7",
+                "surface-container-high": "#2a2a2c",
+                "tertiary-container": "#fed83a",
+                "surface-variant": "#353437",
+                "surface-container-low": "#1b1b1d",
+                "primary-container": "#00f2ff",
+                "error-container": "#93000a",
+                "on-tertiary-container": "#725e00",
+                "tertiary-fixed": "#ffe173",
+                "surface-container-lowest": "#0e0e10",
+                "surface-container": "#201f21",
+                "on-secondary-container": "#480063",
+                "on-primary-fixed-variant": "#004f54",
+                "tertiary-fixed-dim": "#e8c423",
+                "on-secondary-fixed-variant": "#75009e",
+                "outline": "#849495",
+                "secondary-container": "#d05bff",
+                "on-primary-container": "#006a71",
+                "on-surface": "#e5e1e4"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "unit": "4px",
+                "gutter": "1rem",
+                "md": "1.5rem",
+                "xs": "0.5rem",
+                "margin-mobile": "1.25rem",
+                "xl": "3rem",
+                "sm": "1rem",
+                "lg": "2rem",
+                "margin-desktop": "5rem"
+        },
+        "fontFamily": {
+                "label-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "label-sm": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-lg-mobile": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "display-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "display-lg-mobile": [
+                        "Plus Jakarta Sans"
+                ]
+        },
+        "fontSize": {
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1.0",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "1.2",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.3",
+                                "fontWeight": "600"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.2",
+                                "fontWeight": "700"
+                        }
+                ],
+                "display-lg-mobile": [
+                        "36px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "800"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body {
+            background-color: theme('colors.surface-container-lowest');
+            color: theme('colors.on-surface');
+            overflow: hidden;
+            background-image: radial-gradient(circle at 50% 0%, theme('colors.surface-container-low') 0%, transparent 70%);
+        }
+        
+        /* Custom Scrollbar for DAW panels */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-container-highest');
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline-variant');
+        }
+
+        /* Glass Panels */
+        .glass-panel {
+            background-color: rgba(26, 26, 30, 0.4); 
+            backdrop-filter: blur(48px);
+            -webkit-backdrop-filter: blur(48px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02), 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-module {
+            background-color: rgba(37, 37, 41, 0.6); 
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        /* Neon Glows */
+        .glow-cyan {
+            box-shadow: 0 0 20px 0 theme('colors.surface-tint'), inset 0 0 10px 0 theme('colors.surface-tint');
+        }
+        .glow-cyan-subtle {
+            box-shadow: 0 0 15px 0 rgba(0, 219, 231, 0.4);
+        }
+        .glow-purple {
+            box-shadow: 0 0 20px 0 theme('colors.secondary-container'), inset 0 0 10px 0 theme('colors.secondary-container');
+        }
+        
+        .text-glow-cyan {
+            text-shadow: 0 0 12px theme('colors.surface-tint');
+        }
+
+        /* Fader Track */
+        .fader-track {
+            width: 6px;
+            background-color: rgba(0,0,0,0.6);
+            border-radius: 3px;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        .fader-thumb {
+            width: 24px;
+            height: 10px;
+            background-color: theme('colors.surface-tint');
+            border-radius: 2px;
+            position: absolute;
+            left: -10px;
+            box-shadow: 0 0 15px 0 theme('colors.surface-tint'), 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+        .fader-thumb:hover {
+            box-shadow: 0 0 25px 0 theme('colors.surface-tint'), 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+        
+        /* Automation Line */
+        .automation-line {
+            stroke: theme('colors.surface-tint');
+            stroke-width: 2.5;
+            fill: none;
+            filter: drop-shadow(0 0 6px theme('colors.surface-tint'));
+        }
+
+        /* Responsive hiding for pure desktop view */
+        @media (max-width: 1023px) {
+            .desktop-only-warning {
+                display: flex;
+            }
+            .app-container {
+                display: none !important;
+            }
+        }
+        
+        .track-gradient-cyan {
+            background: linear-gradient(90deg, rgba(0,219,231,0.1) 0%, rgba(0,219,231,0.05) 100%);
+        }
+        .track-gradient-purple {
+            background: linear-gradient(90deg, rgba(208,91,255,0.1) 0%, rgba(208,91,255,0.05) 100%);
+        }
+        .track-gradient-yellow {
+            background: linear-gradient(90deg, rgba(254,216,58,0.1) 0%, rgba(254,216,58,0.05) 100%);
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="h-screen w-screen flex flex-col font-body-md selection:bg-surface-tint/30 selection:text-primary">
+<!-- Mobile Warning Overlay -->
+<div class="hidden desktop-only-warning fixed inset-0 z-[100] bg-surface-container-lowest flex-col items-center justify-center p-lg text-center">
+<span class="material-symbols-outlined text-display-lg text-surface-tint mb-md drop-shadow-[0_0_15px_rgba(0,219,231,0.5)]">desktop_windows</span>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-sm text-glow-cyan">Desktop Experience</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">The Audio Studio workspace is optimized for desktop and tablet resolutions. Please resize your window or switch to a larger device.</p>
+</div>
+<div class="app-container flex flex-col h-full w-full overflow-hidden relative">
+<!-- Decorative Background Elements -->
+<div class="absolute top-[-20%] left-[-10%] w-[40%] h-[40%] bg-surface-tint/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="absolute bottom-[-20%] right-[-10%] w-[40%] h-[40%] bg-secondary-container/5 blur-[120px] rounded-full pointer-events-none"></div>
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-lg h-16 bg-surface-container-lowest/80 backdrop-blur-3xl border-b border-white/5 shrink-0 z-50 shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
+<div class="flex items-center gap-md">
+<div class="text-primary tracking-tighter font-display-lg text-[24px] font-extrabold flex items-center gap-2">
+<span class="material-symbols-outlined text-surface-tint text-[28px] drop-shadow-[0_0_8px_rgba(0,219,231,0.5)]">graphic_eq</span>
+    Audio Studio
+</div>
+<div class="h-6 w-[1px] bg-white/10 mx-xs"></div>
+<div class="flex gap-1">
+<button aria-label="Undo" class="p-2 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-primary transition-colors active:scale-95 duration-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">undo</span>
+</button>
+<button aria-label="Redo" class="p-2 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-primary transition-colors active:scale-95 duration-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">redo</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-center flex-1">
+<div class="flex items-center gap-3 bg-black/40 px-5 py-1.5 rounded-full border border-white/5 shadow-inner">
+<span class="font-label-md text-label-md text-primary">Summer Reel Audio</span>
+<div class="w-1 h-1 rounded-full bg-surface-tint glow-cyan-subtle"></div>
+<span class="px-2 py-0.5 bg-secondary-container/10 text-secondary-container rounded-full font-label-sm text-[10px] uppercase tracking-wider border border-secondary-container/20">Commercial</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex gap-1 bg-black/20 rounded-lg p-1 border border-white/5">
+<button aria-label="Save" class="p-2 rounded-md text-on-surface-variant hover:bg-white/10 hover:text-primary transition-colors active:scale-95 duration-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">save</span>
+</button>
+<div class="w-[1px] h-6 bg-white/5 self-center mx-1"></div>
+<button aria-label="Play" class="p-2 rounded-md text-background bg-surface-tint hover:bg-primary transition-colors active:scale-95 duration-100 flex items-center justify-center shadow-[0_0_15px_rgba(0,219,231,0.3)]">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="w-[1px] h-6 bg-white/5 self-center mx-1"></div>
+<button aria-label="Upload" class="p-2 rounded-md text-on-surface-variant hover:bg-white/10 hover:text-primary transition-colors active:scale-95 duration-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">cloud_upload</span>
+</button>
+<button aria-label="Share" class="p-2 rounded-md text-on-surface-variant hover:bg-white/10 hover:text-primary transition-colors active:scale-95 duration-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">share</span>
+</button>
+</div>
+<div class="ml-2 relative">
+<img alt="Creator Avatar" class="w-9 h-9 rounded-full border-2 border-surface-tint/50 object-cover shadow-[0_0_10px_rgba(0,219,231,0.2)]" data-alt="A close-up portrait of a young female creative professional with vibrant neon lighting reflections on her face, deep blacks, high-contrast, cyberpunk aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwOw5hISZZaET8BoeroEM35tXWH0G6PdUUS2BCRy6AcoKp8HndQfmJUrZzGlgEojNDwiULk1dt6MaNfZJIXCmChOhAzDTVpN_RDuMvFn4CbvlLYCHolv-ApuaxDfQCgIvU1set1haNCwcGi_3bZv231q6C9kuAuoow55TEyTJU_hLawx6ruhwp_gGNgPbe6h53xIKiV9GzRjXhNdFs8_SlzvPrCk60WhTXw8GVAhZOrY7V4OcK1NYU5VZ7ML3RHR_kILMUie0LKxA"/>
+<div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-surface-container-lowest"></div>
+</div>
+</div>
+</header>
+<!-- Main Workspace Area -->
+<main class="flex flex-1 overflow-hidden relative">
+<!-- SideNavBar / Left Panel (Library) -->
+<aside class="hidden md:flex flex-col h-full w-20 lg:w-64 glass-panel border-r border-white/5 shrink-0 py-lg z-20">
+<div class="w-full px-4 mb-lg hidden lg:block">
+<button class="w-full bg-surface-tint/10 text-surface-tint border border-surface-tint/30 hover:bg-surface-tint hover:text-background transition-all duration-300 py-2.5 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(0,219,231,0.4)] group">
+<span class="material-symbols-outlined text-[20px] group-hover:rotate-90 transition-transform duration-300">add</span>
+                        New Project
+                    </button>
+</div>
+<nav class="flex flex-col items-center lg:items-stretch w-full space-y-1.5 px-3">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary bg-primary/10 border border-primary/20 shadow-[inset_4px_0_0_var(--tw-colors-primary)] transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined drop-shadow-[0_0_5px_rgba(225,253,255,0.5)]" style="font-variation-settings: 'FILL' 1;">library_music</span>
+<span class="font-label-md text-label-md hidden lg:block">Library</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-variation-settings: 'FILL' 0;">edit_note</span>
+<span class="font-label-md text-label-md hidden lg:block">Edit</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+<span class="font-label-md text-label-md hidden lg:block">Generate</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-variation-settings: 'FILL' 0;">tune</span>
+<span class="font-label-md text-label-md hidden lg:block">Mix</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-variation-settings: 'FILL' 0;">ios_share</span>
+<span class="font-label-md text-label-md hidden lg:block">Export</span>
+</a>
+</nav>
+<!-- Dense Asset List (Visible on LG) -->
+<div class="hidden lg:flex flex-col mt-xl px-4 flex-1 overflow-y-auto">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-[0.1em] font-bold">Assets</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">filter_list</span></button>
+</div>
+<div class="space-y-3">
+<!-- Asset Item 1 -->
+<div class="glass-module p-2.5 rounded-lg cursor-grab border border-white/5 hover:border-surface-tint/40 transition-all duration-300 hover:shadow-[0_0_15px_rgba(0,219,231,0.15)] group">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-sm text-primary truncate">Synth Wave 01</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-surface-tint transition-colors">play_circle</span>
+</div>
+<div class="h-8 w-full bg-black/40 rounded-md overflow-hidden relative border border-white/5">
+<div class="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(0,219,231,0.3)_50%,transparent_100%)] opacity-70 mix-blend-screen" style="background-size: 200% 100%; animation: pulse-bg 3s infinite linear;"></div>
+<!-- Decorative mini waveform -->
+<svg class="absolute inset-0 w-full h-full opacity-50 group-hover:opacity-100 transition-opacity" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,10 Q5,2 10,10 T20,10 T30,10 T40,10 T50,10 T60,10 T70,10 T80,10 T90,10 T100,10" fill="none" stroke="var(--tw-colors-surface-tint)" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+<!-- Asset Item 2 -->
+<div class="glass-module p-2.5 rounded-lg cursor-grab border border-white/5 hover:border-secondary-container/40 transition-all duration-300 hover:shadow-[0_0_15px_rgba(208,91,255,0.15)] group">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-sm text-secondary-fixed truncate">Deep Bass Sub</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-secondary-container transition-colors">play_circle</span>
+</div>
+<div class="h-8 w-full bg-black/40 rounded-md overflow-hidden relative border border-white/5">
+<div class="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(208,91,255,0.3)_50%,transparent_100%)] opacity-70 mix-blend-screen"></div>
+<svg class="absolute inset-0 w-full h-full opacity-50 group-hover:opacity-100 transition-opacity" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,10 Q10,18 20,10 T40,10 T60,10 T80,10 T100,10" fill="none" stroke="var(--tw-colors-secondary-container)" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Central Area: Multi-track Editor -->
+<section class="flex-1 flex flex-col min-w-0 bg-transparent relative z-10">
+<!-- Timeline Ruler -->
+<div class="h-10 border-b border-white/5 glass-panel rounded-none flex items-end px-4 relative overflow-hidden shrink-0">
+<div class="absolute top-0 left-[250px] bottom-0 w-[2px] bg-surface-tint z-30 shadow-[0_0_10px_rgba(0,219,231,0.8)]">
+<div class="w-4 h-4 bg-background border-2 border-surface-tint rounded-full absolute -top-2 -left-[7px] shadow-[0_0_15px_rgba(0,219,231,1)] z-40 flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-surface-tint rounded-full"></div>
+</div>
+</div>
+<!-- Fake Ruler markings -->
+<div class="flex w-full justify-between text-[11px] text-outline-variant font-mono pb-1.5 pl-[140px] tracking-wider">
+<span>0:00</span><span>0:15</span><span>0:30</span><span>0:45</span><span>1:00</span><span>1:15</span>
+</div>
+</div>
+<!-- Tracks Container -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-3 bg-black/20 shadow-inner">
+<!-- Track 1: Music Bed -->
+<div class="glass-module rounded-xl h-28 flex items-stretch overflow-hidden group border border-white/5 hover:border-surface-tint/20 transition-colors">
+<!-- Track Header -->
+<div class="w-36 bg-surface-container-highest/60 backdrop-blur-md p-3 flex flex-col justify-between border-r border-white/5 shrink-0 relative z-20">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-surface-tint opacity-80 shadow-[0_0_10px_rgba(0,219,231,0.5)]"></div>
+<div class="font-label-md text-[13px] text-primary font-bold tracking-wide">Music Bed</div>
+<div class="flex gap-1.5">
+<button class="w-7 h-7 rounded-md bg-black/50 border border-white/5 text-[11px] font-bold text-on-surface-variant hover:text-white hover:border-white/20 transition-all">M</button>
+<button class="w-7 h-7 rounded-md bg-black/50 border border-white/5 text-[11px] font-bold text-on-surface-variant hover:text-white hover:border-white/20 transition-all">S</button>
+</div>
+</div>
+<!-- Track Canvas -->
+<div class="flex-1 track-gradient-cyan relative p-2 flex items-center overflow-hidden">
+<!-- Grid Lines -->
+<div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:50px_100%]"></div>
+<div class="absolute inset-0 bg-[linear-gradient(0deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:100%_25px]"></div>
+<!-- Clip -->
+<div class="absolute left-6 w-[55%] h-[75%] bg-surface-tint/10 border border-surface-tint/40 rounded-lg overflow-hidden backdrop-blur-sm shadow-[0_0_20px_rgba(0,219,231,0.1)] group-hover:bg-surface-tint/15 transition-colors">
+<div class="absolute top-0 left-0 right-0 h-4 bg-black/20 border-b border-surface-tint/20 flex items-center px-2">
+<span class="text-[9px] font-mono text-surface-tint/70">Synth Wave 01.wav</span>
+</div>
+<!-- Waveform representation -->
+<div class="w-full h-full flex items-center justify-center opacity-90 pt-4">
+<svg height="100%" preserveaspectratio="none" viewbox="0 0 100 40" width="100%">
+<path d="M0,20 Q10,2 20,20 T40,20 T60,20 T80,20 T100,20" fill="none" stroke="var(--tw-colors-surface-tint)" stroke-width="1.5" style="filter: drop-shadow(0 0 3px rgba(0,219,231,0.5));" vector-effect="non-scaling-stroke"></path>
+<path d="M0,20 Q15,38 30,20 T50,20 T70,20 T90,20 T100,20" fill="none" opacity="0.6" stroke="var(--tw-colors-surface-tint)" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- Automation Overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-10" preserveaspectratio="none" viewbox="0 0 100 100">
+<polyline class="automation-line opacity-40 group-hover:opacity-100 transition-opacity duration-300" points="0,80 20,80 35,40 60,40 75,80 100,80" vector-effect="non-scaling-stroke"></polyline>
+<!-- Automation Points -->
+<circle class="opacity-0 group-hover:opacity-100 transition-opacity" cx="20" cy="80" fill="white" r="1.5" style="filter: drop-shadow(0 0 2px var(--tw-colors-surface-tint));"></circle>
+<circle class="opacity-0 group-hover:opacity-100 transition-opacity" cx="35" cy="40" fill="white" r="1.5"></circle>
+<circle class="opacity-0 group-hover:opacity-100 transition-opacity" cx="60" cy="40" fill="white" r="1.5"></circle>
+<circle class="opacity-0 group-hover:opacity-100 transition-opacity" cx="75" cy="80" fill="white" r="1.5"></circle>
+</svg>
+</div>
+</div>
+<!-- Track 2: VO -->
+<div class="glass-module rounded-xl h-28 flex items-stretch overflow-hidden group border border-white/5 hover:border-secondary-container/20 transition-colors">
+<div class="w-36 bg-surface-container-highest/60 backdrop-blur-md p-3 flex flex-col justify-between border-r border-white/5 shrink-0 relative z-20">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-secondary-container opacity-80 shadow-[0_0_10px_rgba(208,91,255,0.5)]"></div>
+<div class="font-label-md text-[13px] text-secondary-fixed font-bold tracking-wide">Voiceover</div>
+<div class="flex gap-1.5">
+<button class="w-7 h-7 rounded-md bg-black/50 border border-white/5 text-[11px] font-bold text-on-surface-variant hover:text-white hover:border-white/20 transition-all">M</button>
+<button class="w-7 h-7 rounded-md bg-black/50 border border-white/5 text-[11px] font-bold text-on-surface-variant hover:text-white hover:border-white/20 transition-all">S</button>
+</div>
+</div>
+<div class="flex-1 track-gradient-purple relative p-2 flex items-center overflow-hidden">
+<div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:50px_100%]"></div>
+<div class="absolute inset-0 bg-[linear-gradient(0deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:100%_25px]"></div>
+<div class="absolute left-[25%] w-[35%] h-[75%] bg-secondary-container/10 border border-secondary-container/40 rounded-lg overflow-hidden backdrop-blur-sm shadow-[0_0_20px_rgba(208,91,255,0.1)] group-hover:bg-secondary-container/15 transition-colors">
+<div class="absolute top-0 left-0 right-0 h-4 bg-black/20 border-b border-secondary-container/20 flex items-center px-2">
+<span class="text-[9px] font-mono text-secondary-container/70">Take_03_Final.wav</span>
+</div>
+<div class="w-full h-full flex items-center justify-center opacity-90 pt-4">
+<svg height="100%" preserveaspectratio="none" viewbox="0 0 100 40" width="100%">
+<path d="M0,20 L4,20 L8,8 L12,32 L16,5 L20,35 L24,15 L28,25 L32,20 L100,20" fill="none" stroke="var(--tw-colors-secondary-container)" stroke-width="1.5" style="filter: drop-shadow(0 0 3px rgba(208,91,255,0.5));" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Track 3: SFX -->
+<div class="glass-module rounded-xl h-28 flex items-stretch overflow-hidden group border border-white/5 hover:border-tertiary-container/20 transition-colors">
+<div class="w-36 bg-surface-container-highest/60 backdrop-blur-md p-3 flex flex-col justify-between border-r border-white/5 shrink-0 relative z-20">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-tertiary-container opacity-80 shadow-[0_0_10px_rgba(254,216,58,0.5)]"></div>
+<div class="font-label-md text-[13px] text-tertiary-fixed font-bold tracking-wide">SFX</div>
+<div class="flex gap-1.5">
+<button class="w-7 h-7 rounded-md bg-black/50 border border-white/5 text-[11px] font-bold text-on-surface-variant hover:text-white hover:border-white/20 transition-all">M</button>
+<button class="w-7 h-7 rounded-md bg-black/50 border border-white/5 text-[11px] font-bold text-on-surface-variant hover:text-white hover:border-white/20 transition-all">S</button>
+</div>
+</div>
+<div class="flex-1 track-gradient-yellow relative p-2 flex items-center overflow-hidden">
+<div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:50px_100%]"></div>
+<div class="absolute inset-0 bg-[linear-gradient(0deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:100%_25px]"></div>
+<div class="absolute left-[20%] w-[6%] h-[75%] bg-tertiary-container/10 border border-tertiary-container/40 rounded-lg backdrop-blur-sm shadow-[0_0_15px_rgba(254,216,58,0.1)] group-hover:bg-tertiary-container/15 transition-colors flex items-center justify-center">
+<svg height="60%" preserveaspectratio="none" viewbox="0 0 100 40" width="80%">
+<path d="M0,20 L25,5 L50,35 L75,10 L100,20" fill="none" stroke="var(--tw-colors-tertiary-container)" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<div class="absolute left-[65%] w-[8%] h-[75%] bg-tertiary-container/10 border border-tertiary-container/40 rounded-lg backdrop-blur-sm shadow-[0_0_15px_rgba(254,216,58,0.1)] group-hover:bg-tertiary-container/15 transition-colors flex items-center justify-center">
+<svg height="80%" preserveaspectratio="none" viewbox="0 0 100 40" width="90%">
+<path d="M0,20 L10,0 L20,40 L30,5 L40,35 L50,10 L60,30 L70,15 L80,25 L90,20 L100,20" fill="none" stroke="var(--tw-colors-tertiary-container)" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Panel: Mix Console -->
+<div class="h-56 glass-panel border-t border-white/10 shrink-0 flex items-stretch overflow-x-auto z-20 shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
+<!-- Console Header/Master -->
+<div class="w-36 bg-surface-container-low/80 p-4 flex flex-col justify-between border-r border-white/5 shrink-0 relative">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/40 pointer-events-none"></div>
+<span class="font-label-sm text-[11px] text-on-surface-variant uppercase tracking-[0.2em] font-bold relative z-10">Master</span>
+<!-- Master Meter -->
+<div class="flex gap-1.5 h-32 items-end bg-black/60 p-2 rounded-lg border border-white/5 relative z-10 box-shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)]">
+<div class="flex-1 bg-black/80 rounded-sm h-full flex flex-col justify-end p-[2px] overflow-hidden relative">
+<div class="w-full bg-surface-tint h-[85%] rounded-sm shadow-[0_0_10px_var(--tw-colors-surface-tint)] relative">
+<div class="absolute top-0 left-0 right-0 h-[20%] bg-white/40 mix-blend-overlay"></div>
+</div>
+<div class="absolute top-[15%] left-0 right-0 h-[1px] bg-red-500/50"></div>
+<div class="absolute top-[30%] left-0 right-0 h-[1px] bg-yellow-500/50"></div>
+</div>
+<div class="flex-1 bg-black/80 rounded-sm h-full flex flex-col justify-end p-[2px] overflow-hidden relative">
+<div class="w-full bg-surface-tint h-[82%] rounded-sm shadow-[0_0_10px_var(--tw-colors-surface-tint)] relative">
+<div class="absolute top-0 left-0 right-0 h-[20%] bg-white/40 mix-blend-overlay"></div>
+</div>
+<div class="absolute top-[15%] left-0 right-0 h-[1px] bg-red-500/50"></div>
+<div class="absolute top-[30%] left-0 right-0 h-[1px] bg-yellow-500/50"></div>
+</div>
+</div>
+</div>
+<!-- Channel Strips -->
+<div class="flex p-3 gap-3">
+<!-- Strip 1 -->
+<div class="w-20 bg-black/30 rounded-xl flex flex-col items-center py-3 border border-white/5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)] relative overflow-hidden group hover:bg-black/40 transition-colors">
+<div class="absolute top-0 left-0 right-0 h-1 bg-surface-tint shadow-[0_0_8px_var(--tw-colors-surface-tint)]"></div>
+<span class="font-label-sm text-[11px] text-primary mb-3 truncate w-full text-center font-semibold">Bed</span>
+<!-- Knob -->
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-highest bg-surface-container-low shadow-[0_2px_5px_rgba(0,0,0,0.5),inset_0_1px_2px_rgba(255,255,255,0.1)] relative mb-5 cursor-pointer hover:border-surface-tint/50 transition-colors">
+<div class="absolute top-1/2 left-1/2 w-3.5 h-[2px] bg-surface-tint origin-left rotate-45 transform -translate-y-1/2 rounded-full shadow-[0_0_4px_var(--tw-colors-surface-tint)]"></div>
+</div>
+<!-- Fader Area -->
+<div class="flex-1 w-full flex justify-center items-center py-2 relative">
+<!-- Meter alongside fader -->
+<div class="absolute left-2 w-1 h-[80%] bg-black/80 rounded-full flex flex-col justify-end p-[1px]">
+<div class="w-full bg-surface-tint/50 h-[70%] rounded-full"></div>
+</div>
+<div class="fader-track h-[90%]">
+<div class="fader-thumb bottom-[70%]"></div>
+</div>
+</div>
+<div class="mt-2 text-[9px] font-mono text-surface-tint">-3.2</div>
+</div>
+<!-- Strip 2 -->
+<div class="w-20 bg-black/30 rounded-xl flex flex-col items-center py-3 border border-white/5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)] relative overflow-hidden group hover:bg-black/40 transition-colors">
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary-container shadow-[0_0_8px_var(--tw-colors-secondary-container)]"></div>
+<span class="font-label-sm text-[11px] text-secondary-fixed mb-3 truncate w-full text-center font-semibold">VO</span>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-highest bg-surface-container-low shadow-[0_2px_5px_rgba(0,0,0,0.5),inset_0_1px_2px_rgba(255,255,255,0.1)] relative mb-5 cursor-pointer hover:border-secondary-container/50 transition-colors">
+<div class="absolute top-1/2 left-1/2 w-3.5 h-[2px] bg-secondary-container origin-left -rotate-45 transform -translate-y-1/2 rounded-full shadow-[0_0_4px_var(--tw-colors-secondary-container)]"></div>
+</div>
+<div class="flex-1 w-full flex justify-center items-center py-2 relative">
+<div class="absolute left-2 w-1 h-[80%] bg-black/80 rounded-full flex flex-col justify-end p-[1px]">
+<div class="w-full bg-secondary-container/50 h-[85%] rounded-full"></div>
+</div>
+<div class="fader-track h-[90%]">
+<div class="fader-thumb bottom-[85%] !bg-secondary-container shadow-[0_0_15px_0_var(--tw-colors-secondary-container),0_2px_4px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.5)] hover:shadow-[0_0_25px_0_var(--tw-colors-secondary-container),0_2px_4px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.8)]"></div>
+</div>
+</div>
+<div class="mt-2 text-[9px] font-mono text-secondary-container">0.0</div>
+</div>
+<!-- Strip 3 -->
+<div class="w-20 bg-black/30 rounded-xl flex flex-col items-center py-3 border border-white/5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)] relative overflow-hidden group hover:bg-black/40 transition-colors">
+<div class="absolute top-0 left-0 right-0 h-1 bg-tertiary-container shadow-[0_0_8px_var(--tw-colors-tertiary-container)]"></div>
+<span class="font-label-sm text-[11px] text-tertiary-fixed mb-3 truncate w-full text-center font-semibold">SFX</span>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-highest bg-surface-container-low shadow-[0_2px_5px_rgba(0,0,0,0.5),inset_0_1px_2px_rgba(255,255,255,0.1)] relative mb-5 cursor-pointer hover:border-tertiary-container/50 transition-colors">
+<div class="absolute top-1/2 left-1/2 w-3.5 h-[2px] bg-tertiary-container origin-left rotate-12 transform -translate-y-1/2 rounded-full shadow-[0_0_4px_var(--tw-colors-tertiary-container)]"></div>
+</div>
+<div class="flex-1 w-full flex justify-center items-center py-2 relative">
+<div class="absolute left-2 w-1 h-[80%] bg-black/80 rounded-full flex flex-col justify-end p-[1px]">
+<div class="w-full bg-tertiary-container/50 h-[40%] rounded-full"></div>
+</div>
+<div class="fader-track h-[90%]">
+<div class="fader-thumb bottom-[40%] !bg-tertiary-container shadow-[0_0_15px_0_var(--tw-colors-tertiary-container),0_2px_4px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.5)] hover:shadow-[0_0_25px_0_var(--tw-colors-tertiary-container),0_2px_4px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.8)]"></div>
+</div>
+</div>
+<div class="mt-2 text-[9px] font-mono text-tertiary-container">-12.5</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: AI Audio Generator -->
+<aside class="w-80 glass-panel border-l border-white/5 shrink-0 flex flex-col z-20 shadow-[-4px_0_24px_rgba(0,0,0,0.3)]">
+<div class="p-5 border-b border-white/5 bg-gradient-to-b from-surface-container-low/60 to-transparent">
+<h2 class="font-headline-md text-[20px] font-bold text-primary flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary-container drop-shadow-[0_0_8px_rgba(208,91,255,0.6)] text-[24px]">auto_awesome</span>
+                        AI Generator
+                    </h2>
+<p class="text-[12px] text-on-surface-variant mt-1.5 opacity-80">Synthesize audio from text descriptions</p>
+</div>
+<div class="p-5 flex-1 overflow-y-auto flex flex-col gap-6">
+<!-- Prompt Area -->
+<div class="glass-module p-4 rounded-xl border border-white/5 relative overflow-hidden group focus-within:border-surface-tint/40 focus-within:shadow-[0_0_20px_rgba(0,219,231,0.1)] transition-all">
+<div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-surface-tint/50 to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity"></div>
+<label class="font-label-sm text-[11px] text-on-surface-variant mb-2.5 block uppercase tracking-wider font-semibold">Prompt</label>
+<textarea class="w-full bg-black/50 border-none text-primary focus:ring-0 resize-none h-28 rounded-lg p-3 font-body-md text-[14px] leading-relaxed placeholder-outline-variant/60 shadow-inner" placeholder="Describe the sound... e.g., 'A fast-paced cyberpunk synth bassline with heavy sidechain compression'"></textarea>
+<div class="mt-4 flex justify-between items-center">
+<div class="flex gap-2 text-on-surface-variant">
+<button class="hover:text-surface-tint transition-colors"><span class="material-symbols-outlined text-[18px]">history</span></button>
+<button class="hover:text-surface-tint transition-colors"><span class="material-symbols-outlined text-[18px]">settings_voice</span></button>
+</div>
+<button class="bg-surface-tint text-background px-5 py-2.5 rounded-lg font-label-md text-[13px] font-bold glow-cyan hover:bg-primary transition-all hover:scale-105 active:scale-95 flex items-center gap-2 shadow-[0_0_20px_rgba(0,219,231,0.5)]">
+                                Generate
+                                <span class="material-symbols-outlined text-[18px]">bolt</span>
+</button>
+</div>
+</div>
+<!-- Suggestions Chips -->
+<div>
+<span class="font-label-sm text-[11px] text-on-surface-variant mb-3 block uppercase tracking-wider font-semibold">Suggestions</span>
+<div class="flex flex-wrap gap-2.5">
+<span class="px-3.5 py-1.5 rounded-full bg-secondary-container/10 text-secondary-container border border-secondary-container/30 font-label-sm text-[11px] cursor-pointer hover:bg-secondary-container/20 hover:shadow-[0_0_10px_rgba(208,91,255,0.3)] transition-all">Lo-fi Beat</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-tint/10 text-surface-tint border border-surface-tint/30 font-label-sm text-[11px] cursor-pointer hover:bg-surface-tint/20 hover:shadow-[0_0_10px_rgba(0,219,231,0.3)] transition-all">Cinematic Riser</span>
+<span class="px-3.5 py-1.5 rounded-full bg-tertiary-container/10 text-tertiary-container border border-tertiary-container/30 font-label-sm text-[11px] cursor-pointer hover:bg-tertiary-container/20 hover:shadow-[0_0_10px_rgba(254,216,58,0.3)] transition-all">Foley Footsteps</span>
+</div>
+</div>
+<!-- Variants Output -->
+<div class="mt-2 border-t border-white/5 pt-5">
+<span class="font-label-sm text-[11px] text-on-surface-variant mb-4 block uppercase tracking-wider font-semibold">Recent Generations</span>
+<div class="space-y-3.5">
+<!-- Variant Card -->
+<div class="glass-module p-3.5 rounded-xl border border-white/5 relative overflow-hidden group hover:border-surface-tint/30 transition-all cursor-pointer hover:shadow-[0_0_15px_rgba(0,219,231,0.1)]">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-surface-tint shadow-[0_0_8px_var(--tw-colors-surface-tint)]"></div>
+<div class="flex justify-between items-start mb-2 pl-2">
+<span class="font-label-md text-[13px] text-primary line-clamp-2 leading-snug">Cyberpunk bassline, heavy compression...</span>
+<button class="text-on-surface-variant hover:text-white opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined text-[16px]">more_vert</span></button>
+</div>
+<div class="flex items-center justify-between mt-3 pl-2">
+<div class="flex gap-2">
+<button class="w-9 h-9 rounded-full bg-surface-tint/15 text-surface-tint flex items-center justify-center hover:bg-surface-tint hover:text-background hover:shadow-[0_0_15px_rgba(0,219,231,0.4)] transition-all">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-1 h-9 bg-black/30 rounded-md ml-2 flex items-center px-2 relative border border-white/5 w-32 overflow-hidden">
+<div class="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(0,219,231,0.2)_50%,transparent_100%)] opacity-50 mix-blend-screen"></div>
+<svg class="w-full h-4 opacity-70" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,10 Q5,2 10,10 T20,10 T30,10 T40,10 T50,10 T60,10 T70,10 T80,10 T90,10 T100,10" fill="none" stroke="var(--tw-colors-surface-tint)" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+<span class="font-mono text-[10px] text-outline-variant font-bold tracking-wider">0:08</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</div>
+</body></html>

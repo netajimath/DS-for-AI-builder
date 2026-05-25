@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Risk Registry - GRC Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#151b2a",
+                      "on-tertiary-container": "#997f6a",
+                      "surface-bright": "#fcf8fa",
+                      "surface": "#fcf8fa",
+                      "primary": "#000000",
+                      "on-surface-variant": "#45474c",
+                      "on-primary-fixed-variant": "#404757",
+                      "on-surface": "#1b1b1d",
+                      "on-secondary-fixed-variant": "#0039b5",
+                      "secondary-fixed-dim": "#b7c4ff",
+                      "tertiary": "#000000",
+                      "on-tertiary-fixed-variant": "#584231",
+                      "secondary": "#1d4ed8",
+                      "tertiary-container": "#281809",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#dce1ff",
+                      "primary-fixed-dim": "#c0c6da",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#f6f3f4",
+                      "surface-tint": "#585e6f",
+                      "on-secondary-container": "#fffbff",
+                      "outline": "#76777d",
+                      "inverse-surface": "#303031",
+                      "inverse-on-surface": "#f3f0f1",
+                      "on-tertiary-fixed": "#281809",
+                      "surface-dim": "#dcd9da",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#4069f2",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed": "#fddcc4",
+                      "primary-container": "#151b2a",
+                      "on-primary-container": "#7d8496",
+                      "primary-fixed": "#dce2f6",
+                      "inverse-primary": "#c0c6da",
+                      "surface-container-highest": "#e5e2e3",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c6c6cc",
+                      "on-secondary-fixed": "#001551",
+                      "surface-variant": "#e5e2e3",
+                      "surface-container": "#f0edee",
+                      "on-background": "#1b1b1d",
+                      "on-error-container": "#93000a",
+                      "background": "#fcf8fa",
+                      "surface-container-high": "#eae7e9",
+                      "tertiary-fixed-dim": "#e0c1a9",
+                      "risk-critical": "#DC2626",
+                      "risk-high": "#D97706",
+                      "risk-medium": "#EAB308",
+                      "risk-low": "#10B981"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sidebar-min": "248px",
+                      "gutter": "24px",
+                      "rhythm": "8px",
+                      "base": "4px",
+                      "sidebar-max": "280px"
+              },
+              "fontFamily": {
+                      "panel-title": ["Inter"],
+                      "badge": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-compact": ["Inter"],
+                      "section-title": ["Inter"],
+                      "label": ["Inter"],
+                      "hero-title": ["Inter"],
+                      "page-title": ["Inter"]
+              },
+              "fontSize": {
+                      "panel-title": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "badge": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                      "body-compact": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "section-title": ["22px", {"lineHeight": "30px", "fontWeight": "650"}],
+                      "label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "hero-title": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750"}],
+                      "page-title": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Heatmap Grid Styles */
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: auto repeat(5, 1fr);
+            grid-template-rows: repeat(5, 1fr) auto;
+            gap: 2px;
+            background-color: var(--color-outline-variant);
+            border: 1px solid var(--color-outline-variant);
+        }
+        .heatmap-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .heatmap-cell:hover {
+            opacity: 0.8;
+        }
+        
+        .bg-critical-10 { background-color: rgba(220, 38, 38, 0.1); }
+        .bg-critical-20 { background-color: rgba(220, 38, 38, 0.2); }
+        .bg-critical-40 { background-color: rgba(220, 38, 38, 0.4); }
+        .bg-critical-60 { background-color: rgba(220, 38, 38, 0.6); }
+        .bg-critical-80 { background-color: rgba(220, 38, 38, 0.8); }
+        .bg-critical-100 { background-color: rgba(220, 38, 38, 1); }
+        
+        .bg-high-100 { background-color: rgba(217, 119, 6, 1); }
+        .bg-high-80 { background-color: rgba(217, 119, 6, 0.8); }
+        .bg-high-60 { background-color: rgba(217, 119, 6, 0.6); }
+        .bg-high-40 { background-color: rgba(217, 119, 6, 0.4); }
+        
+        .bg-medium-100 { background-color: rgba(234, 179, 8, 1); }
+        .bg-medium-80 { background-color: rgba(234, 179, 8, 0.8); }
+        .bg-medium-60 { background-color: rgba(234, 179, 8, 0.6); }
+        
+        .bg-low-100 { background-color: rgba(16, 185, 129, 1); }
+        .bg-low-80 { background-color: rgba(16, 185, 129, 0.8); }
+        .bg-low-60 { background-color: rgba(16, 185, 129, 0.6); }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c6c6cc;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #76777d;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-surface font-body-md antialiased overflow-hidden flex h-screen">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full z-40 hidden md:flex flex-col bg-primary-container shadow-lg docked left-0 h-full w-sidebar-min transition-transform duration-200 ease-in-out">
+<!-- Header -->
+<div class="flex items-center gap-4 px-gutter py-6 border-b border-white/10">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container">admin_panel_settings</span>
+</div>
+<div>
+<h1 class="font-panel-title text-panel-title text-on-primary-container font-bold truncate">GRC Platform</h1>
+<p class="font-label text-label text-on-primary-container opacity-70">Admin Console</p>
+</div>
+</div>
+<!-- Scrollable Navigation -->
+<div class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                        Overview
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">security</span>
+                        Controls
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container border-l-4 border-secondary px-4 py-3 font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+                        Risks
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">assessment</span>
+                        Assessments
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">rule</span>
+                        Policy Exceptions
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+                        Alerts
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">policy</span>
+                        Policies
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+                        Reviews
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                        Approvals
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">history</span>
+                        Audit Trail
+                    </a>
+</li>
+</ul>
+</div>
+<!-- Footer -->
+<div class="mt-auto border-t border-white/10 p-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all font-body-compact text-body-compact" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+                        Support
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-0 md:ml-sidebar-min flex flex-col h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest flex justify-between items-center w-full px-gutter h-16 z-50 border-b border-outline-variant shadow-sm docked full-width top-0">
+<!-- Left: Search -->
+<div class="flex-1 flex items-center">
+<div class="relative w-full max-w-md hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all text-on-surface placeholder:text-outline-variant" placeholder="Search risks, controls, policies..." type="text"/>
+</div>
+</div>
+<!-- Right: Actions -->
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors cursor-pointer active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors cursor-pointer active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors cursor-pointer active:scale-95 flex items-center justify-center ml-2">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 overflow-y-auto p-gutter bg-surface-container-low">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+<div>
+<h2 class="font-page-title text-page-title text-on-surface">Risk Registry</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage and evaluate enterprise risk exposure.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline bg-surface-container-lowest text-on-surface rounded-lg font-label text-label hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label text-label hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-sm">add</span>
+                        New Risk
+                    </button>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Heatmap Panel (Bento Left) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.08)] p-6 border border-outline-variant/50">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-panel-title text-panel-title text-on-surface">Risk Heatmap</h3>
+<button class="text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="relative w-full max-w-[320px] mx-auto aspect-square mb-6">
+<!-- Y-axis label -->
+<div class="absolute -left-8 top-1/2 -translate-y-1/2 -rotate-90 font-label text-label text-on-surface-variant tracking-widest whitespace-nowrap">
+                            LIKELIHOOD
+                        </div>
+<!-- The Grid -->
+<div class="heatmap-grid w-full h-full">
+<!-- Row 5 (Almost Certain) -->
+<div class="flex items-center justify-end pr-2 font-label text-[10px] text-outline">5</div>
+<div class="heatmap-cell bg-high-60 text-white">2</div>
+<div class="heatmap-cell bg-high-80 text-white">4</div>
+<div class="heatmap-cell bg-critical-80 text-white">7</div>
+<div class="heatmap-cell bg-critical-100 text-white font-bold text-lg">12</div>
+<div class="heatmap-cell bg-critical-100 text-white font-bold text-lg">5</div>
+<!-- Row 4 (Likely) -->
+<div class="flex items-center justify-end pr-2 font-label text-[10px] text-outline">4</div>
+<div class="heatmap-cell bg-medium-80 text-white">1</div>
+<div class="heatmap-cell bg-high-60 text-white">3</div>
+<div class="heatmap-cell bg-high-100 text-white font-bold">8</div>
+<div class="heatmap-cell bg-critical-80 text-white">6</div>
+<div class="heatmap-cell bg-critical-100 text-white font-bold text-lg">3</div>
+<!-- Row 3 (Possible) -->
+<div class="flex items-center justify-end pr-2 font-label text-[10px] text-outline">3</div>
+<div class="heatmap-cell bg-low-100 text-white">5</div>
+<div class="heatmap-cell bg-medium-80 text-white">9</div>
+<div class="heatmap-cell bg-high-80 text-white font-bold">14</div>
+<div class="heatmap-cell bg-high-100 text-white">4</div>
+<div class="heatmap-cell bg-critical-80 text-white">2</div>
+<!-- Row 2 (Unlikely) -->
+<div class="flex items-center justify-end pr-2 font-label text-[10px] text-outline">2</div>
+<div class="heatmap-cell bg-low-80 text-white">12</div>
+<div class="heatmap-cell bg-low-100 text-white">8</div>
+<div class="heatmap-cell bg-medium-80 text-white">5</div>
+<div class="heatmap-cell bg-high-60 text-white">1</div>
+<div class="heatmap-cell bg-high-80 text-white">0</div>
+<!-- Row 1 (Rare) -->
+<div class="flex items-center justify-end pr-2 font-label text-[10px] text-outline">1</div>
+<div class="heatmap-cell bg-low-60 text-white">18</div>
+<div class="heatmap-cell bg-low-80 text-white">6</div>
+<div class="heatmap-cell bg-low-100 text-white">2</div>
+<div class="heatmap-cell bg-medium-80 text-white">0</div>
+<div class="heatmap-cell bg-high-60 text-white">0</div>
+<!-- Empty bottom-left corner -->
+<div></div>
+<!-- X-axis numbers -->
+<div class="flex items-start justify-center pt-2 font-label text-[10px] text-outline">1</div>
+<div class="flex items-start justify-center pt-2 font-label text-[10px] text-outline">2</div>
+<div class="flex items-start justify-center pt-2 font-label text-[10px] text-outline">3</div>
+<div class="flex items-start justify-center pt-2 font-label text-[10px] text-outline">4</div>
+<div class="flex items-start justify-center pt-2 font-label text-[10px] text-outline">5</div>
+</div>
+<!-- X-axis label -->
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 font-label text-label text-on-surface-variant tracking-widest whitespace-nowrap">
+                            IMPACT
+                        </div>
+</div>
+<!-- Heatmap Legend -->
+<div class="mt-12 pt-4 border-t border-outline-variant/30 grid grid-cols-2 gap-3">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-risk-critical"></div>
+<span class="font-body-compact text-body-compact text-on-surface-variant">Critical (15-25)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-risk-high"></div>
+<span class="font-body-compact text-body-compact text-on-surface-variant">High (10-14)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-risk-medium"></div>
+<span class="font-body-compact text-body-compact text-on-surface-variant">Medium (5-9)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-risk-low"></div>
+<span class="font-body-compact text-body-compact text-on-surface-variant">Low (1-4)</span>
+</div>
+</div>
+</div>
+<!-- Risk List Panel (Bento Right) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.08)] border border-outline-variant/50 flex flex-col overflow-hidden">
+<!-- Toolbar -->
+<div class="p-4 border-b border-outline-variant/50 flex flex-wrap justify-between items-center gap-4 bg-surface-container-lowest/80 backdrop-blur-sm">
+<div class="flex items-center gap-2">
+<span class="font-panel-title text-panel-title text-on-surface">Registry Details</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-badge text-badge ml-2">124 Total</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-sm">filter_list</span>
+<select class="pl-8 pr-8 py-1.5 bg-surface border border-outline-variant rounded-md text-body-compact font-body-compact focus:ring-1 focus:ring-secondary focus:border-secondary appearance-none text-on-surface">
+<option>All Categories</option>
+<option>Cybersecurity</option>
+<option>Financial</option>
+<option>Operational</option>
+</select>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-sm">sort</span>
+<select class="pl-8 pr-8 py-1.5 bg-surface border border-outline-variant rounded-md text-body-compact font-body-compact focus:ring-1 focus:ring-secondary focus:border-secondary appearance-none text-on-surface">
+<option>Highest Residual Risk</option>
+<option>Highest Inherent Risk</option>
+<option>Recently Updated</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Table -->
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead class="bg-surface-container-low sticky top-0 z-10 border-b border-outline-variant">
+<tr>
+<th class="p-4 font-label text-label text-on-surface-variant font-semibold">ID</th>
+<th class="p-4 font-label text-label text-on-surface-variant font-semibold w-1/3">RISK TITLE</th>
+<th class="p-4 font-label text-label text-on-surface-variant font-semibold">CATEGORY</th>
+<th class="p-4 font-label text-label text-on-surface-variant font-semibold">INHERENT</th>
+<th class="p-4 font-label text-label text-on-surface-variant font-semibold">RESIDUAL</th>
+<th class="p-4 font-label text-label text-on-surface-variant font-semibold">STATUS</th>
+<th class="p-4 font-label text-label text-on-surface-variant font-semibold text-right">ACTION</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer">
+<td class="p-4 text-on-surface-variant font-mono text-sm">RSK-092</td>
+<td class="p-4">
+<div class="font-medium text-on-surface mb-0.5">Cloud Infrastructure Breach</div>
+<div class="text-body-compact text-outline line-clamp-1">Unauthorized access to AWS production environment leading to data exfiltration.</div>
+</td>
+<td class="p-4 text-on-surface-variant">Cybersecurity</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-risk-critical/15 text-risk-critical font-badge text-badge">Critical</span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-risk-high/15 text-risk-high font-badge text-badge">High</span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-risk-medium"></span>
+<span class="text-on-surface-variant text-sm">Mitigating</span>
+</div>
+</td>
+<td class="p-4 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-variant rounded-md text-secondary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer">
+<td class="p-4 text-on-surface-variant font-mono text-sm">RSK-104</td>
+<td class="p-4">
+<div class="font-medium text-on-surface mb-0.5">Regulatory Non-Compliance (GDPR)</div>
+<div class="text-body-compact text-outline line-clamp-1">Failure to meet data subject access request SLAs within EU region.</div>
+</td>
+<td class="p-4 text-on-surface-variant">Compliance</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-risk-high/15 text-risk-high font-badge text-badge">High</span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-risk-medium/15 text-risk-medium font-badge text-badge">Medium</span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-risk-low"></span>
+<span class="text-on-surface-variant text-sm">Acceptable</span>
+</div>
+</td>
+<td class="p-4 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-variant rounded-md text-secondary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer border-l-2 border-transparent hover:border-secondary">
+<td class="p-4 text-on-surface-variant font-mono text-sm">RSK-118</td>
+<td class="p-4">
+<div class="font-medium text-on-surface mb-0.5">Third-Party Vendor Failure</div>
+<div class="text-body-compact text-outline line-clamp-1">Critical payment gateway provider experiences extended downtime.</div>
+</td>
+<td class="p-4 text-on-surface-variant">Operational</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-risk-critical/15 text-risk-critical font-badge text-badge">Critical</span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-risk-critical/15 text-risk-critical font-badge text-badge">Critical</span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-risk-critical animate-pulse"></span>
+<span class="text-on-surface-variant text-sm">Overdue</span>
+</div>
+</td>
+<td class="p-4 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-variant rounded-md text-secondary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer">
+<td class="p-4 text-on-surface-variant font-mono text-sm">RSK-142</td>
+<td class="p-4">
+<div class="font-medium text-on-surface mb-0.5">Market Volatility Exposure</div>
+<div class="text-body-compact text-outline line-clamp-1">Unhedged currency fluctuations impacting Q3 revenue margins.</div>
+</td>
+<td class="p-4 text-on-surface-variant">Financial</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-risk-medium/15 text-risk-medium font-badge text-badge">Medium</span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-risk-low/15 text-risk-low font-badge text-badge">Low</span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span class="text-on-surface-variant text-sm">Draft</span>
+</div>
+</td>
+<td class="p-4 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-variant rounded-md text-secondary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer">
+<td class="p-4 text-on-surface-variant font-mono text-sm">RSK-088</td>
+<td class="p-4">
+<div class="font-medium text-on-surface mb-0.5">Insider Threat Data Leak</div>
+<div class="text-body-compact text-outline line-clamp-1">Privileged user intentionally exfiltrates sensitive IP.</div>
+</td>
+<td class="p-4 text-on-surface-variant">Cybersecurity</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-risk-high/15 text-risk-high font-badge text-badge">High</span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-risk-high/15 text-risk-high font-badge text-badge">High</span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-risk-medium"></span>
+<span class="text-on-surface-variant text-sm">Reviewing</span>
+</div>
+</td>
+<td class="p-4 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-variant rounded-md text-secondary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-outline-variant/50 flex justify-between items-center bg-surface-container-lowest">
+<span class="font-body-compact text-body-compact text-on-surface-variant">Showing 1-5 of 124</span>
+<div class="flex gap-1">
+<button class="p-1 text-outline hover:bg-surface-container hover:text-on-surface rounded transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="px-2.5 py-1 text-sm bg-secondary text-white rounded font-medium">1</button>
+<button class="px-2.5 py-1 text-sm hover:bg-surface-container rounded text-on-surface transition-colors">2</button>
+<button class="px-2.5 py-1 text-sm hover:bg-surface-container rounded text-on-surface transition-colors">3</button>
+<span class="px-2 py-1 text-sm text-outline">...</span>
+<button class="p-1 text-outline hover:bg-surface-container hover:text-on-surface rounded transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

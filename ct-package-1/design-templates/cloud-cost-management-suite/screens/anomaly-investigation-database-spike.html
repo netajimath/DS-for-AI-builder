@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Anomaly Investigation - CloudOps FinOps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#5300b7",
+                        "surface-container-highest": "#e8e0ee",
+                        "primary-fixed": "#ebddff",
+                        "tertiary-fixed": "#ffdbc8",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#d3bbff",
+                        "surface-container-high": "#ede5f3",
+                        "outline-variant": "#ccc3d7",
+                        "inverse-on-surface": "#f6eefc",
+                        "secondary-fixed-dim": "#c1c5e3",
+                        "on-tertiary-fixed": "#321300",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e8e0ee",
+                        "outline": "#7b7486",
+                        "on-secondary-fixed": "#151a31",
+                        "on-tertiary-fixed-variant": "#743400",
+                        "background": "#fef7ff",
+                        "tertiary-container": "#8f4200",
+                        "surface-container-low": "#f9f1ff",
+                        "secondary": "#585d77",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#dadefd",
+                        "surface": "#fef7ff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f3ebf9",
+                        "tertiary": "#6b3000",
+                        "inverse-primary": "#d3bbff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#6d28d9",
+                        "surface-tint": "#7331df",
+                        "surface-dim": "#dfd7e5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#41455e",
+                        "on-secondary-container": "#5d617b",
+                        "tertiary-fixed-dim": "#ffb68b",
+                        "on-surface-variant": "#4a4455",
+                        "on-primary-container": "#dac5ff",
+                        "secondary-fixed": "#dde1ff",
+                        "on-primary-fixed": "#250059",
+                        "inverse-surface": "#332f39",
+                        "surface-bright": "#fef7ff",
+                        "on-surface": "#1d1a24",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#ffc19e",
+                        "on-background": "#1d1a24",
+                        "on-primary-fixed-variant": "#5b00c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "md": "16px",
+                        "xs": "8px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .glass-panel { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .data-card { background: #ffffff; border: 1px solid #E2E8F0; box-shadow: 0px 4px 20px rgba(11, 16, 38, 0.05); border-radius: 16px; }
+        .ai-gradient-text { background: linear-gradient(to right, #5300b7, #ba1a1a); -webkit-background-clip: text; color: transparent; }
+        .ai-gradient-bg { background: linear-gradient(to right, #5300b7, #ba1a1a); }
+        .chart-spike { fill: #ba1a1a; opacity: 0.2; }
+        .chart-line { stroke: #ba1a1a; stroke-width: 2; fill: none; }
+        .chart-baseline { stroke: #5300b7; stroke-width: 2; stroke-dasharray: 4; fill: none; opacity: 0.5; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="text-on-surface overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-8 h-16 w-full fixed top-0 z-50 bg-[#0b1026] dark:bg-[#0b1026] backdrop-blur-xl bg-opacity-80 shadow-sm shadow-md">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-headline-md font-bold text-on-primary dark:text-on-primary">CloudOps FinOps</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-outline-variant hover:text-on-primary transition-colors font-label-caps text-label-caps" href="#">Workspace</a>
+<a class="text-outline-variant hover:text-on-primary transition-colors font-label-caps text-label-caps" href="#">Providers</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 text-on-primary dark:text-on-primary">
+<button class="hover:bg-white/10 rounded-lg transition-all p-2 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="hover:bg-white/10 rounded-lg transition-all p-2 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-white/10 rounded-lg transition-all p-2 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full ml-2 border border-outline-variant/30" data-alt="A small circular avatar portrait of a professional looking individual, used in the top navigation bar of a software interface. The lighting is even and the background is neutral." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY1SJVhRRi8fJ17LLMAMOfb4oCHf7rjwK08R7ymy8G0pHygfpDena7LmSLW7rSifObpZKmvap_5YG_gZajmZ4Q950UaTG_xx3WKBTma6EYDswuK-PZNBVmzJtjZ9j0BWJ10zfihHzo6Er5cW9lqv78rcSq7mOnGjv_FFZ9D0R4v7w9HJApVNKlYcPj_xFrVu3X9AnmZqegH5MEKUqYysH2OtJu1D6zwbxHoTg8H3fknxP5zGI2W11ZW4e4GubZAAL2AVbmdlrpSMc"/>
+</div>
+</header>
+<!-- Main SideNavBar -->
+<nav class="fixed left-0 top-16 h-full w-[280px] bg-[#0b1026] dark:bg-[#0b1026] border-r border-outline-variant/10 shadow-2xl flex flex-col h-screen py-6 z-40 hidden md:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-2xl" data-icon="cloud">cloud</span>
+<span class="text-headline-sm font-headline-sm font-black text-primary-fixed-dim">FinOps Control</span>
+</div>
+<span class="font-label-caps text-label-caps text-outline-variant ml-9 block">Enterprise Hub</span>
+</div>
+<div class="flex-1 flex flex-col gap-2 w-full">
+<a class="text-outline-variant hover:bg-white/5 px-4 py-3 flex items-center gap-3 font-body-md text-body-md hover:bg-white/10 transition-colors w-full" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Overview
+            </a>
+<a class="text-outline-variant hover:bg-white/5 px-4 py-3 flex items-center gap-3 font-body-md text-body-md hover:bg-white/10 transition-colors w-full" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span> Spend
+            </a>
+<a class="text-outline-variant hover:bg-white/5 px-4 py-3 flex items-center gap-3 font-body-md text-body-md hover:bg-white/10 transition-colors w-full" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span> Budgets
+            </a>
+<a class="bg-primary-container/20 text-on-primary-container border-l-4 border-primary-fixed-dim px-4 py-3 flex items-center gap-3 font-body-md text-body-md w-full" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span> Anomalies
+            </a>
+<a class="text-outline-variant hover:bg-white/5 px-4 py-3 flex items-center gap-3 font-body-md text-body-md hover:bg-white/10 transition-colors w-full" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span> Recommendations
+            </a>
+</div>
+<div class="px-4 mt-auto mb-20 w-full">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-body-md text-body-md py-3 rounded-lg flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span> New Report
+            </button>
+</div>
+</nav>
+<!-- AI Insights SideNavBar -->
+<nav class="fixed right-0 top-16 h-full w-[320px] bg-surface dark:bg-surface-dim backdrop-blur-md bg-opacity-90 border-l border-outline-variant/20 shadow-xl flex flex-col h-screen border-l border-outline-variant z-40 hidden xl:flex">
+<div class="px-6 py-8 border-b border-outline-variant/10">
+<span class="text-headline-md font-headline-md font-extrabold bg-gradient-to-r from-primary to-error text-transparent bg-clip-text block mb-1">AI Insights</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Optimization Engine</span>
+</div>
+<div class="flex-1 flex flex-col w-full mt-4">
+<a class="bg-gradient-to-r from-primary/10 to-error/10 text-primary font-bold border-l-2 border-error px-4 py-4 font-body-sm text-body-sm flex items-center gap-3 w-full" href="#">
+<span class="material-symbols-outlined text-error" data-icon="crisis_alert">crisis_alert</span> Risks
+            </a>
+<a class="text-on-surface-variant px-4 py-4 hover:bg-surface-container-high transition-all font-body-sm text-body-sm flex items-center gap-3 w-full" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span> Opportunities
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 px-6 md:pl-[304px] xl:pr-[344px] min-h-screen">
+<!-- Header -->
+<div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-1 bg-error-container text-on-error-container font-label-caps text-label-caps rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span> High Severity
+                    </span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Detected 4 hours ago</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface flex items-center gap-3">
+                    Current Anomaly: Database Spike
+                </h1>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-4 py-2 bg-surface text-primary border border-primary rounded-lg font-body-md text-body-md flex items-center gap-2 hover:bg-primary-fixed/20 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility_off">visibility_off</span> Mark as Expected
+                </button>
+<button class="px-4 py-2 bg-surface text-primary border border-primary rounded-lg font-body-md text-body-md flex items-center gap-2 hover:bg-primary-fixed/20 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="person_add">person_add</span> Assign to Team
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-body-md text-body-md flex items-center gap-2 hover:bg-primary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span> Confirm Anomaly
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Spend Impact Chart (Spans 8 cols on desktop) -->
+<div class="col-span-12 lg:col-span-8 data-card p-6 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Spend Impact</h2>
+<div class="text-right">
+<div class="font-data-mono text-data-mono text-error text-xl font-bold">+$4,250.00</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Estimated Daily Excess</div>
+</div>
+</div>
+<div class="flex-1 relative min-h-[300px] w-full bg-surface-container-lowest rounded-lg border border-outline-variant/30 flex items-end p-4">
+<!-- Placeholder for Chart -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 50">
+<!-- Baseline -->
+<path class="chart-baseline" d="M 0,40 L 20,40 L 40,40 L 60,40 L 80,40 L 100,40"></path>
+<!-- Spike Area -->
+<path class="chart-spike" d="M 0,50 L 0,42 L 20,38 L 40,40 L 50,35 L 60,10 L 70,5 L 80,15 L 90,35 L 100,38 L 100,50 Z"></path>
+<!-- Spike Line -->
+<path class="chart-line" d="M 0,42 L 20,38 L 40,40 L 50,35 L 60,10 L 70,5 L 80,15 L 90,35 L 100,38"></path>
+</svg>
+<!-- Axis Labels (Simulated) -->
+<div class="absolute bottom-1 left-4 font-data-mono text-[10px] text-outline">Oct 12</div>
+<div class="absolute bottom-1 right-4 font-data-mono text-[10px] text-outline">Oct 14 (Now)</div>
+<div class="absolute top-4 left-2 font-data-mono text-[10px] text-outline">$800/hr</div>
+<div class="absolute bottom-12 left-2 font-data-mono text-[10px] text-outline">$200/hr</div>
+</div>
+</div>
+<!-- Root Cause Analysis & Correlation (Spans 4 cols on desktop) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<!-- Root Cause Details -->
+<div class="data-card p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="search_insights">search_insights</span> Root Cause Analysis
+                    </h3>
+<ul class="space-y-4">
+<li class="flex justify-between items-center pb-2 border-b border-outline-variant/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Service</span>
+<span class="font-data-mono text-data-mono text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-[#FF9900]" data-icon="database">database</span> RDS (AWS)
+                            </span>
+</li>
+<li class="flex justify-between items-center pb-2 border-b border-outline-variant/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Region</span>
+<span class="font-data-mono text-data-mono text-on-surface">eu-central-1</span>
+</li>
+<li class="flex flex-col gap-1 pb-2 border-b border-outline-variant/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Resource ID</span>
+<span class="font-data-mono text-data-mono text-primary bg-primary-fixed/30 px-2 py-1 rounded inline-block w-fit">db-prod-instance-04</span>
+</li>
+</ul>
+</div>
+<!-- Correlation AI Panel -->
+<div class="data-card p-6 relative overflow-hidden bg-gradient-to-br from-surface to-surface-container-high border-l-4 border-l-error">
+<!-- Subtle AI Background glow -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-error rounded-full opacity-5 blur-2xl pointer-events-none"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="hub">hub</span> Correlation Detected
+                    </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                        AI has linked this cost spike with a high probability (94%) to a recent deployment event.
+                    </p>
+<div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/30 mb-4">
+<div class="font-label-caps text-label-caps text-outline mb-1">Trigger Event</div>
+<div class="font-body-md text-body-md text-on-surface font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]" data-icon="commit">commit</span> Database Migration
+                        </div>
+<div class="font-data-mono text-[12px] text-outline mt-1">Started: 4.2 hours ago</div>
+</div>
+<button class="w-full px-4 py-2 bg-surface text-on-surface border border-outline rounded-lg font-body-sm text-body-sm flex items-center justify-center gap-2 hover:bg-surface-container transition-colors">
+<img alt="Jira Logo" class="w-4 h-4" data-alt="A small blue icon of the Jira software logo used within a button to indicate creating a ticket." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSLvlInmeGnCw_l9lTfWVECedUhq0k50J7TLPHdp2zJtleVm7B1I_W3LyFNA_XR7JLu4IBjV079mzBJ_JsF8I0IPFjagLB2XZXGkXv4-RPLVxd1SqZW-OksgqARl5K9R3OXf5YrKtsWYqfCt68QLVt3iFCiKMEg42Y1wkqHaqQAHiulcIojLrcue2MI4mFR0IkC4vhRiD1P7QUoxKtjCVw3tOvLc6-eAsmyjNGR588A2O9KieIAhz5Z4-fdkKLJ3c-FTjhIRo0nYc"/>
+                        Create Jira Ticket
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

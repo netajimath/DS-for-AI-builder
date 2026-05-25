@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinical EHR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* clinical-ehr — tokens.css · vibe-design-system/v1 */
+:root {
+  --bg-page:#F4FAF8;--bg-surface:#FFFFFF;--bg-sunken:#E4F2EF;--bg-field:#FFFFFF;
+  --text-primary:#0F2923;--text-secondary:#3D6358;--text-tertiary:#7AA39A;
+  --border:#B8D8D2;--border-subtle:#CDE5E1;--border-divider:#f0f0f0;
+  --brand:#2A6B5F;--brand-hover:#245e53;--brand-pressed:#20534a;--brand-subtle:#e5edeb;--text-on-brand:#ffffff;--text-link:var(--brand);--border-focus:var(--brand);--focus-ring:0 0 0 3px #7fa69f88;
+  --ok-fg:#16a34a;--ok-bg:#dcfce7;--ok-bd:#16a34a;--warn-fg:#d97706;--warn-bg:#fef3c7;--warn-bd:#d97706;
+  --err-fg:#dc2626;--err-bg:#fee2e2;--err-bd:#dc2626;--crit-fg:#7f1d1d;--crit-bg:#fee2e2;--crit-bd:#7f1d1d;
+  --info-fg:var(--brand);--info-bg:var(--brand-subtle);--info-bd:var(--brand);
+  --font-display:Inter,system-ui,sans-serif;--font-body:Inter,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;--space-24:24px;--space-32:32px;--space-48:48px;
+  --radius-control:6px;--radius-card:10px;--radius-overlay:16px;--radius-pill:9999px;
+  --shadow-ring:0 0 0 1px var(--border);--shadow-1:0 1px 4px rgba(15,41,35,.08);--shadow-2:0 4px 14px rgba(15,41,35,.10);--shadow-3:0 16px 40px rgba(15,41,35,.14);
+  --motion-fast:120ms;--motion-standard:200ms;--ease:cubic-bezier(.2,0,0,1);
+  --vital-normal:#E8F5E9;--vital-abnormal:#FFF3E0;--vital-critical:#FFEBEE;--allergy-bg:#FFF8E1;
+}
+[data-theme="pediatric"]{--brand:#1565C0;--brand-hover:#1258a8;--brand-subtle:#e2ecf7;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #72a2d988;}
+[data-theme="oncology"]{--brand:#4A148C;--brand-hover:#41117b;--brand-subtle:#e9e2f1;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #9272ba88;}
+[data-theme="emergency"]{--brand:#B71C1C;--brand-hover:#a11818;--brand-subtle:#f6e3e3;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #d3767688;}
+</style>
+</head><body><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body,Inter,sans-serif);background:var(--bg-page);color:var(--text-primary);font-size:13px;padding:24px}
+.w{max-width:980px;margin:0 auto} h1{font-size:19px;font-weight:700;margin-bottom:3px}
+.sub{font-size:10px;color:var(--text-tertiary);font-family:var(--font-mono);margin-bottom:24px}
+.sec{margin-bottom:28px} h2{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:4px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-start}
+.card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);box-shadow:var(--shadow-1);overflow:hidden}
+.badge{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:9999px;font-size:10px;font-weight:600;border:1px solid}
+.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.err{background:var(--err-bg);color:var(--err-fg);border-color:var(--err-bd)}
+.info{background:var(--info-bg);color:var(--info-fg);border-color:var(--info-bd)}
+.brand-badge{background:var(--brand-subtle);color:var(--brand);border-color:var(--brand)}
+.btn{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:var(--radius-control);border:1px solid transparent;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.bp{background:var(--brand);color:var(--text-on-brand)} .bs{background:var(--bg-surface);color:var(--text-primary);border-color:var(--border)}
+.mono{font-family:var(--font-mono)!important}
+th{background:var(--bg-sunken);color:var(--text-tertiary);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:7px 11px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:8px 11px;border-bottom:1px solid var(--border-divider,#f0f0f0);font-size:12.5px}
+tr:last-child td{border:none} tr:hover td{background:var(--bg-sunken)}
+table{width:100%;border-collapse:collapse}
+</style>
+<div class="w">
+<h1>Clinical EHR</h1>
+<p class="sub">Pine Teal #2A6B5F · electronic health record · "Every patient. Every detail. Every time."</p>
+<div class="sec"><h2>Patient header (sticky)</h2>
+<div class="card" style="padding:0">
+  <div style="background:var(--brand);color:white;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <div><div style="font-size:11px;opacity:.75">Patient</div>
+    <div style="font-size:16px;font-weight:700">Sarah J. Mitchell</div></div>
+    <div><div style="font-size:11px;opacity:.75">MRN</div><div class="mono" style="font-size:13px;font-weight:600">MRN-2026-041872</div></div>
+    <div><div style="font-size:11px;opacity:.75">DOB</div><div class="mono" style="font-size:13px">1978-09-14 (47y)</div></div>
+    <div><div style="font-size:11px;opacity:.75">Ward / Bed</div><div style="font-size:13px;font-weight:600">Cardiology · B-14</div></div>
+    <div style="margin-left:auto;background:#FFF8E1;color:#7B5800;border-radius:4px;padding:4px 10px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px">⚠ ALLERGIES: Penicillin · Sulfa</div>
+  </div>
+  <div style="display:flex;border-bottom:1px solid var(--border-subtle)">
+    <div style="padding:6px 16px;font-size:12px;font-weight:600;color:var(--brand);border-bottom:2px solid var(--brand)">Summary</div>
+    <div style="padding:6px 14px;font-size:12px;color:var(--text-secondary)">Vitals</div>
+    <div style="padding:6px 14px;font-size:12px;color:var(--text-secondary)">Medications</div>
+    <div style="padding:6px 14px;font-size:12px;color:var(--text-secondary)">Labs</div>
+    <div style="padding:6px 14px;font-size:12px;color:var(--text-secondary)">Notes</div>
+  </div>
+</div></div>
+<div class="sec"><h2>Vital signs</h2>
+<div class="row">
+  <div class="card" style="flex:1;min-width:130px;padding:12px;background:var(--vital-abnormal)">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary)">Blood pressure</div>
+    <div class="mono" style="font-size:24px;font-weight:700;margin:4px 0">148/92</div>
+    <div style="font-size:10px;color:var(--warn-fg);font-weight:600">▲ Above range</div>
+    <div class="mono" style="font-size:10px;color:var(--text-tertiary)">Ref: 90-139/60-89 mmHg</div>
+  </div>
+  <div class="card" style="flex:1;min-width:130px;padding:12px;background:var(--vital-normal)">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary)">Heart rate</div>
+    <div class="mono" style="font-size:24px;font-weight:700;margin:4px 0">78</div>
+    <div style="font-size:10px;color:var(--ok-fg);font-weight:600">✓ Normal</div>
+    <div class="mono" style="font-size:10px;color:var(--text-tertiary)">Ref: 60-100 bpm</div>
+  </div>
+  <div class="card" style="flex:1;min-width:130px;padding:12px;background:var(--vital-normal)">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary)">SpO₂</div>
+    <div class="mono" style="font-size:24px;font-weight:700;margin:4px 0">97%</div>
+    <div style="font-size:10px;color:var(--ok-fg);font-weight:600">✓ Normal</div>
+    <div class="mono" style="font-size:10px;color:var(--text-tertiary)">Ref: &gt;95%</div>
+  </div>
+  <div class="card" style="flex:1;min-width:130px;padding:12px;background:var(--vital-normal)">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary)">Temp</div>
+    <div class="mono" style="font-size:24px;font-weight:700;margin:4px 0">37.1°C</div>
+    <div style="font-size:10px;color:var(--ok-fg);font-weight:600">✓ Normal</div>
+    <div class="mono" style="font-size:10px;color:var(--text-tertiary)">Ref: 36.1-37.2°C</div>
+  </div>
+</div></div>
+<div class="sec"><h2>Active medications</h2>
+<div class="card"><table>
+  <thead><tr><th>Medication</th><th>Dose</th><th>Route</th><th>Frequency</th><th>Prescriber</th><th>Last given</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td style="font-weight:600">Amlodipine</td><td class="mono">10mg</td><td>PO</td><td>OD</td><td>Dr. Patel</td><td class="mono">08:00</td><td><span class="badge ok">Given</span></td></tr>
+    <tr><td style="font-weight:600">Aspirin</td><td class="mono">75mg</td><td>PO</td><td>OD</td><td>Dr. Patel</td><td class="mono">08:00</td><td><span class="badge ok">Given</span></td></tr>
+    <tr><td style="font-weight:600">Ramipril</td><td class="mono">5mg</td><td>PO</td><td>OD</td><td>Dr. Patel</td><td class="mono">—</td><td><span class="badge warn">Due 14:00</span></td></tr>
+  </tbody>
+</table></div></div>
+</div></body></html>

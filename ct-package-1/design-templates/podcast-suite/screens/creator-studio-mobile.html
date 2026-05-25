@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creator Studio - Pulse</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffdad6",
+                    "tertiary": "#b4c5ff",
+                    "on-secondary-fixed-variant": "#8e0048",
+                    "tertiary-fixed": "#dbe1ff",
+                    "on-surface-variant": "#ccc3d8",
+                    "background": "#0d1228",
+                    "surface-bright": "#333850",
+                    "on-secondary-container": "#ffd0dc",
+                    "primary-fixed-dim": "#d2bbff",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "surface-variant": "#2f334b",
+                    "secondary": "#ffb1c7",
+                    "outline-variant": "#4a4455",
+                    "surface-container-low": "#151a31",
+                    "on-primary": "#3f008e",
+                    "error": "#ffb4ab",
+                    "on-tertiary-container": "#e0e5ff",
+                    "surface-container-highest": "#2f334b",
+                    "on-background": "#dde1ff",
+                    "surface-container": "#191e35",
+                    "surface-tint": "#d2bbff",
+                    "outline": "#958da1",
+                    "on-primary-container": "#ede0ff",
+                    "surface": "#0d1228",
+                    "surface-container-lowest": "#080d22",
+                    "secondary-container": "#be0062",
+                    "surface-dim": "#0d1228",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#00174b",
+                    "surface-container-high": "#242940",
+                    "secondary-fixed": "#ffd9e2",
+                    "inverse-on-surface": "#2a2f47",
+                    "on-primary-fixed": "#25005a",
+                    "on-secondary": "#650031",
+                    "primary-container": "#7c3aed",
+                    "on-secondary-fixed": "#3f001c",
+                    "on-surface": "#dde1ff",
+                    "inverse-surface": "#dde1ff",
+                    "tertiary-fixed-dim": "#b4c5ff",
+                    "primary": "#d2bbff",
+                    "error-container": "#93000a",
+                    "on-tertiary": "#002a78",
+                    "primary-fixed": "#eaddff",
+                    "secondary-fixed-dim": "#ffb1c7",
+                    "on-tertiary-fixed-variant": "#003ea8",
+                    "inverse-primary": "#732ee4",
+                    "tertiary-container": "#185ce4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "20px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Subtle glow effects for dark mode depth */
+        .glow-bg {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 40vh;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(13, 18, 40, 0) 70%);
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(40px);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen relative overflow-x-hidden">
+<div class="glow-bg"></div>
+<!-- TopAppBar Shared Component -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl dark:bg-background/80 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+<!-- Leading Avatar -->
+<button aria-label="User profile switching" class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/30 active:scale-95 transition-transform">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A close-up, highly detailed portrait of a young professional woman with a calm expression, used as an avatar. The lighting is soft and flattering, set against a dark, minimalist studio background that matches the deep black and navy color palette of the application's dark mode theme. The aesthetic is premium and editorial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-Z6IUMjmmeQpX3L9NDzj0NUScemdWtbkskGMpn8ZZsgvsNTzgMiSsqwXhUe20e-rUlrc4Ez4T_-y59zE5TzETmUxMv8OxvGLiclTDSEdrB1xIhgp9a5uJQoKnSK2A2ll2NWzM9IC3AQCgI9HMI87jyg8ZmoJhC4onhuubRs-5DcbjeQTZZlWKBqwQ9816Q_GsYq_v2xBOYb4mrY_Sv3IfFMDUAac7YCwE09i2LFbG_OKqEhlIfSE2tDQUbtWdpRn_d-woam2AD9Q"/>
+</button>
+<!-- Headline / Brand Logo -->
+<div class="font-display-lg text-headline-md-mobile font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
+            Pulse
+        </div>
+<!-- Trailing Icon -->
+<button aria-label="search" class="text-primary dark:text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-margin-mobile pb-12 space-y-8 max-w-md mx-auto relative z-10">
+<!-- Header Section -->
+<header>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Creator Studio</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Overview of your audio empire.</p>
+</header>
+<!-- Moderation Alert (Contextual) -->
+<div class="bg-error-container/10 border border-error/20 rounded-xl p-4 flex gap-3 items-start backdrop-blur-md">
+<span class="material-symbols-outlined text-error icon-fill mt-0.5" data-icon="warning">warning</span>
+<div class="flex-1">
+<h3 class="font-label-md text-label-md text-error">Moderation Queue Alert</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">2 user comments require review on your latest episode.</p>
+</div>
+<button class="text-error hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Dashboard KPIs (Bento Grid) -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Hero Stat -->
+<div class="col-span-2 bg-surface-container/60 border border-outline-variant/10 rounded-xl p-6 backdrop-blur-xl relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="flex justify-between items-center mb-2 relative z-10">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Followers</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="groups">groups</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface relative z-10">1.2M</div>
+<div class="flex items-center gap-1 mt-2 text-primary relative z-10">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="font-label-sm text-label-sm">+4.2% this month</span>
+</div>
+</div>
+<!-- Secondary Stat 1 -->
+<div class="col-span-1 bg-surface-container-low border border-outline-variant/10 rounded-xl p-5 backdrop-blur-md">
+<div class="flex flex-col gap-1">
+<span class="material-symbols-outlined text-secondary mb-1" data-icon="headset_mic">headset_mic</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Monthly Listeners</span>
+<span class="font-headline-md text-headline-md text-on-surface mt-1">428K</span>
+</div>
+</div>
+<!-- Secondary Stat 2 -->
+<div class="col-span-1 bg-surface-container-low border border-outline-variant/10 rounded-xl p-5 backdrop-blur-md">
+<div class="flex flex-col gap-1">
+<span class="material-symbols-outlined text-tertiary-fixed mb-1" data-icon="timelapse">timelapse</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Avg. Completion</span>
+<span class="font-headline-md text-headline-md text-on-surface mt-1">71%</span>
+</div>
+</div>
+</section>
+<!-- Monetization Summary -->
+<section class="bg-surface-container-highest border border-outline-variant/20 rounded-xl p-6 relative overflow-hidden">
+<!-- Decorative bg -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-secondary-container/30 rounded-full blur-2xl"></div>
+<div class="relative z-10 flex justify-between items-end">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-1">Estimated Revenue</h3>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">$3,420.50</div>
+</div>
+<button class="bg-inverse-surface text-inverse-on-surface font-label-md text-label-md px-4 py-2 rounded-full active:scale-95 transition-transform">
+                    Withdraw
+                </button>
+</div>
+</section>
+<!-- Recent Episodes List -->
+<section class="space-y-4">
+<div class="flex justify-between items-center px-1">
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface">Recent Episodes</h2>
+<button class="font-label-md text-label-md text-primary hover:text-primary-fixed transition-colors">View All</button>
+</div>
+<!-- Scheduled Episode (Needs Action) -->
+<article class="bg-surface-container border border-primary/20 rounded-xl p-5 flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="w-16 h-16 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden relative">
+<img alt="Episode Art" class="w-full h-full object-cover" data-alt="Abstract 3D rendered waves resembling sound frequencies in vibrant purple and deep blue tones, reflecting the glassmorphism and modern editorial aesthetic of the dark mode audio application. The lighting is dramatic and moody." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn8NB3WyZGEzN96QcNf3g3rH4VbNLgLXpYPgjtyJsdF6juwnj0QET_XXcHPlbHwm1Jd3R9Z2T-JF4sWi1Rjcibe3nBYoWFpyJVODUPW3PdcCG-L5EfIljHyw89kkS7BtOF9EUI98nxFZsIPFmYmAva-hZbTCohSOSCsMKvpbR9XdNk5JeG-bQe3vWnzkOVmqjsSFOMSioM09LyJSPsZOj7YKyD6xQclurntv4tj6QKp3Zl9kZ53D8L7mHFBbAhAtNoLv_StQMB5PI"/>
+</div>
+<div class="flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> Scheduled
+                            </span>
+<h3 class="font-label-md text-label-md text-on-surface line-clamp-1">The Future of Spatial Audio</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Releasing in 2 days</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary-container to-tertiary-container text-on-primary-container font-label-md text-label-md py-3 rounded-lg flex justify-center items-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="rate_review">rate_review</span>
+                    Review Transcript
+                </button>
+</article>
+<!-- Published Episode -->
+<article class="bg-surface-container-low border border-outline-variant/10 rounded-xl p-4 flex justify-between items-center gap-4">
+<div class="flex gap-3 items-center flex-1">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden">
+<img alt="Episode Art" class="w-full h-full object-cover" data-alt="A minimalist gradient mesh graphic in dark navy and subtle pink, designed as a premium podcast cover art backdrop. The texture is smooth and digital, fitting perfectly into a dark mode, high-fidelity UI environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaLt8JdeMIWEioZQ4COoBs1pVuCH7e8k_gNb0o4RYaBhZ0d7u9UFb4GKycXV2RNZBfRQnBMogWdCueLk7VQX6nNrvu5ifNRs73QOGMngg8e-yNklq9nUyHdVL-91O2JO8aNJqS_9PvhB1txP8DUbbBUUGQiZXEuy6nMK7mtSA-dj-7ZPuyW7QyJpJgadAIshC9FeGx_-FbeEizlZLg257EDgm9PWn7-DOlKqshagI744g44LxU9Iq2AVgktjTu3qZYv3QnajOmuTA"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-md text-label-md text-on-surface line-clamp-1">Interview with Design Lead</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-container/20 px-2 py-0.5 rounded">Published</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 12</span>
+</div>
+</div>
+</div>
+<div class="text-right flex-shrink-0">
+<div class="font-label-md text-label-md text-on-surface">12.4K</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">plays</div>
+</div>
+</article>
+<!-- Draft Episode -->
+<article class="bg-surface-container-low border border-outline-variant/10 rounded-xl p-4 flex justify-between items-center gap-4 opacity-80">
+<div class="flex gap-3 items-center flex-1">
+<div class="w-12 h-12 rounded-lg bg-surface-variant border border-dashed border-outline-variant flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="mic">mic</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-md text-label-md text-on-surface line-clamp-1 italic text-on-surface-variant">Untitled Episode</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm border border-outline-variant text-outline px-2 py-0.5 rounded">Draft</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Edited 2h ago</span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-2">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</article>
+</section>
+</main>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

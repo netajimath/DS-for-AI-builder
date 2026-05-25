@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>EduSphere - Learning Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2d3133",
+                        "primary-container": "#4f46e5",
+                        "surface-tint": "#4d44e3",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "outline": "#777587",
+                        "on-primary-fixed": "#0f0069",
+                        "on-surface-variant": "#464555",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#78f591",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#002109",
+                        "secondary-container": "#316bf3",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface": "#f7f9fb",
+                        "primary-fixed": "#e2dfff",
+                        "tertiary-fixed-dim": "#62df7d",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-fixed-variant": "#005320",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-background": "#191c1e",
+                        "on-primary-container": "#dad7ff",
+                        "secondary": "#0051d5",
+                        "error": "#ba1a1a",
+                        "background": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#00702f",
+                        "tertiary-fixed": "#7ffc97",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#3525cd",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed": "#00174b",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary": "#005522"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "xl": "32px",
+                        "xxl": "48px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "safe": "env(safe-area-inset-bottom)"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "hero-title-mobile": ["Inter"],
+                        "hero-title": ["Inter"],
+                        "body-compact": ["Inter"],
+                        "section-title": ["Inter"],
+                        "page-title": ["Inter"],
+                        "panel-title": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "hero-title-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "body-compact": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "section-title": ["22px", { "lineHeight": "30px", "fontWeight": "650" }],
+                        "page-title": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "panel-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md antialiased pb-20 selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-inverse-surface flex justify-between items-center w-full px-lg py-sm h-16 sticky top-0 z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-sm">
+<span class="text-section-title font-section-title text-primary dark:text-primary-fixed-dim tracking-tight">EduSphere</span>
+</div>
+<div class="flex items-center gap-sm">
+<button aria-label="Notifications" class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="Settings" class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-[600px] mx-auto px-margin-mobile py-lg flex flex-col gap-lg">
+<!-- Welcome Section -->
+<section class="flex flex-col gap-xs">
+<h1 class="font-page-title text-page-title text-on-surface">Hello, Alex.</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Ready to continue your learning journey?</p>
+</section>
+<!-- Current Course Progress Card -->
+<section class="bg-surface-container-lowest rounded-[16px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant overflow-hidden flex flex-col">
+<div class="h-32 bg-cover bg-center" data-alt="A modern, abstract digital workspace showing glowing data streams and geometric interfaces floating in a sleek, minimalist dark environment. The lighting is crisp with soft blue and deep indigo hues, reflecting a premium corporate technology aesthetic. The scene conveys focus, advanced learning, and structured digital architecture." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3YZ6uX_XCXbi5oQptXPIuxTwrxwQNktxjMb34-C7MP-Z52BLa94f1BanMoBFeKOdkNtmy3ZtWUMaZbLMQhFWieojUEATNXiVwSiOcT8R6lPrWljJz1DKsj1-gO0Tpz2cunO9fhFwrOZW-O4gGbM3GXfP5fV8-06ksYO6DUijawcQpJGmxBhUP-eHKoNgwCYppuTLwImHdnPfnMjkqXLXPXvSYwrPhXknuhi4AAHytNRF69526NOqcBdfhFwdZda4-j7wfjNU1-A')"></div>
+<div class="p-md flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div>
+<span class="inline-block px-2 py-1 bg-primary-container/10 text-primary font-body-compact text-body-compact rounded-[4px] font-semibold mb-2">In Progress</span>
+<h2 class="font-panel-title text-panel-title text-on-surface">Advanced Data Structures</h2>
+</div>
+<button class="w-10 h-10 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#2563EB] text-on-primary flex items-center justify-center shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined fill text-[20px]" data-icon="play_arrow">play_arrow</span>
+</button>
+</div>
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between font-label-caps text-label-caps text-on-surface-variant">
+<span>Module 3: Graph Algorithms</span>
+<span>65%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-[#4F46E5] to-[#2563EB] rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Up Next / Lessons List -->
+<section class="flex flex-col gap-sm">
+<h3 class="font-section-title text-section-title text-on-surface">Up Next</h3>
+<div class="flex flex-col gap-sm bg-surface-container-lowest rounded-[16px] p-sm border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.02)]">
+<!-- Completed Lesson -->
+<div class="flex items-center p-sm gap-md rounded-lg bg-surface-container-low opacity-70">
+<span class="material-symbols-outlined text-[#00702f] fill" data-icon="check_circle">check_circle</span>
+<div class="flex-1 flex flex-col">
+<span class="font-body-compact text-body-compact text-on-surface font-semibold">1. Introduction to Graphs</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">12 mins</span>
+</div>
+</div>
+<!-- Active Lesson -->
+<div class="flex items-center p-sm gap-md rounded-lg bg-primary-container/5 border border-primary-container/20 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-r-full"></div>
+<span class="material-symbols-outlined text-primary fill" data-icon="play_circle">play_circle</span>
+<div class="flex-1 flex flex-col">
+<span class="font-body-compact text-body-compact text-on-surface font-semibold">2. Breadth-First Search (BFS)</span>
+<span class="font-label-caps text-label-caps text-primary">Playing • 18 mins left</span>
+</div>
+</div>
+<!-- Locked Lesson -->
+<div class="flex items-center p-sm gap-md rounded-lg">
+<span class="material-symbols-outlined text-outline" data-icon="lock">lock</span>
+<div class="flex-1 flex flex-col">
+<span class="font-body-compact text-body-compact text-on-surface-variant font-medium">3. Depth-First Search (DFS)</span>
+<span class="font-label-caps text-label-caps text-outline">22 mins</span>
+</div>
+</div>
+<div class="flex items-center p-sm gap-md rounded-lg">
+<span class="material-symbols-outlined text-outline" data-icon="lock">lock</span>
+<div class="flex-1 flex flex-col">
+<span class="font-body-compact text-body-compact text-on-surface-variant font-medium">4. Shortest Path Algorithms</span>
+<span class="font-label-caps text-label-caps text-outline">35 mins</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommended / Bento Grid layout -->
+<section class="flex flex-col gap-sm">
+<h3 class="font-section-title text-section-title text-on-surface">Recommended for You</h3>
+<div class="grid grid-cols-2 gap-sm">
+<!-- Bento Item 1 -->
+<div class="bg-surface-container-lowest p-md rounded-[16px] border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary text-[32px] mb-2" data-icon="code_blocks">code_blocks</span>
+<div>
+<h4 class="font-panel-title text-panel-title text-on-surface line-clamp-2 leading-tight mb-1">System Design Basics</h4>
+<span class="font-label-caps text-label-caps text-on-surface-variant">4 Modules</span>
+</div>
+</div>
+<!-- Bento Item 2 -->
+<div class="bg-surface-container-lowest p-md rounded-[16px] border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-tertiary-container text-[32px] mb-2" data-icon="database">database</span>
+<div>
+<h4 class="font-panel-title text-panel-title text-on-surface line-clamp-2 leading-tight mb-1">SQL Optimization</h4>
+<span class="font-label-caps text-label-caps text-on-surface-variant">6 Modules</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="bg-surface dark:bg-inverse-surface fixed bottom-0 w-full lg:hidden rounded-t-xl border-t border-outline-variant dark:border-outline shadow-xl flex justify-around items-center h-16 px-md pb-safe z-50">
+<!-- Active Tab: Home -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim active:bg-surface-container dark:active:bg-surface-container-high tap-highlight-transparent p-2 rounded-lg transition-colors w-16">
+<span class="material-symbols-outlined fill mb-1" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</button>
+<!-- Inactive Tab: Search -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant active:bg-surface-container dark:active:bg-surface-container-high tap-highlight-transparent p-2 rounded-lg transition-colors w-16">
+<span class="material-symbols-outlined mb-1" data-icon="search">search</span>
+<span class="font-label-caps text-label-caps">Search</span>
+</button>
+<!-- Inactive Tab: My Learning -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant active:bg-surface-container dark:active:bg-surface-container-high tap-highlight-transparent p-2 rounded-lg transition-colors w-16">
+<span class="material-symbols-outlined mb-1" data-icon="menu_book">menu_book</span>
+<span class="font-label-caps text-label-caps">Learning</span>
+</button>
+<!-- Inactive Tab: Profile -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant active:bg-surface-container dark:active:bg-surface-container-high tap-highlight-transparent p-2 rounded-lg transition-colors w-16">
+<span class="material-symbols-outlined mb-1" data-icon="account_circle">account_circle</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</button>
+</nav>
+<!-- Sticky Bottom CTA for "Start Next Lesson" (Contextual FAB equivalent for Mobile) -->
+<div class="fixed bottom-20 left-0 right-0 px-margin-mobile pointer-events-none z-40 lg:hidden">
+<div class="max-w-[600px] mx-auto flex justify-end">
+<button class="pointer-events-auto bg-gradient-to-r from-[#4F46E5] to-[#2563EB] text-on-primary font-panel-title text-panel-title py-3 px-6 rounded-full shadow-[0px_4px_20px_rgba(37,99,235,0.4)] flex items-center gap-2 active:scale-95 transition-transform hover:brightness-110">
+<span class="material-symbols-outlined fill" data-icon="play_arrow">play_arrow</span>
+                 Resume
+             </button>
+</div>
+</div>
+</body></html>

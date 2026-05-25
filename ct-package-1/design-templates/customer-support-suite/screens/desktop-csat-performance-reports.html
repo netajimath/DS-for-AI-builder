@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CSAT &amp; Reports - Lexicon Support Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#213145",
+                      "surface": "#f8f9ff",
+                      "on-tertiary-fixed": "#00201d",
+                      "secondary-fixed": "#dbe1ff",
+                      "secondary-container": "#316bf3",
+                      "on-secondary-container": "#fefcff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "surface-tint": "#4d44e3",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-background": "#0b1c30",
+                      "surface-dim": "#cbdbf5",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "on-error-container": "#93000a",
+                      "tertiary-container": "#006c64",
+                      "on-primary-container": "#dad7ff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#94eae0",
+                      "inverse-primary": "#c3c0ff",
+                      "secondary": "#0051d5",
+                      "surface-variant": "#d3e4fe",
+                      "on-surface": "#0b1c30",
+                      "background": "#f8f9ff",
+                      "primary": "#3525cd",
+                      "outline": "#777587",
+                      "surface-bright": "#f8f9ff",
+                      "tertiary": "#00524c",
+                      "primary-container": "#4f46e5",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#e5eeff",
+                      "surface-container-low": "#eff4ff",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#0f0069",
+                      "tertiary-fixed-dim": "#80d5cb",
+                      "on-surface-variant": "#464555",
+                      "outline-variant": "#c7c4d8",
+                      "on-secondary-fixed": "#00174b",
+                      "surface-container-highest": "#d3e4fe",
+                      "tertiary-fixed": "#9cf2e8",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "primary-fixed": "#e2dfff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "margin-desktop": "32px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "rhythm": "8px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #c7c4d8;
+            border-radius: 4px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col md:flex-row antialiased">
+<!-- TopNavBar (Mobile Only) -->
+<header class="md:hidden bg-surface dark:bg-inverse-surface shadow-sm dark:shadow-none docked full-width top-0 shadow-sm dark:border-b dark:border-outline-variant flex justify-between items-center w-full h-16 px-md sticky top-0 z-50">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">support_agent</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Lexicon Support</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200 active:scale-95 transition-transform duration-150 text-on-surface-variant dark:text-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200 active:scale-95 transition-transform duration-150 text-on-surface-variant dark:text-surface-variant">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex flex-col bg-surface-container-low dark:bg-inverse-surface docked left-0 h-full w-64 border-r border-outline-variant dark:border-outline flat no shadows py-md gap-xs overflow-y-auto fixed z-40">
+<div class="px-md pb-lg pt-sm">
+<div class="flex items-center gap-sm mb-xs">
+<span class="material-symbols-outlined text-primary text-[32px]">support_agent</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Lexicon</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant px-1">Support Engine</p>
+</div>
+<nav class="flex-1 px-sm space-y-1">
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-md text-label-md">Tickets</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label-md text-label-md">Conversations</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-label-md text-label-md">Macros</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-md py-sm font-semibold hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined fill">sentiment_satisfied</span>
+<span class="font-label-md text-label-md">CSAT</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-label-md text-label-md">Records</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md">Workflows</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-md border-t border-outline-variant">
+<div class="flex items-center gap-sm">
+<img alt="User Avatar" class="w-8 h-8 rounded-full" data-alt="A small circular avatar showing the initials AU on a bright blue background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDudDtcfo7MPpivM_UVi2KcxTxp1xQygH4PNPlenZnoN07TbIs81j-hIcVcz6a6V3EtJia2Z_C-IfV5oeD3hfd_NsErY2tAljTpyBMFvtca98rfs6AVAid_uPQktQQjDeyiZ5tS8dgHjm6OFOnpTBYTJ51c4p6WIEb9oGC684I1_YDd915m9mHuTIcSnKki6bGn0xIodb9XU38T_g4lMoO7BELeSGpFwDTu5-V2CvTO3zP5EJ9I32kJb237B5Gayg9ptLSgBYw-dg"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Admin User</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Workspace Owner</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col md:ml-64 min-h-screen transition-all duration-300">
+<!-- Header -->
+<div class="px-margin-mobile md:px-margin-desktop py-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-30 shadow-[0_2px_4px_rgba(0,0,0,0.02)]">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">CSAT &amp; Reports</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Monitor customer satisfaction metrics and team performance.</p>
+</div>
+<div class="flex items-center gap-sm w-full sm:w-auto">
+<div class="relative flex-1 sm:flex-none">
+<select class="appearance-none bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm rounded-lg px-md py-2 pr-8 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-full">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+<option>This Quarter</option>
+<option>Year to Date</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+<button class="flex items-center justify-center gap-xs bg-white border border-outline-variant text-primary font-label-md text-label-md px-md py-2 rounded-lg hover:bg-surface-container-low transition-colors shadow-[0_1px_2px_rgba(0,0,0,0.05)] whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export
+                </button>
+</div>
+</div>
+<!-- Scrollable Workspace -->
+<div class="p-margin-mobile md:p-margin-desktop flex-1 overflow-y-auto bg-surface space-y-gutter">
+<!-- KPI Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant p-lg shadow-[0_2px_4px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:border-surface-dim transition-all duration-300 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[64px] text-primary">sentiment_very_satisfied</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-sm">Overall Satisfaction</p>
+<div class="flex items-end gap-sm">
+<h2 class="font-display-lg text-display-lg text-on-surface">94.2%</h2>
+<span class="flex items-center text-tertiary-container font-label-sm text-label-sm bg-tertiary-fixed-dim/20 px-2 py-1 rounded-full mb-2">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span> +2.1%
+                            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Based on 1,240 ratings</p>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant p-lg shadow-[0_2px_4px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:border-surface-dim transition-all duration-300 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[64px] text-primary">record_voice_over</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-sm">Net Promoter Score</p>
+<div class="flex items-end gap-sm">
+<h2 class="font-display-lg text-display-lg text-on-surface">68</h2>
+<span class="flex items-center text-tertiary-container font-label-sm text-label-sm bg-tertiary-fixed-dim/20 px-2 py-1 rounded-full mb-2">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span> +4
+                            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Promoters: 75% | Detractors: 7%</p>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant p-lg shadow-[0_2px_4px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:border-surface-dim transition-all duration-300 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[64px] text-primary">done_all</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-sm">First Contact Resolution</p>
+<div class="flex items-end gap-sm">
+<h2 class="font-display-lg text-display-lg text-on-surface">82.5%</h2>
+<span class="flex items-center text-error font-label-sm text-label-sm bg-error-container/50 px-2 py-1 rounded-full mb-2">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_down</span> -0.8%
+                            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Average handle time: 14m</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Distribution Chart (Takes 2 columns) -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-[16px] border border-outline-variant p-lg shadow-[0_2px_4px_rgba(0,0,0,0.04)] flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Rating Distribution</h3>
+<button class="p-1 rounded-full hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-4 min-h-[250px] relative">
+<!-- Y-axis markers -->
+<div class="absolute left-0 top-0 bottom-8 w-full flex flex-col justify-between text-on-surface-variant font-label-sm text-label-sm pointer-events-none">
+<div class="flex items-center gap-2 border-b border-outline-variant/30 w-full pb-1"><span>800</span></div>
+<div class="flex items-center gap-2 border-b border-outline-variant/30 w-full pb-1"><span>600</span></div>
+<div class="flex items-center gap-2 border-b border-outline-variant/30 w-full pb-1"><span>400</span></div>
+<div class="flex items-center gap-2 border-b border-outline-variant/30 w-full pb-1"><span>200</span></div>
+<div class="flex items-center gap-2 border-b border-outline-variant/30 w-full pb-1"><span>0</span></div>
+</div>
+<!-- Bars -->
+<div class="flex justify-around items-end h-full pl-8 pb-8 z-10 relative">
+<!-- 1 Star -->
+<div class="flex flex-col items-center gap-2 w-1/6 group">
+<div class="w-full bg-error-container rounded-t-sm h-[10%] group-hover:bg-error transition-colors relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">45 ratings</div>
+</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm flex items-center"><span class="material-symbols-outlined text-[14px] text-error">star</span> 1</div>
+</div>
+<!-- 2 Stars -->
+<div class="flex flex-col items-center gap-2 w-1/6 group">
+<div class="w-full bg-surface-dim rounded-t-sm h-[8%] group-hover:bg-outline transition-colors relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">32 ratings</div>
+</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm flex items-center"><span class="material-symbols-outlined text-[14px]">star</span> 2</div>
+</div>
+<!-- 3 Stars -->
+<div class="flex flex-col items-center gap-2 w-1/6 group">
+<div class="w-full bg-surface-variant rounded-t-sm h-[15%] group-hover:bg-outline-variant transition-colors relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">120 ratings</div>
+</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm flex items-center"><span class="material-symbols-outlined text-[14px]">star</span> 3</div>
+</div>
+<!-- 4 Stars -->
+<div class="flex flex-col items-center gap-2 w-1/6 group">
+<div class="w-full bg-secondary-fixed rounded-t-sm h-[35%] group-hover:bg-secondary-fixed-dim transition-colors relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">310 ratings</div>
+</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm flex items-center"><span class="material-symbols-outlined text-[14px]">star</span> 4</div>
+</div>
+<!-- 5 Stars -->
+<div class="flex flex-col items-center gap-2 w-1/6 group">
+<div class="w-full bg-gradient-to-t from-primary to-primary-fixed-dim rounded-t-sm h-[85%] hover:from-primary-container hover:to-primary-fixed transition-colors relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">733 ratings</div>
+</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm flex items-center"><span class="material-symbols-outlined text-[14px] text-primary">star</span> 5</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Leaderboard (1 Column) -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant p-0 shadow-[0_2px_4px_rgba(0,0,0,0.04)] flex flex-col overflow-hidden">
+<div class="p-lg border-b border-outline-variant/50 flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-on-surface">Top Performers</h3>
+<span class="material-symbols-outlined text-primary">emoji_events</span>
+</div>
+<div class="flex-1 overflow-y-auto p-0">
+<ul class="divide-y divide-outline-variant/30">
+<!-- Agent 1 -->
+<li class="p-md flex items-center justify-between hover:bg-surface-container-lowest transition-colors group cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="relative">
+<img alt="Sarah Avatar" class="w-10 h-10 rounded-full" data-alt="A circular avatar showing initials SJ in dark purple on a light purple background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFUXFzwbEeD8ivMDNbxCfSFMXThTXDsWQ50KRe81BrPfZwggK0YOM5hJ4DIysngxHTm15ZJzqesG1K0nMxjT5JlNXlkJbCDcOSqzjFZjeG0P4LjaHs3iVfJF9mQJuYR9Tvk1_qtonHu4q5y69GXtEq7lD1vn2UMAB6T6l8IoJhLkU3tphTbnIGSNn5P1eu02OfitOyWO8-p877BfKsOxERkLqZIL2NvDGiBbGJi2mvNy-v4uFfNAKm2EJPoStXPagjSXLjpYfo_g"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest rounded-full p-0.5">
+<div class="bg-primary text-on-primary w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">1</div>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Sarah Jenkins</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tier 2 Support</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">4.98 <span class="material-symbols-outlined text-[14px] text-primary align-text-bottom">star</span></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">142 reviews</p>
+</div>
+</li>
+<!-- Agent 2 -->
+<li class="p-md flex items-center justify-between hover:bg-surface-container-lowest transition-colors group cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="relative">
+<img alt="David Avatar" class="w-10 h-10 rounded-full" data-alt="A circular avatar showing initials DC in dark blue on a light blue background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAV9OsjReWedyicN4hr9BXPG3dVpReUxVcD65v3Dbx_FHZYUsy1Y1WvdgtKG3DBR8iZw4UKgg1cRenNfPR9PJoLM1_q58s3nh-Bb_uuDascxr2NtKfN3O4XvRF4W2ZBr6DfUqNwmouPKBBMEvOHdNpFaYRBqD2OQTTPTNRgUz8Ku3kxThkgrEhyXHlWQowerXLj48yCOH-bybwG3sbbKreMwijiWivdutYYLpns-iuYvzcJXYW0L1U8Gi4vXlQvh_VNpgddNNtsQ"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest rounded-full p-0.5">
+<div class="bg-surface-variant text-on-surface-variant w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">2</div>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">David Chen</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Billing Specialist</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">4.92 <span class="material-symbols-outlined text-[14px] text-primary align-text-bottom">star</span></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">98 reviews</p>
+</div>
+</li>
+<!-- Agent 3 -->
+<li class="p-md flex items-center justify-between hover:bg-surface-container-lowest transition-colors group cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="relative">
+<img alt="Maya Avatar" class="w-10 h-10 rounded-full" data-alt="A circular avatar showing initials MP in dark blue on a light blue background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNasEoJo82sAH4LfudvWe3UffAZqEe6RT03Z6tsJmBukmg-wqQ6hNpmDNk5EM76OLOWHiAHjCY2RkqWdWho3XKZ8U_yWQP0g69DLJ3o1T2SgCAqySnugQ5L-OuFxGiskjLAll2d6dK8530iWpc2z38e2UsfzQ_BdLRVSxONOeYuGrieJGTt6tB1UZeQQqPH2UcbEABHV4VpYLkKvLfYy1lk3MuWp5u87DJqG7z-jSQYL_6Zdf7OP4Sh0neB0y9iAaeFFGGcu5hDw"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest rounded-full p-0.5">
+<div class="bg-surface-variant text-on-surface-variant w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">3</div>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Maya Patel</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Onboarding</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">4.89 <span class="material-symbols-outlined text-[14px] text-primary align-text-bottom">star</span></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">112 reviews</p>
+</div>
+</li>
+<!-- Agent 4 -->
+<li class="p-md flex items-center justify-between hover:bg-surface-container-lowest transition-colors group cursor-pointer">
+<div class="flex items-center gap-md">
+<img alt="James Avatar" class="w-10 h-10 rounded-full" data-alt="A circular avatar showing initials JW in dark blue on a very light blue background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyMZfoUXirXtCfh8RZmVrae1xX4O82DLw0FaabiAF6lcjXgV9EfgZolJiVc5rzDP6WjMH1_1b28P0tf1vj07JrITNEj5PT6q4_XC-MwA1j5ZTsg84lk3EWn8xZtUDT12wX3y3ge5jde5HqeRJUV4SVULIXRo1XF6040TC8o3rx5zwOlNf8gF3xqSKaVv5e-q_ItNn4vBn0AIpLXkpNZI0a8efGcC7E3VjpGkrsPXXDqxFeJJwqhDTDK2qw_A3-z579lWx5MaWGIw"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">James Wilson</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tier 1 Support</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">4.81 <span class="material-symbols-outlined text-[14px] text-primary align-text-bottom">star</span></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">204 reviews</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="p-sm bg-surface-container-low border-t border-outline-variant/30 text-center">
+<button class="font-label-sm text-label-sm text-primary hover:underline">View Full Leaderboard</button>
+</div>
+</div>
+</section>
+<!-- Feedback Stream -->
+<section class="bg-surface-container-lowest rounded-[16px] border border-outline-variant shadow-[0_2px_4px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-lg border-b border-outline-variant/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Feedback</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live stream of customer comments and ratings.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded-full border border-outline-variant font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-colors active">All</button>
+<button class="px-3 py-1 rounded-full border border-outline-variant font-label-sm text-label-sm text-tertiary-container hover:bg-tertiary-fixed-dim/20 transition-colors">Positive</button>
+<button class="px-3 py-1 rounded-full border border-outline-variant font-label-sm text-label-sm text-error hover:bg-error-container/50 transition-colors">Negative</button>
+</div>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<!-- Feedback Item 1 -->
+<div class="p-lg hover:bg-surface-bright transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="flex text-primary">
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-2 py-0.5 rounded bg-surface-container">Ticket #49201</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">2 hours ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-md">"Sarah was incredibly helpful. She resolved my billing issue in less than 5 minutes and even pointed out a feature I wasn't using that will save my team hours. Exemplary service!"</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<span class="px-2 py-1 rounded-full bg-tertiary-fixed-dim/20 text-tertiary-container font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sentiment_satisfied</span> Positive
+                                </span>
+<span class="px-2 py-1 rounded-full border border-outline-variant text-on-surface-variant font-label-sm text-label-sm">Billing</span>
+</div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span>Agent: Sarah Jenkins</span>
+</div>
+</div>
+</div>
+<!-- Feedback Item 2 -->
+<div class="p-lg hover:bg-surface-bright transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="flex text-primary">
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">star</span>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">star</span>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-2 py-0.5 rounded bg-surface-container">Ticket #49188</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">4 hours ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-md">"The issue was eventually fixed, but it took three different agents and two days to get a clear answer on why the API endpoint was returning 500 errors. Frustrating experience."</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<span class="px-2 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sentiment_dissatisfied</span> Negative
+                                </span>
+<span class="px-2 py-1 rounded-full border border-outline-variant text-on-surface-variant font-label-sm text-label-sm">API / Tech</span>
+</div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span>Agent: James Wilson +2</span>
+</div>
+</div>
+</div>
+<!-- Feedback Item 3 -->
+<div class="p-lg hover:bg-surface-bright transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="flex text-primary">
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-2 py-0.5 rounded bg-surface-container">Ticket #49175</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Yesterday</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-md">"Good support overall. The initial response was a bit generic, but once David took over, things moved quickly. Thanks."</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<span class="px-2 py-1 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sentiment_neutral</span> Neutral
+                                </span>
+<span class="px-2 py-1 rounded-full border border-outline-variant text-on-surface-variant font-label-sm text-label-sm">General</span>
+</div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span>Agent: David Chen</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-md bg-surface-container-low text-center border-t border-outline-variant/30">
+<button class="font-label-md text-label-md text-primary font-medium hover:underline">Load More Feedback</button>
+</div>
+</section>
+<!-- Bottom Spacer for Footer -->
+<div class="h-8"></div>
+</div>
+<!-- Footer Component -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface full-width border-t border-outline-variant dark:border-outline flat no shadows flex flex-col md:flex-row justify-between items-center w-full px-xl py-lg mt-auto z-20 relative">
+<div class="mb-4 md:mb-0 flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface dark:text-inverse-on-surface text-[20px]">support_agent</span>
+<span class="font-label-md text-label-md font-bold text-on-surface dark:text-inverse-on-surface">© 2024 Lexicon Support Engine</span>
+</div>
+<div class="flex flex-wrap justify-center gap-md md:gap-xl">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#">Help Center</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant flex justify-around items-center h-16 pb-safe z-50 px-2">
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-sm text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">confirmation_number</span>
+<span class="font-label-sm text-[10px]">Tickets</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-primary font-bold" href="#">
+<div class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full mb-1">
+<span class="material-symbols-outlined fill">sentiment_satisfied</span>
+</div>
+<span class="font-label-sm text-[10px]">CSAT</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="font-label-sm text-[10px]">Reports</span>
+</a>
+</nav>
+<!-- Spacer for mobile nav -->
+<div class="md:hidden h-16 w-full"></div>
+</body></html>

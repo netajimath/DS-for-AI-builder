@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Activity Log - FitPro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#994100",
+                    "surface-container-high": "#e2e7ff",
+                    "surface-dim": "#d2d9f4",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "primary-container": "#00873a",
+                    "primary": "#006b2c",
+                    "on-tertiary-fixed": "#341100",
+                    "on-background": "#131b2e",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-bright": "#faf8ff",
+                    "surface-tint": "#006e2d",
+                    "surface-container": "#eaedff",
+                    "on-tertiary-fixed-variant": "#783200",
+                    "secondary-container": "#316bf3",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#005320",
+                    "on-primary-fixed": "#002109",
+                    "surface-variant": "#dae2fd",
+                    "inverse-primary": "#62df7d",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#7ffc97",
+                    "on-primary-container": "#f7fff2",
+                    "outline": "#6e7b6c",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-surface": "#131b2e",
+                    "background": "#faf8ff",
+                    "tertiary-fixed": "#ffdbca",
+                    "outline-variant": "#bdcaba",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#00174b",
+                    "on-tertiary-container": "#fffbff",
+                    "inverse-surface": "#283044",
+                    "surface": "#faf8ff",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "tertiary-container": "#c05400",
+                    "secondary": "#0051d5",
+                    "on-surface-variant": "#3e4a3d",
+                    "on-secondary-container": "#fefcff",
+                    "tertiary-fixed-dim": "#ffb690",
+                    "surface-container-highest": "#dae2fd",
+                    "primary-fixed-dim": "#62df7d",
+                    "inverse-on-surface": "#eef0ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "margin-desktop": "40px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "md": "24px",
+                    "margin-mobile": "16px",
+                    "sm": "16px",
+                    "xl": "48px",
+                    "lg": "32px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "page-title": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "hero-title": ["Inter"],
+                    "section-title": ["Inter"],
+                    "hero-title-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "page-title": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "hero-title": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750"}],
+                    "section-title": ["22px", {"lineHeight": "30px", "fontWeight": "650"}],
+                    "hero-title-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "750"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md text-body-md m-0 p-0 flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low border-r border-outline-variant flex flex-col h-full py-md w-64 z-50 fixed left-0 top-0">
+<div class="px-margin-desktop mb-lg">
+<h1 class="font-section-title text-section-title text-primary">FitPro Workspace</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Elite Performance</p>
+</div>
+<ul class="flex-1 flex flex-col gap-2 px-sm">
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-4 rounded-lg hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm text-primary bg-secondary-fixed/10 border-r-2 border-primary py-3 px-4 rounded-lg active-ring ring-2 ring-primary-container" href="#">
+<span class="material-symbols-outlined" data-icon="insights" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-sm text-label-sm">Activity</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-4 rounded-lg hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="font-label-sm text-label-sm">Plans</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-4 rounded-lg hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="font-label-sm text-label-sm">Nutrition</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-4 rounded-lg hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm">Community</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-64 flex-1 flex flex-col h-screen relative">
+<!-- TopNavBar -->
+<header class="bg-surface shadow-[0_12px_24px_rgba(15,23,42,0.04)] w-full h-16 sticky top-0 flex justify-between items-center px-margin-desktop z-40">
+<div class="flex-1"></div>
+<div class="flex items-center gap-md">
+<div class="relative hidden md:block">
+<input class="h-[44px] rounded-[10px] bg-[#F1F5F9] text-[#475569] border-none px-4 pl-10 focus:ring-2 focus:ring-primary focus:border-transparent w-64 shadow-sm transition-all" placeholder="Search..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-[#475569]" data-icon="search">search</span>
+</div>
+<button class="w-[44px] h-[44px] flex items-center justify-center rounded-full hover:bg-surface-container transition-colors duration-200">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a fit young woman looking confidently at the camera. The background is a bright, modern gym setting with white light and subtle energetic tones. The image perfectly aligns with the FitPro 'Corporate Modern with a High-Contrast Athletic edge' aesthetic, using crisp execution and an authoritative yet motivating vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN_hem0xM-wHpMG8yQPME-s0XchOu1IGLY0mAtdxVne0hv0kr2rZihZ7EpU7y7bvd-VitU-iXVElKeJgdkjBne9V8jR_OJm5Tx-RPWxJoNlujCsbWqC1jZqa9Y6hBuUFVN63NLucCC6vJ-0-gK4RxjCpdoElILZtLmPXqrhp2wlfBXCxL1jU8cxOOZXQhtOJbx_BE37pTAICBjR-8n71oCH4BPgA1lZlNO5Co_hsrCR8tATTuMmPjAcI5EOVQtWvE_PHiEqVW21UFP"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-desktop bg-background pb-xl relative z-0">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-page-title text-page-title text-on-surface mb-2">Activity Log</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Review your performance history and detailed session metrics.</p>
+</div>
+<div class="flex gap-sm">
+<button class="h-[40px] px-4 rounded-lg border border-secondary text-secondary font-label-sm text-label-sm flex items-center gap-2 hover:bg-secondary/5 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                        Filter
+                    </button>
+<button class="h-[40px] px-4 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm flex items-center gap-2 shadow-[0_4px_12px_rgba(0,107,44,0.2)] hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                        Export
+                    </button>
+</div>
+</div>
+<!-- Bento Layout -->
+<div class="flex gap-md h-[calc(100vh-200px)]">
+<!-- Table Panel -->
+<div class="flex-1 bg-surface-container-lowest rounded-xl shadow-[0_12px_24px_rgba(15,23,42,0.04)] border border-outline-variant/30 flex flex-col overflow-hidden glass-panel">
+<!-- Filters Bar inside table -->
+<div class="p-sm border-b border-outline-variant/50 bg-surface-bright flex gap-sm items-center">
+<div class="relative">
+<select class="h-[40px] rounded-lg bg-surface border-outline-variant text-on-surface font-body-md text-body-md pl-4 pr-10 focus:ring-primary focus:border-primary appearance-none">
+<option>All Activities</option>
+<option>Running</option>
+<option>Cycling</option>
+<option>Strength</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+<div class="relative">
+<select class="h-[40px] rounded-lg bg-surface border-outline-variant text-on-surface font-body-md text-body-md pl-4 pr-10 focus:ring-primary focus:border-primary appearance-none">
+<option>Last 30 Days</option>
+<option>This Week</option>
+<option>This Year</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm border-b border-outline-variant/50">
+<tr>
+<th class="py-3 px-sm font-semibold">Date</th>
+<th class="py-3 px-sm font-semibold">Type</th>
+<th class="py-3 px-sm font-semibold">Duration</th>
+<th class="py-3 px-sm font-semibold">Calories</th>
+<th class="py-3 px-sm font-semibold">Avg HR</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-outline-variant/20">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container transition-colors cursor-pointer group bg-surface-container">
+<td class="py-4 px-sm font-medium text-on-surface">Oct 24, 2023</td>
+<td class="py-4 px-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                                            Morning Run
+                                        </div>
+</td>
+<td class="py-4 px-sm text-on-surface-variant">45:20</td>
+<td class="py-4 px-sm text-on-surface-variant">420 kcal</td>
+<td class="py-4 px-sm">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+                                            145 bpm
+                                        </div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container transition-colors cursor-pointer">
+<td class="py-4 px-sm font-medium text-on-surface">Oct 22, 2023</td>
+<td class="py-4 px-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                                            HIIT Core
+                                        </div>
+</td>
+<td class="py-4 px-sm text-on-surface-variant">30:00</td>
+<td class="py-4 px-sm text-on-surface-variant">310 kcal</td>
+<td class="py-4 px-sm">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+                                            162 bpm
+                                        </div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors cursor-pointer">
+<td class="py-4 px-sm font-medium text-on-surface">Oct 20, 2023</td>
+<td class="py-4 px-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#8B5CF6]"></span>
+                                            Power Yoga
+                                        </div>
+</td>
+<td class="py-4 px-sm text-on-surface-variant">60:00</td>
+<td class="py-4 px-sm text-on-surface-variant">250 kcal</td>
+<td class="py-4 px-sm">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+                                            105 bpm
+                                        </div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container transition-colors cursor-pointer">
+<td class="py-4 px-sm font-medium text-on-surface">Oct 18, 2023</td>
+<td class="py-4 px-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                                            Evening Run
+                                        </div>
+</td>
+<td class="py-4 px-sm text-on-surface-variant">35:10</td>
+<td class="py-4 px-sm text-on-surface-variant">380 kcal</td>
+<td class="py-4 px-sm">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+                                            150 bpm
+                                        </div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Detail Drawer / Panel -->
+<div class="w-80 bg-surface-container-lowest rounded-xl shadow-[0_12px_24px_rgba(15,23,42,0.08)] border border-outline-variant/30 flex flex-col overflow-hidden relative">
+<div class="h-32 bg-gradient-to-br from-secondary/20 to-surface-container-high relative">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSIvPgo8cGF0aCBkPSJNMCAwTDggOFpNOCAwTDAgOFoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvc3ZnPg==')] opacity-50"></div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider shadow-sm">Running</span>
+</div>
+</div>
+<div class="p-md flex-1 overflow-y-auto">
+<h3 class="font-section-title text-section-title text-on-surface mb-1">Morning Run</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Oct 24, 2023 • 06:30 AM</p>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/20">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="timer">timer</span> Duration
+                                </p>
+<p class="font-section-title text-[20px] font-bold text-on-surface">45:20</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/20">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="local_fire_department">local_fire_department</span> Calories
+                                </p>
+<p class="font-section-title text-[20px] font-bold text-on-surface">420</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/20">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="speed">speed</span> Avg Pace
+                                </p>
+<p class="font-section-title text-[20px] font-bold text-on-surface">5'12"</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/20">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="favorite">favorite</span> Avg HR
+                                </p>
+<p class="font-section-title text-[20px] font-bold text-on-surface">145</p>
+</div>
+</div>
+<div class="mb-4">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Heart Rate Zones</h4>
+<div class="h-2 w-full flex rounded-full overflow-hidden bg-surface-variant">
+<div class="bg-surface-tint h-full" style="width: 10%"></div>
+<div class="bg-primary-container h-full" style="width: 20%"></div>
+<div class="bg-secondary-container h-full" style="width: 45%"></div>
+<div class="bg-tertiary-container h-full" style="width: 20%"></div>
+<div class="bg-error h-full" style="width: 5%"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant mt-1">
+<span>Warm Up</span>
+<span>Fat Burn</span>
+<span>Cardio</span>
+<span>Peak</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

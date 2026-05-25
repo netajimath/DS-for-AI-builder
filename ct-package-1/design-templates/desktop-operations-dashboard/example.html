@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface-bright" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HealthOps Central - Operations Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-surface": "#191c1e",
+                        "inverse-surface": "#2d3133",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006a63",
+                        "on-tertiary-container": "#ffede6",
+                        "on-primary-container": "#eeefff",
+                        "secondary-fixed": "#9cf2e8",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-surface-variant": "#434655",
+                        "primary": "#004ac6",
+                        "tertiary-container": "#bc4800",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed-dim": "#80d5cb",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#2563eb",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "on-background": "#191c1e",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary-fixed": "#00201d",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "outline": "#737686",
+                        "secondary-container": "#99efe5",
+                        "tertiary": "#943700",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-low": "#f2f4f6",
+                        "outline-variant": "#c3c6d7",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#360f00",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-container": "#006f67"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "16px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "rhythm": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "technical-sm": ["IBM Plex Mono"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "technical-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[style*="'FILL' 1"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="h-full flex overflow-hidden text-on-surface antialiased bg-surface-bright selection:bg-primary-container selection:text-on-primary-container">
+<!-- NavigationDrawer (Docked Left) -->
+<aside class="hidden lg:flex flex-col gap-sm p-md h-full bg-surface-container-low border-r border-outline-variant w-72 shrink-0 z-10 transition-all duration-200 ease-in-out">
+<!-- Header: Profile -->
+<div class="flex items-center gap-sm mb-lg px-2">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-surface-container-highest" data-alt="A professional headshot of a female doctor in a clinical setting, wearing a white coat and subtle blue scrubs, with soft, bright natural lighting reflecting a modern, premium corporate aesthetic. The background is slightly blurred showing high-tech medical equipment in crisp whites and cool grays. The mood is competent, calm, and approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyHluj5Q4G4lqur7S8YOAeAfkF7Fr4u7nS-6g_EgF4LtjTe-lJtmCvzq_GCTIWe-u38wWIuj8CO6dJHEI0n7SLs4RrLs0_K6Tjh_LtrIOAfK7wJbimjrGrgvWwkFW2J52x91S6Dw6A4busTHuwPVLDUuj3ATOzG6MYMdE3kBWzI0xdWEg2xASV6TxI2KbvrP5S2CUnXXMt_u-PKUXga9heJTSAvWp9S3K1PjkJbXoa9fYsBM1pZNoZU5Mzx8SWIP8xXUeu0P29_xDr"/>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[16px] font-bold text-primary">Dr. Sarah Chen</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Lead Administrator</span>
+<span class="font-label-md text-[10px] text-outline mt-xs">Shift: 08:00 - 17:00</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-xs overflow-y-auto pr-2 custom-scrollbar">
+<!-- Active Item: Operations -->
+<a class="flex items-center gap-md px-md py-3 bg-secondary-container text-on-secondary-container font-semibold rounded-lg hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Operations</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant rounded-lg hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Patients</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant rounded-lg hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Scheduling</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant rounded-lg hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">pending_actions</span>
+<span class="font-label-md text-label-md">Case Queues</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant rounded-lg hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">enhanced_encryption</span>
+<span class="font-label-md text-label-md">Secure Records</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant rounded-lg hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-md text-label-md">Messages</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant rounded-lg hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Billing</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant rounded-lg hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-gutter w-full h-16 bg-surface-container-lowest border-b border-outline-variant shrink-0 z-10">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">HealthOps Central</h1>
+</div>
+<div class="flex items-center gap-lg">
+<!-- Global Search -->
+<div class="hidden md:flex relative items-center w-64 lg:w-96">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow placeholder:text-on-surface-variant/70" placeholder="Search patients, IDs, or records..." type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant rounded-full hover:bg-surface-container-high transition-colors scale-95 active:opacity-80 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface-container-lowest"></span>
+</button>
+<button class="p-2 text-on-surface-variant rounded-full hover:bg-surface-container-high transition-colors scale-95 active:opacity-80">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<!-- Trailing Avatar -->
+<div class="ml-sm w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer hover:ring-2 hover:ring-primary-container transition-all">
+<img alt="Clinical Administrator Profile" class="w-full h-full object-cover" data-alt="A small square crop profile picture of a female doctor, same clear clinical aesthetic, bright white background, crisp details showing professionalism and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcjd2HQh6J6q53LyRwvxclyC-qdWvR0H1NNZ2RWFJ-JMzg1WqybuNi0m4TYzldcRqAEMaI0CB9ZRzxclusAI5_Zqn9P-J_YIt_bEnKCcmtxVXuo7j9v3N2fj5-k7RHl2peLJ5HvoZ5eKibnbbVVkFwXjAfr0f67hWFSxRpFxaHnYZW-SaHkGlnggz_zDggbAfOh59CR1sErD0ShEeK7ZkbRQFsJ96o052ijFEZJ9hBYiWYjOnbL5SENnk41ipPhv6tQR8cZRhdD81z"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Dashboard Canvas -->
+<main class="flex-1 overflow-y-auto p-gutter custom-scrollbar">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-sm">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Operations Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time clinical and operational status</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export Report
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        New Case
+                    </button>
+</div>
+</div>
+<!-- Summary Metrics Row (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-xl">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.02)] border border-outline-variant flex flex-col justify-between min-h-[120px] hover:shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-shadow">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] text-primary">diversity_1</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider">Active Patients</h3>
+</div>
+<span class="flex items-center text-[11px] font-medium text-secondary bg-secondary-container px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[12px] mr-0.5">trending_up</span> +4%
+                        </span>
+</div>
+<div class="flex items-baseline gap-2 mt-sm">
+<span class="font-display-lg text-display-lg text-on-surface">124</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">currently admitted</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.02)] border border-outline-variant flex flex-col justify-between min-h-[120px] hover:shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-shadow">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] text-tertiary">hourglass_top</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider">Pending Cases</h3>
+</div>
+</div>
+<div class="flex items-baseline gap-2 mt-sm">
+<span class="font-display-lg text-display-lg text-on-surface">18</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">awaiting review</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full w-[45%]"></div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="relative overflow-hidden bg-error-container/20 p-md rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.02)] border border-error/20 flex flex-col justify-between min-h-[120px] hover:shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-shadow">
+<!-- Subtle pattern background for critical alert -->
+<div class="absolute -right-4 -top-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[100px] text-error">warning</span>
+</div>
+<div class="flex justify-between items-start relative z-10">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">error</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider font-bold">Critical Alerts</h3>
+</div>
+</div>
+<div class="flex items-baseline gap-2 mt-sm relative z-10">
+<span class="font-display-lg text-display-lg text-error">3</span>
+<span class="font-body-sm text-body-sm text-error/80">require immediate action</span>
+</div>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-lg pb-xl">
+<!-- Central Area: Prioritized Case Queue (Spans 8 cols) -->
+<div class="xl:col-span-8 flex flex-col">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.02)] border border-outline-variant flex-1 flex flex-col overflow-hidden">
+<!-- Table Header/Controls -->
+<div class="p-md border-b border-surface-container-high flex flex-col sm:flex-row justify-between items-start sm:items-center gap-sm bg-surface-bright/50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">view_list</span>
+<h3 class="font-headline-md text-[18px] text-on-surface">Prioritized Case Queue</h3>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 text-label-md font-label-md bg-surface-container-low border border-outline-variant rounded hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">filter_list</span> Filter
+                                </button>
+<button class="flex items-center gap-1 px-3 py-1.5 text-label-md font-label-md bg-surface-container-low border border-outline-variant rounded hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">sort</span> Sort
+                                </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[700px]">
+<thead>
+<tr class="bg-surface-bright border-b border-outline-variant/50">
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold w-24">ID</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold">Patient</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold w-32">Priority</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold w-36">Status</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold text-right w-24">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1: Critical -->
+<tr class="hover:bg-surface-container-lowest/50 transition-colors group">
+<td class="py-3 px-4">
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">#C-8892</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-primary font-bold text-sm">MR</div>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Marcus Reyes</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant">Cardiology • RM 402</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-error text-[11px] font-semibold tracking-wide border border-error/20">
+<span class="material-symbols-outlined text-[12px] mr-1">priority_high</span> Critical
+                                            </span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                                                Awaiting Consult
+                                            </div>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1.5 text-primary hover:bg-primary-container rounded transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Medium -->
+<tr class="hover:bg-surface-container-lowest/50 transition-colors group">
+<td class="py-3 px-4">
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">#C-8891</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-primary font-bold text-sm">EL</div>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Elena Lin</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant">Neurology • RM 315</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[11px] font-semibold tracking-wide border border-tertiary-fixed-dim/50">
+                                                Medium
+                                            </span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                                                In Progress
+                                            </div>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1.5 text-primary hover:bg-primary-container rounded transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Low -->
+<tr class="hover:bg-surface-container-lowest/50 transition-colors group">
+<td class="py-3 px-4">
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">#C-8889</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-primary font-bold text-sm">JS</div>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">James Smith</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant">Orthopedics • Outpatient</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-semibold tracking-wide border border-secondary/20">
+                                                Low
+                                            </span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                                Discharge Prep
+                                            </div>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1.5 text-primary hover:bg-primary-container rounded transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Low -->
+<tr class="hover:bg-surface-container-lowest/50 transition-colors group">
+<td class="py-3 px-4">
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">#C-8888</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-primary font-bold text-sm">AT</div>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Amira Tariq</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant">General • RM 112</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-semibold tracking-wide border border-secondary/20">
+                                                Low
+                                            </span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+                                                Pending Labs
+                                            </div>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1.5 text-primary hover:bg-primary-container rounded transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-3 border-t border-surface-container-high flex justify-between items-center bg-surface-bright mt-auto">
+<span class="font-body-sm text-[12px] text-on-surface-variant">Showing 1-4 of 18 cases</span>
+<div class="flex gap-1">
+<button class="p-1 text-outline hover:text-on-surface disabled:opacity-50" disabled=""><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="p-1 text-on-surface hover:bg-surface-container-low rounded"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Clinical Insights (Spans 4 cols) -->
+<div class="xl:col-span-4 flex flex-col gap-lg">
+<!-- Mini Calendar / Schedule Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.02)] border border-outline-variant p-md">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-[16px] text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_month</span>
+                                Today's Schedule
+                            </h3>
+<button class="text-primary hover:underline font-label-md text-label-md">View All</button>
+</div>
+<!-- Timeline list -->
+<div class="space-y-4 relative before:absolute before:inset-0 before:ml-[11px] before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-outline-variant/30 before:to-transparent">
+<!-- Timeline Item -->
+<div class="relative flex items-start gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface-container-lowest z-10 mt-1.5 ml-[7px]"></div>
+<div class="flex-1 bg-surface-container-low rounded-lg p-3 border border-outline-variant/50 hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-md text-[11px] font-semibold text-primary">09:00 AM</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">videocam</span>
+</div>
+<h4 class="font-body-md text-body-sm font-medium text-on-surface">Telehealth Consult</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Patient: D. Foster</p>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative flex items-start gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant ring-4 ring-surface-container-lowest z-10 mt-1.5 ml-[7px]"></div>
+<div class="flex-1 bg-surface-container-low rounded-lg p-3 border border-outline-variant/50 hover:border-primary/30 transition-colors opacity-70">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-md text-[11px] font-semibold text-on-surface-variant">11:30 AM</span>
+</div>
+<h4 class="font-body-md text-body-sm font-medium text-on-surface">Department Briefing</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Conf Room B</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Alerts Panel -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.02)] border border-outline-variant flex-1 flex flex-col">
+<div class="p-md border-b border-surface-container-high flex justify-between items-center bg-surface-bright/50">
+<h3 class="font-headline-md text-[16px] text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[20px]">notifications_active</span>
+                                Recent Alerts
+                            </h3>
+<span class="bg-error text-on-error font-label-md text-[10px] px-2 py-0.5 rounded-full">3 New</span>
+</div>
+<div class="flex-1 p-2 space-y-1 overflow-y-auto custom-scrollbar max-h-[300px]">
+<!-- Alert Item -->
+<div class="p-3 rounded-lg hover:bg-surface-container-low transition-colors flex gap-3 cursor-pointer group border border-transparent hover:border-outline-variant/30">
+<div class="w-8 h-8 rounded-full bg-error-container text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">vital_signs</span>
+</div>
+<div>
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Vitals Anomaly</h4>
+<span class="font-body-sm text-[10px] text-on-surface-variant">2m ago</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant leading-tight">Bed 4 - Tachycardia detected. Review required.</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="p-3 rounded-lg hover:bg-surface-container-low transition-colors flex gap-3 cursor-pointer group border border-transparent hover:border-outline-variant/30">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">science</span>
+</div>
+<div>
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Lab Results Ready</h4>
+<span class="font-body-sm text-[10px] text-on-surface-variant">15m ago</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant leading-tight">Urgent panel for Case #C-8891 is available.</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="p-3 rounded-lg hover:bg-surface-container-low transition-colors flex gap-3 cursor-pointer group border border-transparent hover:border-outline-variant/30">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">sync_problem</span>
+</div>
+<div>
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">System Update</h4>
+<span class="font-body-sm text-[10px] text-on-surface-variant">1h ago</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant leading-tight">EHR sync delayed by 45s. Operations normal.</p>
+</div>
+</div>
+</div>
+<div class="p-2 border-t border-surface-container-high text-center">
+<button class="w-full py-1.5 text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors">Mark all as read</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<style>
+        /* Custom Scrollbar for better UI feel in data dense areas */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: theme('colors.outline-variant');
+            border-radius: 10px;
+        }
+        .custom-scrollbar:hover::-webkit-scrollbar-thumb {
+            background-color: theme('colors.outline');
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</body></html>

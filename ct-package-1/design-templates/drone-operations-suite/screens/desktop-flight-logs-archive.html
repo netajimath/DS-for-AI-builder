@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkyOps Command - Flight Logs &amp; Analytics</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#dce1ff",
+                    "surface": "#fcf8fa",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "surface-container-high": "#eae7e9",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#001551",
+                    "on-primary-container": "#7c839b",
+                    "primary-container": "#131b2e",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "primary": "#000000",
+                    "on-surface": "#1b1b1d",
+                    "outline": "#76777d",
+                    "secondary-container": "#4069f2",
+                    "surface-container": "#f0edef",
+                    "on-tertiary-fixed": "#271901",
+                    "background": "#fcf8fa",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "on-tertiary-container": "#98805d",
+                    "inverse-surface": "#303032",
+                    "surface-variant": "#e4e2e4",
+                    "surface-bright": "#fcf8fa",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#000000",
+                    "secondary": "#1d4ed8",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-low": "#f6f3f5",
+                    "on-surface-variant": "#45464d",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "tertiary-fixed": "#fcdeb5",
+                    "tertiary-container": "#271901",
+                    "on-background": "#1b1b1d",
+                    "primary-fixed": "#dae2fd",
+                    "surface-tint": "#565e74",
+                    "surface-dim": "#dcd9db",
+                    "inverse-primary": "#bec6e0",
+                    "inverse-on-surface": "#f3f0f2",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-secondary-fixed-variant": "#0039b5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "medium": "16px",
+                    "huge": "48px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "xlarge": "32px",
+                    "xsmall": "4px",
+                    "large": "24px",
+                    "margin": "24px",
+                    "small": "8px"
+            },
+            "fontFamily": {
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "mono-md": [
+                            "IBM Plex Mono"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "mono-sm": [
+                            "IBM Plex Mono"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "mono-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "mono-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #fcf8fa; }
+        /* Custom scrollbar for data tables */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0edef;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c6c6cd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #76777d;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="font-body-md text-body-md text-on-surface antialiased bg-background">
+<!-- TopNavBar -->
+<header class="bg-surface text-primary font-headline-sm text-headline-sm font-label-md text-label-md docked full-width top-0 border-b border-outline-variant flat no shadows fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-6">
+<!-- Brand -->
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-extrabold text-primary tracking-tight">SkyOps Command</span>
+</div>
+<!-- Search Bar (on_left) -->
+<div class="flex-1 max-w-md ml-8 mr-auto">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg pl-10 pr-4 py-2 text-body-sm font-body-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="Search logs, drones, sectors..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors px-3 py-1.5 rounded-DEFAULT border border-outline-variant">Global Fleet</button>
+<div class="flex items-center gap-2">
+<button aria-label="notifications" class="p-2 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="settings" class="p-2 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden ml-2">
+<img alt="Chief Pilot Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a mature corporate pilot wearing a dark navy blazer over a crisp white shirt, standing against a neutral grey background. The lighting is bright and even, casting soft shadows that highlight a confident and experienced expression. The overall aesthetic is clean, modern, and authoritative, suitable for a high-end corporate or aerospace profile image." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHYTYskHAvjqW1lafmpmqqUl1tpEKeqkRYxCi4laKYoX69r51D8sQtDDna0ROGonLGGlYAI4F3a-zkUI7lNt2-sDu1PqW92GPtnlggvv6ZdMWDv4d5piWKt_PDOHkq7SPGBA1zVx0ArkerQB7Oungbd5vTHCbEgoFB-wU8mSh3sFAi_uXb1NJSR76xMXRfweikjmKj4zE97nFous-yuQ2lQJio3jlORqZLCmVGZgU70VBnSDU-u1BbzlTbmbV1RjhzYLeV5AFKxw"/>
+</div>
+</div>
+</header>
+<!-- Main Layout Container -->
+<div class="flex pt-16 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container text-secondary font-label-md text-label-md font-mono-sm text-mono-sm fixed left-0 top-16 bottom-0 w-[280px] border-r border-outline-variant flat no shadows flex flex-col h-[calc(100vh-64px)] p-4 space-y-2 overflow-y-auto">
+<!-- Header -->
+<div class="flex items-center gap-3 px-2 py-4 mb-4 border-b border-outline-variant">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[24px]" data-icon="flight">flight</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Fleet Command</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sector 7G - Active</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-secondary text-on-secondary font-label-md text-label-md py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 mb-6 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                New Mission
+            </button>
+<!-- Navigation Tabs -->
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary transition-colors" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary transition-colors" data-icon="flight_takeoff">flight_takeoff</span>
+<span class="font-label-md text-label-md">Missions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary transition-colors" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Maps</span>
+</a>
+<!-- ACTIVE STATE: Flight Logs -->
+<a class="flex items-center gap-3 px-3 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-bold transition-all duration-200 ease-in-out scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="history_edu">history_edu</span>
+<span class="font-label-md text-label-md">Flight Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary transition-colors" data-icon="reorder">reorder</span>
+<span class="font-label-md text-label-md">Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary transition-colors" data-icon="timeline">timeline</span>
+<span class="font-label-md text-label-md">Timeline</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary transition-colors" data-icon="gavel">gavel</span>
+<span class="font-label-md text-label-md">Compliance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary transition-colors" data-icon="report_problem">report_problem</span>
+<span class="font-label-md text-label-md">Exceptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary transition-colors" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Resources</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-secondary transition-colors" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</div>
+<!-- Footer Tabs -->
+<div class="mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-[280px] p-margin overflow-y-auto bg-background">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-large">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-1">Flight Logs &amp; Analytics</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Historical performance and compliance records for Sector 7G.</p>
+</div>
+<!-- Filters / Controls -->
+<div class="flex items-center gap-3">
+<div class="relative">
+<select class="appearance-none bg-surface border border-outline-variant text-on-surface font-body-sm text-body-sm rounded-lg pl-3 pr-8 py-2 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+<option>This Quarter</option>
+<option>Custom Range...</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]" data-icon="calendar_today">calendar_today</span>
+</div>
+<button class="bg-surface border border-outline-variant text-on-surface hover:bg-surface-container px-3 py-2 rounded-lg flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+<span class="font-label-md text-label-md">Filter</span>
+</button>
+<button class="bg-secondary text-on-secondary hover:opacity-90 px-4 py-2 rounded-lg flex items-center gap-2 transition-opacity shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+<span class="font-label-md text-label-md">Export Data</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter mb-large">
+<!-- Post-Flight Summary Cards (Bento row) -->
+<div class="col-span-12 md:col-span-4 bg-surface rounded-[16px] border border-outline-variant p-4 shadow-sm flex flex-col justify-between hover:border-secondary transition-colors cursor-default">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Distance Flown</span>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[18px]" data-icon="route">route</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-primary font-mono-md text-mono-md">1,492</span>
+<span class="font-body-md text-body-md text-on-surface-variant">km</span>
+</div>
+<p class="font-body-sm text-body-sm text-surface-tint mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" data-icon="trending_up">trending_up</span>
+                            +12% vs last period
+                        </p>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface rounded-[16px] border border-outline-variant p-4 shadow-sm flex flex-col justify-between hover:border-secondary transition-colors cursor-default">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Avg. Mission Duration</span>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[18px]" data-icon="timer">timer</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-primary font-mono-md text-mono-md">42:15</span>
+<span class="font-body-md text-body-md text-on-surface-variant">mm:ss</span>
+</div>
+<p class="font-body-sm text-body-sm text-surface-tint mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline" data-icon="trending_flat">trending_flat</span>
+                            Stable
+                        </p>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface rounded-[16px] border border-outline-variant p-4 shadow-sm flex flex-col justify-between hover:border-error transition-colors cursor-default">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Compliance Incidents</span>
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-error-container text-[18px]" data-icon="warning">warning</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-error font-mono-md text-mono-md">3</span>
+<span class="font-body-md text-body-md text-on-surface-variant">flags</span>
+</div>
+<p class="font-body-sm text-body-sm text-error mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="priority_high">priority_high</span>
+                            Requires review
+                        </p>
+</div>
+</div>
+<!-- Main Content Area: Detail View + List -->
+<!-- Detail View for Specific Log (Bento large block) -->
+<div class="col-span-12 lg:col-span-7 bg-surface rounded-[16px] border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<div class="flex items-center gap-3">
+<span class="font-label-md text-label-md bg-secondary-fixed text-on-secondary-fixed px-2 py-1 rounded">ACTIVE SELECTION</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-mono-md text-mono-md">#LOG-4492</h3>
+</div>
+<button class="text-secondary hover:bg-secondary-fixed-dim px-3 py-1.5 rounded-DEFAULT font-label-md text-label-md transition-colors flex items-center gap-1 border border-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+                            Export PDF
+                        </button>
+</div>
+<div class="flex-1 p-4 flex flex-col gap-4 relative">
+<!-- Visual Placeholder for Path Flown -->
+<div class="w-full h-64 bg-surface-variant rounded-lg border border-outline-variant relative overflow-hidden group">
+<!-- Simulated Map Background -->
+<img alt="Map View" class="w-full h-full object-cover opacity-60 grayscale mix-blend-multiply" data-alt="A desaturated, high-contrast satellite map view of an urban industrial area, showing clear building footprints and intersecting roads. The map uses a monochrome color palette predominantly in shades of cool grey and slate, with subtle structural details visible. A glowing neon blue line traces an irregular flight path across the map, representing a drone's trajectory. The overall aesthetic is technical, modern, and aligned with an aerospace command center interface." data-location="Seattle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMYq_pUMTcXvAGY6p5xMVooxLAThHdM9pKsP6SHu33W0KrvypjxjmMilpDyFT4_cNH9xM-BwB08lJbUiB4QgkhId2kIGR-nse--D9eeTLqS-aVMzVnD4w4JUSrkklFzLTn3bcd4fXvMqHnpvnya0b6eX90dV7U6Zk1FXCD8zLOaD5WEXvTPraxIejdtwLlUNwyT6APo0ESMNfVNcSe9Bj70A2nYp2MH-P2IZsaHlppKVk_d3QSz-sZRCjKfQQAt0ILd_VFTYDuVw"/>
+<!-- Overlay UI elements (Glassmorphism) -->
+<div class="absolute top-2 left-2 bg-primary-container/80 backdrop-blur-md border border-outline-variant rounded-lg p-2 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></div>
+<span class="font-mono-sm text-mono-sm text-on-primary">LIVE TELEMETRY SYNCED</span>
+</div>
+<!-- Simulated Flight Path Graphic (SVG fallback in CSS) -->
+<div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(circle at 30% 50%, rgba(64, 105, 242, 0.4) 0%, transparent 20%), radial-gradient(circle at 70% 40%, rgba(29, 78, 216, 0.4) 0%, transparent 20%);">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="opacity-70" d="M 20,80 C 20,50 40,30 50,40 C 60,50 70,20 80,10" fill="none" stroke="#4069f2" stroke-dasharray="4" stroke-width="2"></path>
+<circle cx="80" cy="10" fill="#ba1a1a" r="2"></circle>
+<circle cx="20" cy="80" fill="#1d4ed8" r="2"></circle>
+</svg>
+</div>
+<!-- Hover state for map -->
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+<span class="bg-surface px-3 py-1 rounded-full border border-outline-variant font-label-md text-label-md text-on-surface shadow-sm">View Full Map</span>
+</div>
+</div>
+<!-- Sensor Data Summary -->
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Max Altitude</span>
+<span class="font-body-lg text-body-lg text-primary font-mono-md text-mono-md">1,240 ft</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Top Speed</span>
+<span class="font-body-lg text-body-lg text-primary font-mono-md text-mono-md">45 km/h</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Battery Used</span>
+<span class="font-body-lg text-body-lg text-primary font-mono-md text-mono-md">68%</span>
+</div>
+<div class="col-span-3 bg-surface-container-low border border-outline-variant rounded-lg p-3 mt-1 flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="sensors">sensors</span>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="font-label-md text-label-md text-on-surface">Payload Integrity</span>
+<span class="font-mono-sm text-mono-sm text-primary">Nominal</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-[#10b981] h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Historical List (Bento side column) -->
+<div class="col-span-12 lg:col-span-5 bg-surface rounded-[16px] border border-outline-variant shadow-sm flex flex-col h-[600px]">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-sm text-headline-sm text-primary">Recent Logs</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">42 entries</span>
+</div>
+<div class="flex-1 overflow-y-auto p-2">
+<!-- Log Item 1 (Active) -->
+<div class="p-3 bg-secondary-fixed/30 border border-secondary rounded-lg mb-2 cursor-pointer flex justify-between items-center">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-mono-md text-mono-md text-primary font-bold">#LOG-4492</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-mono-sm text-[10px] uppercase tracking-wider">Drone-Alpha</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Today, 14:30 · 45 mins</span>
+</div>
+<div class="text-right">
+<span class="block font-mono-md text-mono-md text-primary">12 km</span>
+<span class="inline-flex items-center gap-1 text-[10px] font-label-md text-[#10b981] bg-[#10b981]/10 px-1.5 py-0.5 rounded-full mt-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span> Clear
+                                </span>
+</div>
+</div>
+<!-- Log Item 2 -->
+<div class="p-3 border border-transparent hover:bg-surface-container rounded-lg mb-2 cursor-pointer flex justify-between items-center transition-colors">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-mono-md text-mono-md text-on-surface">#LOG-4491</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-mono-sm text-[10px] uppercase tracking-wider">Drone-Beta</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Today, 11:15 · 32 mins</span>
+</div>
+<div class="text-right">
+<span class="block font-mono-md text-mono-md text-on-surface-variant">8.5 km</span>
+<span class="inline-flex items-center gap-1 text-[10px] font-label-md text-error bg-error/10 px-1.5 py-0.5 rounded-full mt-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="warning">warning</span> Review
+                                </span>
+</div>
+</div>
+<!-- Log Item 3 -->
+<div class="p-3 border border-transparent hover:bg-surface-container rounded-lg mb-2 cursor-pointer flex justify-between items-center transition-colors bg-surface-container-lowest">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-mono-md text-mono-md text-on-surface">#LOG-4490</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-mono-sm text-[10px] uppercase tracking-wider">Drone-Charlie</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Yesterday, 16:45 · 55 mins</span>
+</div>
+<div class="text-right">
+<span class="block font-mono-md text-mono-md text-on-surface-variant">18.2 km</span>
+<span class="inline-flex items-center gap-1 text-[10px] font-label-md text-[#10b981] bg-[#10b981]/10 px-1.5 py-0.5 rounded-full mt-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span> Clear
+                                </span>
+</div>
+</div>
+<!-- Log Item 4 -->
+<div class="p-3 border border-transparent hover:bg-surface-container rounded-lg mb-2 cursor-pointer flex justify-between items-center transition-colors">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-mono-md text-mono-md text-on-surface">#LOG-4489</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-mono-sm text-[10px] uppercase tracking-wider">Drone-Alpha</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Yesterday, 09:20 · 28 mins</span>
+</div>
+<div class="text-right">
+<span class="block font-mono-md text-mono-md text-on-surface-variant">6.1 km</span>
+<span class="inline-flex items-center gap-1 text-[10px] font-label-md text-[#10b981] bg-[#10b981]/10 px-1.5 py-0.5 rounded-full mt-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span> Clear
+                                </span>
+</div>
+</div>
+</div>
+<div class="p-3 border-t border-outline-variant bg-surface-container-low text-center">
+<button class="font-label-md text-label-md text-secondary hover:underline">Load More Logs</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

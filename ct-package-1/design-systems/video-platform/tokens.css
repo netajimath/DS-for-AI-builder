@@ -1,0 +1,40 @@
+/* design-systems/video-platform/tokens.css */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg) 72%, #ffffff);
+  --fg: #F9FAFB;
+  --fg-2: #475569;
+  --muted: #64748B;
+  --border: #DDE5EF;
+  --border-soft: #EEF3F8;
+  --brand-primary: #111827;
+  --brand-secondary: #E11D48;
+  --user-brand-primary: var(--brand-primary);
+  --user-brand-secondary: var(--brand-secondary);
+  --accent: var(--user-brand-primary);
+  --accent-2: var(--user-brand-secondary);
+  --accent-on: #FFFFFF;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, #ffffff);
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, #000000);
+  --success: #16A34A;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --info: #2563EB;
+  --font-display: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: 12px; --text-sm: 13px; --text-base: 15px; --text-lg: 18px; --text-xl: 22px; --text-2xl: 30px; --text-3xl: 44px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px; --radius-pill: 9999px;
+  --shadow-sm: 0 8px 24px rgba(15,23,42,.08); --shadow-md: 0 20px 60px rgba(15,23,42,.12);
+  --focus: 0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent);
+  --motion-fast: 140ms; --motion-base: 240ms; --ease-standard: cubic-bezier(.19,1,.22,1);
+  --container-max: 1240px; --vibe-density-control: 40px; --vibe-grid-gap: 16px;
+}
+[data-color-family=green] { --user-brand-primary:#16A34A; --user-brand-secondary:#0F766E; }
+[data-color-family=blue] { --user-brand-primary:#2563EB; --user-brand-secondary:#06B6D4; }
+[data-color-family=violet] { --user-brand-primary:#7C3AED; --user-brand-secondary:#DB2777; }
+[data-brand-theme=custom] { --user-brand-primary: var(--custom-primary, var(--brand-primary)); --user-brand-secondary: var(--custom-secondary, var(--brand-secondary)); }
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VoltRisk Master - Exposure</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f2f0f3",
+                    "outline": "#75777e",
+                    "tertiary-fixed": "#ffdcc1",
+                    "on-secondary-container": "#fffbff",
+                    "error": "#ba1a1a",
+                    "background": "#fbf9fb",
+                    "surface-container-highest": "#e4e2e5",
+                    "on-surface": "#1b1b1e",
+                    "tertiary": "#0d0400",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#d6e3ff",
+                    "on-primary-fixed-variant": "#364764",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-container": "#0b1f3a",
+                    "on-surface-variant": "#44474d",
+                    "inverse-primary": "#b5c7ea",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "surface-dim": "#dbd9dc",
+                    "surface-tint": "#4d5f7d",
+                    "surface": "#fbf9fb",
+                    "on-primary-fixed": "#071c36",
+                    "on-primary-container": "#7587a7",
+                    "tertiary-container": "#321800",
+                    "inverse-surface": "#303033",
+                    "secondary-container": "#4069f2",
+                    "surface-container-high": "#e9e7ea",
+                    "on-tertiary-fixed": "#2e1500",
+                    "surface-bright": "#fbf9fb",
+                    "secondary-fixed": "#dce1ff",
+                    "surface-container": "#efedf0",
+                    "surface-container-low": "#f5f3f6",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#b5c7ea",
+                    "secondary": "#1d4ed8",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#001551",
+                    "primary": "#000615",
+                    "outline-variant": "#c4c6ce",
+                    "on-background": "#1b1b1e",
+                    "on-tertiary-container": "#a87e59",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e4e2e5",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "tertiary-fixed-dim": "#eebd94",
+                    "on-tertiary-fixed-variant": "#613f20"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "stack-sm": "8px",
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "margin": "24px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "page-title": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "hero-lg": ["Inter"],
+                    "data-tabular": ["IBM Plex Mono"],
+                    "body-lg": ["Inter"],
+                    "section-title": ["Inter"],
+                    "data-compact": ["IBM Plex Mono"]
+            },
+            "fontSize": {
+                    "page-title": ["28px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "hero-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-tabular": ["14px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "section-title": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "data-compact": ["12px", {"lineHeight": "1", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-64 p-stack-md z-40 bg-surface-container dark:bg-surface-container border-r border-outline-variant dark:border-outline flat no shadows">
+<div class="mb-stack-lg flex items-center gap-stack-sm px-unit">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-on-primary font-bold">V</div>
+<div>
+<h1 class="text-section-title font-page-title font-black text-primary dark:text-primary-fixed">VoltRisk</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Energy Trading Desk</p>
+</div>
+</div>
+<button class="mb-stack-lg w-full bg-primary text-on-primary py-2 px-4 rounded-lg font-label-sm hover:opacity-90 transition-opacity">
+            New Trade
+        </button>
+<ul class="flex-1 space-y-base overflow-y-auto">
+<!-- Forecasts -->
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">trending_up</span>Forecasts</a></li>
+<!-- Bids -->
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">gavel</span>Bids</a></li>
+<!-- Prices -->
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">payments</span>Prices</a></li>
+<!-- Exposure (ACTIVE) -->
+<li><a class="flex items-center gap-stack-sm px-3 py-2 bg-secondary-container text-on-secondary-container font-semibold rounded-lg hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">analytics</span>Exposure</a></li>
+<!-- Accounts -->
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">account_balance</span>Accounts</a></li>
+<!-- Transactions -->
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">swap_horiz</span>Transactions</a></li>
+<!-- Risk -->
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">security</span>Risk</a></li>
+<!-- Approvals -->
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">verified_user</span>Approvals</a></li>
+<!-- Reports -->
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">assessment</span>Reports</a></li>
+<!-- Audit -->
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">history</span>Audit</a></li>
+</ul>
+<ul class="pt-stack-md mt-stack-md border-t border-outline-variant dark:border-outline space-y-base">
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">settings</span>Settings</a></li>
+<li><a class="flex items-center gap-stack-sm px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all scale-95 active:scale-90 duration-150 rounded-lg text-label-sm font-label-sm" href="#"><span class="material-symbols-outlined text-[20px]">contact_support</span>Support</a></li>
+</ul>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-[256px] flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex justify-between items-center w-full px-margin h-16 sticky top-0 z-30 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline flat no shadows">
+<div class="flex items-center gap-stack-md">
+<span class="text-section-title font-page-title font-bold text-primary dark:text-primary-fixed">VoltRisk Master</span>
+</div>
+<div class="flex-1 max-w-md mx-margin">
+<div class="relative flex items-center w-full h-10 rounded-lg bg-surface-container-low border border-outline-variant focus-within:border-secondary focus-within:ring-1 focus-within:ring-secondary transition-all">
+<span class="material-symbols-outlined pl-3 text-on-surface-variant">search</span>
+<input class="w-full h-full bg-transparent border-none focus:ring-0 text-label-sm text-on-surface px-3 placeholder-on-surface-variant" placeholder="Search markets, trades..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold ml-2 cursor-pointer">
+                    JS
+                </div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-margin flex flex-col gap-margin">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-page-title font-page-title text-on-surface">Exposure Portfolio</h2>
+<p class="text-body-md text-on-surface-variant mt-1">Real-time valuation and risk metrics across all active markets.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-4 py-2 border border-outline rounded-lg text-label-sm font-label-sm text-on-surface hover:bg-surface-container-low transition-colors">Export Report</button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg text-label-sm font-label-sm hover:opacity-90 transition-opacity">Adjust Margins</button>
+</div>
+</div>
+<!-- Bento Grid Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface border border-outline-variant rounded-xl p-stack-md flex flex-col justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Total Value at Risk (1D, 95%)</span>
+<div class="mt-stack-sm flex items-end gap-2">
+<span class="text-hero-lg font-hero-lg text-on-surface">$14.2M</span>
+<span class="text-label-sm font-label-sm text-error flex items-center mb-2"><span class="material-symbols-outlined text-[16px]">trending_up</span> +2.4%</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface border border-outline-variant rounded-xl p-stack-md flex flex-col justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Net Exposure</span>
+<div class="mt-stack-sm flex items-end gap-2">
+<span class="text-hero-lg font-hero-lg text-on-surface">$285.5M</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant mb-2">Long Bias</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface border border-outline-variant rounded-xl p-stack-md flex flex-col justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Margin Utilization</span>
+<div class="mt-stack-sm flex items-end gap-2">
+<span class="text-hero-lg font-hero-lg text-error">82%</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant mb-2">Critical threshold nearing</span>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Heatmap Placeholder -->
+<div class="bg-surface border border-outline-variant rounded-xl p-stack-md">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="text-section-title font-section-title text-on-surface">Sector Risk Concentration</h3>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="w-full h-48 bg-surface-container-low rounded flex items-center justify-center border border-outline-variant border-dashed">
+<span class="text-on-surface-variant font-label-sm text-label-sm">[ Heatmap Visualization ]</span>
+</div>
+</div>
+<!-- Bar Chart Placeholder -->
+<div class="bg-surface border border-outline-variant rounded-xl p-stack-md">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="text-section-title font-section-title text-on-surface">Counterparty Exposure Top 5</h3>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="w-full h-48 bg-surface-container-low rounded flex items-center justify-center border border-outline-variant border-dashed">
+<span class="text-on-surface-variant font-label-sm text-label-sm">[ Horizontal Bar Chart ]</span>
+</div>
+</div>
+</div>
+<!-- Detailed Data Grid -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+<div class="p-stack-md bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center">
+<h3 class="text-section-title font-section-title text-on-surface">Live Positions &amp; Margin Status</h3>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">filter_list</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Filter</span>
+</div>
+</div>
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-3 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Tx ID</th>
+<th class="py-3 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Counterparty</th>
+<th class="py-3 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Market</th>
+<th class="py-3 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium text-right">Value at Risk</th>
+<th class="py-3 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Margin Status</th>
+<th class="py-3 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 (Critical) -->
+<tr class="hover:bg-surface-container-low transition-colors h-[48px]">
+<td class="py-2 px-4 text-data-tabular font-data-tabular text-on-surface">TX-99201A</td>
+<td class="py-2 px-4 text-body-md font-body-md text-on-surface">Global Energy Partners</td>
+<td class="py-2 px-4 text-body-md font-body-md text-on-surface">EU Power Base</td>
+<td class="py-2 px-4 text-data-tabular font-data-tabular text-on-surface text-right">$4,250,000</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[12px] font-medium bg-error text-on-error">
+                                        Critical Deficit
+                                    </span>
+</td>
+<td class="py-2 px-4 text-right">
+<button class="text-label-sm font-label-sm text-secondary hover:underline font-medium">Call Margin</button>
+</td>
+</tr>
+<!-- Row 2 (Safe) -->
+<tr class="hover:bg-surface-container-low transition-colors h-[48px] bg-surface-bright">
+<td class="py-2 px-4 text-data-tabular font-data-tabular text-on-surface">TX-88344B</td>
+<td class="py-2 px-4 text-body-md font-body-md text-on-surface">Apex Utilities</td>
+<td class="py-2 px-4 text-body-md font-body-md text-on-surface">US Gas Henry Hub</td>
+<td class="py-2 px-4 text-data-tabular font-data-tabular text-on-surface text-right">$1,100,500</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[12px] font-medium bg-surface-variant text-on-surface-variant border border-outline-variant">
+                                        Sufficient
+                                    </span>
+</td>
+<td class="py-2 px-4 text-right">
+<button class="text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface font-medium">Review</button>
+</td>
+</tr>
+<!-- Row 3 (Safe) -->
+<tr class="hover:bg-surface-container-low transition-colors h-[48px]">
+<td class="py-2 px-4 text-data-tabular font-data-tabular text-on-surface">TX-77211C</td>
+<td class="py-2 px-4 text-body-md font-body-md text-on-surface">Nordic Grid Ltd</td>
+<td class="py-2 px-4 text-body-md font-body-md text-on-surface">Nordpool Spot</td>
+<td class="py-2 px-4 text-data-tabular font-data-tabular text-on-surface text-right">$850,200</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[12px] font-medium bg-surface-variant text-on-surface-variant border border-outline-variant">
+                                        Sufficient
+                                    </span>
+</td>
+<td class="py-2 px-4 text-right">
+<button class="text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface font-medium">Review</button>
+</td>
+</tr>
+<!-- Row 4 (Warning/High) -->
+<tr class="hover:bg-surface-container-low transition-colors h-[48px] bg-surface-bright">
+<td class="py-2 px-4 text-data-tabular font-data-tabular text-on-surface">TX-66590D</td>
+<td class="py-2 px-4 text-body-md font-body-md text-on-surface">Meridian Trading</td>
+<td class="py-2 px-4 text-body-md font-body-md text-on-surface">UK NBP Gas</td>
+<td class="py-2 px-4 text-data-tabular font-data-tabular text-on-surface text-right">$3,400,000</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[12px] font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                                        Elevated
+                                    </span>
+</td>
+<td class="py-2 px-4 text-right">
+<button class="text-label-sm font-label-sm text-secondary hover:underline font-medium">Monitor</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+</body></html>

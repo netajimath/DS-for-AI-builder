@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Enterprise Core - Node Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-surface": "#131b2e",
+                        "inverse-surface": "#283044",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary": "#0051d5",
+                        "inverse-on-surface": "#eef0ff",
+                        "primary-fixed": "#e2dfff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "surface-container": "#eaedff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "tertiary-container": "#006c64",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-fixed": "#00174b",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#faf8ff",
+                        "primary-container": "#4f46e5",
+                        "surface": "#faf8ff",
+                        "surface-container-high": "#e2e7ff",
+                        "primary": "#3525cd",
+                        "surface-variant": "#dae2fd",
+                        "outline": "#777587",
+                        "on-background": "#131b2e",
+                        "on-tertiary-fixed": "#00201d",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#fefcff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "surface-tint": "#4d44e3",
+                        "surface-container-highest": "#dae2fd",
+                        "secondary-container": "#316bf3",
+                        "on-surface-variant": "#464555",
+                        "on-primary-container": "#dad7ff",
+                        "tertiary": "#00524c",
+                        "outline-variant": "#c7c4d8",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-primary": "#c3c0ff",
+                        "on-tertiary-container": "#94eae0",
+                        "surface-dim": "#d2d9f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "page-padding-desktop": "32px",
+                        "page-padding-mobile": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "badge-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "badge-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-base": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-base min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest hidden md:flex h-screen w-64 flex-col border-r border-outline-variant fixed left-0 top-0 p-md z-50">
+<div class="mb-xl flex items-center gap-sm px-sm">
+<span class="material-symbols-outlined text-headline-md font-display-lg text-primary" data-icon="hub">hub</span>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">Enterprise Core</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global Operations</p>
+</div>
+</div>
+<div class="flex-1 space-y-sm">
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="factory">factory</span>
+<span class="font-label-md text-label-md">Operations</span>
+</a>
+<a class="bg-primary-container text-on-primary-container font-bold rounded-lg px-4 py-2 flex items-center gap-3 active:scale-[0.99] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span class="font-label-md text-label-md">Records</span>
+</a>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="mt-auto pt-lg border-t border-outline-variant space-y-sm">
+<button class="w-full bg-gradient-to-r from-primary to-secondary text-on-primary font-label-md text-label-md py-2 px-4 rounded-lg flex justify-center items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+                Support Portal
+            </button>
+<div class="flex flex-col gap-xs mt-sm">
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Log Out</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen relative">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest/80 backdrop-blur-xl flex justify-between items-center h-16 px-page-padding-desktop w-full border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-body-sm text-body-sm placeholder:text-outline w-64" placeholder="Search resources..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden ml-sm cursor-pointer">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK-zJu_Icy7Ab8s8_o5LzQWkYGCewMJxUNBYbZfA5N9Fm5F3B6x19Rq3bTiNtFTZr4otWtscXoClDwH3yVNh3nElsJ0xerbYiGy99p1HjwnrKlUH37UN-iO42U0y-9LhD6GswvB1jnoOH_z66C_cMYqtjkt9THbfaNewwY3ASZPxClNKVdOX6rKIKESxSKdRjjkzsBA2ykvXMq-emXcCcfqoyFyIqUcsPLMtI2gSB38BdlG8d7zVbtD0kAhYjDuVBJDI66OhWQK-do"/>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 p-page-padding-mobile md:p-page-padding-desktop">
+<!-- Breadcrumbs & Header -->
+<div class="mb-xl">
+<nav class="flex items-center gap-xs text-outline font-body-sm text-body-sm mb-sm">
+<a class="hover:text-primary transition-colors" href="#">Records</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Infrastructure</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface">Node-US-EAST-04</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<div class="flex items-center gap-md mb-xs">
+<h2 class="font-display-lg text-display-lg text-on-surface">Node-US-EAST-04</h2>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-tertiary-container/10 text-tertiary-container font-badge-sm text-badge-sm border border-tertiary-container/20">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                                Active
+                            </span>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant">Primary database cluster component. Last synchronized 2 mins ago.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md py-2 px-4 rounded-lg hover:bg-surface-container-low transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">power_settings_new</span>
+                            Decommission
+                        </button>
+<button class="bg-gradient-to-r from-primary to-secondary text-on-primary font-label-md text-label-md py-2 px-4 rounded-lg hover:opacity-90 transition-opacity shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">sync_problem</span>
+                            Initiate Failover
+                        </button>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md md:gap-lg">
+<!-- Left Column (Span 8) -->
+<div class="lg:col-span-8 flex flex-col gap-md md:gap-lg">
+<!-- Performance Metrics Card -->
+<div class="glass-panel rounded-xl p-md md:p-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">speed</span>
+                            Performance Metrics
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- CPU Usage -->
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-label-md text-on-surface-variant">CPU Utilization</span>
+<span class="font-headline-md text-headline-md text-on-surface">42%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 42%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-outline text-right">Stable. Peak 68% (1hr ago)</p>
+</div>
+<!-- Memory Usage -->
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-label-md text-on-surface-variant">Memory Allocation</span>
+<span class="font-headline-md text-headline-md text-on-surface">78%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 78%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-outline text-right">24.5 GB / 32.0 GB Total</p>
+</div>
+</div>
+</div>
+<!-- Configuration Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md md:p-lg shadow-[0_4px_6px_-1px_rgb(0,0,0,0.05)]">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">settings_applications</span>
+                                Configuration Details
+                            </h3>
+<button class="text-primary hover:text-primary-fixed-variant transition-colors font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">edit</span> Edit
+                            </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-y-lg gap-x-md">
+<div>
+<p class="font-label-md text-label-md text-outline mb-xs">Instance Type</p>
+<p class="font-body-base text-body-base text-on-surface">m5.2xlarge (Compute Optimized)</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-outline mb-xs">IP Address (Internal)</p>
+<p class="font-body-base text-body-base text-on-surface font-mono">10.142.0.15</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-outline mb-xs">Operating System</p>
+<p class="font-body-base text-body-base text-on-surface">Ubuntu 22.04 LTS Kernel 5.15</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-outline mb-xs">Deployment Zone</p>
+<p class="font-body-base text-body-base text-on-surface">us-east-1a</p>
+</div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant">
+<p class="font-label-md text-label-md text-outline mb-sm">Attached Volumes</p>
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center p-sm bg-surface-container-low rounded-lg border border-surface-container-highest">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">hard_drive</span>
+<span class="font-body-sm text-body-sm text-on-surface">vol-0abcd1234efgh5678 (Root)</span>
+</div>
+<span class="font-badge-sm text-badge-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded">100 GB gp3</span>
+</div>
+<div class="flex justify-between items-center p-sm bg-surface-container-low rounded-lg border border-surface-container-highest">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">hard_drive_2</span>
+<span class="font-body-sm text-body-sm text-on-surface">vol-0ijkl9012mnop3456 (Data)</span>
+</div>
+<span class="font-badge-sm text-badge-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded">500 GB io2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Span 4) -->
+<div class="lg:col-span-4 flex flex-col gap-md md:gap-lg">
+<!-- Related Nodes -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+                            Cluster Topology
+                        </h3>
+<div class="space-y-xs">
+<div class="p-sm flex items-center gap-3 rounded-lg hover:bg-surface-container-low cursor-pointer transition-colors border border-transparent hover:border-surface-container-highest">
+<div class="w-2 h-2 rounded-full bg-tertiary-container"></div>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Node-US-EAST-01</p>
+<p class="font-badge-sm text-badge-sm text-outline">Primary Leader</p>
+</div>
+</div>
+<div class="p-sm flex items-center gap-3 rounded-lg bg-primary/5 border border-primary/20">
+<div class="w-2 h-2 rounded-full bg-tertiary-container"></div>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-primary">Node-US-EAST-04</p>
+<p class="font-badge-sm text-badge-sm text-primary/70">Current Node</p>
+</div>
+</div>
+<div class="p-sm flex items-center gap-3 rounded-lg hover:bg-surface-container-low cursor-pointer transition-colors border border-transparent hover:border-surface-container-highest">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Node-US-EAST-05</p>
+<p class="font-badge-sm text-badge-sm text-outline">Standby Replica</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity History -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md flex-1 flex flex-col">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                            Activity Log
+                        </h3>
+<div class="relative pl-4 border-l border-surface-container-highest space-y-md flex-1">
+<div class="relative">
+<div class="absolute -left-[21px] w-2.5 h-2.5 rounded-full bg-surface-container-lowest border-2 border-primary top-1.5"></div>
+<p class="font-body-sm text-body-sm text-on-surface">Automated Backup Completed</p>
+<p class="font-badge-sm text-badge-sm text-outline mt-0.5">Today, 04:00 AM • System</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] w-2.5 h-2.5 rounded-full bg-surface-container-lowest border-2 border-outline-variant top-1.5"></div>
+<p class="font-body-sm text-body-sm text-on-surface">Configuration Updated</p>
+<p class="font-badge-sm text-badge-sm text-outline mt-0.5">Yesterday, 14:32 PM • Admin User</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] w-2.5 h-2.5 rounded-full bg-surface-container-lowest border-2 border-error top-1.5"></div>
+<p class="font-body-sm text-body-sm text-on-surface">High Memory Alert Resolved</p>
+<p class="font-badge-sm text-badge-sm text-outline mt-0.5">Oct 12, 09:15 AM • Auto-scaling</p>
+</div>
+</div>
+<button class="w-full mt-md py-2 text-center font-label-md text-label-md text-primary hover:bg-primary/5 rounded-lg transition-colors">
+                            View Full Logs
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Users / Groups / Access Review - Enterprise Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#0053db",
+                      "on-tertiary-fixed": "#131b2e",
+                      "tertiary-container": "#656d84",
+                      "on-secondary-container": "#006077",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-surface": "#0b1c30",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#d3e4fe",
+                      "surface-dim": "#cbdbf5",
+                      "tertiary": "#4d556b",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#eeefff",
+                      "on-secondary-fixed": "#001f28",
+                      "inverse-on-surface": "#eaf1ff",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary": "#006780",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "tertiary-fixed-dim": "#bec6e0",
+                      "surface-container": "#e5eeff",
+                      "outline": "#737686",
+                      "primary-container": "#2563eb",
+                      "on-tertiary-fixed-variant": "#3f465c",
+                      "on-background": "#0b1c30",
+                      "inverse-surface": "#213145",
+                      "on-surface-variant": "#434655",
+                      "on-secondary-fixed-variant": "#004e61",
+                      "secondary-fixed-dim": "#6cd3f7",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "outline-variant": "#c3c6d7",
+                      "primary": "#004ac6",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "on-tertiary-container": "#eef0ff",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-bright": "#f8f9ff",
+                      "tertiary-fixed": "#dae2fd",
+                      "surface": "#f8f9ff",
+                      "secondary-container": "#76dcff",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#b7eaff",
+                      "background": "#f8f9ff",
+                      "on-primary-fixed": "#00174b",
+                      "error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px",
+                      "base": "4px",
+                      "md": "16px",
+                      "gutter": "24px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "technical-sm": ["IBM Plex Mono"],
+                      "body-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "technical-md": ["IBM Plex Mono"],
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "technical-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "technical-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Tabular nums for data tables */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        /* Custom scrollbar for tight areas */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md h-full flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-[280px] z-50 shadow-lg border-r border-outline-variant bg-inverse-surface flex flex-col py-6">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white">grid_view</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary-fixed">Control Panel</h1>
+<p class="font-technical-sm text-technical-sm text-tertiary-fixed-dim">Global Admin</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 transition-all duration-200 opacity-100 hover:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Command Center</span>
+</a>
+<!-- Active Tab: Users -->
+<a class="flex items-center gap-3 px-4 py-3 border-l-4 border-primary-container bg-surface-variant/10 text-primary-fixed transition-all duration-200 opacity-100 hover:opacity-80 rounded-r-md" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 transition-all duration-200 opacity-100 hover:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Groups</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 transition-all duration-200 opacity-100 hover:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-md text-label-md">Roles</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 transition-all duration-200 opacity-100 hover:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 transition-all duration-200 opacity-100 hover:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-md text-label-md">Audit Logs</span>
+</a>
+</div>
+<div class="mt-auto px-2 pt-4 border-t border-white/10 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 transition-all duration-200 opacity-100 hover:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 transition-all duration-200 opacity-100 hover:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md">Documentation</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area Wrapper -->
+<div class="flex-1 ml-[280px] flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-full docked full-width top-0 z-40 border-b border-outline-variant bg-surface flat no shadows">
+<div class="flex items-center gap-6">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Enterprise Console</span>
+<nav class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 scale-95 active:scale-90 transition-transform font-body-md text-body-md py-4 border-b-2 border-transparent" href="#">Production</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none font-body-sm text-body-sm w-64 transition-all" placeholder="Search..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant rounded hover:bg-surface-container-low transition-colors text-on-surface font-label-md text-label-md">
+                    Workspace
+                    <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden ml-2 cursor-pointer border border-outline-variant">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a male administrator in his 30s with short dark hair, wearing a dark blue button-down shirt. The background is a plain light gray. The lighting is soft and even, suggesting a corporate studio setting. The image is cropped to a small circular avatar format." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHcwBPI2zUN8Lxz7Bdz9sMf5KmHTiLR9du_7M0mUc8vM6CPcTBpagiVJ09xTUcwSAFZwfdaznUU9ckHs0rh_9hRiDqf0Qbt8uNlwNIPNzhI5rXVIEC6_3aKj2IbrVxUGPYUciyNiAPW3A4UD5KpYITM7wdVR04t3cN4mtsyOLgMJoGIB0zGfIg5Nm65czNOFZ7HZxZZWwZSyxFB2BPNFhCd-ObNTVP2N04gNMrUJ2LdkMNUjVoxEvhMYTNDRmYBWQZnhh_1qhbQGg"/>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Center Content (Table & Filters) -->
+<div class="flex-1 flex flex-col p-6 overflow-hidden">
+<!-- Page Header & Actions -->
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Users</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage organization members, access roles, and monitor security posture.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant text-on-surface rounded font-label-md text-label-md hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export
+                        </button>
+<button class="px-4 py-2 bg-primary-container text-white rounded font-label-md text-label-md hover:bg-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                            Invite User
+                        </button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col overflow-hidden shadow-sm">
+<!-- Toolbar -->
+<div class="p-4 border-b border-outline-variant bg-surface flex justify-between items-center">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="pl-9 pr-4 py-1.5 bg-surface-container-lowest border border-outline-variant rounded focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none font-body-sm text-body-sm w-72" placeholder="Filter users..." type="text"/>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                                Add Filter
+                            </button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-technical-sm text-technical-sm text-on-surface-variant mr-2">Showing 1-10 of 2,491</span>
+<button class="p-1 text-outline hover:text-on-surface rounded"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-1 text-outline hover:text-on-surface rounded"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<!-- Table -->
+<div class="flex-1 overflow-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface z-10 shadow-[0_1px_0_0_#c3c6d7]">
+<tr>
+<th class="py-3 px-4 w-10"><input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/></th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">User</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">Email</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">Role</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">Status</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">MFA</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">Risk</th>
+<th class="py-3 px-4 w-10"></th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm tabular-nums">
+<!-- Selected Row (Priya Nair) -->
+<tr class="border-b border-outline-variant bg-surface-container-high/30 hover:bg-surface-container-low transition-colors cursor-pointer relative after:absolute after:left-0 after:top-0 after:bottom-0 after:w-1 after:bg-primary-container">
+<td class="py-3 px-4"><input checked="" class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/></td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-dim overflow-hidden border border-outline-variant">
+<img alt="Priya Nair" class="w-full h-full object-cover" data-alt="A professional headshot of a South Asian woman in her late 20s. She is wearing a modern blazer and smiling confidently. The background is a soft, blurred corporate office setting. The image is cropped to a small circular avatar format with even, bright lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjbC9hIoxi9TUtXS7b7Stf70FBZNoZcO4rCiIsbk_Wi70Feh8az21oyb4oDc5F-a8NLAla6rn--hnG1Ccdi9-GCha-3_wSGKP5VW-Y2GaKuSzIpGy_199b-tGLEgoOldikN8p00geXeGg0f7cqCribY2lUCjsuFgsJkOurVV012WLPHiL0yVzY7Nd7f5F55x_Im6wj65e7ivyMrPh7DbNGiu3G0ygbL0oW03ipNb3K5t66mUrybi6esM55AI1SEzxEFyWzlUhgn_c"/>
+</div>
+<span class="font-medium text-on-surface">Priya Nair</span>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">pnair@enterprise.co</td>
+<td class="py-3 px-4">Security Admin</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-technical-sm text-technical-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active
+                                        </span>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">verified_user</span>
+</td>
+<td class="py-3 px-4">
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">Low</span>
+</td>
+<td class="py-3 px-4">
+<button class="p-1 text-outline hover:text-on-surface rounded"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Normal Rows -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="py-3 px-4"><input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/></td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-dim overflow-hidden border border-outline-variant flex items-center justify-center font-bold text-tertiary">
+                                                MS
+                                            </div>
+<span class="font-medium text-on-surface">Marcus Smith</span>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">msmith@enterprise.co</td>
+<td class="py-3 px-4">Developer</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-technical-sm text-technical-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active
+                                        </span>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">verified_user</span>
+</td>
+<td class="py-3 px-4">
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">Low</span>
+</td>
+<td class="py-3 px-4">
+<button class="p-1 text-outline hover:text-on-surface rounded"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant bg-surface-bright hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="py-3 px-4"><input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/></td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-dim overflow-hidden border border-outline-variant flex items-center justify-center font-bold text-tertiary">
+                                                JW
+                                            </div>
+<span class="font-medium text-on-surface">James Wilson</span>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">jwilson@enterprise.co</td>
+<td class="py-3 px-4">Contractor</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-technical-sm text-technical-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Suspended
+                                        </span>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px]">gpp_bad</span>
+</td>
+<td class="py-3 px-4">
+<span class="font-technical-sm text-technical-sm text-error font-medium">High</span>
+</td>
+<td class="py-3 px-4">
+<button class="p-1 text-outline hover:text-on-surface rounded"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="py-3 px-4"><input class="rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/></td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-dim overflow-hidden border border-outline-variant">
+<img alt="Elena Rodriguez" class="w-full h-full object-cover" data-alt="A professional headshot of a Hispanic woman in her 30s. She has curly dark hair pulled back and wears simple modern jewelry. The background is a bright, airy office space with soft lighting. The image is cropped to a circular format for an avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlgUudRfZbtmw07bvjCo2Q7gpijMaDP0U-wmBLYIAmUs6l2-WiCYr1IODkWlIPCSh9Bm6Cs0KkwJ_nLLPHbFr3VTtdGTqjYXl7Wm-DLn6EyTRL0Xl62Lh7rarAmPeigJmosNIpW0Edewk4whGbPf87Fi_PaFVNZXWBPcVaJCmzJaetVNNLl-AxhN4pxlxhM9iFOqIYGRp_noKJxTjbhxocpY4lE6XJgqCuWAq-2H4TiQcicNSNYHYwNChJJYNEsB9UkG05c6oA8lA"/>
+</div>
+<span class="font-medium text-on-surface">Elena Rodriguez</span>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">erodriguez@enterprise.co</td>
+<td class="py-3 px-4">Manager</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-technical-sm text-technical-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active
+                                        </span>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">verified_user</span>
+</td>
+<td class="py-3 px-4">
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">Low</span>
+</td>
+<td class="py-3 px-4">
+<button class="p-1 text-outline hover:text-on-surface rounded"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Detail Drawer (Right Side) -->
+<aside class="w-[400px] bg-surface border-l border-outline-variant flex flex-col shadow-[-4px_0_16px_rgba(0,0,0,0.05)] overflow-hidden z-30 transform transition-transform duration-300">
+<!-- Drawer Header -->
+<div class="p-6 border-b border-outline-variant flex justify-between items-start bg-surface-container-lowest">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-surface-dim overflow-hidden border-2 border-primary-container relative">
+<img alt="Priya Nair" class="w-full h-full object-cover" data-alt="A professional headshot of a South Asian woman in her late 20s. She is wearing a modern blazer and smiling confidently. The background is a soft, blurred corporate office setting. The image is cropped to a circular avatar format with even, bright lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjq0lrl4j7YC8vbHx5BUaxxysl84gpGpH91gRX8yrm9luE0sUZEcqwLf-YiUkB7C3-oE27QthfwDAYb365PddROcjxjbTjuV2QwtAGt2ve9MHtL_VpNT6rEtUaLUVDqnWgu-yQSWmpH5msDHIwpLFS-7WCAlrH-a7KK0M3m8xFpxv7jBkD6gag13CkrFxvqn9Yo2ib6LcmC985W8y_p74yzxqJ1Pv50KGm7xyHPZt1wuoFhGNAwH_COSpYX1DRH4MJtSCvuzoi8dk"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Priya Nair</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-1">pnair@enterprise.co</p>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-primary-container/10 text-primary-container font-technical-sm text-technical-sm font-semibold">
+                                Security Admin
+                            </span>
+</div>
+</div>
+<button class="p-1 text-outline hover:text-on-surface rounded"><span class="material-symbols-outlined">close</span></button>
+</div>
+<!-- Drawer Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-8 bg-background">
+<!-- Quick Actions Bento -->
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center p-3 bg-surface-container-lowest border border-outline-variant rounded-lg hover:border-primary-container hover:bg-surface-container-low transition-colors text-on-surface">
+<span class="material-symbols-outlined mb-1 text-primary-container">key</span>
+<span class="font-label-md text-label-md">Reset Password</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 bg-surface-container-lowest border border-outline-variant rounded-lg hover:border-error hover:bg-error-container/20 transition-colors text-error">
+<span class="material-symbols-outlined mb-1">block</span>
+<span class="font-label-md text-label-md">Suspend User</span>
+</button>
+</div>
+<!-- Security Posture -->
+<section>
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-3">Security Posture</h4>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 space-y-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 icon-fill">shield</span>
+<span class="font-body-sm text-body-sm text-on-surface">MFA Status</span>
+</div>
+<span class="font-technical-sm text-technical-sm text-emerald-700 bg-emerald-50 px-2 py-1 rounded">Enforced (Hardware Key)</span>
+</div>
+<div class="h-[1px] bg-outline-variant w-full"></div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">history</span>
+<span class="font-body-sm text-body-sm text-on-surface">Last Password Change</span>
+</div>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant tabular-nums">45 days ago</span>
+</div>
+<div class="h-[1px] bg-outline-variant w-full"></div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">warning</span>
+<span class="font-body-sm text-body-sm text-on-surface">Risk Level</span>
+</div>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">Low</span>
+</div>
+</div>
+</section>
+<!-- Active Sessions -->
+<section>
+<div class="flex justify-between items-center mb-3">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Active Sessions</h4>
+<button class="font-label-md text-label-md text-primary-container hover:underline">Revoke All</button>
+</div>
+<div class="space-y-3">
+<!-- Session 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex justify-between items-start">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5">laptop_mac</span>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Mac OS • Chrome</p>
+<p class="font-technical-sm text-technical-sm text-on-surface-variant mt-1">192.168.1.45 • Seattle, WA</p>
+<span class="inline-block mt-2 text-[11px] uppercase tracking-wider font-semibold text-emerald-600">Current Session</span>
+</div>
+</div>
+</div>
+<!-- Session 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex justify-between items-start">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5">smartphone</span>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">iOS • Enterprise App</p>
+<p class="font-technical-sm text-technical-sm text-on-surface-variant mt-1">10.0.2.14 • Seattle, WA</p>
+<p class="font-technical-sm text-technical-sm text-outline mt-1">Active 2 hrs ago</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error" title="Revoke Session">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Groups & Access -->
+<section>
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-3">Group Memberships</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container border border-outline-variant rounded font-technical-sm text-technical-sm text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">group</span> InfoSec Team
+                            </span>
+<span class="px-2 py-1 bg-surface-container border border-outline-variant rounded font-technical-sm text-technical-sm text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">group</span> Global Admins
+                            </span>
+<span class="px-2 py-1 bg-surface-container border border-outline-variant rounded font-technical-sm text-technical-sm text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">group</span> All Employees
+                            </span>
+<button class="px-2 py-1 border border-dashed border-outline hover:border-primary-container hover:text-primary-container rounded font-technical-sm text-technical-sm text-outline flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">add</span> Add
+                            </button>
+</div>
+</section>
+</div>
+</aside>
+</main>
+</div>
+</body></html>

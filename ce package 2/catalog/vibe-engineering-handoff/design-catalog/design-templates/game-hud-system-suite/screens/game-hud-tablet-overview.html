@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GameHUD - Tablet Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#dcf4ff",
+                        "surface-tint": "#0053db",
+                        "outline-variant": "#c3c6d7",
+                        "on-background": "#0b1c30",
+                        "secondary-fixed": "#9cf2e8",
+                        "on-surface-variant": "#434655",
+                        "on-primary-fixed": "#00174b",
+                        "tertiary": "#005d73",
+                        "surface": "#f8f9ff",
+                        "outline": "#737686",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-fixed": "#b7eaff",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container": "#e5eeff",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "secondary-container": "#99efe5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#006f67",
+                        "secondary-fixed-dim": "#80d5cb",
+                        "secondary": "#006a63",
+                        "inverse-surface": "#213145",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#001f28",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-secondary-fixed": "#00201d",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-container": "#007793",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary": "#004ac6",
+                        "primary-container": "#2563eb",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed": "#dbe1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "section-title": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body": ["Inter"],
+                        "page-title": ["Inter"],
+                        "badge": ["Inter"],
+                        "hero-title": ["Inter"],
+                        "hero-title-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "section-title": ["22px", { "lineHeight": "1.4", "fontWeight": "650" }],
+                        "label-caps": ["11px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body": ["14px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "page-title": ["28px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "badge": ["12px", { "lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "hero-title": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "hero-title-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "750" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .slide-over-enter {
+            transform: translateX(100%);
+        }
+        .slide-over-active {
+            transform: translateX(0);
+            transition: transform 0.3s ease-out;
+        }
+        .slide-over-exit {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body h-screen w-screen overflow-hidden flex">
+<!-- SideNavBar (Tablet/Desktop) -->
+<nav class="bg-surface-container-low dark:bg-surface-container-highest docked h-screen left-0 w-64 hidden md:flex flex-col border-r border-outline-variant/50 shadow-md p-md gap-sm z-40 transition-all duration-300 relative group" id="sidebar">
+<!-- Toggle Button (Mock) -->
+<button class="absolute -right-3 top-6 bg-white border border-outline-variant rounded-full p-1 shadow-sm text-on-surface-variant hover:text-primary z-50" id="sidebar-toggle">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<div class="flex items-center gap-sm mb-lg px-2">
+<img alt="Clinician profile" class="w-10 h-10 rounded-full object-cover shadow-sm border border-outline-variant/30" data-alt="A professional headshot of a confident female clinician in her 30s. She is wearing a modern, crisp white lab coat over a light blue scrub top. The background is a brightly lit, sterile yet welcoming modern hospital corridor with soft, diffused white and light blue lighting, creating a 'Clinical Calm' aesthetic. The image is bright, high-key, and conveys trust and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6qGdtZqLgwYrd0FwaVpyhJcAA3v8liuLP8lwiBaSuOkVfi3yWXpb2cvDJvpZFZhng-XgCwVFz9vGD4l8StYsi6ZU1Nj7Qadm_-3_eU2rpC44CqvZ8AHU25GremFHLDh_NItyWYRZ-sz0RvU2lPlpLrYEc6n5KK3yFDqmNfld5o3mj3cU7rmwolrNbPyO22eS30Bf57MxVOMGisOaEUahSraitdJZslbE8Q1GzwXzYLk6-JUZYAh9h93itJRQpENiC3liT_b4G_Cj-"/>
+<div class="sidebar-text overflow-hidden transition-all duration-300 w-full whitespace-nowrap">
+<div class="font-section-title text-section-title text-primary">Dr. Sterling</div>
+<div class="font-body text-body text-on-surface-variant text-xs">Surgery Dept.</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-sm">
+<a class="bg-primary-container text-on-primary-container rounded-lg font-bold flex items-center gap-md p-3" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-caps text-label-caps sidebar-text overflow-hidden transition-all duration-300 w-full whitespace-nowrap">Schedule</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all hover:translate-x-1 transition-transform duration-200 rounded-lg flex items-center gap-md p-3" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="font-label-caps text-label-caps sidebar-text overflow-hidden transition-all duration-300 w-full whitespace-nowrap">Records</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all hover:translate-x-1 transition-transform duration-200 rounded-lg flex items-center gap-md p-3" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-caps text-label-caps sidebar-text overflow-hidden transition-all duration-300 w-full whitespace-nowrap">Messages</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all hover:translate-x-1 transition-transform duration-200 rounded-lg flex items-center gap-md p-3" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-caps text-label-caps sidebar-text overflow-hidden transition-all duration-300 w-full whitespace-nowrap">Documents</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all hover:translate-x-1 transition-transform duration-200 rounded-lg flex items-center gap-md p-3" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-caps text-label-caps sidebar-text overflow-hidden transition-all duration-300 w-full whitespace-nowrap">Inventory</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-sm">
+<button class="bg-error/10 text-error hover:bg-error/20 transition-colors rounded-lg py-3 px-4 flex items-center justify-center gap-2 sidebar-text overflow-hidden whitespace-nowrap w-full">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+<span class="font-label-caps text-label-caps">Emergency Alert</span>
+</button>
+<div class="border-t border-outline-variant/30 my-2"></div>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all hover:translate-x-1 transition-transform duration-200 rounded-lg flex items-center gap-md p-3" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-caps text-label-caps sidebar-text overflow-hidden transition-all duration-300 w-full whitespace-nowrap">Support</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all hover:translate-x-1 transition-transform duration-200 rounded-lg flex items-center gap-md p-3" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-caps text-label-caps sidebar-text overflow-hidden transition-all duration-300 w-full whitespace-nowrap">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen relative bg-surface-bright overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md docked full-width top-0 sticky z-30 shadow-sm flex justify-between items-center px-margin-desktop h-16 w-full border-b border-outline-variant/30 dark:border-outline/20">
+<div class="flex items-center gap-4">
+<h1 class="font-hero-title text-page-title text-primary dark:text-primary-fixed tracking-tight">GameHUD</h1>
+</div>
+<!-- Contextual Actions / Search -->
+<div class="flex-1 max-w-md mx-lg hidden md:block">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-full py-2 pl-10 pr-4 text-body font-body focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-sm transition-all" placeholder="Search patients, records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all duration-200 active:scale-95 transition-transform rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all duration-200 active:scale-95 transition-transform rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Workspace -->
+<div class="flex-1 overflow-y-auto p-gutter md:p-lg lg:p-xl custom-scrollbar relative">
+<!-- Filters & Context -->
+<div class="flex items-center justify-between mb-lg">
+<div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+<button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-badge text-badge whitespace-nowrap shadow-sm hover:shadow transition-shadow">All Patients</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-badge text-badge whitespace-nowrap hover:border-primary hover:text-primary transition-colors">Critical</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-badge text-badge whitespace-nowrap hover:border-primary hover:text-primary transition-colors">Post-Op</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-badge text-badge whitespace-nowrap hover:border-primary hover:text-primary transition-colors">Discharge Ready</button>
+</div>
+<div class="hidden md:flex items-center gap-2 text-outline font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[16px]">sync</span> Last updated: Just now
+                </div>
+</div>
+<!-- Bento Grid Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg h-full pb-20 md:pb-0">
+<!-- Schedule Module (Takes up 7 cols on large) -->
+<div class="lg:col-span-7 flex flex-col gap-md">
+<div class="flex items-center gap-2 mb-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_month</span>
+<h2 class="font-section-title text-section-title text-on-background">Today's Schedule</h2>
+</div>
+<!-- Clinical Cards Container -->
+<div class="flex flex-col gap-sm">
+<!-- Card 1: Active/Imminent -->
+<div class="glass-panel rounded-xl p-md relative overflow-hidden group cursor-pointer hover:shadow-md transition-shadow">
+<!-- Left Edge indicator -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary shadow-[0_0_8px_rgba(0,106,99,0.6)]"></div>
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-badge text-badge bg-secondary-container/30 text-secondary-container px-2 py-0.5 rounded-full">In Progress</span>
+<span class="font-body text-xs text-outline">09:00 - 10:30 AM</span>
+</div>
+<h3 class="font-page-title text-[18px] text-on-background mb-1">OR-3: Appendectomy</h3>
+<p class="font-body text-body text-on-surface-variant">Pt: J. Doe (ID: #49281)</p>
+</div>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-xs font-body text-outline">
+<span class="material-symbols-outlined text-[14px]">group</span>
+                                        Team ready
+                                    </div>
+<div class="flex items-center gap-1 text-xs font-body text-outline">
+<span class="material-symbols-outlined text-[14px]">bloodtype</span>
+                                        Units prepped
+                                    </div>
+</div>
+<!-- Sparkline mock -->
+<div class="w-20 h-6 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAiPjxwYXRoIGQ9Ik0wLDVMMTAsMkwyMCw4TDMwLDRMNDAsOUw1MCwxTDYwLDVMNzAsNkw4MCwyTDkwLDdMMTAwLDUiIHN0cm9rZT0iIzI1NjNFQiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L3N2Zz4=')] bg-no-repeat bg-center bg-contain opacity-50"></div>
+</div>
+</div>
+<!-- Card 2: Upcoming -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant/50 hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-badge text-badge bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full">Upcoming</span>
+<span class="font-body text-xs text-outline">11:00 - 11:30 AM</span>
+</div>
+<h3 class="font-page-title text-[18px] text-on-background mb-1">Consult: Post-Op Check</h3>
+<p class="font-body text-body text-on-surface-variant">Pt: M. Smith (ID: #88392) • Room 402</p>
+</div>
+</div>
+</div>
+<!-- Card 3: Upcoming -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant/50 hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-badge text-badge bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full">Upcoming</span>
+<span class="font-body text-xs text-outline">13:00 - 14:30 PM</span>
+</div>
+<h3 class="font-page-title text-[18px] text-on-background mb-1">OR-1: Cholecystectomy</h3>
+<p class="font-body text-body text-on-surface-variant">Pt: R. Taylor (ID: #11029)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Records/Insights Module (Takes up 5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-md">
+<div class="flex items-center justify-between mb-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">monitor_heart</span>
+<h2 class="font-section-title text-section-title text-on-background">Active Monitoring</h2>
+</div>
+<button class="text-primary font-badge text-badge hover:underline">View All</button>
+</div>
+<!-- HUD Density Card -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-md flex flex-col gap-sm shadow-lg relative overflow-hidden">
+<!-- Tech pattern overlay -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 16px 16px;"></div>
+<div class="flex justify-between items-center z-10">
+<div>
+<span class="font-badge text-badge text-secondary-fixed mb-1 block">CRITICAL WARD</span>
+<h3 class="font-page-title text-[20px] text-white">Bed 04 - A. Chen</h3>
+</div>
+<button class="bg-white/10 hover:bg-white/20 p-2 rounded-lg backdrop-blur-sm transition-colors text-white border border-white/20" id="open-details-btn">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-sm z-10 mt-2">
+<div class="bg-black/20 rounded-lg p-sm border border-white/10">
+<div class="font-label-caps text-label-caps text-inverse-on-surface/70 mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">favorite</span> HR
+                                </div>
+<div class="font-hero-title text-[28px] text-white flex items-baseline gap-1">
+                                    84 <span class="font-body text-[10px] text-inverse-on-surface/50">bpm</span>
+</div>
+</div>
+<div class="bg-black/20 rounded-lg p-sm border border-white/10">
+<div class="font-label-caps text-label-caps text-inverse-on-surface/70 mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">air</span> SpO2
+                                </div>
+<div class="font-hero-title text-[28px] text-secondary-fixed flex items-baseline gap-1">
+                                    98 <span class="font-body text-[10px] text-inverse-on-surface/50">%</span>
+</div>
+</div>
+<div class="bg-black/20 rounded-lg p-sm border border-white/10 col-span-2 flex items-center justify-between">
+<div>
+<div class="font-label-caps text-label-caps text-inverse-on-surface/70 mb-1">BP (SYS/DIA)</div>
+<div class="font-section-title text-[20px] text-white">120/80</div>
+</div>
+<!-- Decorative sine wave -->
+<div class="w-24 h-8 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAiPjxwYXRoIGQ9Ik0wLDVDMTAsNSAxMCwwIDIwLDBDMzAsMCAzMCwxMCA0MCwxMEM1MCwxMCA1MCwwIDYwLDBDNzAsMCA3MCwxMCA4MCwxMEM5MCwxMCA5MCw1IDEwMCw1IiBzdHJva2U9IiM5Q0YyRTgiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+')] bg-no-repeat bg-right bg-contain opacity-70"></div>
+</div>
+</div>
+</div>
+<!-- Recent Updates List -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant/50 flex-1">
+<h4 class="font-badge text-badge text-outline mb-3 uppercase tracking-wider">Recent Lab Results</h4>
+<ul class="flex flex-col gap-2">
+<li class="flex items-center justify-between p-2 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">science</span>
+</div>
+<div>
+<div class="font-body text-sm font-semibold text-on-background">CBC Panel</div>
+<div class="font-body text-xs text-outline">Pt. M. Smith • 10m ago</div>
+</div>
+</div>
+<span class="font-badge text-[10px] bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">Normal</span>
+</li>
+<li class="flex items-center justify-between p-2 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error/10 flex items-center justify-center text-error group-hover:bg-error group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">bloodtype</span>
+</div>
+<div>
+<div class="font-body text-sm font-semibold text-on-background">Coagulation</div>
+<div class="font-body text-xs text-outline">Pt. R. Taylor • 45m ago</div>
+</div>
+</div>
+<span class="font-badge text-[10px] bg-error/10 text-error px-2 py-0.5 rounded-full">Review</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="bg-surface/90 dark:bg-surface-container/90 backdrop-blur-lg fixed bottom-0 w-full md:hidden rounded-t-xl border-t border-outline-variant/30 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] shadow-xl z-40 pb-safe px-sm flex justify-around items-center h-20">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant touch-manipulation active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-caps text-label-caps-mobile mt-1">HUD</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container/50 text-on-secondary-container rounded-xl py-1 px-4 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="font-label-caps text-label-caps-mobile mt-1">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant touch-manipulation active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-label-caps text-label-caps-mobile mt-1">MedRecs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant touch-manipulation active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-label-caps text-label-caps-mobile mt-1">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant touch-manipulation active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-label-caps text-label-caps-mobile mt-1">Docs</span>
+</a>
+</nav>
+<!-- Slide-over Panel (Medication History) -->
+<div class="fixed inset-0 bg-on-background/20 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300" id="slide-over-backdrop"></div>
+<aside class="fixed inset-y-0 right-0 w-full max-w-md bg-surface shadow-2xl z-50 slide-over-enter flex flex-col border-l border-outline-variant/30" id="slide-over-panel">
+<!-- Panel Header -->
+<div class="px-lg py-md border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-lowest">
+<div>
+<h2 class="font-section-title text-section-title text-on-background">Medication History</h2>
+<p class="font-body text-sm text-on-surface-variant">Bed 04 - A. Chen</p>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-low text-outline transition-colors" id="close-details-btn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Panel Content -->
+<div class="flex-1 overflow-y-auto p-lg custom-scrollbar">
+<div class="flex items-center gap-2 mb-md">
+<span class="material-symbols-outlined text-tertiary">vaccines</span>
+<h3 class="font-badge text-badge text-on-background uppercase tracking-wider">Current Prescriptions</h3>
+</div>
+<div class="flex flex-col gap-sm mb-lg">
+<div class="bg-white border border-outline-variant/50 rounded-xl p-sm flex items-start gap-md hover:border-tertiary/50 transition-colors">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/30 flex items-center justify-center text-tertiary shrink-0 mt-1">
+<span class="material-symbols-outlined">medication</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div class="font-body text-body font-semibold text-on-background">Cefazolin 2g IV</div>
+<span class="font-badge text-[10px] bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">Active</span>
+</div>
+<p class="font-body text-xs text-on-surface-variant mt-1">Pre-op prophylaxis. Q8H.</p>
+<div class="text-xs text-outline mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> Last admin: 07:30 AM
+                        </div>
+</div>
+</div>
+<div class="bg-white border border-outline-variant/50 rounded-xl p-sm flex items-start gap-md hover:border-tertiary/50 transition-colors">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant shrink-0 mt-1">
+<span class="material-symbols-outlined">pill</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div class="font-body text-body font-semibold text-on-background">Oxycodone 5mg PO</div>
+<span class="font-badge text-[10px] bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full">PRN</span>
+</div>
+<p class="font-body text-xs text-on-surface-variant mt-1">Pain management. Q4H PRN severe pain.</p>
+<div class="text-xs text-outline mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">info</span> Not administered today
+                        </div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-md mt-xl">
+<span class="material-symbols-outlined text-outline">history</span>
+<h3 class="font-badge text-badge text-outline uppercase tracking-wider">Past 24 Hours</h3>
+</div>
+<!-- Timeline -->
+<div class="relative border-l-2 border-outline-variant/30 ml-3 pl-md pb-md flex flex-col gap-md">
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-outline-variant border-2 border-surface"></div>
+<div class="font-body text-xs text-outline mb-1">Yesterday, 23:00</div>
+<div class="font-body text-sm text-on-background">Lactated Ringer's IV started (100mL/hr)</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-outline-variant border-2 border-surface"></div>
+<div class="font-body text-xs text-outline mb-1">Yesterday, 19:30</div>
+<div class="font-body text-sm text-on-background">Acetaminophen 1000mg PO</div>
+</div>
+</div>
+</div>
+<!-- Panel Footer -->
+<div class="p-md border-t border-outline-variant/30 bg-surface-container-lowest">
+<button class="w-full bg-gradient-to-r from-primary to-tertiary text-white font-badge text-badge py-3 rounded-lg shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                Order New Medication
+            </button>
+</div>
+</aside>
+<script>
+        // Sidebar Toggle Logic
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebarTexts = document.querySelectorAll('.sidebar-text');
+        const toggleIcon = sidebarToggle.querySelector('.material-symbols-outlined');
+        let isCollapsed = false;
+
+        sidebarToggle.addEventListener('click', () => {
+            isCollapsed = !isCollapsed;
+            if (isCollapsed) {
+                sidebar.classList.remove('w-64');
+                sidebar.classList.add('w-20');
+                sidebarTexts.forEach(el => el.classList.add('opacity-0', 'w-0'));
+                toggleIcon.textContent = 'chevron_right';
+            } else {
+                sidebar.classList.remove('w-20');
+                sidebar.classList.add('w-64');
+                sidebarTexts.forEach(el => el.classList.remove('opacity-0', 'w-0'));
+                toggleIcon.textContent = 'chevron_left';
+            }
+        });
+
+        // Slide-over Logic
+        const openBtn = document.getElementById('open-details-btn');
+        const closeBtn = document.getElementById('close-details-btn');
+        const panel = document.getElementById('slide-over-panel');
+        const backdrop = document.getElementById('slide-over-backdrop');
+
+        function openPanel() {
+            backdrop.classList.remove('hidden');
+            // Small delay to allow display block to apply before opacity transition
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('slide-over-enter');
+                panel.classList.add('slide-over-active');
+            }, 10);
+        }
+
+        function closePanel() {
+            backdrop.classList.add('opacity-0');
+            panel.classList.remove('slide-over-active');
+            panel.classList.add('slide-over-exit');
+            
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+                panel.classList.remove('slide-over-exit');
+                panel.classList.add('slide-over-enter');
+            }, 300); // match transition duration
+        }
+
+        openBtn.addEventListener('click', openPanel);
+        closeBtn.addEventListener('click', closePanel);
+        backdrop.addEventListener('click', closePanel);
+    </script>
+</body></html>

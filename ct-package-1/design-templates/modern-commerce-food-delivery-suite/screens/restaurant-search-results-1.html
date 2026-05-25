@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Delivora - Search Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#25005a",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "surface-dim": "#d2d9f4",
+                        "primary-container": "#2563eb",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-tint": "#0053db",
+                        "on-primary-container": "#eeefff",
+                        "tertiary": "#943700",
+                        "on-surface": "#131b2e",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-highest": "#dae2fd",
+                        "on-background": "#131b2e",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-error": "#ffffff",
+                        "surface": "#faf8ff",
+                        "secondary": "#712ae2",
+                        "surface-container-high": "#e2e7ff",
+                        "inverse-surface": "#283044",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "secondary-container": "#8a4cfc",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#eaedff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#bc4800",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "outline": "#737686",
+                        "outline-variant": "#c3c6d7",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-surface-variant": "#434655",
+                        "primary": "#004ac6",
+                        "on-tertiary-fixed": "#360f00",
+                        "background": "#faf8ff",
+                        "on-tertiary-container": "#ffede6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-mobile": "16px",
+                        "stack-md": "16px",
+                        "column-mobile": "4",
+                        "stack-lg": "24px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "base-unit": "4px"
+                    },
+                    "fontFamily": {
+                        "section-title": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body": ["Inter"],
+                        "page-title": ["Inter"],
+                        "hero": ["Inter"],
+                        "hero-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "section-title": ["22px", { "lineHeight": "28px", "fontWeight": "650" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "page-title": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "hero": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "hero-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "750" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .pt-safe { padding-top: env(safe-area-inset-top); }
+        /* Hide scrollbar for horizontal scrolling but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-surface text-on-surface antialiased flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface shadow-sm docked full-width top-0 flex justify-between items-center px-4 h-16 w-full sticky top-0 z-50 pt-safe">
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="font-page-title text-page-title-mobile tracking-tight text-primary">Search</h1>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">shopping_basket</span>
+</button>
+</header>
+<!-- Search & Filter Sticky Area -->
+<div class="sticky top-16 z-40 bg-surface pb-stack-sm pt-stack-sm shadow-[0_4px_12px_rgba(15,23,42,0.02)]">
+<!-- Search Bar -->
+<div class="px-margin-mobile mb-stack-sm">
+<div class="relative flex items-center w-full rounded-full bg-surface-container-low border border-outline-variant focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container transition-all">
+<span class="material-symbols-outlined absolute left-4 text-outline">search</span>
+<input class="w-full bg-transparent border-none rounded-full py-3 pl-12 pr-10 font-body text-body text-on-surface focus:ring-0 placeholder:text-outline" placeholder="Restaurants, groceries, dishes" type="text" value="Pizza"/>
+<button class="absolute right-4 text-outline hover:text-on-surface p-1">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 overflow-x-auto px-margin-mobile hide-scrollbar snap-x">
+<button class="flex-shrink-0 snap-start flex items-center gap-1.5 bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-sm text-label-sm border border-primary-container shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 16px;">tune</span>
+                Filters
+            </button>
+<button class="flex-shrink-0 snap-start flex items-center gap-1 bg-surface-container-lowest text-on-surface border border-outline-variant px-4 py-2 rounded-full font-label-sm text-label-sm hover:bg-surface-container-low active:scale-95 transition-all">
+                Rating 4.5+
+            </button>
+<button class="flex-shrink-0 snap-start flex items-center gap-1 bg-surface-container-lowest text-on-surface border border-outline-variant px-4 py-2 rounded-full font-label-sm text-label-sm hover:bg-surface-container-low active:scale-95 transition-all">
+                Under 30 min
+            </button>
+<button class="flex-shrink-0 snap-start flex items-center gap-1 bg-surface-container-lowest text-on-surface border border-outline-variant px-4 py-2 rounded-full font-label-sm text-label-sm hover:bg-surface-container-low active:scale-95 transition-all">
+                Price
+                <span class="material-symbols-outlined" style="font-size: 16px;">expand_more</span>
+</button>
+<button class="flex-shrink-0 snap-start flex items-center gap-1 bg-surface-container-lowest text-on-surface border border-outline-variant px-4 py-2 rounded-full font-label-sm text-label-sm hover:bg-surface-container-low active:scale-95 transition-all">
+                Delivery Fee
+            </button>
+</div>
+</div>
+<!-- Main Canvas: Results List -->
+<main class="flex-1 px-margin-mobile pt-stack-sm pb-28 flex flex-col gap-stack-lg bg-surface">
+<!-- Results Header -->
+<div class="flex justify-between items-end">
+<h2 class="font-section-title text-section-title text-on-surface">12 Results for "Pizza"</h2>
+</div>
+<!-- Restaurant Card 1 (Deal) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.05)] overflow-hidden flex flex-col active:scale-[0.98] transition-transform duration-200">
+<!-- Hero Image Area -->
+<div class="relative h-48 w-full">
+<img alt="Gourmet artisan pizza with fresh mozzarella, basil, and a perfectly blistered crust, sitting on a wooden peel. The scene is shot with warm, inviting directional lighting typical of a high-end pizzeria. The composition is tight, focusing on the vibrant red tomato sauce and the golden melted cheese. The background is slightly blurred to emphasize the texture and quality of the pizza, aligning with a premium food delivery aesthetic." class="w-full h-full object-cover" data-alt="Gourmet artisan pizza with fresh mozzarella, basil, and a perfectly blistered crust, sitting on a wooden peel. The scene is shot with warm, inviting directional lighting typical of a high-end pizzeria. The composition is tight, focusing on the vibrant red tomato sauce and the golden melted cheese. The background is slightly blurred to emphasize the texture and quality of the pizza, aligning with a premium food delivery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ7ic8xOq3_SWnrqiFH3SVCV4_X7IPL04A7b9WtA9jI147kE907aOXWmznwHCvE5rv8_1wID6CE9TxkSngtFDslnYwAZ6pfvrlXL2KxoZg626i3gNe6lKZhFMu-43Q39oFKLXQ6y3gvIBRkQuk_IeGKGy22JFI-7UwcJBhahBdy12O-lJdXdFE-A2YyoWPND-rNogvnvtRkqkXDwtbIIyg6KKxwFprxhm85BrNUp4JBGUJBh4EBDheTkjU6Q-ImLWaTixjx21utzA2"/>
+<!-- Overlay Badges -->
+<div class="absolute top-3 left-3 flex flex-col gap-2">
+<span class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2.5 py-1 rounded shadow-sm inline-block self-start">
+                        Free delivery over $20
+                    </span>
+</div>
+<button class="absolute top-3 right-3 p-2 bg-surface/80 backdrop-blur-sm rounded-full text-on-surface hover:text-error hover:bg-surface transition-colors">
+<span class="material-symbols-outlined">favorite_border</span>
+</button>
+<!-- Brand Logo Overlay -->
+<div class="absolute -bottom-6 left-4 w-14 h-14 bg-surface rounded-lg shadow-md flex items-center justify-center p-1 overflow-hidden border border-surface-container-low">
+<img alt="A stylized, modern geometric logo for a pizza restaurant featuring a minimalist slice icon in deep red and warm orange. The logo is set against a crisp white background, perfectly centered within a rounded square. The design is clean, corporate, and highly legible, conveying a sense of premium speed and reliability appropriate for a high-end food delivery app interface." class="w-full h-full object-cover rounded-md" data-alt="A stylized, modern geometric logo for a pizza restaurant featuring a minimalist slice icon in deep red and warm orange. The logo is set against a crisp white background, perfectly centered within a rounded square. The design is clean, corporate, and highly legible, conveying a sense of premium speed and reliability appropriate for a high-end food delivery app interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIuuZuhMtFfl5Gmzu4CgXT1qMc7LdTMf3WUlF_ypyVXxCFqnFl7yJOyhWo_4iuoPV2GFeic589Z8sPW03Hj8ZoKezhgRRFVaXzvraM1DSwfNpPHDy7cIsA1LzgfOEK4JCxWZnYh9HF206so0w-uQkgUwXedulDCIZZfmRmlSGuo7jMirTr93uD8UTapd6BO799TNYUSQt9r73o2bf_UIvS_wsqRIEQyNFNfnKmj75_Vl35EKeb2fUIdw-gItEHFZMZMoFn5oeuL_VG"/>
+</div>
+<!-- Delivery Time Pill -->
+<div class="absolute bottom-3 right-3 bg-surface text-on-surface font-label-sm text-label-sm px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                    15-25 min
+                </div>
+</div>
+<!-- Card Content -->
+<div class="pt-8 pb-4 px-4 flex flex-col gap-1.5">
+<div class="flex justify-between items-start">
+<h3 class="font-section-title text-[18px] leading-snug text-on-surface">Luigi's Artisan Fire</h3>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.8</span>
+</div>
+</div>
+<p class="font-body text-body text-on-surface-variant flex items-center gap-1.5">
+                    Italian • Wood-fired Pizza • $$
+                </p>
+<div class="flex items-center gap-3 mt-2 font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                        1.2 km
+                    </div>
+<div class="w-1 h-1 bg-outline-variant rounded-full"></div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+                        $2.99 Delivery
+                    </div>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.05)] overflow-hidden flex flex-col active:scale-[0.98] transition-transform duration-200">
+<div class="relative h-48 w-full">
+<img alt="A close-up shot of a classic Neapolitan pizza with a thick, charred crust, fresh mozzarella discs, and vibrant basil leaves. The lighting highlights the glossy olive oil finish and the bubbly texture of the dough. The pizza is presented on a modern, dark slate surface, emphasizing the bright colors of the toppings. The overall mood is upscale, appetizing, and perfectly suited for a high-quality commerce platform." class="w-full h-full object-cover" data-alt="A close-up shot of a classic Neapolitan pizza with a thick, charred crust, fresh mozzarella discs, and vibrant basil leaves. The lighting highlights the glossy olive oil finish and the bubbly texture of the dough. The pizza is presented on a modern, dark slate surface, emphasizing the bright colors of the toppings. The overall mood is upscale, appetizing, and perfectly suited for a high-quality commerce platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW6tl2dlLp8o0WrJVn3c5VkwW0MpSITvatbf5-nrNYvm3_9isc8bd0nOzEedK4tQE4p5mWxBFjBb4WAHQ-9g_qSJ-1u8PRRKBayZEdgZNi-5Vhz80oJr1eZHfDSRWc_C2eouiqL-Q9rIfZnMKvEpWSOiogB0ZQGOWEP5hjkdJ0fGaYJfn9u4sjN7DZPZhkhfq6ewEk5_yLLkPyuBUCx2vKBIAg6uOqrded3wGh0_dQ_V9sTPkQnwjlFKWyuSsCl0LEfMm2G7oKtvJD"/>
+<button class="absolute top-3 right-3 p-2 bg-surface/80 backdrop-blur-sm rounded-full text-on-surface hover:text-error hover:bg-surface transition-colors">
+<span class="material-symbols-outlined">favorite_border</span>
+</button>
+<div class="absolute -bottom-6 left-4 w-14 h-14 bg-surface rounded-lg shadow-md flex items-center justify-center p-1 overflow-hidden border border-surface-container-low">
+<img alt="A sleek, typography-focused logo for an urban pizza joint featuring bold, sans-serif black lettering against a bright yellow background. The design is modern, punchy, and highly visible, designed to grab attention quickly on a mobile screen. The logo is framed perfectly within a slightly rounded square, giving it a polished app-icon appearance." class="w-full h-full object-cover rounded-md" data-alt="A sleek, typography-focused logo for an urban pizza joint featuring bold, sans-serif black lettering against a bright yellow background. The design is modern, punchy, and highly visible, designed to grab attention quickly on a mobile screen. The logo is framed perfectly within a slightly rounded square, giving it a polished app-icon appearance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH3Qa26zsESrh1vlBBTG_cZ7LG8jIJbcps7Q7OZUnLvMCve9ivrS6MOdgElkR9An0iQQUaEOp12KOZ7KVDAPMKzswty4yauoHqeiDIUxRC1s2iB1SyXyHURWrNN7p2qbVooJZ3yNuEN2THPHStynyI0h1TPWHBzqY03aRjOAJ7fLKRCy5_u6D5vzFQLNCr4g3Xp5a8Q6_5f-FzOZ_L-qB5OUUyuYkJYozriuZ0p_haU2JIY-dWlxEB4InsMW3OE4JtNpKVc3yNdeo_"/>
+</div>
+<div class="absolute bottom-3 right-3 bg-surface text-on-surface font-label-sm text-label-sm px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                    20-35 min
+                </div>
+</div>
+<div class="pt-8 pb-4 px-4 flex flex-col gap-1.5">
+<div class="flex justify-between items-start">
+<h3 class="font-section-title text-[18px] leading-snug text-on-surface">Urban Slice Project</h3>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.6</span>
+</div>
+</div>
+<p class="font-body text-body text-on-surface-variant flex items-center gap-1.5">
+                    Pizza • American • Wings • $
+                </p>
+<div class="flex items-center gap-3 mt-2 font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                        2.5 km
+                    </div>
+<div class="w-1 h-1 bg-outline-variant rounded-full"></div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+                        $1.49 Delivery
+                    </div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface border-t border-outline-variant shadow-[0_-4px_12px_rgba(15,23,42,0.10)] rounded-t-xl md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:text-primary transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:text-primary transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:text-primary transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<!-- Invisible spacer for bottom nav -->
+<div class="h-20 md:hidden w-full bg-surface pb-safe"></div>
+</body></html>

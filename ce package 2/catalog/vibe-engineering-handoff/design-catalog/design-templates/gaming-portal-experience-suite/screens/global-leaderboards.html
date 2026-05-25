@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Portal - Global Leaderboards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#25005a",
+                        "surface-tint": "#d2bbff",
+                        "primary-container": "#7c3aed",
+                        "on-primary": "#3f008e",
+                        "on-surface-variant": "#ccc3d8",
+                        "surface-container-highest": "#37333e",
+                        "surface-bright": "#3c3742",
+                        "surface-container-high": "#2c2833",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-secondary": "#650031",
+                        "tertiary-container": "#a15100",
+                        "tertiary-fixed": "#ffdcc6",
+                        "error-container": "#93000a",
+                        "secondary-container": "#be0062",
+                        "outline-variant": "#4a4455",
+                        "on-tertiary-container": "#ffe0cd",
+                        "on-secondary-fixed": "#3f001c",
+                        "secondary-fixed": "#ffd9e2",
+                        "on-secondary-container": "#ffd0dc",
+                        "outline": "#958da1",
+                        "tertiary": "#ffb784",
+                        "inverse-surface": "#e8dfee",
+                        "on-surface": "#e8dfee",
+                        "on-primary-container": "#ede0ff",
+                        "surface-container-lowest": "#100d16",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "surface-container": "#221e28",
+                        "secondary": "#ffb1c7",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "inverse-primary": "#732ee4",
+                        "primary": "#d2bbff",
+                        "on-tertiary": "#4f2500",
+                        "surface-container-low": "#1d1a24",
+                        "surface": "#15121b",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-error": "#690005",
+                        "primary-fixed": "#eaddff",
+                        "on-tertiary-fixed": "#301400",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#332f39",
+                        "background": "#15121b",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-variant": "#37333e",
+                        "surface-dim": "#15121b",
+                        "on-background": "#e8dfee"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "margin-desktop": "32px",
+                        "lg": "32px",
+                        "md": "24px",
+                        "xl": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "sm": "16px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-hero": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "stats-numeric": ["IBM Plex Sans"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-hero": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "750"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "stats-numeric": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0B1026; /* Design System Level 0 (Canvas) */
+            color: theme('colors.on-background');
+        }
+        .glass-panel {
+            background: rgba(11, 16, 38, 0.4); /* Base #0B1026 at 40% */
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0px 8px 24px rgba(0,0,0,0.5);
+        }
+        .glass-panel-heavy {
+             background: rgba(11, 16, 38, 0.6);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0px 12px 32px rgba(124, 58, 237, 0.15); /* Subtle violet tinted shadow */
+        }
+        .inner-glow {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+        .text-gradient-primary {
+            background: linear-gradient(to right, #d2bbff, #ffb1c7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Custom Scrollbar for immersive feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface-container-lowest'); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant'); 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.primary-container'); 
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<!-- Mobile Top Navigation (md:hidden) -->
+<nav aria-label="Mobile Navigation" class="md:hidden fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface/60 backdrop-blur-xl shadow-md shadow-primary-fixed-dim/10 border-b border-white/10">
+<div class="flex items-center gap-xs text-primary font-bold">
+<span class="material-symbols-outlined text-[24px]">sports_esports</span>
+<span class="font-display-hero text-headline-md tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">NEXUS PORTAL</span>
+</div>
+<div class="flex gap-sm">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</nav>
+<!-- Desktop Side Navigation (hidden md:flex) -->
+<aside aria-label="Sidebar Navigation" class="hidden md:flex fixed left-0 top-0 h-screen w-[280px] flex-col py-lg px-sm bg-surface-container-low dark:bg-surface-container-low shadow-2xl shadow-black/50 border-r border-white/5 z-40">
+<!-- Header -->
+<div class="mb-lg px-2 flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container text-[24px]">sports_esports</span>
+</div>
+<div>
+<h1 class="font-headline-md text-primary truncate">Nexus Portal</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Premium Gaming Hub</p>
+</div>
+</div>
+<!-- Main Nav Links -->
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:bg-white/5 transition-all duration-200 active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:bg-white/5 transition-all duration-200 active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+                Storefront
+            </a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:bg-white/5 transition-all duration-200 active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">explore</span>
+                Discovery
+            </a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:bg-white/5 transition-all duration-200 active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+                Library
+            </a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:bg-white/5 transition-all duration-200 active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">group</span>
+                Friends
+            </a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 my-1 hover:bg-white/5 transition-all duration-200 active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+                Achievements
+            </a>
+<!-- Active State -->
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-lg px-4 py-3 mx-2 my-1 font-label-caps text-label-caps active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+                Leaderboards
+            </a>
+</nav>
+<!-- CTA & Footer -->
+<div class="mt-auto pt-lg">
+<button class="w-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label-caps text-label-caps py-3 rounded-[48px] shadow-lg shadow-pink-500/20 hover:brightness-110 transition-all active:scale-95 mb-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                Launch Last Played
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-2 mx-2 my-1 hover:bg-white/5 transition-all duration-200 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                    Support
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-2 mx-2 my-1 hover:bg-white/5 transition-all duration-200 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Downloads
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[280px] pt-16 md:pt-0 min-h-screen relative flex flex-col">
+<!-- Ambient Background Decoration -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-5%] w-[800px] h-[800px] bg-primary-container/20 rounded-full blur-[120px] opacity-50 mix-blend-screen"></div>
+<div class="absolute bottom-[-10%] left-[20%] w-[600px] h-[600px] bg-secondary-container/10 rounded-full blur-[100px] opacity-40 mix-blend-screen"></div>
+</div>
+<div class="relative z-10 p-margin-mobile md:p-margin-desktop flex-1 flex flex-col max-w-[1440px] mx-auto w-full gap-xl">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md border-b border-white/5 pb-md">
+<div>
+<h2 class="font-display-hero text-headline-lg-mobile md:text-display-hero text-on-background mb-2">Global Rankings</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Compete against the best in the Nexus ecosystem. Top players secure exclusive monthly rewards and tournament invitations.</p>
+</div>
+<!-- Filters & Search -->
+<div class="flex flex-col sm:flex-row gap-sm items-center w-full md:w-auto">
+<div class="flex bg-surface-container-highest p-1 rounded-lg w-full sm:w-auto inner-glow">
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-md bg-primary-container text-on-primary-container font-label-caps text-label-caps shadow-sm">Global</button>
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-md text-on-surface-variant hover:text-on-background font-label-caps text-label-caps transition-colors">Friends</button>
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-md text-on-surface-variant hover:text-on-background font-label-caps text-label-caps transition-colors">Regional</button>
+</div>
+</div>
+</header>
+<!-- Top 3 Podium (Bento Grid Style Layout) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md relative">
+<!-- Rank 2 -->
+<div class="glass-panel rounded-xl p-md flex flex-col items-center text-center inner-glow md:mt-xl transform hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-secondary-container/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute top-4 left-4 font-stats-numeric text-headline-md text-secondary">#2</div>
+<div class="relative mb-4 mt-6">
+<img alt="Avatar" class="w-24 h-24 rounded-full border-2 border-secondary object-cover shadow-[0_0_15px_rgba(255,177,199,0.4)]" data-alt="A futuristic cyberpunk stylized portrait of a female gamer with neon pink and cyan lighting illuminating her face. She wears high-tech minimalist headphones. The background is dark and moody, fitting a premium gaming aesthetic. The image is rendered with cinematic depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN_JljH_jePdP164tDIKjG6e6ciwu6DYb2FBBWG0HPeUIDguBpGYXVZ3Q6xv9bIaIgd8DBsfng-ayjFNHZM0FxiWFZyqRRP1AJxc07xx3HTtmqAD-9GKppvi8LC0N0oHpDtFpNgauxmlFnMlhY_lvYT9dR4k8tUQq4eduMR-JHPWCxRipm-EDTwlon4kfsQgeOcXectMEHtu-tXVhtf1Cw4AixOHqF8a8e3PZVDPqJYYLup0LZX8HjMjN8EK17Iaqsi5exrZmLzfhn"/>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-secondary text-on-secondary font-label-caps text-[10px] px-2 py-1 rounded-full whitespace-nowrap font-bold">LVL 142</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-1">CyberNinja</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Elite Division</p>
+<div class="w-full bg-surface-container-low rounded-lg p-3 inner-glow">
+<div class="font-stats-numeric text-stats-numeric text-primary mb-1">2,845,100</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Score</div>
+</div>
+</div>
+<!-- Rank 1 (Center, Elevated) -->
+<div class="glass-panel-heavy rounded-xl p-lg flex flex-col items-center text-center inner-glow border-t-2 border-t-primary transform hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden group z-10 md:-mt-md">
+<div class="absolute inset-0 bg-gradient-to-b from-primary-container/20 to-transparent opacity-50"></div>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-primary shadow-[0_0_20px_rgba(210,187,255,1)]"></div>
+<div class="absolute top-4 right-4 flex items-center gap-1 bg-primary/20 text-primary px-2 py-1 rounded text-xs font-bold">
+<span class="material-symbols-outlined text-[16px] text-primary pulse-animation" style="font-variation-settings: 'FILL' 1;">local_fire_department</span> Hot Streak
+                    </div>
+<div class="absolute top-4 left-4 font-stats-numeric text-headline-lg text-primary drop-shadow-[0_0_8px_rgba(210,187,255,0.6)]">#1</div>
+<div class="relative mb-6 mt-8">
+<div class="absolute inset-0 rounded-full bg-primary blur-md opacity-40"></div>
+<img alt="Avatar" class="w-32 h-32 rounded-full border-4 border-primary object-cover relative z-10 shadow-xl" data-alt="A portrait of a male esports player in a dark room illuminated by vibrant purple and blue rim lighting. He has a focused expression and wears a dark, sleek gaming jersey. The visual style is high-contrast, modern, and slightly moody, matching a premium competitive gaming platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg8nyzlUucR5k7XMfdfIGF9rUporFlRb_kyJBNEUXlD6bG8BQa6x4GaUzCzmNXMHOrCyHyr6HfG0T-g_mruA63u3flxlqo1RibahvvBr_uRq8OGZH7YI-K5iOgPDQQd0YP0IQE_DwvHwLAKikeLrhGthitk5Ypj5RYlxKVy_gaIxg2ZQLlBQ6woJcIIMuWcotap-m0u-A-wvHb1bOjay9LmIB8uQPq2QoiD9cqJ6FtAAWsuHTh1yP-H-IjKh9VhVT1j2A-W9oDp95L"/>
+<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-primary text-on-primary font-label-caps text-[12px] px-3 py-1 rounded-full whitespace-nowrap font-bold z-20 shadow-md">LVL 156</div>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-gradient-primary mb-1">VoidWalker</h3>
+<p class="font-body-lg text-body-lg text-primary mb-6">Grandmaster Division</p>
+<div class="w-full bg-surface-container-lowest/80 rounded-lg p-4 inner-glow grid grid-cols-2 gap-4">
+<div>
+<div class="font-stats-numeric text-headline-md text-on-background mb-1 drop-shadow-md">3,102,450</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Score</div>
+</div>
+<div class="border-l border-white/10">
+<div class="font-stats-numeric text-headline-md text-on-background mb-1">68.4%</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Win Rate</div>
+</div>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="glass-panel rounded-xl p-md flex flex-col items-center text-center inner-glow md:mt-xl transform hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-tertiary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute top-4 left-4 font-stats-numeric text-headline-md text-tertiary">#3</div>
+<div class="relative mb-4 mt-6">
+<img alt="Avatar" class="w-24 h-24 rounded-full border-2 border-tertiary object-cover shadow-[0_0_15px_rgba(255,183,132,0.4)]" data-alt="A stylized digital portrait of a gamer, featuring warm orange and dark violet lighting accents. The subject looks confident and modern, suited for a high-end digital storefront. The background is a sleek, dark abstract texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo_iJTt0iu0mJoG7kudR5xuEy6PwnmKL0xKP2kjo6c5ce1b7hQZVusDAfNExCz9BCtIufnSg1XcH1vtxX9JgiApAtYMgbojLWY1cZ7bcilzvT5dqVOSRTE0GAKGQ0o9UxIyH9zq41WxYXORXkga73DS2UCEvbITJGMkWv7FrA4FqRSJgsf7n3DkHjlBjPQcR8PJM09ecdnInkXYiwwtcgwHpqVnMBqo7nQo1dEJCh9_YjZvWS_ir0UjmwjPZH0M3TaKFeqnPuMXM_B"/>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary font-label-caps text-[10px] px-2 py-1 rounded-full whitespace-nowrap font-bold">LVL 138</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-1">SolarFlare</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Elite Division</p>
+<div class="w-full bg-surface-container-low rounded-lg p-3 inner-glow">
+<div class="font-stats-numeric text-stats-numeric text-primary mb-1">2,790,050</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Score</div>
+</div>
+</div>
+</section>
+<!-- Leaderboard Table Section -->
+<section class="glass-panel rounded-xl mt-lg overflow-hidden flex flex-col min-h-[500px]">
+<!-- Table Controls -->
+<div class="p-md border-b border-white/5 flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container/50">
+<h3 class="font-headline-md text-headline-md text-on-background">Top 100 Players</h3>
+<div class="relative w-full md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-[#0B1026]/40 border border-slate-600 dark:border-slate-700 rounded-[10px] py-2 pl-10 pr-4 text-body-md text-on-background placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-[0_0_8px_rgba(124,58,237,0.3)] transition-all" placeholder="Search player..." type="text"/>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/80 border-b border-white/5 font-label-caps text-label-caps text-on-surface-variant">
+<th class="p-4 w-16 text-center">Rank</th>
+<th class="p-4">Player</th>
+<th class="p-4 text-center hidden sm:table-cell">Level</th>
+<th class="p-4 text-right">Score</th>
+<th class="p-4 text-right hidden md:table-cell">Win Rate</th>
+<th class="p-4 text-center w-24">Trend</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-background divide-y divide-white/5">
+<!-- Row 4 -->
+<tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+<td class="p-4 text-center font-stats-numeric text-on-surface-variant font-bold group-hover:text-primary transition-colors">4</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-white/10">
+<span class="font-label-caps text-[10px] text-on-surface-variant">NR</span>
+</div>
+<span class="font-medium text-on-background">NightRider</span>
+</div>
+</td>
+<td class="p-4 text-center hidden sm:table-cell font-stats-numeric">135</td>
+<td class="p-4 text-right font-stats-numeric text-primary-fixed-dim">2,654,200</td>
+<td class="p-4 text-right hidden md:table-cell font-stats-numeric text-on-surface-variant">64.2%</td>
+<td class="p-4 text-center">
+<span class="material-symbols-outlined text-[18px] text-emerald-400">trending_up</span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+<td class="p-4 text-center font-stats-numeric text-on-surface-variant font-bold group-hover:text-primary transition-colors">5</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-white/10">
+<span class="font-label-caps text-[10px] text-on-surface-variant">PX</span>
+</div>
+<span class="font-medium text-on-background flex items-center gap-2">
+                                            PixelQueen 
+                                            <span class="bg-primary/20 text-primary px-1.5 py-0.5 rounded text-[10px] font-label-caps inline-block">PRO</span>
+</span>
+</div>
+</td>
+<td class="p-4 text-center hidden sm:table-cell font-stats-numeric">140</td>
+<td class="p-4 text-right font-stats-numeric text-primary-fixed-dim">2,610,850</td>
+<td class="p-4 text-right hidden md:table-cell font-stats-numeric text-on-surface-variant">65.1%</td>
+<td class="p-4 text-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">horizontal_rule</span>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+<td class="p-4 text-center font-stats-numeric text-on-surface-variant font-bold group-hover:text-primary transition-colors">6</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-white/10">
+<span class="font-label-caps text-[10px] text-on-surface-variant">GL</span>
+</div>
+<span class="font-medium text-on-background">GlitchWizard</span>
+</div>
+</td>
+<td class="p-4 text-center hidden sm:table-cell font-stats-numeric">128</td>
+<td class="p-4 text-right font-stats-numeric text-primary-fixed-dim">2,580,100</td>
+<td class="p-4 text-right hidden md:table-cell font-stats-numeric text-on-surface-variant">61.8%</td>
+<td class="p-4 text-center">
+<span class="material-symbols-outlined text-[18px] text-error">trending_down</span>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+<td class="p-4 text-center font-stats-numeric text-on-surface-variant font-bold group-hover:text-primary transition-colors">7</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-white/10">
+<span class="font-label-caps text-[10px] text-on-surface-variant">ST</span>
+</div>
+<span class="font-medium text-on-background">StormBringer</span>
+</div>
+</td>
+<td class="p-4 text-center hidden sm:table-cell font-stats-numeric">132</td>
+<td class="p-4 text-right font-stats-numeric text-primary-fixed-dim">2,545,900</td>
+<td class="p-4 text-right hidden md:table-cell font-stats-numeric text-on-surface-variant">62.5%</td>
+<td class="p-4 text-center">
+<span class="material-symbols-outlined text-[18px] text-emerald-400">trending_up</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-4 border-t border-white/5 flex items-center justify-between bg-surface-container/30 mt-auto">
+<span class="font-body-md text-sm text-on-surface-variant">Showing 1-10 of 100</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 disabled:opacity-50 transition-colors" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<style>
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</body></html>

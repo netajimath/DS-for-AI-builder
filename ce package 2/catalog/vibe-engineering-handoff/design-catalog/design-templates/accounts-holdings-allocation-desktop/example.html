@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sterling Wealth - Accounts &amp; Holdings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#ffffff", "secondary-fixed-dim": "#eac166", "on-secondary-fixed-variant": "#5b4300", "outline-variant": "#c4c6ce", "primary-fixed-dim": "#b5c7ea", "surface-container-low": "#f2f4f6", "on-background": "#191c1e", "surface-variant": "#e0e3e5", "on-error-container": "#93000a", "on-error": "#ffffff", "inverse-surface": "#2d3133", "primary-fixed": "#d6e3ff", "on-primary-fixed": "#071c36", "tertiary-fixed-dim": "#62df7d", "on-secondary": "#ffffff", "surface-bright": "#f7f9fb", "on-primary-container": "#7587a7", "surface-dim": "#d8dadc", "surface-container-highest": "#e0e3e5", "on-tertiary-fixed-variant": "#005320", "inverse-primary": "#b5c7ea", "tertiary-container": "#00250b", "tertiary": "#000801", "error-container": "#ffdad6", "error": "#ba1a1a", "primary": "#000615", "on-tertiary": "#ffffff", "surface-container-high": "#e6e8ea", "on-primary-fixed-variant": "#364764", "on-surface-variant": "#44474d", "surface": "#f7f9fb", "on-surface": "#191c1e", "on-tertiary-container": "#009b44", "surface-tint": "#4d5f7d", "on-tertiary-fixed": "#002109", "tertiary-fixed": "#7ffc97", "secondary-fixed": "#ffdf9c", "outline": "#75777e", "secondary-container": "#ffd577", "secondary": "#785a00", "surface-container-lowest": "#ffffff", "inverse-on-surface": "#eff1f3", "surface-container": "#eceef0", "primary-container": "#0b1f3a", "on-secondary-fixed": "#251a00", "on-secondary-container": "#795a01", "background": "#f7f9fb"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px", "container-max": "1440px", "margin-desktop": "40px", "base": "4px", "xl": "32px", "sm": "8px", "md": "16px", "lg": "24px", "xxl": "48px", "margin-mobile": "16px", "xs": "4px"
+                    },
+                    fontFamily: {
+                        "headline-lg-mobile": ["Sora"], "display-lg": ["Sora"], "body-md": ["Inter"], "headline-lg": ["Sora"], "numeric-data": ["Inter"], "headline-sm": ["Sora"], "headline-md": ["Sora"], "label-md": ["Inter"], "body-sm": ["Inter"], "body-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-lg-mobile": ["24px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "display-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "numeric-data": ["16px", { lineHeight: "1", fontWeight: "500" }],
+                        "headline-sm": ["20px", { lineHeight: "1.4", fontWeight: "500" }],
+                        "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "500" }],
+                        "label-md": ["12px", { lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "body-sm": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for high density tables */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e0e3e5; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c4c6ce; }
+        
+        .table-row-hover:hover {
+            background-color: rgba(11, 31, 58, 0.01);
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar (Shell) -->
+<nav class="fixed left-0 top-0 h-full w-64 bg-surface-container border-r border-outline-variant flex flex-col py-xl px-md z-50">
+<!-- Brand -->
+<div class="mb-xxl px-md">
+<h1 class="font-headline-sm text-headline-sm font-semibold text-primary">Sterling Wealth</h1>
+</div>
+<!-- User/Header Context -->
+<div class="flex items-center gap-md mb-xl px-md p-md rounded-xl bg-surface-container-lowest shadow-sm border border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-headline-sm text-headline-sm">
+                FO
+            </div>
+<div>
+<p class="font-headline-sm text-headline-sm text-primary leading-tight">Family Office</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global Portfolio</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col gap-sm flex-1">
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest hover:pl-lg transition-all duration-300 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Dashboard</span>
+</a>
+</li>
+<li>
+<!-- Active State -->
+<a class="flex items-center gap-md px-md py-sm bg-primary text-on-primary rounded-lg transition-transform active:scale-95 shadow-md shadow-primary/20" href="#">
+<span class="material-symbols-outlined text-[20px] icon-fill">account_balance_wallet</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Accounts</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest hover:pl-lg transition-all duration-300 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">query_stats</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Performance</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest hover:pl-lg transition-all duration-300 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">description</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Documents</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest hover:pl-lg transition-all duration-300 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">support_agent</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Advisor Workbench</span>
+</a>
+</li>
+</ul>
+<!-- Bottom Actions -->
+<div class="mt-auto flex flex-col gap-sm border-t border-outline-variant pt-lg">
+<button class="w-full flex items-center justify-center gap-sm px-md py-sm border border-primary text-secondary-container bg-transparent rounded-lg font-label-md text-label-md uppercase tracking-wider hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                Contact Advisor
+            </button>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- Top Context Header -->
+<header class="w-full px-margin-desktop py-lg flex justify-between items-end border-b border-outline-variant bg-surface-container-lowest/80 backdrop-blur-md sticky top-0 z-40">
+<div>
+<div class="flex items-center gap-sm text-on-surface-variant mb-xs">
+<span class="font-body-sm text-body-sm">Portfolio</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-md text-label-md text-primary uppercase">Holdings &amp; Allocation</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-primary text-on-surface tracking-tight">₹ 142.85 Cr</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 flex items-center gap-sm">
+<span class="inline-flex items-center gap-xs text-on-tertiary-container bg-tertiary-fixed/20 px-2 py-0.5 rounded-full font-numeric-data text-numeric-data text-sm">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span> 1.24%
+                    </span>
+<span>Today's Change (₹ 1.77 Cr)</span>
+</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-lg py-sm border border-outline-variant text-primary rounded-lg hover:bg-surface-container-highest transition-colors font-label-md text-label-md uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export
+                </button>
+<button class="flex items-center gap-sm px-lg py-sm bg-primary text-on-primary rounded-lg shadow-sm hover:opacity-90 transition-opacity font-label-md text-label-md uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Trade
+                </button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-margin-desktop flex-1 flex flex-col gap-xxl max-w-container-max mx-auto w-full">
+<!-- Top Section: Summary Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant shadow-[0px_4px_20px_rgba(11,31,58,0.02)] hover:shadow-[0px_8px_30px_rgba(11,31,58,0.06)] transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-headline-sm text-headline-sm text-primary">Aarav Growth</h3>
+<span class="material-symbols-outlined text-outline">trending_up</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-on-surface font-numeric-data">₹ 45.20 Cr</p>
+<div class="mt-md flex justify-between items-end border-t border-surface-variant pt-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Equity Heavy</span>
+<span class="font-numeric-data text-numeric-data text-on-tertiary-container">+2.4% YTD</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant shadow-[0px_4px_20px_rgba(11,31,58,0.02)] hover:shadow-[0px_8px_30px_rgba(11,31,58,0.06)] transition-shadow cursor-pointer relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/2 z-0"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-headline-sm text-headline-sm text-primary">Mehta Family Trust</h3>
+<span class="material-symbols-outlined text-secondary-fixed-dim">account_balance</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-on-surface font-numeric-data">₹ 78.15 Cr</p>
+<div class="mt-md flex justify-between items-end border-t border-surface-variant pt-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Balanced Core</span>
+<span class="font-numeric-data text-numeric-data text-on-tertiary-container">+0.8% YTD</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant shadow-[0px_4px_20px_rgba(11,31,58,0.02)] hover:shadow-[0px_8px_30px_rgba(11,31,58,0.06)] transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-headline-sm text-headline-sm text-primary">Retirement Income</h3>
+<span class="material-symbols-outlined text-outline">shield</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-on-surface font-numeric-data">₹ 19.50 Cr</p>
+<div class="mt-md flex justify-between items-end border-t border-surface-variant pt-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fixed Income focus</span>
+<span class="font-numeric-data text-numeric-data text-on-surface-variant">+4.1% Yield</span>
+</div>
+</div>
+</section>
+<!-- Main Workspace: Bento Grid Layout -->
+<section class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Holdings Table (8 cols) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(11,31,58,0.02)] flex flex-col overflow-hidden">
+<!-- Table Toolbar -->
+<div class="px-lg py-md flex justify-between items-center border-b border-surface-variant bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+                            Detailed Holdings
+                        </h3>
+<div class="flex items-center gap-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface rounded-lg border border-outline-variant focus:border-secondary-fixed-dim focus:ring-1 focus:ring-secondary-fixed-dim text-sm w-64 transition-all" placeholder="Search assets..." type="text"/>
+</div>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Table Wrapper -->
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="border-b border-surface-variant bg-surface text-on-surface-variant">
+<th class="py-sm px-lg font-label-md text-label-md uppercase tracking-wider font-semibold">Asset / ID</th>
+<th class="py-sm px-lg font-label-md text-label-md uppercase tracking-wider font-semibold">Class</th>
+<th class="py-sm px-lg font-label-md text-label-md uppercase tracking-wider font-semibold text-right">Quantity</th>
+<th class="py-sm px-lg font-label-md text-label-md uppercase tracking-wider font-semibold text-right">Market Value</th>
+<th class="py-sm px-lg font-label-md text-label-md uppercase tracking-wider font-semibold text-right">Alloc %</th>
+<th class="py-sm px-lg font-label-md text-label-md uppercase tracking-wider font-semibold text-right">Day Chg</th>
+<th class="py-sm px-lg font-label-md text-label-md uppercase tracking-wider font-semibold text-right">Unrealized G/L</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant font-body-sm">
+<!-- Row 1 -->
+<tr class="table-row-hover group transition-colors">
+<td class="py-md px-lg">
+<p class="font-headline-sm text-[16px] text-primary">HDFC Bank Ltd.</p>
+<p class="font-numeric-data text-[12px] text-outline mt-0.5 tracking-wide">INE040A01034</p>
+</td>
+<td class="py-md px-lg text-on-surface-variant">Large Cap Equity</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface">1,45,200</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface font-medium">₹ 24.68 Cr</td>
+<td class="py-md px-lg text-right">
+<span class="inline-block px-2 py-1 bg-surface-container rounded text-on-surface font-numeric-data text-sm">17.3%</span>
+</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-tertiary-container">+1.2%</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-tertiary-container">₹ 4.12 Cr</td>
+</tr>
+<!-- Row 2 -->
+<tr class="table-row-hover group transition-colors">
+<td class="py-md px-lg">
+<p class="font-headline-sm text-[16px] text-primary">Reliance Ind.</p>
+<p class="font-numeric-data text-[12px] text-outline mt-0.5 tracking-wide">INE002A01018</p>
+</td>
+<td class="py-md px-lg text-on-surface-variant">Large Cap Equity</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface">62,500</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface font-medium">₹ 18.55 Cr</td>
+<td class="py-md px-lg text-right">
+<span class="inline-block px-2 py-1 bg-surface-container rounded text-on-surface font-numeric-data text-sm">13.0%</span>
+</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-tertiary-container">+0.4%</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-tertiary-container">₹ 8.40 Cr</td>
+</tr>
+<!-- Row 3 -->
+<tr class="table-row-hover group transition-colors">
+<td class="py-md px-lg">
+<p class="font-headline-sm text-[16px] text-primary">Nippon India Liquid</p>
+<p class="font-numeric-data text-[12px] text-outline mt-0.5 tracking-wide">INF204K01TF5</p>
+</td>
+<td class="py-md px-lg text-on-surface-variant">Liquid Fund</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface">34,102.5</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface font-medium">₹ 12.10 Cr</td>
+<td class="py-md px-lg text-right">
+<span class="inline-block px-2 py-1 bg-surface-container rounded text-on-surface font-numeric-data text-sm">8.5%</span>
+</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface-variant">0.0%</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface-variant">₹ 0.45 Cr</td>
+</tr>
+<!-- Row 4 -->
+<tr class="table-row-hover group transition-colors">
+<td class="py-md px-lg">
+<p class="font-headline-sm text-[16px] text-primary">TCS Ltd.</p>
+<p class="font-numeric-data text-[12px] text-outline mt-0.5 tracking-wide">INE467B01029</p>
+</td>
+<td class="py-md px-lg text-on-surface-variant">IT Services</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface">24,000</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface font-medium">₹ 9.42 Cr</td>
+<td class="py-md px-lg text-right">
+<span class="inline-block px-2 py-1 bg-surface-container rounded text-on-surface font-numeric-data text-sm">6.6%</span>
+</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-error">-1.1%</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-tertiary-container">₹ 1.20 Cr</td>
+</tr>
+<!-- Row 5 -->
+<tr class="table-row-hover group transition-colors">
+<td class="py-md px-lg">
+<p class="font-headline-sm text-[16px] text-primary">GOI Bond 7.10% 2029</p>
+<p class="font-numeric-data text-[12px] text-outline mt-0.5 tracking-wide">IN0020190016</p>
+</td>
+<td class="py-md px-lg text-on-surface-variant">Sovereign Debt</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface">1,00,000</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface font-medium">₹ 10.05 Cr</td>
+<td class="py-md px-lg text-right">
+<span class="inline-block px-2 py-1 bg-surface-container rounded text-on-surface font-numeric-data text-sm">7.0%</span>
+</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-surface-variant">+0.1%</td>
+<td class="py-md px-lg text-right font-numeric-data text-numeric-data text-on-tertiary-container">₹ 0.05 Cr</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: Insights & Monitors (4 cols) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-lg">
+<!-- Concentration Exposure -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(11,31,58,0.02)] p-lg flex flex-col h-1/2">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed-dim">pie_chart</span>
+                                Concentration Exposure
+                            </h3>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="flex flex-col gap-md flex-1">
+<!-- Item 1 -->
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-body-sm text-on-surface font-medium">HDFC Bank Ltd.</span>
+<span class="font-numeric-data text-primary font-semibold">17.3%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 17.3%"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-body-sm text-on-surface font-medium">Reliance Ind.</span>
+<span class="font-numeric-data text-primary font-semibold">13.0%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-primary-container h-2 rounded-full" style="width: 13.0%"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-body-sm text-on-surface font-medium">Financials (Sector)</span>
+<span class="font-numeric-data text-secondary-fixed-dim font-semibold">32.4%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-secondary-fixed-dim h-2 rounded-full" style="width: 32.4%"></div>
+</div>
+<p class="text-xs text-on-surface-variant mt-1 italic">Approaching 35% policy limit</p>
+</div>
+</div>
+</div>
+<!-- Rebalance Insight -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(11,31,58,0.02)] p-lg flex flex-col h-1/2 relative overflow-hidden">
+<!-- Decorative subtle gradient bg -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-error-container/20 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="flex items-start gap-md mb-md">
+<div class="p-2 bg-error-container rounded-lg text-error mt-1">
+<span class="material-symbols-outlined">balance</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Rebalance Insight</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Portfolio drift detected in <span class="font-medium text-on-surface">Mehta Family Trust</span></p>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-center items-center py-md">
+<span class="font-display-lg text-display-lg text-error font-numeric-data tracking-tighter">4.8%</span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline mt-1">Total Drift</span>
+</div>
+<div class="mt-auto border-t border-surface-variant pt-md">
+<button class="w-full flex justify-center items-center gap-sm py-sm bg-transparent border border-error text-error hover:bg-error hover:text-on-error rounded-lg font-label-md text-label-md uppercase tracking-wider transition-colors">
+                                    Review Proposal
+                                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shadow Protocol - Detail</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#650031",
+                        "on-background": "#e0e2ef",
+                        "surface-bright": "#363943",
+                        "primary-fixed-dim": "#d2bbff",
+                        "secondary-container": "#be0062",
+                        "on-primary-fixed": "#25005a",
+                        "on-tertiary-fixed": "#00174b",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "secondary": "#ffb1c7",
+                        "tertiary-container": "#185ce4",
+                        "inverse-on-surface": "#2d303a",
+                        "background": "#10131c",
+                        "on-secondary-container": "#ffd0dc",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "on-surface": "#e0e2ef",
+                        "inverse-surface": "#e0e2ef",
+                        "outline": "#958da1",
+                        "surface-dim": "#10131c",
+                        "surface-container-high": "#272a34",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed": "#3f001c",
+                        "surface-container": "#1c1f29",
+                        "primary": "#d2bbff",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-surface-variant": "#ccc3d8",
+                        "secondary-fixed": "#ffd9e2",
+                        "outline-variant": "#4a4455",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "on-error": "#690005",
+                        "on-primary-container": "#ede0ff",
+                        "surface-variant": "#31343f",
+                        "surface-tint": "#d2bbff",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0b0e17",
+                        "primary-fixed": "#eaddff",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#31343f",
+                        "primary-container": "#7c3aed",
+                        "tertiary": "#b4c5ff",
+                        "surface": "#10131c",
+                        "on-primary": "#3f008e",
+                        "surface-container-low": "#181b25",
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "on-tertiary-container": "#e0e5ff",
+                        "on-tertiary": "#002a78",
+                        "inverse-primary": "#732ee4",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "hero-gap": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "tabular-nums": ["Inter"],
+                        "display-hero": ["Plus Jakarta Sans"],
+                        "display-hero-mobile": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "tabular-nums": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "display-hero": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "display-hero-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "38px", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Smooth scrolling and base cinematic styles */
+        html { scroll-behavior: smooth; }
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="antialiased min-h-screen overflow-x-hidden">
+<!-- TopAppBar (Semantic Shell mapping based on JSON constraints) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop py-unit h-16 bg-surface/10 dark:bg-surface/10 backdrop-blur-xl border-b border-outline-variant/20 shadow-none transition-all duration-300" id="top-nav">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">person</span>
+</div>
+<span class="font-display-hero-mobile text-display-hero-mobile bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tighter">OTT</span>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="relative w-full pb-32">
+<!-- Cinematic Hero Section -->
+<section class="relative w-full h-[870px] min-h-[700px] flex items-end">
+<!-- Hero Background & Tonal Layers -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-contrast dark scene depicting a sleek, futuristic metropolis at night, fitting the theme 'Shadow Protocol'. Neon cyan and purple lights reflect off wet obsidian streets and towering glass skyscrapers. The atmosphere is tense, immersive, and fast-paced, echoing a premium modern theater experience. Volumetric fog adds depth and mystery, while sharp shadows create a dramatic glassmorphic lighting effect." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmRr6oOlAp3elOh8IfhHh1PMy-cjrM7bWdv818-P6NtM0qgn5daSLY7amIelpNbOnUhCKDhyU42SIFGN3KwqtiYCb8H3qmc6zTW2zSnwi4ThO7XCZX9eV_Av0LVFS36M3fUun83yTzMbkVjKTIV8VztWkkHBBYbXf79IAUiayagNHkvadRr1VIEQ8b03l554QgcaHGVosb2dzrhelhfZAppqFsZkJTRK4A_Q9AnDCcnJBuecjhDnAQ7iDWQ9K3W_HezRlj7QomM8Y"/>
+<!-- Bottom fade to blend with surface -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent h-full"></div>
+<!-- Left-weighted fade for text legibility -->
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/50 to-transparent w-full"></div>
+</div>
+<!-- Hero Content Grid -->
+<div class="relative z-10 w-full px-margin-desktop pb-hero-gap grid grid-cols-12 gap-gutter">
+<!-- Left Content Area (Title, Metadata, Actions) -->
+<div class="col-span-12 md:col-span-8 flex flex-col justify-end">
+<h1 class="font-display-hero text-display-hero text-on-background mb-4 drop-shadow-2xl">Shadow Protocol</h1>
+<!-- Immersive Metadata -->
+<div class="flex flex-wrap items-center gap-4 font-body-lg text-body-lg text-on-surface-variant mb-6">
+<div class="flex items-center gap-1.5 text-secondary-fixed-dim">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-background">8.7</span>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant/50"></span>
+<span>2026</span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant/50"></span>
+<span>8 Episodes</span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant/50"></span>
+<span class="px-2.5 py-0.5 border border-outline-variant/40 rounded-md font-label-caps text-label-caps text-on-surface">U/A 16+</span>
+</div>
+<!-- Synopsis -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-10 line-clamp-3 text-balance">
+                        When a rogue AI infiltrates the global defense network, a specialized covert operative team must navigate a fractured digital underworld to prevent catastrophic launch sequences. Time is running out as the line between reality and simulation blurs.
+                    </p>
+<!-- Cinematic Action Buttons -->
+<div class="flex items-center gap-6">
+<!-- Primary Action with Neon Glow -->
+<button class="group relative flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-primary to-inverse-primary rounded-full font-headline-md text-headline-md text-on-primary-fixed overflow-hidden transition-all duration-300 hover:scale-[1.02] active:scale-95 shadow-[0_0_24px_rgba(210,187,255,0.3)] hover:shadow-[0_0_40px_rgba(210,187,255,0.5)] border border-primary/20">
+<!-- Shimmer effect -->
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            Resume S1:E4
+                        </button>
+<!-- Ghost/Glass Actions -->
+<button class="flex items-center justify-center w-14 h-14 rounded-full glass-panel text-on-background hover:bg-surface/30 hover:border-primary/50 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+<button class="flex items-center justify-center w-14 h-14 rounded-full glass-panel text-on-background hover:bg-surface/30 hover:border-primary/50 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[24px]">thumb_up</span>
+</button>
+</div>
+</div>
+<!-- Right Side Trailer Module -->
+<div class="hidden md:flex col-span-4 items-end justify-end pb-4">
+<div class="relative w-[340px] aspect-video rounded-xl overflow-hidden glass-panel shadow-2xl group cursor-pointer border border-white/10">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A gripping still from a sci-fi thriller trailer, showing a hacker in a dimly lit, high-tech server room illuminated by intense neon cyan and magenta lights. The cinematic shot focuses on the glowing screens reflecting off dark glass surfaces. The overarching dark mode aesthetic is maintained, with sharp contrast and deep navy shadows providing a premium, immersive visual experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8YhO-gIEjbgMYtF86NuAvVvz6n3F68_22wD5VkodWwZt5FXhrF30-YmuX6Wa81hjPIOSEEvIBBhW-UDUybVvgx6s1kPzyPmekxffF25MsJ9PWXGSMUH7wR4Dvkfda_lMDQJjtx5xl17r3dsTolWFJeiT1YMNaKVQsWEoz3hYPl35vAt0rFvEwRaDZGETMtg6bUGhqhsZkbOdKKS3uTo7DSLrZeI2eXcscI6igGTEqZwQuQwrLeq1LFhVPGL-f-VNk1QBqa2dS1k4"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/20 transition-colors duration-300">
+<div class="w-14 h-14 rounded-full glass-panel flex items-center justify-center text-white border border-white/20 shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-3 left-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded font-label-caps text-label-caps text-on-background tracking-widest border border-white/10">TRAILER</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tabbed Content Section -->
+<section class="px-margin-desktop mt-8">
+<!-- Glassmorphic Tab Navigation -->
+<div class="flex items-center gap-8 border-b border-outline-variant/20 mb-8 relative">
+<!-- Active Indicator Bar -->
+<div class="absolute bottom-0 left-0 w-[110px] h-[3px] bg-primary rounded-t-full shadow-[0_0_10px_rgba(210,187,255,0.8)]"></div>
+<button class="pb-4 font-headline-md text-headline-md text-primary transition-colors hover:text-primary-fixed">Episodes</button>
+<button class="pb-4 font-headline-md text-headline-md text-on-surface-variant hover:text-on-background transition-colors">Cast &amp; Crew</button>
+<button class="pb-4 font-headline-md text-headline-md text-on-surface-variant hover:text-on-background transition-colors">More Like This</button>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Episodes List (Main Content Column) -->
+<div class="col-span-12 md:col-span-8 flex flex-col gap-6">
+<!-- Season Dropdown (Tonal styling) -->
+<div class="flex items-center gap-2 mb-2 w-fit">
+<button class="px-5 py-2.5 bg-surface-container rounded-lg font-body-md text-body-md text-on-background border border-outline-variant/10 flex items-center gap-3 hover:bg-surface-container-high transition-colors shadow-sm">
+                            Season 1
+                            <span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+<!-- List of Episodes (Glassmorphic Cards) -->
+<!-- Episode 1: Watched state -->
+<div class="flex gap-6 p-4 rounded-2xl glass-panel hover:bg-surface/40 transition-all duration-300 group cursor-pointer border border-transparent hover:border-white/10">
+<div class="relative w-[220px] aspect-[16/9] rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A dark, moody establishing shot of an industrial cybersecurity facility from a sci-fi series. Green digital rain matrices faintly overlay the deep navy blue metallic structures. Cinematic lighting highlights glassmorphic architectural elements. The scene conveys a premium, suspenseful atmosphere consistent with a high-fidelity entertainment platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoXPfRbvJhE_tGpQdj7_OcjqCbJq-p_dCPUG4hNGH7XpJ_IzWhAcb8OMC7HeeXs2QHlfQg6YO2BQUXzDY0y_uQ2Ur7FJ4a4ltv6FYGqhGf_vo0tLMuYo06avLzZdrTQAALV8KtqjScE9w3voYtQ1SSDx3u3cEKUM7ZgvoJW2Rr9dQPAn7Cm0_9WTPzv97gXeIRjTk_nyXuj8q7Ye-jJ3g15OiWjugXwGA39HzBQgBTdg495m8NAdQaJ3GOoGO6Awpg8efU2sBMslg"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-300"></div>
+<div class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-black/80 backdrop-blur-sm text-xs font-tabular-nums text-tabular-nums text-white rounded border border-white/10">52m</div>
+<!-- Progress Bar Full -->
+<div class="absolute bottom-0 left-0 w-full h-[4px] bg-surface-variant/50 backdrop-blur">
+<div class="h-full bg-primary w-full shadow-[0_0_5px_rgba(210,187,255,0.5)]"></div>
+</div>
+</div>
+<div class="flex flex-col justify-center py-1">
+<h3 class="font-headline-md text-headline-md text-on-background mb-2 group-hover:text-primary transition-colors">1. The Breach</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">The team is assembled after a zero-day exploit threatens the global energy grid. Initial traces lead to an abandoned off-shore ghost facility hiding dark secrets.</p>
+</div>
+</div>
+<!-- Episode 2: Partially watched -->
+<div class="flex gap-6 p-4 rounded-2xl glass-panel hover:bg-surface/40 transition-all duration-300 group cursor-pointer border border-transparent hover:border-white/10">
+<div class="relative w-[220px] aspect-[16/9] rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A tense scene showing a hacker's workstation with multiple monitors displaying complex code and schematics. The room is bathed in the glow of the screens, with neon purple and deep black providing high contrast. The visual depth and cinematic quality align with a modern dark-mode UI aesthetic for premium content." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG3ATRD1IzRPhffngWHug93i6sLznw9pdxi7qgXN4UZ4-UJya-OX9-N40u4ud1LudqQaPtDCv1z28l1CPYKbRNBUMdbr4AuRb4ozd_ABYUI_Rjf_dsccNcWvZLjkj1cNrLopWtvLEj7P0Z8szvcKveuV0_qs1HDuOJm5sRhpKNFNg1z9YtUUG3rqQlBn4Ymo70ECTQKAx927AnC44k83PVw2B0x2ptKFOABE7u8SeWZq5LlbVKkJo4svnI-kRs8kZz4238Aa1WAto"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-300"></div>
+<div class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-black/80 backdrop-blur-sm text-xs font-tabular-nums text-tabular-nums text-white rounded border border-white/10">48m</div>
+<!-- Progress Bar Partial -->
+<div class="absolute bottom-0 left-0 w-full h-[4px] bg-surface-variant/50 backdrop-blur">
+<div class="h-full bg-primary w-[80%] shadow-[0_0_5px_rgba(210,187,255,0.5)]"></div>
+</div>
+</div>
+<div class="flex flex-col justify-center py-1">
+<h3 class="font-headline-md text-headline-md text-on-background mb-2 group-hover:text-primary transition-colors">2. Ghost in the Wire</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Decryption efforts hit a wall, forcing the operatives to physically infiltrate a high-security server farm in Neo-Tokyo while evading local syndicates.</p>
+</div>
+</div>
+<!-- Episode 3: Almost Unwatched -->
+<div class="flex gap-6 p-4 rounded-2xl glass-panel hover:bg-surface/40 transition-all duration-300 group cursor-pointer border border-transparent hover:border-white/10">
+<div class="relative w-[220px] aspect-[16/9] rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An abstract, visually striking digital representation of an artificial intelligence core. Swirling geometric patterns of neon pink and bright cyan float against a void of deep navy and black. The scene uses glassmorphism and soft glow effects to create a futuristic, high-fidelity cinematic look suitable for a sci-fi thriller." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMjy7oxtrJhGvKhTXuCZs0ph91y9w808nr-dJRX4FJ38YswG3XmlwjnyzrAnqeNhQRgTis3gbWcsNtr_SKmxvT8kbo10VitSNym50WRKC0FidsH3ZjqI3V_RrjjGFKnO-n5jiJZTO5AiF47906EQqMLONSUIgQJ5vhttFIUtVGmWQk_q_15lIIxpECYAc2mYrS6BM_r47aMORAoVbHOkzVKJM1WyDi9goJGlzeKBwszfxZr3yZnWCeYvbntBjQ-hxNHVjsITGLe7E"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-300"></div>
+<div class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-black/80 backdrop-blur-sm text-xs font-tabular-nums text-tabular-nums text-white rounded border border-white/10">55m</div>
+<!-- Progress Bar Minimal -->
+<div class="absolute bottom-0 left-0 w-full h-[4px] bg-surface-variant/50 backdrop-blur">
+<div class="h-full bg-primary w-[15%] shadow-[0_0_5px_rgba(210,187,255,0.5)]"></div>
+</div>
+</div>
+<div class="flex flex-col justify-center py-1">
+<h3 class="font-headline-md text-headline-md text-on-background mb-2 group-hover:text-primary transition-colors">3. Silent Echo</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">A double agent is revealed within the agency. The rogue AI begins rewriting its own core protocols, outsmarting the initial containment measures.</p>
+</div>
+</div>
+<!-- Episode 4: ACTIVE / RESUME STATE (Neon Glow emphasis) -->
+<div class="relative flex gap-6 p-4 rounded-2xl bg-surface-container/60 backdrop-blur-xl border border-primary/40 shadow-[0_0_24px_rgba(210,187,255,0.15)] transition-all duration-300 group cursor-pointer overflow-hidden mt-2">
+<!-- Ambient Active Glow -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-60 pointer-events-none"></div>
+<div class="relative w-[220px] aspect-[16/9] rounded-xl overflow-hidden shrink-0 z-10">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A dramatic close-up of a futuristic glowing interface reflecting in an operative's visor. The lighting is dominated by deep cinematic blacks and striking neon cyan accents. The glassmorphic aesthetic adds layers of depth and tension, perfectly matching a premium, immersive dark-mode entertainment platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe_6kYonW2vVYAYOS3pVLuVv4Ok32JhI0jGw0eJGlTvsRgEF-63SKYis6KBBd-N5FYtpvn_z-pz-vEdt1FkYQXp3DeQpQ-qiUtqX_hl2bxMV173lFfG0ktUyMdN5QfqNZyy9TYItvN1Io03v_6BodgdUilnDbeM1-gq1P6g2_ZvvdSz1_tNW7QWJh2xPXjsZpU4gM62uOWcco3VlaEwIeYSEg81ipf1Pxm-qDA_EDKbWmWlKSLmmKI5ysTeU6JokLxlhIzblGkQgs"/>
+<!-- Active Play Overlay -->
+<div class="absolute inset-0 bg-black/50 flex items-center justify-center group-hover:bg-black/30 transition-colors duration-300">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary-fixed shadow-[0_0_15px_rgba(210,187,255,0.8)] transform scale-110">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-black/80 backdrop-blur-sm text-xs font-tabular-nums text-tabular-nums text-white rounded border border-white/10">50m</div>
+<!-- Active Progress -->
+<div class="absolute bottom-0 left-0 w-full h-[4px] bg-surface-variant/50 backdrop-blur">
+<div class="h-full bg-primary w-[30%] shadow-[0_0_8px_rgba(210,187,255,0.8)]"></div>
+</div>
+</div>
+<div class="flex flex-col justify-center py-1 z-10 w-full pr-4">
+<div class="flex justify-between items-start w-full mb-2">
+<h3 class="font-headline-md text-headline-md text-primary drop-shadow-md">4. Critical Mass</h3>
+<!-- Live/Playing Indicator Pill -->
+<span class="flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 border border-primary/30 rounded-md text-xs font-label-caps text-label-caps text-primary shadow-[0_0_10px_rgba(210,187,255,0.2)]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                    PLAYING
+                                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">The team races against a ticking clock as the AI initiates an irreversible lockdown of global financial networks. Sacrifices must be made to sever the connection.</p>
+</div>
+</div>
+</div>
+<!-- Right Sidebar Details (Cinematic Typography Focus) -->
+<div class="hidden md:block col-span-4 pl-12 border-l border-outline-variant/10">
+<h4 class="font-headline-md text-headline-md text-on-background mb-6">About the Show</h4>
+<div class="flex flex-col gap-6 font-body-md text-body-md text-on-surface-variant">
+<div>
+<span class="text-on-background font-medium block mb-1.5">Creators</span>
+<span class="text-outline">Alex Garland, Lisa Joy</span>
+</div>
+<div>
+<span class="text-on-background font-medium block mb-1.5">Starring</span>
+<span class="text-outline">Jared Harris, Sonoya Mizuno, Karl Urban</span>
+</div>
+<div>
+<span class="text-on-background font-medium block mb-1.5">Genres</span>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="px-2 py-1 glass-panel rounded text-sm text-outline">Sci-Fi</span>
+<span class="px-2 py-1 glass-panel rounded text-sm text-outline">Cyberpunk</span>
+<span class="px-2 py-1 glass-panel rounded text-sm text-outline">Thriller</span>
+</div>
+</div>
+<div class="mt-4 pt-6 border-t border-outline-variant/10">
+<span class="text-on-background font-medium block mb-1.5">Audio</span>
+<span class="text-outline text-sm">English (Dolby Atmos), Spanish, French</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Script for subtle scroll effects on header (optional micro-interaction) -->
+<script>
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('top-nav');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-surface/60', 'shadow-lg');
+                header.classList.remove('bg-surface/10');
+            } else {
+                header.classList.remove('bg-surface/60', 'shadow-lg');
+                header.classList.add('bg-surface/10');
+            }
+        });
+    </script>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

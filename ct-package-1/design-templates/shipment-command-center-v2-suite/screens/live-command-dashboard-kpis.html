@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Command Center - Live Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#9cf2e8",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "error": "#ba1a1a",
+                    "tertiary": "#000000",
+                    "inverse-surface": "#213145",
+                    "on-surface-variant": "#45464d",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "primary": "#000000",
+                    "on-background": "#0b1c30",
+                    "on-primary-container": "#7c839b",
+                    "surface-container-high": "#dce9ff",
+                    "secondary": "#1d4ed8",
+                    "secondary-container": "#4069f2",
+                    "on-primary-fixed": "#131b2e",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-tint": "#565e74",
+                    "surface": "#f8f9ff",
+                    "primary-fixed": "#dae2fd",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "tertiary-fixed-dim": "#80d5cb",
+                    "outline": "#76777d",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-fixed": "#dce1ff",
+                    "inverse-primary": "#bec6e0",
+                    "on-tertiary-fixed": "#00201d",
+                    "background": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c6c6cd",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed": "#001551",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container": "#e5eeff",
+                    "on-secondary-container": "#fffbff",
+                    "on-tertiary-container": "#389189",
+                    "tertiary-container": "#00201d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-surface": "#0b1c30",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "24px",
+                    "base": "4px",
+                    "x-large": "32px",
+                    "large": "24px",
+                    "medium": "16px",
+                    "x-small": "4px",
+                    "gutter": "16px",
+                    "small": "8px"
+            },
+            "fontFamily": {
+                    "data-mono": ["Inter"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+        .glow-blue {
+            box-shadow: 0 0 15px rgba(29, 78, 216, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 md:pb-0 pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-container-margin h-16 w-full">
+<div class="flex items-center gap-medium">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional studio portrait of a high-level logistics executive with a neutral background. The lighting is sophisticated and soft-key, creating a modern corporate aesthetic. The overall color palette is composed of clean whites, deep navies, and professional grays, conveying a sense of authority and high-stakes management expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw-krfODe7gq_c73U6iBpZaRfXiGexE-9Yq_OooSDm4pRTAiMi_JiIc95heJjZxvkLbB3G9ExeZfJlLL8rbRVGF5Dgw5tj8xojlsGuc2pKh2S6oqIVRbUSOFZQ20qW9wkdYJQP-Cm0p--tWB8r678W2sRuoXTG93JFasiJxagLiKMwk-olR1jlu30J2KmcaJvjv2wTtDL88C28CvXt65G2FuaIjEn35hcNrFsluJwnSs5ppWWFuSBMbLT4V_XZkKW9YoBmm2Z8Mv4"/>
+</div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">Command Center</h1>
+</div>
+<div class="flex items-center gap-small">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface">tune</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-margin py-8">
+<!-- Hero Dashboard Title -->
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Network Vitality Dashboard</h2>
+<p class="text-on-surface-variant font-body-md">Real-time logistics health across all active lanes.</p>
+</div>
+<!-- KPI Row: Bento Style -->
+<section class="grid grid-cols-1 md:grid-cols-5 gap-gutter mb-large">
+<!-- In Transit -->
+<div class="bg-surface-container-lowest p-medium rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-sm uppercase tracking-wider">In Transit</span>
+<span class="material-symbols-outlined text-secondary">local_shipping</span>
+</div>
+<div class="mt-4">
+<p class="font-headline-lg text-headline-lg text-primary">1,284</p>
+<p class="text-secondary font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +12% vs LY
+                    </p>
+</div>
+</div>
+<!-- At Risk -->
+<div class="bg-surface-container-lowest p-medium rounded-xl border-l-4 border-l-secondary-container border border-outline-variant shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-sm uppercase tracking-wider">At Risk</span>
+<span class="material-symbols-outlined text-secondary-container">warning</span>
+</div>
+<div class="mt-4">
+<p class="font-headline-lg text-headline-lg text-primary">67</p>
+<p class="text-error font-label-sm">Requires Attention</p>
+</div>
+</div>
+<!-- Delayed -->
+<div class="bg-surface-container-lowest p-medium rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-sm uppercase tracking-wider">Delayed</span>
+<span class="material-symbols-outlined text-error">schedule</span>
+</div>
+<div class="mt-4">
+<p class="font-headline-lg text-headline-lg text-error">18</p>
+<p class="text-on-surface-variant font-label-sm">Critical Window</p>
+</div>
+</div>
+<!-- Revenue at Risk -->
+<div class="bg-primary-container p-medium rounded-xl shadow-lg flex flex-col justify-between group overflow-hidden relative">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary opacity-10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start z-10">
+<span class="text-on-primary-container font-label-sm uppercase tracking-wider">Revenue at Risk</span>
+<span class="material-symbols-outlined text-on-primary-container">payments</span>
+</div>
+<div class="mt-4 z-10">
+<p class="font-headline-lg text-headline-lg text-on-secondary">₹3.8Cr</p>
+<p class="text-secondary-fixed-dim font-label-sm">High Impact Sector</p>
+</div>
+</div>
+<!-- OTIF Score -->
+<div class="bg-surface-container-lowest p-medium rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-sm uppercase tracking-wider">OTIF %</span>
+<span class="material-symbols-outlined text-tertiary-container">task_alt</span>
+</div>
+<div class="mt-4">
+<p class="font-headline-lg text-headline-lg text-primary">91.4%</p>
+<div class="w-full bg-surface-variant h-1 rounded-full mt-2">
+<div class="bg-secondary h-1 rounded-full w-[91.4%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- SLA Risk Summary (Table/List) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-large border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-sm text-headline-sm text-primary">SLA Risk Summary</h3>
+<button class="text-secondary font-label-md flex items-center gap-1 hover:underline">
+                        View Full Report <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface text-on-surface-variant font-label-sm uppercase border-b border-outline-variant">
+<th class="px-large py-4 font-label-sm">Route ID</th>
+<th class="px-large py-4 font-label-sm">Origin - Destination</th>
+<th class="px-large py-4 font-label-sm">Breach Probability</th>
+<th class="px-large py-4 font-label-sm text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-large py-4 font-data-mono text-primary">RT-8842-X</td>
+<td class="px-large py-4 font-body-sm">Mumbai (BOM) → Delhi (DEL)</td>
+<td class="px-large py-4">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full font-label-sm">84% CRITICAL</span>
+</td>
+<td class="px-large py-4 text-right">
+<button class="text-secondary hover:bg-secondary/10 px-4 py-1 rounded-lg font-label-md transition-colors">Mitigate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-large py-4 font-data-mono text-primary">RT-9012-K</td>
+<td class="px-large py-4 font-body-sm">Chennai (MAA) → Singapore (SIN)</td>
+<td class="px-large py-4">
+<span class="px-3 py-1 bg-surface-container-highest text-on-primary-container rounded-full font-label-sm">42% ELEVATED</span>
+</td>
+<td class="px-large py-4 text-right">
+<button class="text-secondary hover:bg-secondary/10 px-4 py-1 rounded-lg font-label-md transition-colors">Mitigate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-large py-4 font-data-mono text-primary">RT-1149-L</td>
+<td class="px-large py-4 font-body-sm">Bangalore (BLR) → London (LHR)</td>
+<td class="px-large py-4">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full font-label-sm">92% CRITICAL</span>
+</td>
+<td class="px-large py-4 text-right">
+<button class="text-secondary hover:bg-secondary/10 px-4 py-1 rounded-lg font-label-md transition-colors">Mitigate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-large py-4 font-data-mono text-primary">RT-2234-P</td>
+<td class="px-large py-4 font-body-sm">Hyderabad (HYD) → Dubai (DXB)</td>
+<td class="px-large py-4">
+<span class="px-3 py-1 bg-surface-container-highest text-on-primary-container rounded-full font-label-sm">12% NORMAL</span>
+</td>
+<td class="px-large py-4 text-right">
+<button class="text-secondary hover:bg-secondary/10 px-4 py-1 rounded-lg font-label-md transition-colors">Mitigate</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- AI Sidebar -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- AI Shipment Recommendation Card -->
+<div class="bg-primary-container p-large rounded-xl shadow-xl relative overflow-hidden border border-primary glow-blue">
+<div class="flex items-center gap-small mb-medium">
+<span class="material-symbols-outlined text-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<h4 class="font-headline-sm text-headline-sm text-on-primary">AI Intervention</h4>
+</div>
+<p class="font-body-md text-on-primary-container mb-large leading-relaxed">
+                        System identifies high risk for Electronics Batch #42A. 
+                        <span class="text-on-primary font-semibold">Split critical SKUs through ExpressMove</span> to protect 
+                        <span class="text-tertiary-fixed font-bold">₹28.4L revenue</span> at risk due to Port Congestion in JNPT.
+                    </p>
+<button class="w-full bg-secondary-container text-on-secondary-container py-3 rounded-lg font-label-md hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                        Execute Recommendation
+                    </button>
+<!-- Abstract Background Pattern -->
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 pointer-events-none">
+<svg class="w-full h-full text-tertiary-fixed" viewbox="0 0 100 100">
+<path d="M10,90 Q50,10 90,90" fill="currentColor" fill-opacity="0" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Live Map Context Placeholder -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant shadow-sm overflow-hidden flex-grow min-h-[300px] relative group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A detailed, high-contrast dark-themed digital world map showing glowing logistics routes and data nodes. The aesthetic is inspired by global operation centers, featuring deep navy and slate tones with neon blue and teal light trails representing active shipment flows. The lighting is low-key, emphasizing the luminescent network connections." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCR-9kb4XIO0oUpvZajQWbsxsiQhYh99QB5PIAkLsG8LiVkURRESJAI76jzbcZrGNP8ZrWJSUkokqTcaMwc5T8z9rkXh5R9DDjuz7blH0HMb0k3PR7bOMlMl5g_fAc2tqf6J4Clwh9urJmTiT-9G7XRKM-7jj356wD9sre73QQSr17mJyXkTCsucfJFbMKjY8PcHbZCFJHqlqeY2ahxy8OurqmRSJ85IzlOi-ia-oTsjkW0WixD0sBE8PVKsa3_udcEgX0iEDtX-4w')">
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/80 to-transparent"></div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 text-on-primary">
+<p class="font-label-sm uppercase opacity-70">Global Operations Focus</p>
+<p class="font-headline-sm">JNPT Port Terminal 3</p>
+<p class="text-error flex items-center gap-1 font-label-sm mt-1">
+<span class="material-symbols-outlined text-[16px]">emergency</span> High Congestion: +14h Delay
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 bg-surface-container-lowest shadow-[0_-4px_6px_-1px_rgba(15,23,42,0.05)] rounded-t-xl z-50">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-sm text-label-sm">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-sm text-label-sm">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<!-- SideNav (Desktop Concept Integrated in layout or just using TopBar) -->
+<script>
+        // Micro-interaction for KPI numbers counting up (Simulated)
+        document.addEventListener('DOMContentLoaded', () => {
+            const numbers = document.querySelectorAll('.font-headline-lg');
+            numbers.forEach(num => {
+                const originalValue = num.innerText;
+                if(originalValue.includes('₹') || originalValue.includes('%') || originalValue.includes(',')) return;
+                
+                let count = 0;
+                const target = parseInt(originalValue);
+                const increment = target / 50;
+                
+                const updateCount = () => {
+                    if (count < target) {
+                        count += increment;
+                        num.innerText = Math.ceil(count).toLocaleString();
+                        setTimeout(updateCount, 20);
+                    } else {
+                        num.innerText = originalValue;
+                    }
+                };
+                updateCount();
+            });
+        });
+    </script>
+</body></html>

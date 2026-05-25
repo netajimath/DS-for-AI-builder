@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PayFlow — components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+ * PayFlow — tokens.css
+ * Payment infrastructure. Developer-first, trust-forward.
+ * Vibe Design System — vibe-design-system/v1
+ * "Money moves. You stay in control."
+ */
+:root {
+  --bg-page:    #F6F8FF;
+  --bg-surface: #FFFFFF;
+  --bg-sunken:  #EEF1F8;
+  --bg-field:   #FFFFFF;
+  --text-primary:   #0A0F2E;
+  --text-secondary: #4B5380;
+  --text-tertiary:  #8B93B8;
+  --text-on-brand:  #FFFFFF;
+  --text-link:      var(--brand);
+  --border:         #D0D5F0;
+  --border-subtle:  #E4E8F5;
+  --border-divider: #EDF0FA;
+  --border-focus:   var(--brand);
+  --brand:         #6050DC;
+  --brand-hover:   #5446c1;
+  --brand-pressed: #4a3eab;
+  --brand-subtle:  #ebeafa;
+  --text-on-brand: #ffffff;
+  --text-link:     var(--brand);
+  --border-focus:  var(--brand);
+  --focus-ring:    0 0 0 3px #9f96ea88;
+  --ok-fg:#16A34A; --ok-bg:#DCFCE7; --ok-bd:#16A34A;
+  --warn-fg:#D97706; --warn-bg:#FEF3C7; --warn-bd:#D97706;
+  --err-fg:#DC2626; --err-bg:#FEE2E2; --err-bd:#DC2626;
+  --crit-fg:#7F1D1D; --crit-bg:#FEE2E2; --crit-bd:#7F1D1D;
+  --info-fg:#6050DC; --info-bg:#efedfb; --info-bd:#6050DC;
+  --font-display: Inter, system-ui, sans-serif;
+  --font-body:    Inter, system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px;
+  --space-20:20px; --space-24:24px; --space-32:32px; --space-48:48px;
+  --radius-control:6px; --radius-card:10px; --radius-overlay:16px; --radius-pill:9999px;
+  --shadow-ring: 0 0 0 1px var(--border);
+  --shadow-1:    0 1px 4px rgba(10,15,46,.08);
+  --shadow-2:    0 4px 16px rgba(10,15,46,.10);
+  --shadow-3:    0 16px 40px rgba(10,15,46,.14);
+  --motion-fast:120ms; --motion-standard:200ms; --ease:cubic-bezier(.2,0,0,1);
+}
+[data-theme="dark"] {
+  --brand:         #7C6FF5;
+  --brand-hover:   #6d61d7;
+  --brand-pressed: #6056bf;
+  --brand-subtle:  #efedfd;
+  --text-on-brand: #1a1a1a;
+  --focus-ring:    0 0 0 3px #b0a8f988;
+}
+[data-theme="indigo"] {
+  --brand:         #4338CA;
+  --brand-hover:   #3a31b1;
+  --brand-pressed: #342b9d;
+  --brand-subtle:  #e8e7f8;
+  --text-on-brand: #ffffff;
+  --focus-ring:    0 0 0 3px #8e87df88;
+}
+[data-theme="teal"] {
+  --brand:         #0E7490;
+  --brand-hover:   #0c667e;
+  --brand-pressed: #0a5a70;
+  --brand-subtle:  #e2eef1;
+  --text-on-brand: #ffffff;
+  --focus-ring:    0 0 0 3px #6eabbc88;
+}
+
+</style>
+</head>
+<body>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg-page);color:var(--text-primary);padding:28px;font-size:13px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:20px;font-weight:700;margin-bottom:3px}
+.sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-tertiary);margin-bottom:32px}
+section{margin-bottom:36px}
+h2{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:5px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.mono{font-family:'JetBrains Mono',monospace !important}
+/* Metric cards */
+.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.metric{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:14px 16px;box-shadow:var(--shadow-1)}
+.metric-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin-bottom:5px}
+.metric-val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:500;color:var(--text-primary)}
+.metric-delta{font-size:11px;margin-top:3px;font-family:'JetBrains Mono',monospace}
+/* Table */
+.table-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-1)}
+.table-card table{width:100%;border-collapse:collapse;font-size:12px}
+.table-card th{background:var(--bg-sunken);color:var(--text-tertiary);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:8px 14px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+.table-card td{padding:10px 14px;border-bottom:1px solid var(--border-divider);vertical-align:middle}
+.table-card tr:last-child td{border:none}
+.table-card tr:hover td{background:var(--bg-page)}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:9999px;font-size:10px;font-weight:600;border:1px solid}
+.badge.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.badge.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.badge.err{background:var(--err-bg);color:var(--err-fg);border-color:var(--err-bd)}
+.badge.info{background:var(--info-bg);color:var(--info-fg);border-color:var(--info-bd)}
+/* Payment form */
+.pay-form{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:20px;max-width:360px;box-shadow:var(--shadow-1)}
+.pay-form-title{font-size:15px;font-weight:600;margin-bottom:16px}
+.field{margin-bottom:12px}
+.field label{font-size:11px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:4px}
+.field input{width:100%;height:38px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius-control);font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-field);color:var(--text-primary);outline:none}
+.field input:focus{border-color:var(--brand);box-shadow:var(--focus-ring)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* API key */
+.api-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card)}
+.api-key{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-secondary);flex:1}
+.api-env{font-size:10px;padding:1px 6px;border-radius:3px;font-weight:600}
+.api-env.live{background:var(--ok-bg);color:var(--ok-fg)}
+.api-env.test{background:var(--warn-bg);color:var(--warn-fg)}
+/* Webhook */
+.wh-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border-divider);font-size:12px}
+.method{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;background:var(--brand-subtle);color:var(--brand)}
+.endpoint{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-secondary);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-code{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+/* Btn */
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:var(--radius-control);border:1px solid transparent;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--brand);color:var(--text-on-brand)}
+.btn.primary:hover{background:var(--brand-hover)}
+.btn.secondary{background:var(--bg-surface);color:var(--text-primary);border-color:var(--border)}
+.btn.ghost{background:transparent;color:var(--text-secondary)}
+.btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+</style>
+
+<div class="wrap">
+  <h1>PayFlow</h1>
+  <p class="sub">Majorelle Blue · developer payments infrastructure · "Money moves. You stay in control."</p>
+
+  <section>
+    <h2>Revenue metrics</h2>
+    <div class="metric-strip">
+      <div class="metric"><div class="metric-lbl">Volume today</div><div class="metric-val">£48,204</div><div class="metric-delta" style="color:var(--ok-fg)">▲ +12.4% vs yesterday</div></div>
+      <div class="metric"><div class="metric-lbl">Transactions</div><div class="metric-val">1,284</div><div class="metric-delta" style="color:var(--ok-fg)">▲ +84 transactions</div></div>
+      <div class="metric"><div class="metric-lbl">Failed</div><div class="metric-val" style="color:var(--err-fg)">23</div><div class="metric-delta" style="color:var(--err-fg)">▲ +7 vs yesterday</div></div>
+      <div class="metric"><div class="metric-lbl">Net revenue</div><div class="metric-val">£46,891</div><div class="metric-delta" style="color:var(--text-tertiary)">After fees</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recent transactions</h2>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>Amount</th><th>Customer</th><th>Method</th><th>Status</th><th>ID</th><th style="text-align:right">Date</th></tr></thead>
+        <tbody>
+          <tr><td class="mono" style="color:var(--ok-fg);font-weight:600">+£184.00</td><td>Sofia A.</td><td class="mono" style="font-size:11px">Visa ••••4242</td><td><span class="badge ok">Succeeded</span></td><td class="mono" style="font-size:11px;color:var(--text-tertiary)">ch_3P...</td><td class="mono" style="text-align:right;color:var(--text-tertiary)">14:22</td></tr>
+          <tr><td class="mono" style="color:var(--ok-fg);font-weight:600">+£49.99</td><td>Marcus W.</td><td class="mono" style="font-size:11px">MC ••••8891</td><td><span class="badge info">Processing</span></td><td class="mono" style="font-size:11px;color:var(--text-tertiary)">ch_3P...</td><td class="mono" style="text-align:right;color:var(--text-tertiary)">14:18</td></tr>
+          <tr><td class="mono" style="color:var(--err-fg);font-weight:600">−£89.00</td><td>Priya S.</td><td class="mono" style="font-size:11px">Visa ••••3124</td><td><span class="badge err">Declined</span></td><td class="mono" style="font-size:11px;color:var(--text-tertiary)">ch_3P...</td><td class="mono" style="text-align:right;color:var(--text-tertiary)">13:55</td></tr>
+          <tr><td class="mono" style="color:var(--warn-fg);font-weight:600">£312.50</td><td>Tom N.</td><td class="mono" style="font-size:11px">Amex ••••7763</td><td><span class="badge warn">Disputed</span></td><td class="mono" style="font-size:11px;color:var(--text-tertiary)">ch_3P...</td><td class="mono" style="text-align:right;color:var(--text-tertiary)">13:40</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Payment form &amp; API keys</h2>
+    <div class="row" style="align-items:flex-start">
+      <div class="pay-form">
+        <div class="pay-form-title">Add payment method</div>
+        <div class="field"><label>Card number</label><input class="mono" value="4242 4242 4242 4242" readonly></div>
+        <div class="field-row">
+          <div class="field"><label>Expiry</label><input class="mono" value="12 / 28" readonly></div>
+          <div class="field"><label>CVC</label><input class="mono" value="•••" readonly></div>
+        </div>
+        <div class="field"><label>Name on card</label><input value="Sofia Andersen" readonly></div>
+        <button class="btn primary" style="width:100%;justify-content:center;margin-top:4px">Confirm payment · £184.00</button>
+      </div>
+      <div style="flex:1;min-width:280px">
+        <div style="font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">API keys</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="api-row"><span class="api-env live">live</span><span class="api-key">pk_live_51•••••••••••••••••••••••••2R</span><button class="btn ghost" style="height:26px;padding:0 8px;font-size:11px">Copy</button></div>
+          <div class="api-row"><span class="api-env test">test</span><span class="api-key">pk_test_51•••••••••••••••••••••••••Yz</span><button class="btn ghost" style="height:26px;padding:0 8px;font-size:11px">Copy</button></div>
+          <div class="api-row"><span class="api-env live">live</span><span class="api-key">sk_live_••••••••••••••••••••••••••••</span><button class="btn ghost" style="height:26px;padding:0 8px;font-size:11px">Reveal</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Webhook log</h2>
+    <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-1)">
+      <div class="wh-row"><span class="method">POST</span><span class="endpoint">/api/v1/webhooks/payment.succeeded</span><span class="status-code" style="color:var(--ok-fg)">200</span><span class="mono" style="font-size:11px;color:var(--text-tertiary)">142ms</span><span class="mono" style="font-size:10px;color:var(--text-tertiary)">14:22:06</span></div>
+      <div class="wh-row"><span class="method">POST</span><span class="endpoint">/api/v1/webhooks/payment.failed</span><span class="status-code" style="color:var(--err-fg)">500</span><span class="mono" style="font-size:11px;color:var(--text-tertiary)">3,204ms</span><span class="mono" style="font-size:10px;color:var(--text-tertiary)">13:55:12</span></div>
+      <div class="wh-row" style="border:none"><span class="method">POST</span><span class="endpoint">/api/v1/webhooks/dispute.created</span><span class="status-code" style="color:var(--warn-fg)">422</span><span class="mono" style="font-size:11px;color:var(--text-tertiary)">88ms</span><span class="mono" style="font-size:10px;color:var(--text-tertiary)">13:40:38</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Actions</h2>
+    <div class="row">
+      <button class="btn primary">Create payment link</button>
+      <button class="btn secondary">Export CSV</button>
+      <button class="btn ghost">View API docs</button>
+    </div>
+  </section>
+</div></body></html>

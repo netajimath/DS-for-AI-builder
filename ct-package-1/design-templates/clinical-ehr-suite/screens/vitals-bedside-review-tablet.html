@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical EHR - Bedside Review Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#0053db",
+                    "on-surface-variant": "#434655",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f0f0fb",
+                    "primary-container": "#2563eb",
+                    "on-tertiary-fixed": "#360f00",
+                    "surface": "#faf8ff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#80d5cb",
+                    "inverse-surface": "#2e3039",
+                    "background": "#faf8ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#eeefff",
+                    "on-secondary-fixed-variant": "#00504a",
+                    "outline-variant": "#c3c6d7",
+                    "surface-bright": "#faf8ff",
+                    "surface-variant": "#e1e2ed",
+                    "on-surface": "#191b23",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "surface-container-high": "#e7e7f3",
+                    "inverse-primary": "#b4c5ff",
+                    "on-secondary-fixed": "#00201d",
+                    "surface-container-highest": "#e1e2ed",
+                    "tertiary": "#943700",
+                    "surface-container": "#ededf9",
+                    "error-container": "#ffdad6",
+                    "primary": "#004ac6",
+                    "on-primary-fixed": "#00174b",
+                    "secondary": "#006a63",
+                    "surface-container-low": "#f3f3fe",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "tertiary-container": "#bc4800",
+                    "secondary-container": "#99efe5",
+                    "secondary-fixed": "#9cf2e8",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "outline": "#737686",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#ffede6",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d9d9e5",
+                    "on-background": "#191b23",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#006f67"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "unit": "4px",
+                    "density-compact": "8px",
+                    "gutter": "16px",
+                    "margin-desktop": "24px",
+                    "density-comfortable": "16px"
+            },
+            "fontFamily": {
+                    "headline-section": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "display-patient-name": ["Inter"],
+                    "body-clinical-note": ["Inter"],
+                    "data-tabular": ["Inter"],
+                    "caption-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-section": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "display-patient-name": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-clinical-note": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-tabular": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "caption-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+          font-variation-settings: 'FILL' 1;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background h-screen overflow-hidden flex font-body-clinical-note">
+<!-- Collapsed SideNav for Tablet View -->
+<nav class="bg-surface dark:bg-surface-dim border-r border-outline-variant dark:border-outline flex flex-col items-center py-density-comfortable w-[80px] h-full shrink-0 z-20 shadow-sm relative">
+<div class="mb-8 flex flex-col items-center cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-lg shadow-sm border border-outline-variant/30 group-hover:scale-105 transition-transform">
+                AR
+            </div>
+</div>
+<ul class="flex flex-col gap-2 w-full px-2">
+<li>
+<a class="flex flex-col items-center justify-center py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg group" href="#" title="SOAP Notes">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors" data-icon="description">description</span>
+</a>
+</li>
+<li>
+<a class="bg-primary-container text-on-primary-container dark:bg-primary dark:text-on-primary rounded-lg flex flex-col items-center justify-center py-3 translate-x-1 duration-150 shadow-sm" href="#" title="Vitals">
+<span class="material-symbols-outlined text-2xl icon-fill" data-icon="monitor_heart">monitor_heart</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center justify-center py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg group" href="#" title="Medications">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors" data-icon="medication">medication</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center justify-center py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg group" href="#" title="Orders">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors" data-icon="shopping_cart_checkout">shopping_cart_checkout</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center justify-center py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg group" href="#" title="Diagnostics">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors" data-icon="biotech">biotech</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto flex flex-col gap-2 w-full px-2">
+<a class="flex flex-col items-center justify-center py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg group" href="#" title="Help">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors" data-icon="help">help</span>
+</a>
+<a class="flex flex-col items-center justify-center py-3 text-on-surface-variant dark:text-surface-variant hover:bg-error-container text-error transition-all rounded-lg group" href="#" title="Logout">
+<span class="material-symbols-outlined text-2xl" data-icon="logout">logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Workspace Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top App Bar (Patient Header) -->
+<header class="bg-surface-container-low dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center w-full px-margin-desktop h-16 shrink-0 z-10">
+<div class="flex items-center gap-4">
+<h1 class="font-display-patient-name text-display-patient-name text-primary dark:text-inverse-primary">Ananya Rao</h1>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="font-data-tabular text-data-tabular px-2 py-0.5 bg-surface-container-high rounded-sm">42F</span>
+<span class="font-data-tabular text-data-tabular px-2 py-0.5 bg-surface-container-high rounded-sm border border-outline-variant/50">MRN-982341</span>
+<span class="font-caption-sm text-caption-sm px-2 py-0.5 bg-error/10 text-error rounded-sm flex items-center gap-1 font-medium"><span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span> Penicillin</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors flex items-center justify-center text-primary relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface-container-low"></span>
+</button>
+</div>
+</header>
+<!-- Two Column Grid Content -->
+<div class="flex-1 overflow-y-auto p-density-comfortable md:p-gutter flex flex-col md:flex-row gap-gutter bg-surface-bright pb-24">
+<!-- Left Column: Patient Summary & Active Context -->
+<div class="w-full md:w-1/3 flex flex-col gap-gutter shrink-0">
+<!-- Clinical Card: Current Status -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-density-comfortable flex flex-col gap-3 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex justify-between items-center">
+<h2 class="font-headline-section text-headline-section text-on-surface">Admit Dx</h2>
+<span class="font-caption-sm text-caption-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded">Day 3</span>
+</div>
+<p class="font-body-clinical-note text-body-clinical-note text-on-surface">Community-acquired pneumonia, acute hypoxic respiratory failure.</p>
+<div class="h-px w-full bg-outline-variant/30 my-1"></div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-data-tabular text-data-tabular">
+<span class="text-on-surface-variant">Code Status</span>
+<span class="font-medium text-on-surface">Full Code</span>
+</div>
+<div class="flex justify-between font-data-tabular text-data-tabular">
+<span class="text-on-surface-variant">Diet</span>
+<span class="font-medium text-on-surface">Regular</span>
+</div>
+<div class="flex justify-between font-data-tabular text-data-tabular">
+<span class="text-on-surface-variant">Activity</span>
+<span class="font-medium text-on-surface">Ad lib</span>
+</div>
+</div>
+</div>
+<!-- Clinical Card: Recent Labs Alert -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-density-comfortable flex flex-col gap-2 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+<h2 class="font-headline-section text-headline-section text-on-surface">Pending Results</h2>
+</div>
+<div class="flex justify-between items-center p-2 rounded bg-error-container/20 border border-error-container mt-2">
+<span class="font-data-tabular text-data-tabular text-on-surface">CBC w/ Diff</span>
+<span class="font-caption-sm text-caption-sm text-error font-medium">Overdue (2h)</span>
+</div>
+<div class="flex justify-between items-center p-2 rounded bg-surface-container-low border border-outline-variant/30 mt-1">
+<span class="font-data-tabular text-data-tabular text-on-surface">Sputum Cx</span>
+<span class="font-caption-sm text-caption-sm text-on-surface-variant">Processing</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Focus Area (Vitals Trends) -->
+<div class="w-full md:w-2/3 flex flex-col gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-density-comfortable flex flex-col h-full min-h-[400px]">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-section text-headline-section text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="timeline">timeline</span>
+                            24h Vitals Trend
+                        </h2>
+<div class="flex bg-surface-container-low rounded-lg p-1 border border-outline-variant/30">
+<button class="px-3 py-1 text-sm font-medium rounded-md bg-surface-container-lowest text-on-surface shadow-sm border border-outline-variant/20">24h</button>
+<button class="px-3 py-1 text-sm font-medium rounded-md text-on-surface-variant hover:bg-surface-variant/50 transition-colors">48h</button>
+<button class="px-3 py-1 text-sm font-medium rounded-md text-on-surface-variant hover:bg-surface-variant/50 transition-colors">7d</button>
+</div>
+</div>
+<!-- Faux Charts Container (Using HTML/CSS grids for aesthetic) -->
+<div class="flex-1 flex flex-col gap-6">
+<!-- Temperature Trend -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant">Temperature (°C)</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-semibold text-on-surface">37.8</span>
+<span class="text-xs text-on-surface-variant flex items-center"><span class="material-symbols-outlined text-[14px] text-error" data-icon="arrow_upward">arrow_upward</span> from 37.2</span>
+</div>
+</div>
+<span class="text-xs text-on-surface-variant">Latest: 14:00</span>
+</div>
+<!-- Chart Canvas Area (Simulated) -->
+<div class="h-32 w-full bg-surface-container-low rounded-lg border border-outline-variant/20 relative overflow-hidden flex items-end px-2 pt-4 pb-6">
+<!-- Grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between py-6 pointer-events-none opacity-20">
+<div class="w-full h-px bg-outline-variant"></div>
+<div class="w-full h-px bg-error"></div> <!-- Threshold line -->
+<div class="w-full h-px bg-outline-variant"></div>
+</div>
+<!-- Trend Line (Simulated via SVG) -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<polyline fill="none" points="0,70 10,65 20,68 30,50 40,45 50,30 60,35 70,25 80,40 90,45 100,30" stroke="#ba1a1a" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+<!-- Data Points -->
+<circle cx="10" cy="65" fill="#ffffff" r="3" stroke="#ba1a1a" stroke-width="1.5"></circle>
+<circle cx="30" cy="50" fill="#ffffff" r="3" stroke="#ba1a1a" stroke-width="1.5"></circle>
+<circle cx="50" cy="30" fill="#ffffff" r="3" stroke="#ba1a1a" stroke-width="1.5"></circle>
+<circle cx="70" cy="25" fill="#ffffff" r="3" stroke="#ba1a1a" stroke-width="1.5"></circle>
+<circle cx="100" cy="30" fill="#ba1a1a" r="4"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-1 left-0 w-full flex justify-between px-4 text-[10px] text-on-surface-variant font-data-tabular">
+<span>Yesterday 14:00</span>
+<span>22:00</span>
+<span>06:00</span>
+<span>Today 14:00</span>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant/20"></div>
+<!-- SpO2 Trend -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant">SpO2 (%) - 2L NC</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-semibold text-on-surface">94</span>
+<span class="text-xs text-on-surface-variant flex items-center"><span class="material-symbols-outlined text-[14px] text-secondary" data-icon="arrow_upward">arrow_upward</span> from 92</span>
+</div>
+</div>
+<span class="text-xs text-on-surface-variant">Latest: 14:00</span>
+</div>
+<!-- Chart Canvas Area (Simulated) -->
+<div class="h-32 w-full bg-surface-container-low rounded-lg border border-outline-variant/20 relative overflow-hidden flex items-end px-2 pt-4 pb-6">
+<!-- Grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between py-6 pointer-events-none opacity-20">
+<div class="w-full h-px bg-outline-variant"></div>
+<div class="w-full h-px bg-outline-variant"></div>
+<div class="w-full h-px bg-error"></div> <!-- Threshold line -->
+</div>
+<!-- Trend Line (Simulated via SVG) -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<polyline fill="none" points="0,80 10,85 20,82 30,75 40,78 50,60 60,50 70,45 80,35 90,40 100,20" stroke="#0053db" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+<!-- Area under curve (subtle) -->
+<polygon fill="rgba(0, 83, 219, 0.1)" points="0,100 0,80 10,85 20,82 30,75 40,78 50,60 60,50 70,45 80,35 90,40 100,20 100,100"></polygon>
+<!-- Data Points -->
+<circle cx="10" cy="85" fill="#ffffff" r="3" stroke="#0053db" stroke-width="1.5"></circle>
+<circle cx="50" cy="60" fill="#ffffff" r="3" stroke="#0053db" stroke-width="1.5"></circle>
+<circle cx="80" cy="35" fill="#ffffff" r="3" stroke="#0053db" stroke-width="1.5"></circle>
+<circle cx="100" cy="20" fill="#0053db" r="4"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-1 left-0 w-full flex justify-between px-4 text-[10px] text-on-surface-variant font-data-tabular">
+<span>Yesterday 14:00</span>
+<span>22:00</span>
+<span>06:00</span>
+<span>Today 14:00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Bar for Actions -->
+<div class="absolute bottom-0 left-0 w-full bg-surface-container-lowest/80 backdrop-blur-md border-t border-outline-variant/30 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] p-density-comfortable flex justify-end gap-4 z-30">
+<button class="px-6 py-2 rounded-lg border border-outline text-on-surface font-medium hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit_note">edit_note</span>
+                Add Note
+            </button>
+<button class="px-6 py-2 rounded-lg bg-primary text-on-primary font-medium hover:bg-primary/90 shadow-sm transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="vital_signs">vital_signs</span>
+                Record Vitals
+            </button>
+</div>
+</main>
+<!-- Right Slide-Over: Quick Order Entry (Visually open for this state) -->
+<aside class="w-[320px] bg-surface-container-lowest border-l border-outline-variant shadow-[-4px_0_12px_rgba(0,0,0,0.05)] h-full shrink-0 flex flex-col z-40 transform transition-transform duration-300 translate-x-0">
+<div class="p-density-comfortable border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h2 class="font-headline-section text-headline-section text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="add_shopping_cart">add_shopping_cart</span>
+                Quick Orders
+            </h2>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-density-comfortable flex flex-col gap-6">
+<!-- Suggested Order: Repeat CBC -->
+<div class="bg-surface-bright rounded-lg border border-outline-variant/50 p-3 shadow-sm hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-data-tabular text-data-tabular font-semibold text-on-surface group-hover:text-primary transition-colors">Repeat CBC w/ Diff</h3>
+<span class="bg-primary-container/20 text-primary-fixed-dim px-2 py-0.5 rounded text-xs font-medium border border-primary/20">STAT</span>
+</div>
+<p class="font-caption-sm text-caption-sm text-on-surface-variant mb-3 line-clamp-2">Suggested based on overdue status and admitting diagnosis.</p>
+<button class="w-full py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-primary font-medium text-sm transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span> Queue Order
+                </button>
+</div>
+<!-- Suggested Order: Continue Med -->
+<div class="bg-surface-bright rounded-lg border border-outline-variant/50 p-3 shadow-sm hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-data-tabular text-data-tabular font-semibold text-on-surface group-hover:text-primary transition-colors">Ceftriaxone 1g IV</h3>
+<span class="bg-secondary-container/30 text-on-secondary-container px-2 py-0.5 rounded text-xs font-medium border border-secondary/20">Routine</span>
+</div>
+<p class="font-caption-sm text-caption-sm text-on-surface-variant mb-3">Q24H. Current course expires in 4 hours.</p>
+<button class="w-full py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-primary font-medium text-sm transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span> Queue Order
+                </button>
+</div>
+<div class="mt-auto">
+<div class="h-px w-full bg-outline-variant/30 mb-4"></div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium text-on-surface-variant">Queued Orders</span>
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-xs flex items-center justify-center font-bold">0</span>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container-highest text-on-surface-variant font-medium text-sm transition-colors flex items-center justify-center cursor-not-allowed opacity-50" disabled="">
+                    Sign &amp; Submit
+                </button>
+</div>
+</div>
+</aside>
+</body></html>

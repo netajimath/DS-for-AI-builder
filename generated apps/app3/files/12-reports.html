@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Reports Snapshot — Nexus ITSM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Open Sans',sans-serif;background:#F4F6F9;color:#1A1D23;font-size:13px;line-height:1.5;display:flex}
+.icon{font-family:'Material Symbols Outlined';font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;font-size:20px;line-height:1;user-select:none;vertical-align:middle;display:inline-flex;align-items:center}
+.icon-fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.icon-sm{font-size:16px}.icon-md{font-size:20px}.icon-lg{font-size:24px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ── Sidebar ── */
+.sidebar{width:220px;min-width:220px;height:100vh;background:#1E2230;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;scrollbar-width:none}
+.sb-logo{display:flex;align-items:center;gap:10px;padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo-mark{width:36px;height:36px;border-radius:10px;background:#CE2D4F;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-logo-name{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.sb-logo-sub{font-size:10px;color:rgba(255,255,255,.45);margin-top:1px;font-weight:500}
+.sb-section{padding:16px 10px 4px;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.1em}
+.sb-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;margin:1px 8px;cursor:pointer;color:rgba(255,255,255,.55);font-size:12px;font-weight:500;transition:all .12s;text-decoration:none}
+.sb-item:hover{background:#252838;color:#fff}
+.sb-item.active{background:#CE2D4F;color:#fff;font-weight:700}
+.sb-item.active .icon{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+.sb-badge{margin-left:auto;padding:1px 6px;border-radius:9999px;font-size:10px;font-weight:700;background:rgba(255,255,255,.15);color:rgba(255,255,255,.8)}
+.sb-badge.urgent{background:#CE2D4F;color:#fff}
+.sb-footer{margin-top:auto;padding:12px 8px;border-top:1px solid rgba(255,255,255,.08)}
+
+/* ── Layout ── */
+.main-wrap{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh;overflow:hidden}
+.header{height:56px;background:#FFFFFF;border-bottom:1px solid #DDE2EC;display:flex;align-items:center;padding:0 24px;gap:14px;flex-shrink:0;z-index:50}
+.page-content{flex:1;overflow-y:auto;padding:24px;scrollbar-width:thin;scrollbar-color:#DDE2EC transparent}
+
+/* ── Components ── */
+.card{background:#FFFFFF;border:1px solid #DDE2EC;border-radius:10px;box-shadow:0 1px 3px rgba(26,29,35,.06)}
+.card-body{padding:16px}
+
+/* KPI */
+.kpi{background:#FFFFFF;border:1px solid #DDE2EC;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(26,29,35,.06);cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.kpi:hover{box-shadow:0 4px 12px rgba(26,29,35,.10);border-color:#CE2D4F30}
+.kpi-val{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:6px 0 3px;font-family:'Open Sans',sans-serif}
+.kpi-label{font-size:11px;font-weight:600;color:#5A6070;text-transform:uppercase;letter-spacing:.05em}
+.kpi-delta{font-size:11px;font-weight:600;margin-top:5px;display:flex;align-items:center;gap:3px}
+
+/* Section headers */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-title{font-size:14px;font-weight:700;color:#1A1D23}
+.sec-action{font-size:12px;color:#CE2D4F;font-weight:600;cursor:pointer}
+.sec-action:hover{text-decoration:underline}
+
+/* Tables */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#9CA3AF;background:#EEF1F6;border-bottom:1px solid #DDE2EC;white-space:nowrap}
+.data-table td{padding:10px 12px;border-bottom:1px solid #DDE2EC;font-size:12px;vertical-align:middle}
+.data-table tr{cursor:pointer;transition:background .1s}
+.data-table tr:hover td{background:#EEF1F6}
+.data-table tr:last-child td{border-bottom:none}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:700;white-space:nowrap}
+.badge-p{background:rgba(206,45,79,.14);color:#CE2D4F}
+.badge-ok{background:#DCFCE7;color:#166534}
+.badge-warn{background:#FEF3C7;color:#92400E}
+.badge-err{background:#FEE2E2;color:#991B1B}
+.badge-info{background:#DBEAFE;color:#1E40AF}
+.badge-gray{background:#EEF1F6;color:#5A6070}
+.badge-purple{background:#EDE9FE;color:#6D28D9}
+
+/* Priority dots */
+.prio-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.p1{background:#DC2626} .p2{background:#EA580C} .p3{background:#D97706} .p4{background:#2563EB}
+
+/* SLA bar */
+.sla-bar{height:4px;border-radius:9999px;background:#E4E8F0;overflow:hidden}
+.sla-fill{height:100%;border-radius:9999px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:'Open Sans',sans-serif;transition:all .15s;white-space:nowrap}
+.btn-primary{background:#CE2D4F;color:#fff}
+.btn-primary:hover{background:#A81F3C}
+.btn-secondary{background:#FFFFFF;color:#1A1D23;border:1.5px solid #DDE2EC}
+.btn-secondary:hover{background:#EEF1F6}
+.btn-ghost{background:transparent;color:#5A6070;border:none}
+.btn-ghost:hover{color:#1A1D23;background:#EEF1F6}
+.btn-sm{padding:5px 10px;font-size:11px;border-radius:6px}
+.btn-danger{background:#FEE2E2;color:#DC2626;border:1px solid #FECACA}
+
+/* Input / search */
+.search-box{display:flex;align-items:center;gap:8px;background:#F4F6F9;border:1.5px solid #DDE2EC;border-radius:8px;padding:7px 12px;transition:border .15s}
+.search-box:focus-within{border-color:#CE2D4F}
+.search-box input{background:transparent;border:none;outline:none;font-family:'Open Sans',sans-serif;font-size:13px;color:#1A1D23;width:100%}
+.search-box input::placeholder{color:#9CA3AF}
+
+/* Chip */
+.chip{display:inline-flex;align-items:center;padding:4px 12px;border-radius:9999px;border:1.5px solid #DDE2EC;font-size:11px;font-weight:600;cursor:pointer;transition:all .12s;color:#5A6070;background:#FFFFFF}
+.chip.active{border-color:#CE2D4F;color:#CE2D4F;background:rgba(206,45,79,.08)}
+.chip:hover{border-color:#CE2D4F30;color:#1A1D23}
+
+/* Divider */
+.divider{height:1px;background:#DDE2EC;margin:14px 0}
+
+/* Tag */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600}
+.tag-p1{background:#FEE2E2;color:#991B1B;border:1px solid #FECACA}
+.tag-p2{background:#FFF0E6;color:#9A3412;border:1px solid #FED7AA}
+.tag-p3{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A}
+.tag-p4{background:#DBEAFE;color:#1E40AF;border:1px solid #BFDBFE}
+
+/* Progress ring placeholder */
+.ring{width:44px;height:44px;border-radius:50%;border:3px solid #E4E8F0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+</style>
+</head><body>
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-mark"><span class="icon icon-fill" style="font-size:20px;color:#fff">confirmation_number</span></div>
+    <div><div class="sb-logo-name">Nexus ITSM</div><div class="sb-logo-sub">Enterprise Platform</div></div>
+  </div>
+  <div class="sb-section">Main Menu</div>
+  <a href="01-itsm-dashboard.html" class="sb-item"><span class="icon icon-sm">dashboard</span>Dashboard</a><a href="02-incident-detail.html" class="sb-item"><span class="icon icon-sm">confirmation_number</span>Incidents<span class="sb-badge urgent">7</span></a><a href="03-service-request-detail.html" class="sb-item"><span class="icon icon-sm">help_center</span>Service Requests</a><a href="04-change-request-detail.html" class="sb-item"><span class="icon icon-sm">alt_route</span>Change Requests</a><a href="05-problem-detail.html" class="sb-item"><span class="icon icon-sm">bug_report</span>Problem Records</a><a href="06-sla-risk-view.html" class="sb-item"><span class="icon icon-sm">schedule</span>SLA Risk Queue<span class="sb-badge urgent">18</span></a><a href="07-my-tickets.html" class="sb-item"><span class="icon icon-sm">assignment_ind</span>My Tickets</a><a href="08-team-queue.html" class="sb-item"><span class="icon icon-sm">group</span>Team Queue</a><a href="09-knowledge-base.html" class="sb-item"><span class="icon icon-sm">menu_book</span>Knowledge Base</a><a href="10-notifications.html" class="sb-item"><span class="icon icon-sm">notifications</span>Notifications<span class="sb-badge">4</span></a><a href="11-search-filters.html" class="sb-item"><span class="icon icon-sm">manage_search</span>Search</a><a href="12-reports.html" class="sb-item active"><span class="icon icon-sm">bar_chart</span>Reports</a>
+  <div class="sb-footer">
+    <a href="07-my-tickets.html" class="sb-item"><span class="icon icon-sm">person</span>Ananya Rao<span style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:#059669;display:inline-block"></span></a>
+    <a href="#" class="sb-item"><span class="icon icon-sm">settings</span>Settings</a>
+  </div>
+</aside>
+<div class="main-wrap">
+<header class="header">
+  <div style="flex:1;min-width:0">
+    <div style="font-size:17px;font-weight:800;letter-spacing:-.01em">Reports Snapshot</div>
+    <div style="font-size:11px;color:#5A6070">May 2026 · ITSM Operations · Real-time</div>
+  </div>
+  <div class="search-box" style="width:280px"><span class="icon icon-sm" style="color:#9CA3AF;flex-shrink:0">search</span><input placeholder="Search tickets, users, assets…" onclick="location.href='11-search-filters.html'"/></div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <div style="display:flex;gap:6px"><div class="chip  active">May 2026</div><div class="chip">Apr 2026</div><div class="chip">Q1 2026</div></div><button class="btn btn-secondary btn-sm"><span class="icon icon-sm">download</span>Export PDF</button><button class="btn btn-primary btn-sm"><span class="icon icon-sm">share</span>Share</button>
+    <div onclick="location.href='10-notifications.html'" style="width:36px;height:36px;border-radius:50%;background:#EEF1F6;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative">
+      <span class="icon icon-sm">notifications</span>
+      <div style="position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#CE2D4F;border:2px solid #FFFFFF"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;background:#EEF1F6;cursor:pointer;border:1px solid #DDE2EC">
+      <div style="width:28px;height:28px;border-radius:50%;background:rgba(206,45,79,.14);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#CE2D4F">AR</div>
+      <div><div style="font-size:11px;font-weight:700">Ananya Rao</div><div style="font-size:10px;color:#9CA3AF">ITSM Analyst</div></div>
+      <span class="icon icon-sm" style="color:#9CA3AF">expand_more</span>
+    </div>
+    <a href="01-itsm-dashboard.html" class="btn btn-primary"><span class="icon icon-sm">add</span>Create Ticket</a>
+  </div>
+</header>
+<div class="page-content">
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:20px">
+  <div class="kpi" style="border-top:3px solid #CE2D4F"><span class="kpi-label">Total Incidents</span><div class="kpi-val" style="font-size:22px;color:#CE2D4F">1,204</div><div class="kpi-delta" style="color:#DC2626;font-size:11px">▲ +8% vs Apr</div></div><div class="kpi" style="border-top:3px solid #059669"><span class="kpi-label">Resolved MTD</span><div class="kpi-val" style="font-size:22px;color:#059669">1,142</div><div class="kpi-delta" style="color:#059669;font-size:11px">94.8% resolution rate</div></div><div class="kpi" style="border-top:3px solid #D97706"><span class="kpi-label">SLA Compliance</span><div class="kpi-val" style="font-size:22px;color:#D97706">87.4%</div><div class="kpi-delta" style="color:#DC2626;font-size:11px">▼ -2.1% vs target</div></div><div class="kpi" style="border-top:3px solid #059669"><span class="kpi-label">Avg Resolution</span><div class="kpi-val" style="font-size:22px;color:#1A1D23">4h 25m</div><div class="kpi-delta" style="color:#059669;font-size:11px">▼ -12min vs goal</div></div><div class="kpi" style="border-top:3px solid #059669"><span class="kpi-label">CSAT Score</span><div class="kpi-val" style="font-size:22px;color:#059669">4.7 / 5</div><div class="kpi-delta" style="color:#059669;font-size:11px">▲ +0.2 vs Apr</div></div><div class="kpi" style="border-top:3px solid #2563EB"><span class="kpi-label">Tickets / Analyst</span><div class="kpi-val" style="font-size:22px;color:#1A1D23">50.2</div><div class="kpi-delta" style="color:#5A6070;font-size:11px">Avg across team</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+  <!-- SLA compliance -->
+  <div class="card card-body">
+    <div class="sec-hdr"><span class="sec-title">SLA Compliance by Priority</span><span style="font-size:12px;color:#5A6070">Target: 90%</span></div>
+    <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><div style="display:flex;align-items:center;gap:8px"><span class="tag tag-p1">P1 Critical</span><span style="font-size:11px;color:#9CA3AF">42 tickets</span></div><div style="display:flex;align-items:center;gap:8px"><div style="width:180px;height:8px;background:#E4E8F0;border-radius:9999px"><div style="width:78%;height:100%;background:#DC2626;border-radius:9999px"></div></div><span style="font-size:15px;font-weight:800;color:#DC2626;min-width:44px;text-align:right">78%</span></div></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#9CA3AF"><span style="color:#DC2626">Breached: 9</span><span style="color:#D97706">At risk: 4</span><span style="color:#059669">Met: 29</span></div></div><div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><div style="display:flex;align-items:center;gap:8px"><span class="tag tag-p2">P2 High</span><span style="font-size:11px;color:#9CA3AF">186 tickets</span></div><div style="display:flex;align-items:center;gap:8px"><div style="width:180px;height:8px;background:#E4E8F0;border-radius:9999px"><div style="width:82%;height:100%;background:#D97706;border-radius:9999px"></div></div><span style="font-size:15px;font-weight:800;color:#D97706;min-width:44px;text-align:right">82%</span></div></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#9CA3AF"><span style="color:#DC2626">Breached: 33</span><span style="color:#D97706">At risk: 22</span><span style="color:#059669">Met: 131</span></div></div><div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><div style="display:flex;align-items:center;gap:8px"><span class="tag tag-p3">P3 Medium</span><span style="font-size:11px;color:#9CA3AF">648 tickets</span></div><div style="display:flex;align-items:center;gap:8px"><div style="width:180px;height:8px;background:#E4E8F0;border-radius:9999px"><div style="width:91%;height:100%;background:#059669;border-radius:9999px"></div></div><span style="font-size:15px;font-weight:800;color:#059669;min-width:44px;text-align:right">91%</span></div></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#9CA3AF"><span style="color:#DC2626">Breached: 58</span><span style="color:#D97706">At risk: 41</span><span style="color:#059669">Met: 549</span></div></div><div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><div style="display:flex;align-items:center;gap:8px"><span class="tag tag-p4">P4 Low</span><span style="font-size:11px;color:#9CA3AF">328 tickets</span></div><div style="display:flex;align-items:center;gap:8px"><div style="width:180px;height:8px;background:#E4E8F0;border-radius:9999px"><div style="width:96%;height:100%;background:#059669;border-radius:9999px"></div></div><span style="font-size:15px;font-weight:800;color:#059669;min-width:44px;text-align:right">96%</span></div></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#9CA3AF"><span style="color:#DC2626">Breached: 13</span><span style="color:#D97706">At risk: 7</span><span style="color:#059669">Met: 308</span></div></div>
+  </div>
+  <!-- Volume chart -->
+  <div class="card card-body">
+    <div class="sec-hdr"><span class="sec-title">Daily Incident Volume — May 2026</span></div>
+    <div style="display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1px solid #DDE2EC;padding-bottom:0;margin-bottom:6px">
+      <div title="52 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:56%;opacity:.82;min-height:4px"></div><div title="68 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:73%;opacity:.82;min-height:4px"></div><div title="71 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:77%;opacity:.82;min-height:4px"></div><div title="45 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:48%;opacity:.82;min-height:4px"></div><div title="82 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:89%;opacity:.82;min-height:4px"></div><div title="90 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:97%;opacity:.82;min-height:4px"></div><div title="64 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:69%;opacity:.82;min-height:4px"></div><div title="0 incidents" style="flex:1;background:#E4E8F0;border-radius:3px 3px 0 0;height:0%;opacity:.82;min-height:0"></div><div title="0 incidents" style="flex:1;background:#E4E8F0;border-radius:3px 3px 0 0;height:0%;opacity:.82;min-height:0"></div><div title="58 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:63%;opacity:.82;min-height:4px"></div><div title="75 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:81%;opacity:.82;min-height:4px"></div><div title="88 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:95%;opacity:.82;min-height:4px"></div><div title="92 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:100%;opacity:.82;min-height:4px"></div><div title="84 incidents" style="flex:1;background:#CE2D4F;border-radius:3px 3px 0 0;height:91%;opacity:.82;min-height:4px"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:10px;font-family:monospace;color:#9CA3AF;margin-bottom:14px">
+      <span>M9</span><span>M10</span><span>M11</span><span>M12</span><span>M13</span><span>M14</span><span>M15</span><span>M—</span><span>M—</span><span>M18</span><span>M19</span><span>M20</span><span>M21</span><span>M22</span>
+    </div>
+    <div style="display:flex;gap:16px;padding-top:10px;border-top:1px solid #DDE2EC">
+      <div><div style="font-size:20px;font-weight:800;color:#CE2D4F">851</div><div style="font-size:10px;color:#9CA3AF">Total (14 days)</div></div><div><div style="font-size:20px;font-weight:800;color:#5A6070">61/day</div><div style="font-size:10px;color:#9CA3AF">Weekday avg</div></div><div><div style="font-size:20px;font-weight:800;color:#DC2626">92</div><div style="font-size:10px;color:#9CA3AF">Peak (May 21)</div></div>
+    </div>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px">
+  <!-- Category breakdown -->
+  <div class="card card-body">
+    <div class="sec-hdr"><span class="sec-title">Incidents by Category</span></div>
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#5A6070">Infrastructure</span><div style="display:flex;align-items:center;gap:8px"><div style="width:120px;height:5px;background:#E4E8F0;border-radius:9999px"><div style="width:23%;height:100%;background:#CE2D4F;border-radius:9999px"></div></div><span style="font-size:13px;font-weight:800;min-width:32px;text-align:right;color:#1A1D23">284</span></div></div></div>
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#5A6070">Network</span><div style="display:flex;align-items:center;gap:8px"><div style="width:120px;height:5px;background:#E4E8F0;border-radius:9999px"><div style="width:16%;height:100%;background:#2563EB;border-radius:9999px"></div></div><span style="font-size:13px;font-weight:800;min-width:32px;text-align:right;color:#1A1D23">198</span></div></div></div>
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#5A6070">Application</span><div style="display:flex;align-items:center;gap:8px"><div style="width:120px;height:5px;background:#E4E8F0;border-radius:9999px"><div style="width:14%;height:100%;background:#D97706;border-radius:9999px"></div></div><span style="font-size:13px;font-weight:800;min-width:32px;text-align:right;color:#1A1D23">176</span></div></div></div>
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#5A6070">Security</span><div style="display:flex;align-items:center;gap:8px"><div style="width:120px;height:5px;background:#E4E8F0;border-radius:9999px"><div style="width:11%;height:100%;background:#DC2626;border-radius:9999px"></div></div><span style="font-size:13px;font-weight:800;min-width:32px;text-align:right;color:#1A1D23">142</span></div></div></div>
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#5A6070">Hardware</span><div style="display:flex;align-items:center;gap:8px"><div style="width:120px;height:5px;background:#E4E8F0;border-radius:9999px"><div style="width:10%;height:100%;background:#059669;border-radius:9999px"></div></div><span style="font-size:13px;font-weight:800;min-width:32px;text-align:right;color:#1A1D23">124</span></div></div></div>
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#5A6070">Access & IAM</span><div style="display:flex;align-items:center;gap:8px"><div style="width:120px;height:5px;background:#E4E8F0;border-radius:9999px"><div style="width:8%;height:100%;background:#7C3AED;border-radius:9999px"></div></div><span style="font-size:13px;font-weight:800;min-width:32px;text-align:right;color:#1A1D23">98</span></div></div></div>
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#5A6070">Cloud Services</span><div style="display:flex;align-items:center;gap:8px"><div style="width:120px;height:5px;background:#E4E8F0;border-radius:9999px"><div style="width:6%;height:100%;background:#5A6070;border-radius:9999px"></div></div><span style="font-size:13px;font-weight:800;min-width:32px;text-align:right;color:#1A1D23">84</span></div></div></div>
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#5A6070">Email / Messaging</span><div style="display:flex;align-items:center;gap:8px"><div style="width:120px;height:5px;background:#E4E8F0;border-radius:9999px"><div style="width:5%;height:100%;background:#5A6070;border-radius:9999px"></div></div><span style="font-size:13px;font-weight:800;min-width:32px;text-align:right;color:#1A1D23">72</span></div></div></div>
+  </div>
+  <!-- Resolution metrics -->
+  <div class="card card-body">
+    <div class="sec-hdr"><span class="sec-title">Resolution Metrics</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+      <div style="background:#F4F6F9;border-radius:8px;padding:12px;text-align:center;border:1px solid #DDE2EC"><div style="font-size:20px;font-weight:800;color:#1A1D23">4h 25m</div><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.04em;margin-top:3px">Avg Resolution</div></div><div style="background:#F4F6F9;border-radius:8px;padding:12px;text-align:center;border:1px solid #DDE2EC"><div style="font-size:20px;font-weight:800;color:#059669">1h 12m</div><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.04em;margin-top:3px">Avg First Response</div></div><div style="background:#F4F6F9;border-radius:8px;padding:12px;text-align:center;border:1px solid #DDE2EC"><div style="font-size:20px;font-weight:800;color:#059669">94.8%</div><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.04em;margin-top:3px">Resolution Rate</div></div><div style="background:#F4F6F9;border-radius:8px;padding:12px;text-align:center;border:1px solid #DDE2EC"><div style="font-size:20px;font-weight:800;color:#D97706">2.1x</div><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.04em;margin-top:3px">Avg Reopen Rate</div></div>
+    </div>
+    <div style="font-size:12px;font-weight:700;margin-bottom:10px;color:#1A1D23">Resolution time by priority</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #DDE2EC"><div style="display:flex;align-items:center;gap:8px"><span class="tag tag-p1">P1 Critical</span></div><span class="mono" style="font-size:13px;font-weight:700;color:#059669">2h 14m</span></div><div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #DDE2EC"><div style="display:flex;align-items:center;gap:8px"><span class="tag tag-p2">P2 High</span></div><span class="mono" style="font-size:13px;font-weight:700;color:#D97706">5h 32m</span></div><div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #DDE2EC"><div style="display:flex;align-items:center;gap:8px"><span class="tag tag-p3">P3 Medium</span></div><span class="mono" style="font-size:13px;font-weight:700;color:#5A6070">11h 28m</span></div><div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #DDE2EC"><div style="display:flex;align-items:center;gap:8px"><span class="tag tag-p4">P4 Low</span></div><span class="mono" style="font-size:13px;font-weight:700;color:#9CA3AF">1d 6h</span></div>
+  </div>
+  <!-- Team performance + downloads -->
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="card card-body">
+      <div class="sec-hdr"><span class="sec-title">Team Performance</span></div>
+      <div style="padding:8px 0;border-bottom:1px solid #DDE2EC"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:700">App Support</span><div style="display:flex;gap:5px"><span class="badge badge-warn">84%</span></div></div><div style="display:flex;gap:10px;font-size:10px;color:#9CA3AF"><span>Resolved: 184</span><span>Avg: 5h 10m</span><span>CSAT: 4.5</span></div></div><div style="padding:8px 0;border-bottom:1px solid #DDE2EC"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:700">Network Support</span><div style="display:flex;gap:5px"><span class="badge badge-warn">88%</span></div></div><div style="display:flex;gap:10px;font-size:10px;color:#9CA3AF"><span>Resolved: 142</span><span>Avg: 3h 20m</span><span>CSAT: 4.7</span></div></div><div style="padding:8px 0;border-bottom:1px solid #DDE2EC"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:700">Database Team</span><div style="display:flex;gap:5px"><span class="badge badge-warn">82%</span></div></div><div style="display:flex;gap:10px;font-size:10px;color:#9CA3AF"><span>Resolved: 84</span><span>Avg: 4h 30m</span><span>CSAT: 4.6</span></div></div><div style="padding:8px 0;border-bottom:1px solid #DDE2EC"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:700">Security Ops</span><div style="display:flex;gap:5px"><span class="badge badge-ok">91%</span></div></div><div style="display:flex;gap:10px;font-size:10px;color:#9CA3AF"><span>Resolved: 68</span><span>Avg: 2h 45m</span><span>CSAT: 4.8</span></div></div><div style="padding:8px 0;border-bottom:1px solid #DDE2EC"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:700">IT Hardware</span><div style="display:flex;gap:5px"><span class="badge badge-ok">93%</span></div></div><div style="display:flex;gap:10px;font-size:10px;color:#9CA3AF"><span>Resolved: 116</span><span>Avg: 1d 2h</span><span>CSAT: 4.4</span></div></div>
+    </div>
+    <div class="card card-body">
+      <div style="font-size:12px;font-weight:700;margin-bottom:10px">Download Reports</div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #DDE2EC;cursor:pointer" onmouseover="this.style.background='#EEF1F6'" onmouseout="this.style.background=''"><div style="width:30px;height:30px;border-radius:7px;background:rgba(206,45,79,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="icon icon-sm" style="color:#CE2D4F">description</span></div><div style="flex:1;font-size:11px;font-weight:600">Monthly ITSM Report · PDF</div><button class="btn btn-ghost btn-sm"><span class="icon icon-sm" style="color:#CE2D4F">download</span></button></div><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #DDE2EC;cursor:pointer" onmouseover="this.style.background='#EEF1F6'" onmouseout="this.style.background=''"><div style="width:30px;height:30px;border-radius:7px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="icon icon-sm" style="color:#D97706">schedule</span></div><div style="flex:1;font-size:11px;font-weight:600">SLA Compliance · PDF</div><button class="btn btn-ghost btn-sm"><span class="icon icon-sm" style="color:#CE2D4F">download</span></button></div><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #DDE2EC;cursor:pointer" onmouseover="this.style.background='#EEF1F6'" onmouseout="this.style.background=''"><div style="width:30px;height:30px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="icon icon-sm" style="color:#059669">group</span></div><div style="flex:1;font-size:11px;font-weight:600">Team Performance · PDF</div><button class="btn btn-ghost btn-sm"><span class="icon icon-sm" style="color:#CE2D4F">download</span></button></div><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #DDE2EC;cursor:pointer" onmouseover="this.style.background='#EEF1F6'" onmouseout="this.style.background=''"><div style="width:30px;height:30px;border-radius:7px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="icon icon-sm" style="color:#7C3AED">auto_awesome</span></div><div style="flex:1;font-size:11px;font-weight:600">AI Insights · PDF</div><button class="btn btn-ghost btn-sm"><span class="icon icon-sm" style="color:#CE2D4F">download</span></button></div><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #DDE2EC;cursor:pointer" onmouseover="this.style.background='#EEF1F6'" onmouseout="this.style.background=''"><div style="width:30px;height:30px;border-radius:7px;background:#FEE2E2;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="icon icon-sm" style="color:#DC2626">warning</span></div><div style="flex:1;font-size:11px;font-weight:600">SLA Breach Report · PDF</div><button class="btn btn-ghost btn-sm"><span class="icon icon-sm" style="color:#CE2D4F">download</span></button></div>
+    </div>
+  </div>
+</div>
+<!-- Top analysts table -->
+<div class="card" style="overflow:hidden">
+  <div class="card-body"><div class="sec-hdr"><span class="sec-title">Top Performing Analysts — May 2026</span><a class="sec-action">Full analyst report →</a></div></div>
+  <table class="data-table">
+    <thead><tr><th>Rank</th><th>Analyst</th><th>Team</th><th>Resolved</th><th>SLA %</th><th>Avg Resolution</th><th>CSAT</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr><td style="font-size:15px">🥇</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:rgba(206,45,79,.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#CE2D4F">AR</div><span style="font-weight:700">Ananya Rao</span></div></td><td style="font-size:11px;color:#5A6070">ITSM Core</td><td style="font-size:16px;font-weight:800;color:#CE2D4F">284</td><td><span class="mono" style="font-weight:700;color:#059669">92%</span></td><td class="mono" style="font-size:11px;color:#5A6070">3h 52m</td><td><span style="color:#FBBF24">★</span> <span class="mono" style="font-size:11px">4.8</span></td><td><button class="btn btn-ghost btn-sm"><span class="icon icon-sm">open_in_new</span></button></td></tr><tr><td style="font-size:15px">🥈</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:rgba(206,45,79,.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#CE2D4F">PK</div><span style="font-weight:700">Priya Kumar</span></div></td><td style="font-size:11px;color:#5A6070">App Support</td><td style="font-size:16px;font-weight:800;color:#CE2D4F">241</td><td><span class="mono" style="font-weight:700;color:#D97706">88%</span></td><td class="mono" style="font-size:11px;color:#5A6070">4h 10m</td><td><span style="color:#FBBF24">★</span> <span class="mono" style="font-size:11px">4.7</span></td><td><button class="btn btn-ghost btn-sm"><span class="icon icon-sm">open_in_new</span></button></td></tr><tr><td style="font-size:15px">🥉</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:rgba(206,45,79,.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#CE2D4F">MS</div><span style="font-weight:700">Marcus Silva</span></div></td><td style="font-size:11px;color:#5A6070">Network</td><td style="font-size:16px;font-weight:800;color:#CE2D4F">198</td><td><span class="mono" style="font-weight:700;color:#059669">91%</span></td><td class="mono" style="font-size:11px;color:#5A6070">3h 28m</td><td><span style="color:#FBBF24">★</span> <span class="mono" style="font-size:11px">4.9</span></td><td><button class="btn btn-ghost btn-sm"><span class="icon icon-sm">open_in_new</span></button></td></tr><tr><td style="font-size:15px">#4</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:rgba(206,45,79,.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#CE2D4F">DM</div><span style="font-weight:700">Divya M.</span></div></td><td style="font-size:11px;color:#5A6070">App Support</td><td style="font-size:16px;font-weight:800;color:#CE2D4F">176</td><td><span class="mono" style="font-weight:700;color:#D97706">85%</span></td><td class="mono" style="font-size:11px;color:#5A6070">4h 45m</td><td><span style="color:#FBBF24">★</span> <span class="mono" style="font-size:11px">4.6</span></td><td><button class="btn btn-ghost btn-sm"><span class="icon icon-sm">open_in_new</span></button></td></tr><tr><td style="font-size:15px">#5</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:rgba(206,45,79,.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#CE2D4F">JK</div><span style="font-weight:700">James Kumar</span></div></td><td style="font-size:11px;color:#5A6070">Network</td><td style="font-size:16px;font-weight:800;color:#CE2D4F">162</td><td><span class="mono" style="font-weight:700;color:#D97706">90%</span></td><td class="mono" style="font-size:11px;color:#5A6070">3h 15m</td><td><span style="color:#FBBF24">★</span> <span class="mono" style="font-size:11px">4.7</span></td><td><button class="btn btn-ghost btn-sm"><span class="icon icon-sm">open_in_new</span></button></td></tr><tr><td style="font-size:15px">#6</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:rgba(206,45,79,.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#CE2D4F">CW</div><span style="font-weight:700">Chen Wei</span></div></td><td style="font-size:11px;color:#5A6070">Security</td><td style="font-size:16px;font-weight:800;color:#CE2D4F">148</td><td><span class="mono" style="font-weight:700;color:#059669">94%</span></td><td class="mono" style="font-size:11px;color:#5A6070">2h 42m</td><td><span style="color:#FBBF24">★</span> <span class="mono" style="font-size:11px">4.8</span></td><td><button class="btn btn-ghost btn-sm"><span class="icon icon-sm">open_in_new</span></button></td></tr>
+    </tbody>
+  </table>
+</div>
+</div></div></body></html>

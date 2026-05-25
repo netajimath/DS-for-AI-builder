@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pulse Music App — Engineering Handoff</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F8FAFC;--surf:#FFFFFF;--surf2:#F1F5F9;
+  --fg:#0F172A;--fg2:#475569;--muted:#94A3B8;
+  --border:#E2E8F0;--accent:#FFD60A;--accent-on:#0A0A0F;
+  --primary:#2563EB;--success:#16A34A;--error:#DC2626;
+  --r:12px;--shadow:0 1px 4px rgba(15,23,42,.08);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.6}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Layout */
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:#0A0A0F;color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:#FFD60A;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#0A0A0F;flex-shrink:0}
+.logo-name{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.logo-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:1px}
+.sidebar-section{padding:20px 20px 4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3)}
+.sidebar-link{display:block;padding:8px 20px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);cursor:pointer;transition:color .12s;text-decoration:none;border-left:2px solid transparent}
+.sidebar-link:hover{color:#fff;text-decoration:none}
+.sidebar-link.active{color:#FFD60A;border-left-color:#FFD60A}
+.main{padding:48px;max-width:960px}
+
+/* Sections */
+.section{margin-bottom:64px;scroll-margin-top:32px}
+h1{font-size:32px;font-weight:900;letter-spacing:-.03em;margin-bottom:6px}
+h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.lead{font-size:16px;color:var(--fg2);line-height:1.7;margin-bottom:32px;max-width:680px}
+.divider{height:1px;background:var(--border);margin:32px 0}
+
+/* Cards */
+.card{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card-sm{background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:14px}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:700}
+.badge-yellow{background:#FEF9C3;color:#92400E}
+.badge-blue{background:#DBEAFE;color:#1D4ED8}
+.badge-green{background:#DCFCE7;color:#166534}
+.badge-purple{background:#EDE9FE;color:#6D28D9}
+.badge-red{background:#FEE2E2;color:#991B1B}
+.badge-gray{background:var(--surf2);color:var(--fg2)}
+
+/* Token swatches */
+.token-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.token-swatch{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.swatch-color{height:56px}
+.swatch-info{padding:10px;background:var(--surf)}
+.swatch-name{font-size:12px;font-weight:700;margin-bottom:2px}
+.swatch-value{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--muted)}
+.swatch-token{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--primary);margin-top:2px}
+
+/* Screen table */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:8px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surf2);border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surf2)}
+
+/* Nav flow */
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow-node{padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600;background:var(--surf2);border:1px solid var(--border);cursor:default;white-space:nowrap}
+.flow-node.accent{background:#FEF9C3;border-color:#FDE68A;color:#92400E}
+.flow-node.start{background:#DCFCE7;border-color:#86EFAC;color:#166534}
+.flow-arrow{color:var(--muted);font-size:14px;flex-shrink:0}
+
+/* Code blocks */
+pre{background:#0F172A;color:#E2E8F0;padding:20px;border-radius:10px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;margin:12px 0}
+code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surf2);padding:2px 6px;border-radius:4px}
+
+/* Checklist */
+.checklist{list-style:none;display:flex;flex-direction:column;gap:8px}
+.checklist li{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:var(--surf);border:1px solid var(--border);border-radius:8px;font-size:13px}
+.checklist li::before{content:'□';font-size:16px;line-height:1;flex-shrink:0;margin-top:1px;color:var(--muted)}
+.checklist li.done::before{content:'✓';color:var(--success)}
+
+/* Component preview */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.comp-card{background:var(--surf);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.comp-preview{background:#0A0A0F;padding:20px;display:flex;align-items:center;justify-content:center;min-height:80px}
+.comp-label{padding:10px 12px;font-size:12px;font-weight:600}
+.comp-desc{padding:0 12px 10px;font-size:11px;color:var(--muted)}
+
+/* Alert boxes */
+.alert{padding:14px 16px;border-radius:10px;font-size:13px;display:flex;gap:10px;margin:12px 0}
+.alert-yellow{background:#FEFCE8;border:1px solid #FDE68A;color:#92400E}
+.alert-blue{background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF}
+.alert-green{background:#F0FDF4;border:1px solid #86EFAC;color:#166534}
+.alert-red{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
+
+/* Screen link grid */
+.screen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.screen-tile{background:var(--surf);border:1px solid var(--border);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--fg);transition:transform .12s,box-shadow .12s;display:block}
+.screen-tile:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,23,42,.12);text-decoration:none}
+.screen-thumb{height:80px;display:flex;align-items:center;justify-content:center;font-size:32px;border-bottom:1px solid var(--border)}
+.screen-info{padding:10px}
+.screen-name{font-size:12px;font-weight:700;margin-bottom:2px}
+.screen-cat{font-size:10px;color:var(--muted);font-weight:500}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">P</div>
+    <div><div class="logo-name">Pulse</div><div class="logo-sub">Engineering Handoff</div></div>
+  </div>
+  <div class="sidebar-section">Overview</div>
+  <a class="sidebar-link active" href="#overview">Project overview</a>
+  <a class="sidebar-link" href="#design-system">Design system used</a>
+  <a class="sidebar-link" href="#tokens">Design tokens</a>
+  <div class="sidebar-section">Screens</div>
+  <a class="sidebar-link" href="#screens">All 27 screens</a>
+  <a class="sidebar-link" href="#flows">Navigation flows</a>
+  <div class="sidebar-section">Implementation</div>
+  <a class="sidebar-link" href="#components">Components</a>
+  <a class="sidebar-link" href="#typography">Typography</a>
+  <a class="sidebar-link" href="#icons">Icons</a>
+  <a class="sidebar-link" href="#tech-stack">Tech stack</a>
+  <div class="sidebar-section">Delivery</div>
+  <a class="sidebar-link" href="#prototype">Using the prototype</a>
+  <a class="sidebar-link" href="#production">Production checklist</a>
+  <a class="sidebar-link" href="#api">API requirements</a>
+  <div style="padding:24px 20px 0;margin-top:auto">
+    <a href="index.html" style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,214,10,.1);border:1px solid rgba(255,214,10,.2);border-radius:10px;color:#FFD60A;font-size:13px;font-weight:600;text-decoration:none">
+      <span>⬡</span> Open prototype
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- OVERVIEW -->
+  <section class="section" id="overview">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <div style="width:48px;height:48px;border-radius:14px;background:#FFD60A;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#0A0A0F">P</div>
+          <div>
+            <h1 style="margin-bottom:0">Pulse</h1>
+            <div style="font-size:14px;color:var(--muted)">Mobile music streaming app</div>
+          </div>
+        </div>
+        <p class="lead">Complete clickable prototype for a dark-theme mobile music streaming app. 27 screens covering the full user journey from onboarding through playback, library management, and account settings.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px">
+      <div class="card-sm" style="text-align:center"><div style="font-size:26px;font-weight:800;color:#FFD60A">27</div><div style="font-size:12px;color:var(--muted)">Screens</div></div>
+      <div class="card-sm" style="text-align:center"><div style="font-size:26px;font-weight:800">5</div><div style="font-size:12px;color:var(--muted)">User flows</div></div>
+      <div class="card-sm" style="text-align:center"><div style="font-size:26px;font-weight:800">Mobile</div><div style="font-size:12px;color:var(--muted)">Platform</div></div>
+      <div class="card-sm" style="text-align:center"><div style="font-size:26px;font-weight:800" style="color:#FFD60A">Dark</div><div style="font-size:12px;color:var(--muted)">Theme</div></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span class="badge badge-yellow">#FFD60A Accent</span>
+      <span class="badge badge-gray">Roboto font</span>
+      <span class="badge badge-gray">Material Symbols</span>
+      <span class="badge badge-blue">Tailwind CSS</span>
+      <span class="badge badge-gray">Dark theme</span>
+      <span class="badge badge-green">Clickable prototype</span>
+      <span class="badge badge-gray">iOS/Android patterns</span>
+    </div>
+  </section>
+
+  <!-- DESIGN SYSTEM -->
+  <section class="section" id="design-system">
+    <h2>Design system used</h2>
+    <p style="color:var(--fg2);margin-bottom:20px">This prototype was generated using the <strong>Vibe Design Catalog</strong> — specifically the <code>music-streaming</code> design system as the domain reference, with user-specified overrides applied on top.</p>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div style="width:40px;height:40px;border-radius:10px;background:#7C3AED20;display:flex;align-items:center;justify-content:center;font-size:22px">🎵</div>
+        <div>
+          <div style="font-weight:700">music-streaming</div>
+          <div style="font-size:12px;color:var(--muted)">Vibe Design Catalog · Phase 5 · vibe-v2 token convention</div>
+        </div>
+        <span class="badge badge-green" style="margin-left:auto">Matched · score 36.8</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px">
+        <div>
+          <div style="font-weight:600;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">From design system</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:4px">
+            <li style="display:flex;gap:6px"><span style="color:var(--success)">✓</span> Domain patterns (player, queue, library)</li>
+            <li style="display:flex;gap:6px"><span style="color:var(--success)">✓</span> Dark canvas approach</li>
+            <li style="display:flex;gap:6px"><span style="color:var(--success)">✓</span> Mini player persistence</li>
+            <li style="display:flex;gap:6px"><span style="color:var(--success)">✓</span> Monospace for play counts &amp; durations</li>
+            <li style="display:flex;gap:6px"><span style="color:var(--success)">✓</span> Navigation structure</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-weight:600;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">User overrides applied</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:4px">
+            <li style="display:flex;gap:6px"><span style="color:#FFD60A">↗</span> Accent: #7C3AED → <strong>#FFD60A</strong></li>
+            <li style="display:flex;gap:6px"><span style="color:#FFD60A">↗</span> Font: Inter → <strong>Roboto</strong></li>
+            <li style="display:flex;gap:6px"><span style="color:#FFD60A">↗</span> Screens: 9 → <strong>27</strong></li>
+            <li style="display:flex;gap:6px"><span style="color:#FFD60A">↗</span> Navigation: linked prototype</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-blue">
+      <span>ℹ</span>
+      <div>The <code>prompt-injector.js</code> matched this system automatically from the prompt <em>"Create a mobile music streaming app…"</em> — no manual selection needed. This is how Vibe Code uses the catalog.</div>
+    </div>
+  </section>
+
+  <!-- TOKENS -->
+  <section class="section" id="tokens">
+    <h2>Design tokens</h2>
+    <p style="color:var(--fg2);margin-bottom:20px">All values defined as CSS custom properties in <code>:root</code>. Every screen uses only these variables — no hardcoded values.</p>
+
+    <h3 style="margin-bottom:12px">Colours</h3>
+    <div class="token-grid" style="margin-bottom:24px">
+      <div class="token-swatch"><div class="swatch-color" style="background:#0A0A0F"></div><div class="swatch-info"><div class="swatch-name">Background</div><div class="swatch-value">#0A0A0F</div><div class="swatch-token">--bg</div></div></div>
+      <div class="token-swatch"><div class="swatch-color" style="background:#141418;border-top:1px solid #333"></div><div class="swatch-info"><div class="swatch-name">Surface</div><div class="swatch-value">#141418</div><div class="swatch-token">--surf</div></div></div>
+      <div class="token-swatch"><div class="swatch-color" style="background:#1C1C22;border-top:1px solid #333"></div><div class="swatch-info"><div class="swatch-name">Surface 2</div><div class="swatch-value">#1C1C22</div><div class="swatch-token">--surf2</div></div></div>
+      <div class="token-swatch"><div class="swatch-color" style="background:#252529;border-top:1px solid #333"></div><div class="swatch-info"><div class="swatch-name">Surface 3</div><div class="swatch-value">#252529</div><div class="swatch-token">--surf3</div></div></div>
+      <div class="token-swatch"><div class="swatch-color" style="background:#FFD60A"></div><div class="swatch-info"><div class="swatch-name">Accent (Primary)</div><div class="swatch-value">#FFD60A</div><div class="swatch-token">--accent</div></div></div>
+      <div class="token-swatch"><div class="swatch-color" style="background:#0A0A0F;border:1px solid #333;display:flex;align-items:center;justify-content:center"><span style="color:#FFD60A;font-size:12px;font-weight:700">Text on accent</span></div><div class="swatch-info"><div class="swatch-name">Accent On</div><div class="swatch-value">#0A0A0F</div><div class="swatch-token">--accent-on</div></div></div>
+      <div class="token-swatch"><div class="swatch-color" style="background:#1DB954"></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-value">#1DB954</div><div class="swatch-token">--success</div></div></div>
+      <div class="token-swatch"><div class="swatch-color" style="background:#FF453A"></div><div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-value">#FF453A</div><div class="swatch-token">--error</div></div></div>
+    </div>
+
+    <h3 style="margin-bottom:12px">Full CSS token block</h3>
+    <pre>:root {
+  /* Backgrounds */
+  --bg:         #0A0A0F;
+  --surf:       #141418;
+  --surf2:      #1C1C22;
+  --surf3:      #252529;
+
+  /* Text */
+  --fg:         #FFFFFF;
+  --fg2:        rgba(255, 255, 255, 0.70);
+  --muted:      rgba(255, 255, 255, 0.38);
+
+  /* Brand */
+  --accent:     #FFD60A;
+  --accent-on:  #0A0A0F;
+  --accent-soft: rgba(255, 214, 10, 0.14);
+
+  /* Status */
+  --success:    #1DB954;
+  --error:      #FF453A;
+
+  /* Borders */
+  --border:     rgba(255, 255, 255, 0.08);
+
+  /* Radius */
+  --r-sm:       8px;
+  --r:          12px;
+  --r-full:     9999px;
+
+  /* Typography */
+  --font-body:  'Roboto', sans-serif;
+  --font-mono:  'JetBrains Mono', monospace;
+}</pre>
+
+    <div class="alert alert-yellow">
+      <span>⚠</span>
+      <div><strong>Accent usage rule:</strong> <code>--accent</code> (#FFD60A) must appear no more than 3 times per screen. Use for: primary buttons, active tab indicators, progress bars, play controls, selected state. Do not use for body text or large background fills.</div>
+    </div>
+  </section>
+
+  <!-- SCREENS -->
+  <section class="section" id="screens">
+    <h2>All 27 screens</h2>
+    <p style="color:var(--fg2);margin-bottom:20px">Click any screen to open the prototype page. All screens are HTML files in the <code>pulse/</code> folder.</p>
+
+    <table style="margin-bottom:28px">
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Screen</th>
+          <th>Flow</th>
+          <th>Key functionality</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="01-splash.html"><code>01-splash</code></a></td><td>Splash Screen</td><td><span class="badge badge-purple">Auth</span></td><td>Logo reveal, loading animation</td><td>Auto-redirects to Welcome after 2s</td></tr>
+        <tr><td><a href="02-welcome.html"><code>02-welcome</code></a></td><td>Welcome</td><td><span class="badge badge-purple">Auth</span></td><td>Hero gradient, primary + secondary CTAs</td><td>Entry point for new users</td></tr>
+        <tr><td><a href="03-login.html"><code>03-login</code></a></td><td>Login</td><td><span class="badge badge-purple">Auth</span></td><td>Email/password + Google/Apple OAuth</td><td>Validate email, min 8 char password</td></tr>
+        <tr><td><a href="04-signup.html"><code>04-signup</code></a></td><td>Sign Up</td><td><span class="badge badge-purple">Auth</span></td><td>3-step registration flow, password strength</td><td>DOB validation required</td></tr>
+        <tr><td><a href="05-preferences.html"><code>05-preferences</code></a></td><td>Music Preferences</td><td><span class="badge badge-purple">Onboarding</span></td><td>Genre chips, artist grid, mood selector</td><td>Min 3 genre selections to proceed</td></tr>
+        <tr><td><a href="06-home.html"><code>06-home</code></a></td><td>Home</td><td><span class="badge badge-blue">Core</span></td><td>Personalised feed, featured carousel, daily mixes</td><td>Persistent mini player</td></tr>
+        <tr><td><a href="07-search.html"><code>07-search</code></a></td><td>Search</td><td><span class="badge badge-blue">Core</span></td><td>Category grid, search input</td><td>Tap input → Search Results</td></tr>
+        <tr><td><a href="08-search-results.html"><code>08-search-results</code></a></td><td>Search Results</td><td><span class="badge badge-blue">Core</span></td><td>Top result card, filter chips, track list</td><td>Debounce 300ms, paginate 20 results</td></tr>
+        <tr><td><a href="09-playlist-detail.html"><code>09-playlist-detail</code></a></td><td>Playlist Detail</td><td><span class="badge badge-green">Content</span></td><td>Hero art, track list, shuffle + play</td><td>Swipe-to-like on tracks</td></tr>
+        <tr><td><a href="10-album-detail.html"><code>10-album-detail</code></a></td><td>Album Detail</td><td><span class="badge badge-green">Content</span></td><td>Numbered tracks, album meta</td><td>Show explicit badge where applicable</td></tr>
+        <tr><td><a href="11-artist-profile.html"><code>11-artist-profile</code></a></td><td>Artist Profile</td><td><span class="badge badge-green">Content</span></td><td>Verified badge, monthly listeners, discography</td><td>Follow state persists across sessions</td></tr>
+        <tr><td><a href="12-full-player.html"><code>12-full-player</code></a></td><td>Full Player</td><td><span class="badge badge-yellow" style="background:#FEF9C3;color:#92400E">Playback</span></td><td>Album art, scrubber, transport controls, volume</td><td>Swipe down → mini player</td></tr>
+        <tr><td><a href="13-lyrics.html"><code>13-lyrics</code></a></td><td>Lyrics</td><td><span class="badge badge-yellow" style="background:#FEF9C3;color:#92400E">Playback</span></td><td>Real-time synced lyrics, active line</td><td>Requires Musixmatch or similar API</td></tr>
+        <tr><td><a href="14-queue.html"><code>14-queue</code></a></td><td>Queue</td><td><span class="badge badge-yellow" style="background:#FEF9C3;color:#92400E">Playback</span></td><td>Now playing, up next, reorder</td><td>Long press → drag to reorder</td></tr>
+        <tr><td><a href="15-library.html"><code>15-library</code></a></td><td>Library</td><td><span class="badge badge-green">Library</span></td><td>Playlists / Albums / Artists tabs, liked songs</td><td>Offline badge on downloaded items</td></tr>
+        <tr><td><a href="16-liked-songs.html"><code>16-liked-songs</code></a></td><td>Liked Songs</td><td><span class="badge badge-green">Library</span></td><td>Full liked track list, shuffle + play</td><td>Sort: recent / alphabetical / artist</td></tr>
+        <tr><td><a href="17-downloads.html"><code>17-downloads</code></a></td><td>Downloads</td><td><span class="badge badge-green">Library</span></td><td>Storage gauge, offline playlists, download status</td><td>Progress inline during download</td></tr>
+        <tr><td><a href="18-create-playlist.html"><code>18-create-playlist</code></a></td><td>Create Playlist</td><td><span class="badge badge-green">Library</span></td><td>Cover upload, name, description, privacy, song search</td><td>Image upload: 1:1 or 16:9, max 5MB</td></tr>
+        <tr><td><a href="19-premium.html"><code>19-premium</code></a></td><td>Premium</td><td><span class="badge badge-red">Monetisation</span></td><td>Feature grid, 3 plan cards, trial CTA</td><td>Billing: Stripe or RevenueCat</td></tr>
+        <tr><td><a href="20-profile.html"><code>20-profile</code></a></td><td>Profile</td><td><span class="badge badge-gray">Account</span></td><td>Avatar, stats (liked/playlists/following/followers)</td><td>Avatar upload, username uniqueness check</td></tr>
+        <tr><td><a href="21-settings.html"><code>21-settings</code></a></td><td>Settings</td><td><span class="badge badge-gray">Account</span></td><td>Account / Playback / Notifications / About groups</td><td>Audio quality gated behind Premium</td></tr>
+        <tr><td><a href="22-notifications.html"><code>22-notifications</code></a></td><td>Notifications</td><td><span class="badge badge-gray">Account</span></td><td>Read/unread feed, mark all read</td><td>Push via FCM (Android) / APNs (iOS)</td></tr>
+        <tr><td><a href="23-offline-mode.html"><code>23-offline-mode</code></a></td><td>Offline Mode</td><td><span class="badge badge-gray">Utility</span></td><td>Toggle, storage, offline playlists</td><td>Sync on reconnect</td></tr>
+        <tr><td><a href="24-empty-state.html"><code>24-empty-state</code></a></td><td>Empty State</td><td><span class="badge badge-gray">State</span></td><td>Illustrated empty + CTA</td><td>Reuse for: Downloads, Library, Search, Liked</td></tr>
+        <tr><td><a href="25-loading-state.html"><code>25-loading-state</code></a></td><td>Loading State</td><td><span class="badge badge-gray">State</span></td><td>Skeleton screens, shimmer animation</td><td>Use on all list + content screens</td></tr>
+        <tr><td><a href="26-error-state.html"><code>26-error-state</code></a></td><td>Error State</td><td><span class="badge badge-gray">State</span></td><td>Network error, retry, offline CTA</td><td>Log error codes to Sentry / Datadog</td></tr>
+        <tr><td><a href="27-success-state.html"><code>27-success-state</code></a></td><td>Success State</td><td><span class="badge badge-gray">State</span></td><td>Animated checkmark, entity preview</td><td>Used for: create playlist, subscribe, download</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FLOWS -->
+  <section class="section" id="flows">
+    <h2>Navigation flows</h2>
+    <p style="color:var(--fg2);margin-bottom:24px">All flows are wired in the prototype. Click any element in the prototype to navigate.</p>
+
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card">
+        <h3>Auth flow</h3>
+        <div class="flow">
+          <div class="flow-node start">Splash</div><div class="flow-arrow">→ 2s</div>
+          <div class="flow-node">Welcome</div><div class="flow-arrow">→ Get Started</div>
+          <div class="flow-node">Sign Up</div><div class="flow-arrow">→ Continue</div>
+          <div class="flow-node">Preferences</div><div class="flow-arrow">→ Start Listening</div>
+          <div class="flow-node accent">Home</div>
+        </div>
+        <div class="flow" style="margin-top:8px">
+          <div class="flow-node">Welcome</div><div class="flow-arrow">→ Sign In</div>
+          <div class="flow-node">Login</div><div class="flow-arrow">→ Sign In btn</div>
+          <div class="flow-node accent">Home</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Discovery flow</h3>
+        <div class="flow">
+          <div class="flow-node accent">Home</div><div class="flow-arrow">→ tap card</div>
+          <div class="flow-node">Playlist Detail</div><div class="flow-arrow">→ Play</div>
+          <div class="flow-node">Full Player</div><div class="flow-arrow">→ subtitles icon</div>
+          <div class="flow-node">Lyrics</div>
+        </div>
+        <div class="flow" style="margin-top:8px">
+          <div class="flow-node accent">Search</div><div class="flow-arrow">→ tap input</div>
+          <div class="flow-node">Results</div><div class="flow-arrow">→ artist</div>
+          <div class="flow-node">Artist Profile</div><div class="flow-arrow">→ play</div>
+          <div class="flow-node">Full Player</div><div class="flow-arrow">→ queue icon</div>
+          <div class="flow-node">Queue</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Library flow</h3>
+        <div class="flow">
+          <div class="flow-node">Library</div><div class="flow-arrow">→ Liked Songs</div>
+          <div class="flow-node">Liked Songs</div><div class="flow-arrow">→ track</div>
+          <div class="flow-node">Full Player</div>
+        </div>
+        <div class="flow" style="margin-top:8px">
+          <div class="flow-node">Library</div><div class="flow-arrow">→ + button</div>
+          <div class="flow-node">Create Playlist</div><div class="flow-arrow">→ Save</div>
+          <div class="flow-node accent">Success</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Account flow</h3>
+        <div class="flow">
+          <div class="flow-node">Profile</div><div class="flow-arrow">→ ⚙</div>
+          <div class="flow-node">Settings</div>
+        </div>
+        <div class="flow" style="margin-top:8px">
+          <div class="flow-node">Profile</div><div class="flow-arrow">→ 🔔</div>
+          <div class="flow-node">Notifications</div>
+        </div>
+        <div class="flow" style="margin-top:8px">
+          <div class="flow-node">Settings</div><div class="flow-arrow">→ Subscription row</div>
+          <div class="flow-node">Premium</div><div class="flow-arrow">→ Start Trial</div>
+          <div class="flow-node accent">Success</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>State flows</h3>
+        <div class="flow">
+          <div class="flow-node">Loading</div><div class="flow-arrow">→ 2s auto</div>
+          <div class="flow-node accent">Home</div>
+        </div>
+        <div class="flow" style="margin-top:8px">
+          <div class="flow-node">Error</div><div class="flow-arrow">→ Try Again</div>
+          <div class="flow-node accent">Home</div><span style="color:var(--muted);font-size:12px;margin-left:6px">or</span>
+          <div class="flow-node">Error</div><div class="flow-arrow">→ Go offline</div>
+          <div class="flow-node">Offline Mode</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section class="section" id="components">
+    <h2>Component inventory</h2>
+    <p style="color:var(--fg2);margin-bottom:20px">Core reusable components used across screens.</p>
+    <table>
+      <thead><tr><th>Component</th><th>Used on</th><th>Accent usage</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Status bar</strong></td><td>All screens</td><td>None</td><td>Time left, battery/wifi right. Sticky top-0.</td></tr>
+        <tr><td><strong>Bottom nav</strong></td><td>Home, Search, Library, Profile</td><td>Active tab icon + label</td><td>4 items: Home / Search / Library / Profile. Active = yellow filled icon.</td></tr>
+        <tr><td><strong>Mini player</strong></td><td>All content screens</td><td>Pause icon, progress fill</td><td>Fixed bottom, above bottom nav. Tap → Full Player.</td></tr>
+        <tr><td><strong>Primary button</strong></td><td>All screens</td><td>Full background #FFD60A, text #0A0A0F</td><td>48px height, pill radius, Roboto Bold 15px.</td></tr>
+        <tr><td><strong>Secondary button</strong></td><td>Welcome, Error, onboarding</td><td>None</td><td>Transparent fill, white border 1.5px.</td></tr>
+        <tr><td><strong>Track row</strong></td><td>Playlist, Album, Queue, Liked, Results</td><td>Playing state: yellow icon + text</td><td>48px art, title+artist, duration. Tap → Full Player.</td></tr>
+        <tr><td><strong>Chip / filter pill</strong></td><td>Preferences, Search, Library, Player</td><td>Selected: yellow bg, dark text</td><td>Pill radius, border in unselected state.</td></tr>
+        <tr><td><strong>Hero gradient header</strong></td><td>Playlist, Album, Artist, Liked</td><td>None (uses content colour)</td><td>Fades from content colour to --bg. Album art centred or left-aligned.</td></tr>
+        <tr><td><strong>Progress bar</strong></td><td>Full Player, mini player</td><td>Fill colour #FFD60A</td><td>3px height, scrub handle 14px on Full Player.</td></tr>
+        <tr><td><strong>Skeleton loader</strong></td><td>Loading State</td><td>None</td><td>Shimmer animation. Match exact layout of destination screen.</td></tr>
+        <tr><td><strong>Empty state</strong></td><td>Downloads, Library, Liked, Error</td><td>Icon colour</td><td>Illustration + headline + body + CTA. Reusable template.</td></tr>
+        <tr><td><strong>Settings row</strong></td><td>Settings</td><td>None</td><td>Icon / label / value / chevron. Grouped with section headers.</td></tr>
+        <tr><td><strong>Notification item</strong></td><td>Notifications</td><td>Unread dot + left border</td><td>Unread: yellow left border + soft background.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section class="section" id="typography">
+    <h2>Typography</h2>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Body — Roboto</div>
+          <div style="font-size:28px;font-weight:900;font-family:Georgia,serif;margin-bottom:6px">Roboto</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--fg2)">
+            <div>Thin 300 — Rarely used</div>
+            <div style="font-weight:400">Regular 400 — Body text, descriptions</div>
+            <div style="font-weight:500">Medium 500 — Track titles, labels</div>
+            <div style="font-weight:700">Bold 700 — Section headers, CTAs</div>
+            <div style="font-weight:900">Black 900 — Display, hero text, app name</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Monospace — JetBrains Mono</div>
+          <div style="font-size:28px;font-weight:900;font-family:'JetBrains Mono',monospace;margin-bottom:6px">Mono</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--fg2)">
+            <div style="font-family:'JetBrains Mono',monospace">Play counts: 12.4M</div>
+            <div style="font-family:'JetBrains Mono',monospace">Durations: 3:20</div>
+            <div style="font-family:'JetBrains Mono',monospace">Track numbers: 01</div>
+            <div style="font-family:'JetBrains Mono',monospace">User IDs, timestamps</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-bottom:10px">Type scale</h3>
+    <table>
+      <thead><tr><th>Role</th><th>Size</th><th>Weight</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>Display</td><td>36–52px</td><td>900</td><td>Welcome hero, artist name in profile</td></tr>
+        <tr><td>Headline LG</td><td>24–28px</td><td>800–900</td><td>Screen titles, auth headings</td></tr>
+        <tr><td>Headline MD</td><td>20–22px</td><td>700–800</td><td>Section headers, playlist names</td></tr>
+        <tr><td>Title</td><td>16–18px</td><td>700</td><td>Top bar labels, card titles</td></tr>
+        <tr><td>Body LG</td><td>15px</td><td>400–500</td><td>Descriptions, onboarding body</td></tr>
+        <tr><td>Body</td><td>14px</td><td>400–500</td><td>Track titles, settings labels</td></tr>
+        <tr><td>Body SM</td><td>13px</td><td>400</td><td>Secondary info, artist names</td></tr>
+        <tr><td>Caption</td><td>11–12px</td><td>400–600</td><td>Durations, metadata, timestamps</td></tr>
+        <tr><td>Label</td><td>10–11px</td><td>700</td><td>Section headers, badges, tab labels</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ICONS -->
+  <section class="section" id="icons">
+    <h2>Icons</h2>
+    <p style="color:var(--fg2);margin-bottom:16px">All icons use <strong>Google Material Symbols Outlined</strong> loaded via Google Fonts CDN.</p>
+    <pre>/* Load in &lt;head&gt; */
+&lt;link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/&gt;
+
+/* Usage */
+&lt;span class="icon"&gt;play_arrow&lt;/span&gt;         /* outlined (default) */
+&lt;span class="icon icon-fill"&gt;play_arrow&lt;/span&gt; /* filled (active state) */
+
+/* CSS */
+.icon {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.icon-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}</pre>
+    <div class="alert alert-blue">
+      <span>ℹ</span>
+      <div><strong>Filled vs Outlined:</strong> Use <em>filled</em> icons for active states only — active bottom nav tab, playing track indicator, liked state, selected toggle. All other states use outlined.</div>
+    </div>
+    <h3 style="margin-top:16px;margin-bottom:10px">Key icons used</h3>
+    <table>
+      <thead><tr><th>Icon name</th><th>Used for</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td><code>play_arrow</code> / <code>pause</code></td><td>Play/pause controls</td><td>play_arrow outlined → pause filled when playing</td></tr>
+        <tr><td><code>skip_previous</code> / <code>skip_next</code></td><td>Track skip</td><td>Always outlined</td></tr>
+        <tr><td><code>favorite</code> / <code>favorite_border</code></td><td>Like/unlike track</td><td>favorite (filled) when liked</td></tr>
+        <tr><td><code>shuffle</code></td><td>Shuffle mode</td><td>Yellow when active</td></tr>
+        <tr><td><code>repeat</code></td><td>Repeat mode</td><td>Yellow when active</td></tr>
+        <tr><td><code>queue_music</code></td><td>Open queue</td><td>Outlined always</td></tr>
+        <tr><td><code>subtitles</code></td><td>Open lyrics</td><td>Outlined always</td></tr>
+        <tr><td><code>home</code></td><td>Bottom nav — Home</td><td>Filled when active tab</td></tr>
+        <tr><td><code>search</code></td><td>Bottom nav — Search</td><td>Filled when active tab</td></tr>
+        <tr><td><code>library_music</code></td><td>Bottom nav — Library</td><td>Filled when active tab</td></tr>
+        <tr><td><code>person</code></td><td>Bottom nav — Profile</td><td>Filled when active tab</td></tr>
+        <tr><td><code>keyboard_arrow_down</code></td><td>Minimise full player</td><td>Always outlined</td></tr>
+        <tr><td><code>verified</code></td><td>Verified artist badge</td><td>Always filled, yellow</td></tr>
+        <tr><td><code>file_download</code> / <code>download_done</code></td><td>Download / downloaded</td><td>done = filled, green</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="section" id="tech-stack">
+    <h2>Tech stack (prototype)</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+      <div class="card-sm">
+        <div style="font-weight:700;margin-bottom:4px">Tailwind CSS</div>
+        <div style="font-size:12px;color:var(--fg2)">CDN build via <code>cdn.tailwindcss.com</code></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">⚠ Replace with compiled build for production</div>
+      </div>
+      <div class="card-sm">
+        <div style="font-weight:700;margin-bottom:4px">Google Fonts</div>
+        <div style="font-size:12px;color:var(--fg2)">Roboto + JetBrains Mono + Material Symbols</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">Self-host fonts for production performance</div>
+      </div>
+      <div class="card-sm">
+        <div style="font-weight:700;margin-bottom:4px">CSS Custom Properties</div>
+        <div style="font-size:12px;color:var(--fg2)">All tokens as <code>:root</code> variables</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">Compatible with React Native Web, Next.js, Vue</div>
+      </div>
+      <div class="card-sm">
+        <div style="font-weight:700;margin-bottom:4px">Vanilla JS navigation</div>
+        <div style="font-size:12px;color:var(--fg2)"><code>onclick="location.href='...'"</code> links</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">Replace with React Router / Expo Router in app</div>
+      </div>
+    </div>
+    <h3 style="margin-bottom:10px">Recommended production stack</h3>
+    <pre>// Mobile app
+Framework:     React Native + Expo
+Navigation:    Expo Router (file-based) or React Navigation
+Styling:       NativeWind (Tailwind for RN) or StyleSheet
+Icons:         react-native-vector-icons (Material Design)
+Fonts:         expo-font (Roboto + JetBrains Mono)
+State:         Zustand or Redux Toolkit
+Audio:         expo-av or react-native-track-player
+Auth:          Firebase Auth or Supabase Auth
+
+// Web version (PWA)
+Framework:     Next.js 14 (App Router)
+Styling:       Tailwind CSS (compiled, not CDN)
+Icons:         Material Symbols via Google Fonts (self-hosted)
+State:         Zustand
+Audio:         Howler.js or Web Audio API</pre>
+  </section>
+
+  <!-- PROTOTYPE -->
+  <section class="section" id="prototype">
+    <h2>Using the prototype</h2>
+    <div class="alert alert-green">
+      <span>✓</span>
+      <div><strong>Start here:</strong> Open <code>index.html</code> for the full screen gallery. Or open <code>01-splash.html</code> to walk the app from the beginning. All 27 files must stay in the same folder for navigation to work.</div>
+    </div>
+    <h3 style="margin:16px 0 10px">How to view as mobile</h3>
+    <p style="color:var(--fg2);margin-bottom:12px">For the most realistic preview, use Chrome DevTools responsive mode:</p>
+    <pre>1. Open any screen in Chrome
+2. Press F12 → toggle device toolbar (Ctrl+Shift+M)
+3. Select "iPhone 14 Pro" or set custom: 390 × 844
+4. Reload the page
+5. Navigate by clicking buttons, bottom nav, and back arrows</pre>
+    <h3 style="margin:16px 0 10px">Navigation that works in the prototype</h3>
+    <table>
+      <thead><tr><th>Tap this</th><th>Navigates to</th></tr></thead>
+      <tbody>
+        <tr><td>Splash screen</td><td>Auto → Welcome (2 seconds)</td></tr>
+        <tr><td>"Get Started" / primary buttons</td><td>Next screen in flow</td></tr>
+        <tr><td>Any back arrow (←)</td><td>Previous screen</td></tr>
+        <tr><td>Bottom nav tabs</td><td>Home / Search / Library / Profile</td></tr>
+        <tr><td>Mini player bar</td><td>Full Player</td></tr>
+        <tr><td>Any track row</td><td>Full Player</td></tr>
+        <tr><td>Subtitles icon in player</td><td>Lyrics</td></tr>
+        <tr><td>Queue icon in player</td><td>Queue</td></tr>
+        <tr><td>Search bar (tap)</td><td>Search Results</td></tr>
+        <tr><td>Liked Songs card in Library</td><td>Liked Songs</td></tr>
+        <tr><td>Settings ⚙ in Profile</td><td>Settings</td></tr>
+        <tr><td>Bell 🔔 in Profile</td><td>Notifications</td></tr>
+        <tr><td>Save in Create Playlist</td><td>Success State</td></tr>
+        <tr><td>Start Trial in Premium</td><td>Success State</td></tr>
+        <tr><td>Loading screen</td><td>Auto → Home (2 seconds)</td></tr>
+        <tr><td>"Try Again" in Error</td><td>Home</td></tr>
+        <tr><td>"Play Now" in Success</td><td>Full Player</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PRODUCTION CHECKLIST -->
+  <section class="section" id="production">
+    <h2>Production checklist</h2>
+    <h3 style="margin-bottom:12px">Before shipping</h3>
+    <ul class="checklist">
+      <li>Replace <code>cdn.tailwindcss.com</code> with compiled Tailwind CSS (PostCSS or CLI)</li>
+      <li>Self-host Google Fonts (Roboto, JetBrains Mono) for performance and privacy</li>
+      <li>Self-host Material Symbols icon font</li>
+      <li>Replace <code>onclick="location.href"</code> with React Navigation / Expo Router screens</li>
+      <li>Implement real auth (Firebase, Supabase, or custom JWT)</li>
+      <li>Connect to music streaming API (Spotify API, Apple MusicKit, or custom backend)</li>
+      <li>Implement audio player (expo-av or react-native-track-player)</li>
+      <li>Add real search with debounce 300ms and pagination</li>
+      <li>Implement lyrics API (Musixmatch, Genius, or LRClib)</li>
+      <li>Wire push notifications (FCM for Android, APNs for iOS)</li>
+      <li>Implement offline downloads (expo-file-system + background tasks)</li>
+      <li>Connect billing (RevenueCat for mobile, Stripe for web)</li>
+      <li>Add analytics (Mixpanel, Amplitude, or PostHog)</li>
+      <li>Add error logging (Sentry)</li>
+      <li>Accessibility audit: minimum 4.5:1 contrast, 44px touch targets, VoiceOver/TalkBack</li>
+      <li>Test on real devices: iPhone SE (small), iPhone 14 Pro, Android mid-range</li>
+    </ul>
+
+    <h3 style="margin:24px 0 12px">Accessibility notes</h3>
+    <div class="alert alert-yellow">
+      <span>⚠</span>
+      <div>
+        <strong>Yellow (#FFD60A) on dark backgrounds:</strong> Contrast ratio is approximately 10:1 against #0A0A0F — passes WCAG AA and AAA for normal text. However, check contrast when using yellow text on mid-dark surfaces like #1C1C22 (approx 7:1 — still passes AA).
+        <br/><br/>
+        <strong>Touch targets:</strong> All interactive elements in the prototype are 44px minimum height. Maintain this in the native app.
+      </div>
+    </div>
+  </section>
+
+  <!-- API REQUIREMENTS -->
+  <section class="section" id="api">
+    <h2>API requirements</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>API / Service</th><th>Screen(s)</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Music catalog + streaming</td><td>Spotify API, Apple MusicKit, or licensed CDN</td><td>All playback screens</td><td><span class="badge badge-red">Critical</span></td></tr>
+        <tr><td>User auth</td><td>Firebase Auth / Supabase / Auth0</td><td>Login, Sign Up, Profile</td><td><span class="badge badge-red">Critical</span></td></tr>
+        <tr><td>Search</td><td>Music catalog search endpoint</td><td>Search, Search Results</td><td><span class="badge badge-red">Critical</span></td></tr>
+        <tr><td>Playlists (CRUD)</td><td>Your backend + music API</td><td>Library, Create Playlist, Playlist Detail</td><td><span class="badge badge-red">Critical</span></td></tr>
+        <tr><td>Lyrics sync</td><td>Musixmatch API or LRClib (free)</td><td>Lyrics</td><td><span class="badge badge-yellow">High</span></td></tr>
+        <tr><td>Push notifications</td><td>Firebase Cloud Messaging (FCM) + APNs</td><td>Notifications</td><td><span class="badge badge-yellow">High</span></td></tr>
+        <tr><td>Billing / subscriptions</td><td>RevenueCat (mobile) + Stripe (web)</td><td>Premium</td><td><span class="badge badge-yellow">High</span></td></tr>
+        <tr><td>Offline downloads</td><td>expo-file-system + background fetch</td><td>Downloads, Offline Mode</td><td><span class="badge badge-blue">Medium</span></td></tr>
+        <tr><td>Personalisation / recommendations</td><td>ML model or third-party (Last.fm, Spotify recommendations)</td><td>Home, Preferences</td><td><span class="badge badge-blue">Medium</span></td></tr>
+        <tr><td>Analytics</td><td>Mixpanel / Amplitude / PostHog</td><td>All screens</td><td><span class="badge badge-blue">Medium</span></td></tr>
+        <tr><td>Error monitoring</td><td>Sentry</td><td>Error State, all screens</td><td><span class="badge badge-blue">Medium</span></td></tr>
+        <tr><td>Artist verification / metadata</td><td>MusicBrainz or Discogs</td><td>Artist Profile</td><td><span class="badge badge-gray">Low</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div style="text-align:center;padding:48px 0 24px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:40px">
+    <div style="margin-bottom:6px">Pulse Music App · Engineering Handoff · Generated by Vibe Code + Vibe Design Catalog</div>
+    <div>Design system: <code>music-streaming</code> · Token convention: vibe-v2 · 27 screens · #FFD60A accent · Roboto</div>
+  </div>
+
+</main>
+</div>
+
+<script>
+// Sidebar active link on scroll
+const sections = document.querySelectorAll('.section');
+const links = document.querySelectorAll('.sidebar-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  links.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+});
+// Smooth scroll
+links.forEach(l => {
+  l.addEventListener('click', e => {
+    const href = l.getAttribute('href');
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      document.querySelector(href)?.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+</script>
+</body>
+</html>

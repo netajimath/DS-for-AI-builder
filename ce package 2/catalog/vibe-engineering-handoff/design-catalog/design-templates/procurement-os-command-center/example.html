@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Command Center - Procurement OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e2e7ff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#faf8ff",
+                        "on-tertiary-fixed": "#001f28",
+                        "surface-variant": "#dae2fd",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary-container": "#dad7ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "tertiary-container": "#006982",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "tertiary-fixed": "#b7eaff",
+                        "error": "#ba1a1a",
+                        "tertiary": "#004f63",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "primary-container": "#4f46e5",
+                        "inverse-primary": "#c3c0ff",
+                        "on-secondary-container": "#fefcff",
+                        "on-surface-variant": "#464555",
+                        "secondary": "#0051d5",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#283044",
+                        "primary": "#3525cd",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-surface": "#131b2e",
+                        "surface-container-low": "#f2f3ff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eaedff",
+                        "on-tertiary-container": "#a2e5ff",
+                        "surface": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "surface-container-highest": "#dae2fd",
+                        "primary-fixed": "#e2dfff",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "secondary-container": "#316bf3",
+                        "outline": "#777587",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed": "#00174b",
+                        "ai-violet": "#7C3AED",
+                        "ai-violet-muted": "rgba(124, 58, 237, 0.1)",
+                        "ai-violet-border": "rgba(124, 58, 237, 0.2)"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "grid_columns": "12",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-mono": ["IBM Plex Mono"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .glass-ai {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 1px solid theme('colors.ai-violet-border');
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .text-ai-violet {
+            color: theme('colors.ai-violet');
+        }
+        .bg-ai-violet {
+            background-color: theme('colors.ai-violet');
+        }
+        .elevation-1 {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen pb-[80px] md:pb-0 md:pt-16">
+<!-- TopAppBar (Web) -->
+<header class="hidden md:flex justify-between items-center px-margin-desktop h-16 w-full max-w-full bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline docked full-width top-0 sticky z-50 flat no shadows">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-sm">A</div>
+<span class="text-body-lg font-body-lg font-bold text-on-surface dark:text-on-surface-variant">Apex Manufacturing India</span>
+</div>
+<nav class="flex items-center gap-8">
+<a class="text-primary dark:text-primary-fixed-dim text-label-caps font-label-caps hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors opacity-80 scale-95 transition-all duration-150 flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">dashboard</span> Home</a>
+<a class="text-on-surface-variant dark:text-outline-variant text-label-caps font-label-caps hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[18px]">rule</span> Approvals</a>
+<a class="text-on-surface-variant dark:text-outline-variant text-label-caps font-label-caps hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[18px]">request_quote</span> RFQs</a>
+<a class="text-on-surface-variant dark:text-outline-variant text-label-caps font-label-caps hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span> POs</a>
+</nav>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="material-symbols-outlined hover:bg-surface-container-low p-2 rounded-full transition-colors">search</button>
+<button class="material-symbols-outlined hover:bg-surface-container-low p-2 rounded-full transition-colors relative">
+                notifications
+                <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant ml-2">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate executive. The individual is wearing a sharp, modern suit against a clean, light gray background. The lighting is bright and even, highlighting a confident and trustworthy expression. The image embodies a modern corporate aesthetic, fitting perfectly within a clean, high-trust digital interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCOVon0i3sopdj7u1AZQvNLotBEbags6nWgsYsDwyiurx8sHOC2xz4GaKo7vQZV8_MUihT2UD9wRCKdmna6ssUorGZhFK81OPTP3cPjjT471VbrJ-lCaRey7IRTi-YJVSMN0wh7O4h7U-O2YJLzQ20ATw62Ls_2t8RAxDPGsJjeLUPp0nPbduaFXTeR4N6Jl_M8g7BAaJpOEyZ_-Xmnx7Sz8jTrtpnV2GoWt79JvDh2Ahn32VtNSvZPuQZHzrG6JObtK3wMCReX-Q"/>
+</div>
+</div>
+</header>
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden flex justify-between items-center px-margin-mobile h-16 w-full max-w-full bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline top-0 sticky z-50">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-xs">A</div>
+<span class="text-body-lg font-body-lg font-bold text-on-surface">Apex Mfg</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="material-symbols-outlined p-2 relative">
+                notifications
+                <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="material-symbols-outlined p-2">search</button>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop py-6 md:py-8 space-y-8">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Command Center</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Apex Manufacturing India Overview</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Report
+                </button>
+<button class="px-4 py-2 bg-primary rounded-lg text-body-sm font-body-sm text-on-primary hover:bg-primary-container transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span> New Requisition
+                </button>
+</div>
+</section>
+<!-- KPI Band -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface rounded-2xl p-4 md:p-6 elevation-1 border border-[#F1F5F9]">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-outline text-[20px]">account_balance_wallet</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Total Spend</span>
+</div>
+<div class="text-headline-md font-headline-md text-on-surface mb-1">₹128.4 Cr</div>
+<div class="text-label-caps font-label-caps text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +2.4% vs last month
+                </div>
+</div>
+<div class="bg-surface rounded-2xl p-4 md:p-6 elevation-1 border border-[#F1F5F9]">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-outline text-[20px]">request_quote</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Open RFQs</span>
+</div>
+<div class="text-headline-md font-headline-md text-on-surface mb-1">37</div>
+<div class="text-label-caps font-label-caps text-on-surface-variant">Across 12 categories</div>
+</div>
+<div class="bg-surface rounded-2xl p-4 md:p-6 elevation-1 border border-[#F1F5F9]">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-outline text-[20px]">rule</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Pending Approvals</span>
+</div>
+<div class="text-headline-md font-headline-md text-on-surface mb-1 text-secondary">29</div>
+<div class="text-label-caps font-label-caps text-secondary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 5 urgent
+                </div>
+</div>
+<div class="bg-surface rounded-2xl p-4 md:p-6 elevation-1 border border-[#F1F5F9] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-error-container rounded-bl-full opacity-50"></div>
+<div class="flex items-center gap-2 mb-2 relative z-10">
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Risk Alerts</span>
+</div>
+<div class="text-headline-md font-headline-md text-on-surface mb-1 relative z-10">8</div>
+<div class="text-label-caps font-label-caps text-error flex items-center gap-1 relative z-10">
+<span class="material-symbols-outlined text-[14px]">priority_high</span> Action required
+                </div>
+</div>
+</section>
+<!-- AI Insights (Bento/Glassmorphism) -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-ai-violet text-[24px]">auto_awesome</span>
+<h2 class="text-headline-md font-headline-md text-on-surface">AI Recommendations</h2>
+</div>
+<div class="flex overflow-x-auto gap-4 pb-4 hide-scrollbar -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0 snap-x">
+<!-- Insight 1: Savings -->
+<div class="min-w-[280px] md:min-w-[320px] flex-shrink-0 glass-ai rounded-2xl p-5 snap-start relative overflow-hidden group hover:shadow-lg transition-shadow">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-ai-violet opacity-5 rounded-full blur-2xl group-hover:opacity-10 transition-opacity"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="px-2 py-1 bg-surface-container-high text-ai-violet text-label-caps font-label-caps rounded-md flex items-center gap-1 border border-ai-violet/20">
+<span class="material-symbols-outlined text-[12px]">savings</span> Savings
+                        </span>
+<button class="material-symbols-outlined text-outline hover:text-on-surface transition-colors">more_vert</button>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface font-semibold mb-3">Switch MRO repeat purchases to contracted vendors. Save ₹92L.</p>
+<button class="w-full py-2 bg-ai-violet text-white rounded-lg text-body-sm font-body-sm font-semibold hover:opacity-90 transition-opacity">Review Contracts</button>
+</div>
+<!-- Insight 2: Risk -->
+<div class="min-w-[280px] md:min-w-[320px] flex-shrink-0 glass-ai rounded-2xl p-5 snap-start relative overflow-hidden group hover:shadow-lg transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<span class="px-2 py-1 bg-error-container text-on-error-container text-label-caps font-label-caps rounded-md flex items-center gap-1 border border-error/20">
+<span class="material-symbols-outlined text-[12px]">gpp_maybe</span> Risk Alert
+                        </span>
+<button class="material-symbols-outlined text-outline hover:text-on-surface transition-colors">more_vert</button>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface font-semibold mb-1">Precision Tools Co. safety certificate expires in 12 days.</p>
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-3">Vendor ID: V-10492</p>
+<button class="w-full py-2 border border-outline-variant text-on-surface rounded-lg text-body-sm font-body-sm font-semibold hover:bg-surface-container-low transition-colors">Request Update</button>
+</div>
+<!-- Insight 3: Budget -->
+<div class="min-w-[280px] md:min-w-[320px] flex-shrink-0 glass-ai rounded-2xl p-5 snap-start relative overflow-hidden group hover:shadow-lg transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed text-label-caps font-label-caps rounded-md flex items-center gap-1 border border-secondary/20">
+<span class="material-symbols-outlined text-[12px]">account_balance</span> Budget Alert
+                        </span>
+<button class="material-symbols-outlined text-outline hover:text-on-surface transition-colors">more_vert</button>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface font-semibold mb-1">PR-2026-01431 exceeds IT hardware budget by ₹6.5L.</p>
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-3">Dept: Engineering</p>
+<button class="w-full py-2 border border-outline-variant text-on-surface rounded-lg text-body-sm font-body-sm font-semibold hover:bg-surface-container-low transition-colors">View PR Details</button>
+</div>
+</div>
+</section>
+<!-- Main Content Grids -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Urgent Approvals -->
+<div class="lg:col-span-2 space-y-4">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[24px]">assignment_late</span> Urgent Approvals
+                    </h2>
+<a class="text-body-sm font-body-sm text-primary hover:underline" href="#">View All (29)</a>
+</div>
+<div class="bg-surface rounded-2xl elevation-1 border border-[#F1F5F9] overflow-hidden">
+<!-- Approval Item 1 -->
+<div class="p-4 border-b border-outline-variant hover:bg-surface-container-lowest transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0 mt-1 sm:mt-0">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-body-sm font-body-sm font-bold text-on-surface">PO-2026-04582</span>
+<span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-label-caps rounded uppercase">High Value</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-1">TechNova Systems • IT Infrastructure</p>
+<div class="text-data-mono font-data-mono text-on-surface">₹39.8L</div>
+</div>
+</div>
+<div class="flex gap-2 w-full sm:w-auto mt-2 sm:mt-0">
+<button class="flex-1 sm:flex-none px-4 py-2 border border-outline-variant rounded-lg text-body-sm font-body-sm text-on-surface hover:bg-error-container hover:text-on-error-container hover:border-error-container transition-colors">Reject</button>
+<button class="flex-1 sm:flex-none px-4 py-2 bg-primary rounded-lg text-body-sm font-body-sm text-on-primary hover:bg-primary-container transition-colors">Approve</button>
+</div>
+</div>
+<!-- Approval Item 2 -->
+<div class="p-4 hover:bg-surface-container-lowest transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary flex-shrink-0 mt-1 sm:mt-0">
+<span class="material-symbols-outlined">request_quote</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-body-sm font-body-sm font-bold text-on-surface">RFQ-2026-0098</span>
+<span class="px-2 py-0.5 bg-surface-variant text-on-surface-variant text-[10px] font-label-caps rounded uppercase">Award Pending</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-1">Award decision pending for CNC spindle replacement.</p>
+<div class="text-label-caps font-label-caps text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> Due in 2 hours
+                                </div>
+</div>
+</div>
+<div class="flex gap-2 w-full sm:w-auto mt-2 sm:mt-0">
+<button class="flex-1 sm:flex-none px-4 py-2 border border-outline-variant rounded-lg text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors">Review Quotes</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Exception Queue -->
+<div class="space-y-4">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[24px]">queue</span> Exception Queue
+                    </h2>
+</div>
+<div class="bg-surface rounded-2xl elevation-1 border border-[#F1F5F9] p-4 flex flex-col gap-4">
+<!-- Exception Item 1 -->
+<div class="flex items-start gap-3 p-3 rounded-xl bg-error-container/20 border border-error/10">
+<span class="material-symbols-outlined text-error mt-0.5">error</span>
+<div>
+<div class="text-body-sm font-body-sm font-bold text-on-surface mb-1">Invoice Variance</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-2">PO-2026-04492 shows a <strong class="text-error">6.2%</strong> price variance against contracted rates.</p>
+<button class="text-label-caps font-label-caps text-primary hover:underline flex items-center gap-1 uppercase">
+                                Resolve Exception <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Placeholder for empty state or another item to show density -->
+<div class="flex items-center justify-center p-6 border-2 border-dashed border-outline-variant rounded-xl text-outline text-body-sm font-body-sm">
+                        No further exceptions.
+                     </div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden flex justify-around items-center px-2 pb-safe h-[80px] bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 border-t border-outline-variant dark:border-outline shadow-lg dark:shadow-none docked full-width bottom-0 fixed z-50 rounded-t-xl fixed bottom-0 left-0 w-full z-50">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold scale-90 transition-transform duration-200 w-16" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all w-16 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">rule</span>
+<span class="text-[10px] font-label-caps">Approvals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all w-16 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">request_quote</span>
+<span class="text-[10px] font-label-caps">RFQs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all w-16 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+<span class="text-[10px] font-label-caps">POs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all w-16 py-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">menu</span>
+<span class="text-[10px] font-label-caps">More</span>
+</a>
+</nav>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

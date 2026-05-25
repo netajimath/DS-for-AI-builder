@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bali Search Results - Global Stay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#8e3c00",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "outline-variant": "#c3c6d7",
+                        "secondary": "#712ae2",
+                        "tertiary-container": "#b54e00",
+                        "on-background": "#191c1e",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-fixed": "#ffdbca",
+                        "on-surface-variant": "#434655",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#00174b",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#0053db",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary-fixed": "#25005a",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed": "#eaddff",
+                        "outline": "#737686",
+                        "on-surface": "#191c1e",
+                        "on-secondary-container": "#fffbff",
+                        "primary": "#004ac6",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "on-primary-container": "#eeefff",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-container": "#eceef0",
+                        "secondary-container": "#8a4cfc",
+                        "inverse-surface": "#2d3133",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#ffece5",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xl": "40px",
+                        "container-max-width": "1280px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "stack-xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "display-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-md": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body data-show-widget="true" class="bg-surface text-on-surface font-body-md h-full flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="w-full h-[72px] sticky top-0 z-50 flex justify-between items-center px-margin-desktop bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm flex-shrink-0">
+<div class="flex items-center gap-stack-lg">
+<h1 class="text-headline-md font-headline-md text-primary dark:text-primary-fixed cursor-pointer">Global Stay</h1>
+<!-- Search Bar Filters -->
+<div class="hidden md:flex items-center bg-surface-container-lowest border border-outline-variant rounded-full pl-6 pr-2 py-2 shadow-sm ml-8 hover:shadow-md transition-shadow">
+<div class="flex flex-col pr-4 border-r border-outline-variant cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface">Location</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate max-w-[120px]">Bali, Indonesia</span>
+</div>
+<div class="flex flex-col px-4 border-r border-outline-variant cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface">Dates</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate max-w-[150px]">Oct 15 - Oct 22</span>
+</div>
+<div class="flex flex-col px-4 cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface">Guests</span>
+<span class="font-body-md text-body-md text-on-surface-variant">2 guests</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary rounded-full w-10 h-10 flex items-center justify-center transition-colors ml-2">
+<span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors duration-200 text-on-surface-variant dark:text-outline-variant active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors duration-200 text-on-surface-variant dark:text-outline-variant active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors duration-200 text-on-surface-variant dark:text-outline-variant active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="shopping_cart" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant cursor-pointer ml-2">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling user in a bright, modern corporate setting, suitable for a professional corporate app avatar in a light mode theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDNt5k52WF5eI2UWYx6Pg-7kOn0BVEPWM1S2221CBXumBzR2v2p6ncoKZwynMuG0Vs-8rvtYCgtzqx6f9kQFXDQbCdO6qqe-gei1pYwAUeixS4ANZX7iIdMojytuY9fj306f-TaTHomNT6yGZF_4yQo716HhyWXtUwvRsCNxapghn7CiwRfr-w2jMU6CZB9dn_2B--sP3dD0gM-5go0RlZVq-zUahql-y64mGbShvxbO9-aN246akP6FaaM_T9Im_PDH7R9GHz7ik"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area: Split View -->
+<main class="flex-grow flex flex-row overflow-hidden w-full h-[calc(100vh-72px)]">
+<!-- SideNav (Categories) - Optional context, keeping minimal for search results but adhering to JSON if applicable, actually, omitting SideNav to maximize map/list view as per typical split-view search, unless strictly required. The JSON provided it, but the prompt asked for split view list/map. I will include a collapsed or top-level filter bar instead to represent categories. Let's use a smaller horizontal filter bar above the results to honor the SideNav labels minimally without breaking the split layout. -->
+<!-- Left Column: Search Results List -->
+<section class="w-full lg:w-[60%] flex flex-col h-full bg-surface-bright overflow-hidden border-r border-outline-variant">
+<!-- Result Header & Filters -->
+<div class="px-gutter pt-stack-lg pb-stack-sm flex-shrink-0 bg-surface z-10 sticky top-0 shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Over 300 stays in Bali</h2>
+<div class="flex items-center gap-3 overflow-x-auto pb-2 hide-scrollbar">
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="tune" style="font-variation-settings: 'FILL' 0;">tune</span> Filters
+                    </button>
+<!-- Category Chips from JSON -->
+<button class="px-4 py-2 rounded-full border border-primary bg-primary-container/10 text-primary font-label-md text-label-md font-bold whitespace-nowrap transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="domain" style="font-variation-settings: 'FILL' 0;">domain</span> All Properties
+                    </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="apartment" style="font-variation-settings: 'FILL' 0;">apartment</span> Apartments
+                    </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="bungalow" style="font-variation-settings: 'FILL' 0;">bungalow</span> Villas
+                    </button>
+</div>
+</div>
+<!-- Scrollable List -->
+<div class="flex-grow overflow-y-auto p-gutter custom-scrollbar">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Property Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden border border-surface-variant group hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-shadow duration-300 cursor-pointer flex flex-col h-full">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Luxury Villa in Bali" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A stunning, modern luxury tropical villa in Bali with a private infinity pool overlooking lush green rice terraces. The lighting is bright, natural morning sunlight, casting soft shadows. The aesthetic is premium, serene, and modern corporate, utilizing a color palette of vibrant greens, crisp white architecture, and clear blue water." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfZbrYM-Selm_AI8D5hZRJgq0oJieMEjmaOGWvnJDJ-ev9lq6BkJCZ1A-mlbCrMgeuZ109OUzy2eqjPypI8ES0o036v4CoL-PIT7w03Q_339Eot8MwOx0iKb-WYXbqcgs8tiBch0dFU2EJVSF5gogTsPM9zuP0KG3ThatuyH7EXSO0Muwx4EXCWPywsr6A9zPvxFagb4sXc4kbsFFrB-TVB9UtOnLDtMj3ggSBiud-SJmwX7I_1J1GLotpaI51CqdzHEskn0nLYS8"/>
+<button class="absolute top-3 right-3 p-2 rounded-full bg-surface/80 hover:bg-surface text-on-surface-variant transition-colors backdrop-blur-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+<div class="absolute top-3 left-3 px-2 py-1 bg-surface-container-lowest/90 backdrop-blur-md rounded-md border border-outline-variant/50 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[14px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Superhost</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-1 group-hover:text-primary transition-colors">Ubud Jungle Retreat Villa</h3>
+<div class="flex items-center gap-1 text-tertiary-container bg-tertiary-fixed/30 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold">4.96</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">Ubud, Bali, Indonesia</p>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1 mb-4">4 beds • 4 baths • Private Pool</p>
+<div class="mt-auto flex justify-between items-end">
+<div>
+<span class="font-title-lg text-title-lg text-primary font-bold">$245</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ night</span>
+</div>
+<span class="font-label-md text-label-md text-outline underline decoration-outline-variant hover:text-primary transition-colors">Total $1,715</span>
+</div>
+</div>
+</article>
+<!-- Property Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden border border-surface-variant group hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-shadow duration-300 cursor-pointer flex flex-col h-full">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Beachfront Cabin in Bali" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern beachfront cabin in Seminyak, Bali, featuring extensive glass walls offering panoramic ocean views. The scene is illuminated by warm, golden-hour sunlight creating a relaxed, premium resort vibe. The color palette incorporates sandy neutrals, deep ocean blues, and warm wood tones, consistent with a high-end travel marketplace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxjgM6DbN3HUDIGbgFIWdJGuzo5BHNdDLlKJY6DWNHssdE29l_G2anYhEWyppGqyeYrkTtQWgDFtao0BlCdU9lO89h9ImA8aO5Af-zy66ERKKTA-Iq3QkSPRR5l4MhWiIO5FKa12OJQrc3kqkNgMiCKELoyhQgkZgBAYHajq6v8XiPLLJsUoKQm_MoInQ4kDOMpc_sEfGcA_lZuUaDPhgKjTWyoJPVh4trS4en4GsgNp7zOGJ3-MyR8eicZPqD_3IIEHDMhpfw7eA"/>
+<button class="absolute top-3 right-3 p-2 rounded-full bg-surface/80 hover:bg-surface text-on-surface-variant transition-colors backdrop-blur-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-1 group-hover:text-primary transition-colors">Seminyak Ocean View Suite</h3>
+<div class="flex items-center gap-1 text-tertiary-container bg-tertiary-fixed/30 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold">4.85</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">Seminyak, Bali, Indonesia</p>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1 mb-4">1 bed • 1 bath • Beachfront</p>
+<div class="mt-auto flex justify-between items-end">
+<div>
+<span class="font-title-lg text-title-lg text-primary font-bold">$180</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ night</span>
+</div>
+<span class="font-label-md text-label-md text-outline underline decoration-outline-variant hover:text-primary transition-colors">Total $1,260</span>
+</div>
+</div>
+</article>
+<!-- Add a few more placeholders to demonstrate scrolling -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden border border-surface-variant group hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-shadow duration-300 cursor-pointer flex flex-col h-full opacity-70">
+<div class="relative aspect-[4/3] bg-surface-container-high animate-pulse"></div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="h-6 bg-surface-container-high rounded w-3/4 mb-2 animate-pulse"></div>
+<div class="h-4 bg-surface-container-high rounded w-1/2 mb-4 animate-pulse"></div>
+<div class="mt-auto h-8 bg-surface-container-high rounded w-1/3 animate-pulse"></div>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden border border-surface-variant group hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-shadow duration-300 cursor-pointer flex flex-col h-full opacity-70">
+<div class="relative aspect-[4/3] bg-surface-container-high animate-pulse"></div>
+<div class="p-4 flex flex-col flex-grow">
+<div class="h-6 bg-surface-container-high rounded w-3/4 mb-2 animate-pulse"></div>
+<div class="h-4 bg-surface-container-high rounded w-1/2 mb-4 animate-pulse"></div>
+<div class="mt-auto h-8 bg-surface-container-high rounded w-1/3 animate-pulse"></div>
+</div>
+</article>
+</div>
+</div>
+<!-- Compact Footer embedded in list view to adhere to JSON somewhat, though minimal -->
+<footer class="w-full py-stack-md border-t border-outline-variant bg-surface-container-lowest flex flex-col sm:flex-row justify-between items-center px-gutter text-on-surface-variant dark:text-surface-variant font-label-md text-label-md gap-2 flex-shrink-0">
+<span>© 2024 Global Stay Inc. All rights reserved.</span>
+<div class="flex gap-4">
+<span class="hover:text-primary transition-colors cursor-pointer">Privacy Policy</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Terms of Service</span>
+</div>
+</footer>
+</section>
+<!-- Right Column: Interactive Map -->
+<section class="hidden lg:block lg:w-[40%] h-full relative bg-surface-container-high border-l border-outline-variant shadow-inner">
+<!-- Simulated Map Background -->
+<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80')] bg-cover bg-center opacity-60 mix-blend-luminosity" data-alt="A stylized, clean digital map interface showing the island of Bali, Indonesia. The map uses a light-mode color scheme with soft grey landmasses, pale blue oceans, and subtle arterial road lines. It looks like a premium, modern mapping application interface used for a high-end corporate travel site." data-location="Bali, Indonesia" style=""></div>
+<!-- Map Overlay UI (Zoom, etc) -->
+<div class="absolute inset-0 bg-primary/5 mix-blend-multiply pointer-events-none"></div>
+<div class="absolute top-4 right-4 flex flex-col gap-2 z-10">
+<button class="w-10 h-10 bg-surface-container-lowest rounded-md shadow-sm border border-outline-variant flex items-center justify-center hover:bg-surface-container-low transition-colors text-on-surface">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'FILL' 0;">add</span>
+</button>
+<button class="w-10 h-10 bg-surface-container-lowest rounded-md shadow-sm border border-outline-variant flex items-center justify-center hover:bg-surface-container-low transition-colors text-on-surface">
+<span class="material-symbols-outlined" data-icon="remove" style="font-variation-settings: 'FILL' 0;">remove</span>
+</button>
+</div>
+<!-- Map Price Pins -->
+<div class="absolute top-[30%] left-[40%] transform -translate-x-1/2 -translate-y-1/2 z-10 cursor-pointer group">
+<div class="bg-surface-container-lowest text-on-surface font-title-md text-title-md font-bold px-3 py-1.5 rounded-full shadow-md border border-outline-variant group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-all duration-200 relative">
+                    $245
+                    <div class="absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-surface-container-lowest border-b border-r border-outline-variant rotate-45 group-hover:bg-primary group-hover:border-primary transition-all duration-200"></div>
+</div>
+</div>
+<div class="absolute top-[50%] left-[60%] transform -translate-x-1/2 -translate-y-1/2 z-10 cursor-pointer group">
+<div class="bg-surface-container-lowest text-on-surface font-title-md text-title-md font-bold px-3 py-1.5 rounded-full shadow-md border border-outline-variant group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-all duration-200 relative">
+                    $180
+                    <div class="absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-surface-container-lowest border-b border-r border-outline-variant rotate-45 group-hover:bg-primary group-hover:border-primary transition-all duration-200"></div>
+</div>
+</div>
+<div class="absolute top-[20%] left-[70%] transform -translate-x-1/2 -translate-y-1/2 z-10 cursor-pointer group">
+<div class="bg-primary text-on-primary font-title-md text-title-md font-bold px-3 py-1.5 rounded-full shadow-lg border border-primary relative transform scale-110">
+                    $320
+                    <div class="absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-primary border-b border-r border-primary rotate-45"></div>
+</div>
+</div>
+</section>
+</main>
+<style>
+        /* Custom Scrollbar for the list view to keep it clean */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: theme('colors.outline-variant'); 
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline'); 
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</body></html>

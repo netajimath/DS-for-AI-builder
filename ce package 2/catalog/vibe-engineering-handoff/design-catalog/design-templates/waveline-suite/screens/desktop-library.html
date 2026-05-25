@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Waveline — Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+              "background": "#0f172a",
+              "surface": "#1e293b",
+              "surface-dim": "#0f172a",
+              "surface-bright": "#1e293b",
+              "surface-container": "#1e293b",
+              "surface-container-low": "#1e293b",
+              "surface-container-high": "#1e293b",
+              "surface-container-highest": "#334155",
+              "surface-container-lowest": "#1e293b",
+              "surface-variant": "#334155",
+              "surface-tint": "#155dfc",
+              "outline": "#475569",
+              "outline-variant": "#334155",
+              "on-background": "#ffffff",
+              "on-surface": "#ffffff",
+              "on-surface-variant": "#d1d5db",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-error": "#ffffff",
+              "on-primary-container": "#ffffff",
+              "on-secondary-container": "#ffffff",
+              "on-tertiary-container": "#ffffff",
+              "on-primary-fixed": "#ffffff",
+              "on-secondary-fixed": "#ffffff",
+              "on-tertiary-fixed": "#ffffff",
+              "on-primary-fixed-variant": "#ffffff",
+              "on-secondary-fixed-variant": "#d1d5db",
+              "on-tertiary-fixed-variant": "#d1d5db",
+              "on-error-container": "#fca5a5",
+              "inverse-primary": "#155dfc",
+              "inverse-surface": "#f1f5f9",
+              "inverse-on-surface": "#0f172a",
+              "error": "#f87171",
+              "error-container": "#7f1d1d",
+              "secondary": "#94a3b8",
+              "secondary-fixed": "#334155",
+              "secondary-fixed-dim": "#475569",
+              "secondary-container": "#334155",
+              "tertiary": "#992f00",
+              "tertiary-container": "#c33e00",
+              "tertiary-fixed": "#ffdbd0",
+              "tertiary-fixed-dim": "#ffb59c",
+              "primary": "#a855f7",
+              "primary-container": "#9333ea",
+              "primary-fixed": "#a855f7",
+              "primary-fixed-dim": "#a855f7"
+
+      },
+      spacing: {
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "32px",
+              "gutter": "24px",
+              "base": "4px",
+              "margin-desktop": "32px",
+              "margin-mobile": "16px"
+
+      },
+      borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+
+      },
+      fontFamily: {
+              "body-lg": [
+                            "Inter"
+              ],
+              "body-md": [
+                            "Inter"
+              ],
+              "body-sm": [
+                            "Inter"
+              ],
+              "headline-lg": [
+                            "Inter"
+              ],
+              "headline-md": [
+                            "Inter"
+              ],
+              "headline-sm": [
+                            "Inter"
+              ],
+              "display-lg": [
+                            "Inter"
+              ],
+              "label-md": [
+                            "JetBrains Mono"
+              ],
+              "label-sm": [
+                            "JetBrains Mono"
+              ]
+
+      },
+      fontSize: {
+              "display-lg": [
+                            "40px",
+                            {
+                                          "lineHeight": "48px",
+                                          "letterSpacing": "-0.02em",
+                                          "fontWeight": "700"
+                            }
+              ],
+              "headline-lg": [
+                            "28px",
+                            {
+                                          "lineHeight": "36px",
+                                          "letterSpacing": "-0.01em",
+                                          "fontWeight": "700"
+                            }
+              ],
+              "headline-md": [
+                            "22px",
+                            {
+                                          "lineHeight": "28px",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "headline-sm": [
+                            "18px",
+                            {
+                                          "lineHeight": "24px",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "body-lg": [
+                            "16px",
+                            {
+                                          "lineHeight": "24px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "body-md": [
+                            "14px",
+                            {
+                                          "lineHeight": "20px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "body-sm": [
+                            "13px",
+                            {
+                                          "lineHeight": "18px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "label-md": [
+                            "12px",
+                            {
+                                          "lineHeight": "16px",
+                                          "letterSpacing": "0.05em",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "label-sm": [
+                            "11px",
+                            {
+                                          "lineHeight": "16px",
+                                          "letterSpacing": "0.06em",
+                                          "fontWeight": "600"
+                            }
+              ]
+
+      }
+    }
+  }
+}
+</script>
+<style>
+body { font-family: 'Plus Jakarta Sans', sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head><nav class="bg-surface-container border-r border-outline-variant flex flex-col h-screen fixed left-0 top-0 w-64 z-50 py-lg">
+  <div class="px-md mb-lg flex items-center gap-md">
+    <div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold text-lg select-none">W</div>
+    <div>
+      <div class="font-semibold text-headline-sm text-on-surface">Waveline</div>
+      <div class="text-label-sm text-on-surface-variant">Music & Podcasts</div>
+    </div>
+  </div>
+  <div class="flex-1 overflow-y-auto px-sm flex flex-col gap-xs">
+    
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">home</span>
+  <span>Home</span>
+  
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">explore</span>
+  <span>Discover</span>
+  
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-semibold bg-primary/10 cursor-pointer" href="#">
+  <span class="material-symbols-outlined text-xl filled">queue_music</span>
+  <span>Library</span>
+  <span class="ml-auto text-xs font-bold bg-error text-on-error rounded-full w-5 h-5 flex items-center justify-center">on</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">podcasts</span>
+  <span>Podcasts</span>
+  
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">favorite</span>
+  <span>Liked</span>
+  
+</a>
+  </div>
+</nav><div class="flex-1 flex flex-col min-h-screen ml-64">
+<header class="bg-surface-container border-b border-outline-variant sticky top-0 z-40 h-14 flex items-center justify-between px-gutter w-full ml-64" style="width:calc(100% - 16rem)">
+  <div>
+    <span class="font-semibold text-headline-sm text-on-surface">Your library</span>
+    
+  </div>
+  <div class="flex items-center gap-sm">
+    
+    <button class="w-8 h-8 rounded-full hover:bg-surface-container transition-colors flex items-center justify-center text-on-surface-variant">
+      <span class="material-symbols-outlined text-xl">notifications</span>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm font-bold">SA</div>
+  </div>
+</header><main class="flex-1 p-gutter overflow-auto"><div class="grid grid-cols-4 gap-md"><div class="bg-surface-container rounded-xl p-md cursor-pointer hover:bg-surface-container-highest transition-colors"><div class="w-full aspect-square rounded-lg bg-primary/20 flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-primary text-4xl">playlist_play</span></div><div class="text-body-sm font-medium text-on-surface">Chill Vibes 2026</div><div class="text-label-sm text-on-surface-variant">42 tracks · 3h 12m</div><div class="text-label-sm text-primary mt-xs">Created</div></div><div class="bg-surface-container rounded-xl p-md cursor-pointer hover:bg-surface-container-highest transition-colors"><div class="w-full aspect-square rounded-lg bg-primary/20 flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-primary text-4xl">playlist_play</span></div><div class="text-body-sm font-medium text-on-surface">Late Night Drive</div><div class="text-label-sm text-on-surface-variant">28 tracks · 2h 04m</div><div class="text-label-sm text-primary mt-xs">Created</div></div><div class="bg-surface-container rounded-xl p-md cursor-pointer hover:bg-surface-container-highest transition-colors"><div class="w-full aspect-square rounded-lg bg-primary/20 flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-primary text-4xl">playlist_play</span></div><div class="text-body-sm font-medium text-on-surface">Workout Mix</div><div class="text-label-sm text-on-surface-variant">34 tracks · 2h 18m</div><div class="text-label-sm text-primary mt-xs">Created</div></div><div class="bg-surface-container rounded-xl p-md cursor-pointer hover:bg-surface-container-highest transition-colors"><div class="w-full aspect-square rounded-lg bg-primary/20 flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-primary text-4xl">playlist_play</span></div><div class="text-body-sm font-medium text-on-surface">Jazz Standards</div><div class="text-label-sm text-on-surface-variant">89 tracks · 6h 55m</div><div class="text-label-sm text-primary mt-xs">Saved</div></div></div></main>
+</div><body data-show-widget="true" class="dark bg-background text-on-background antialiased flex">
+
+</body></html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OpsCommand - Predictive Maintenance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "primary-fixed": "#dae2fd",
+                        "surface-variant": "#353436",
+                        "on-tertiary": "#003733",
+                        "on-secondary-fixed": "#001551",
+                        "surface-dim": "#131315",
+                        "on-error-container": "#ffdad6",
+                        "outline": "#909097",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "on-primary": "#283044",
+                        "tertiary": "#80d5cb",
+                        "secondary-container": "#0040cb",
+                        "surface-container-low": "#1b1b1d",
+                        "on-primary-fixed": "#131b2e",
+                        "background": "#131315",
+                        "outline-variant": "#45464d",
+                        "on-tertiary-fixed": "#00201d",
+                        "inverse-primary": "#565e74",
+                        "on-secondary-container": "#b2c0ff",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-bright": "#39393b",
+                        "on-surface": "#e4e2e4",
+                        "tertiary-fixed": "#9cf2e8",
+                        "inverse-surface": "#e4e2e4",
+                        "on-secondary": "#002682",
+                        "surface": "#131315",
+                        "secondary": "#b7c4ff",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-tint": "#bec6e0",
+                        "secondary-fixed": "#dce1ff",
+                        "on-primary-container": "#798098",
+                        "on-tertiary-container": "#358e86",
+                        "on-surface-variant": "#c6c6cd",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "primary": "#bec6e0",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1f1f21",
+                        "tertiary-container": "#001c19",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "primary-container": "#0f172a",
+                        "inverse-on-surface": "#303032",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "on-background": "#e4e2e4",
+                        "surface-container-highest": "#353436"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "safe": "env(safe-area-inset-bottom)"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-mono": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-mono": ["13px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+        .ai-gradient { background: linear-gradient(135deg, rgba(128, 90, 213, 0.1) 0%, rgba(15, 23, 42, 0) 100%); }
+        .ai-border { border-color: rgba(128, 90, 213, 0.3); }
+        .progress-ring__circle { transition: stroke-dashoffset 0.35s; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md text-body-md md:hidden min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary w-full sticky top-0 border-b border-outline-variant dark:border-outline-variant z-40">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full">
+<button aria-label="Menu" class="flex items-center justify-center p-sm hover:bg-surface-container-high transition-colors active:scale-95 duration-100 rounded-full">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">OpsCommand</h1>
+<button aria-label="Search" class="flex items-center justify-center p-sm hover:bg-surface-container-high transition-colors active:scale-95 duration-100 rounded-full">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-margin-mobile flex flex-col gap-md pb-24">
+<!-- Page Title -->
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Predictive Analytics</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Real-time failure forecasting</p>
+</div>
+<!-- High Priority AI Alert Card -->
+<article class="bg-surface-container rounded-xl border border-error/50 p-md flex flex-col gap-md ai-gradient relative overflow-hidden shadow-md">
+<div class="absolute top-0 right-0 p-sm">
+<span class="material-symbols-outlined text-error" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-mono text-label-mono text-error">PRED-2026-1188</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-xs">Main Bearing Wear</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Centrifugal Pump C-09</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-headline-sm text-headline-sm text-error font-bold">78%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Failure Prob</span>
+</div>
+</div>
+<div class="bg-error-container/20 border border-error-container p-sm rounded-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-error" data-icon="schedule">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface">Estimated failure window: <strong class="text-error">72 hours</strong></span>
+</div>
+<button class="bg-[#DC2626] text-white font-label-sm text-label-sm py-sm px-md rounded-lg flex items-center justify-center gap-sm hover:bg-[#B91C1C] transition-colors w-full mt-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="build">build</span>
+                Create Work Order from Alert
+            </button>
+</article>
+<!-- KPI Summary Grids -->
+<div class="grid grid-cols-2 gap-sm">
+<!-- MTBF Card -->
+<div class="bg-surface-container rounded-lg border border-outline-variant p-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">MTBF</span>
+<div class="flex items-end gap-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">42.6</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant pb-[2px]">days</span>
+</div>
+<div class="mt-xs flex items-center gap-xs text-tertiary">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span class="font-label-sm text-label-sm">+2.4%</span>
+</div>
+</div>
+<!-- MTTR Card -->
+<div class="bg-surface-container rounded-lg border border-outline-variant p-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">MTTR</span>
+<div class="flex items-end gap-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">5.8</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant pb-[2px]">hrs</span>
+</div>
+<div class="mt-xs flex items-center gap-xs text-error">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span class="font-label-sm text-label-sm">+0.5h</span>
+</div>
+</div>
+</div>
+<!-- Downtime Trends & Cost -->
+<article class="bg-surface-container rounded-xl border border-outline-variant p-md flex flex-col gap-md">
+<div class="flex justify-between items-center">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Downtime &amp; Cost Impact</h3>
+<span class="font-label-mono text-label-mono text-primary">₹42.8L</span>
+</div>
+<!-- Simplified Sparkline Representation -->
+<div class="h-16 w-full border-b border-l border-outline-variant relative flex items-end justify-between px-xs pb-xs pt-sm">
+<!-- Mock Bars -->
+<div class="w-1/6 bg-primary/20 hover:bg-primary/40 transition-colors h-[40%] rounded-t-sm"></div>
+<div class="w-1/6 bg-primary/20 hover:bg-primary/40 transition-colors h-[60%] rounded-t-sm"></div>
+<div class="w-1/6 bg-primary/20 hover:bg-primary/40 transition-colors h-[30%] rounded-t-sm"></div>
+<div class="w-1/6 bg-error/40 hover:bg-error/60 transition-colors h-[90%] rounded-t-sm"></div>
+<div class="w-1/6 bg-primary/20 hover:bg-primary/40 transition-colors h-[50%] rounded-t-sm"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+</div>
+</article>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant">
+<div class="fixed bottom-0 left-0 right-0 flex justify-around items-center h-16 pb-safe w-full">
+<button aria-label="Home" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-transform duration-150 p-xs">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-xs hidden sm:block">Home</span>
+</button>
+<button aria-label="Work" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-transform duration-150 p-xs">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-sm text-label-sm mt-xs hidden sm:block">Work</span>
+</button>
+<button aria-label="Assets" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:text-on-surface active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+<span class="font-label-sm text-label-sm mt-xs hidden sm:block">Assets</span>
+</button>
+<button aria-label="Defects" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-transform duration-150 p-xs">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+<span class="font-label-sm text-label-sm mt-xs hidden sm:block">Defects</span>
+</button>
+</div>
+</nav>
+</body></html>

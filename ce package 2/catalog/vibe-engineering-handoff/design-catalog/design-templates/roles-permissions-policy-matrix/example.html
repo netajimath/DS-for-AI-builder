@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Roles &amp; Permissions</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary": "#4d556b",
+                        "on-error": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "outline-variant": "#c3c6d7",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#004e61",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#656d84",
+                        "on-secondary-fixed": "#001f28",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#6cd3f7",
+                        "secondary": "#006780",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline": "#737686",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "primary": "#004ac6",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#b7eaff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-tint": "#0053db",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-secondary-container": "#006077",
+                        "secondary-container": "#76dcff",
+                        "on-tertiary-container": "#eef0ff",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d3e4fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "technical-md": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "technical-sm": ["IBM Plex Mono"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "technical-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "technical-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased md:hidden">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-margin-mobile h-16 sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md text-label-md">
+                U
+            </div>
+<h1 class="text-headline-sm-mobile font-headline-sm-mobile text-primary font-bold">Production</h1>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 p-2 rounded-full active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto pb-[120px] pt-lg">
+<div class="grid grid-cols-4 gap-md px-margin-mobile">
+<!-- Page Title Area (Contextual) -->
+<div class="col-span-4 mb-sm">
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">Role Governance</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">Review and manage access policies.</p>
+</div>
+<!-- Sensitive Warning Banner -->
+<div class="col-span-4 bg-error-container/20 border border-error/30 rounded-lg p-md flex gap-sm items-start shadow-sm">
+<span class="material-symbols-outlined text-error mt-xs">warning</span>
+<div>
+<h3 class="text-label-md font-label-md text-error">Sensitive Operations</h3>
+<p class="text-body-sm font-body-sm text-on-error-container mt-1">Assigning Super Admin requires dual-approval. Proceed with extreme caution.</p>
+</div>
+</div>
+<!-- Role Summary List -->
+<!-- Super Admin Card (Collapsed) -->
+<div class="col-span-4 bg-surface border border-outline-variant rounded-xl p-md shadow-sm">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h3 class="text-headline-sm-mobile font-headline-sm-mobile text-on-surface">Super Admin</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">8 assigned</p>
+</div>
+<span class="bg-error text-on-error text-technical-sm font-technical-sm px-2 py-1 rounded">Critical</span>
+</div>
+</div>
+<!-- Security Admin Card (Expanded Detail View) -->
+<div class="col-span-4 bg-surface border-2 border-primary-container rounded-xl p-md shadow-sm relative overflow-hidden">
+<!-- Subtle background accent for active card -->
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-sm pl-2">
+<div>
+<h3 class="text-headline-sm-mobile font-headline-sm-mobile text-on-surface">Security Admin</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">12 assigned</p>
+</div>
+<span class="bg-secondary text-on-secondary text-technical-sm font-technical-sm px-2 py-1 rounded">High</span>
+</div>
+<div class="pl-2 mt-md">
+<p class="text-body-sm font-body-sm text-on-surface mb-md">Manages security policies and identity controls. Can audit but not modify user data.</p>
+<div class="space-y-sm">
+<!-- Permission Group 1 -->
+<div class="bg-surface-container-low rounded-lg p-sm border border-surface-variant">
+<h4 class="text-label-md font-label-md text-on-surface mb-xs">User Management</h4>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="bg-surface-variant text-on-surface text-technical-sm font-technical-sm px-2 py-1 rounded border border-outline-variant/50">View</span>
+<span class="bg-primary-container/20 text-primary-container text-technical-sm font-technical-sm px-2 py-1 rounded border border-primary-container/30">Edit</span>
+</div>
+</div>
+<!-- Permission Group 2 -->
+<div class="bg-surface-container-low rounded-lg p-sm border border-surface-variant">
+<h4 class="text-label-md font-label-md text-on-surface mb-xs">Security Policies</h4>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="bg-surface-variant text-on-surface text-technical-sm font-technical-sm px-2 py-1 rounded border border-outline-variant/50">View</span>
+<span class="bg-secondary-container/30 text-on-secondary-container text-technical-sm font-technical-sm px-2 py-1 rounded border border-secondary-container/50">Create</span>
+<span class="bg-primary-container/20 text-primary-container text-technical-sm font-technical-sm px-2 py-1 rounded border border-primary-container/30">Approve</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- User Admin Card (Collapsed) -->
+<div class="col-span-4 bg-surface border border-outline-variant rounded-xl p-md shadow-sm">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h3 class="text-headline-sm-mobile font-headline-sm-mobile text-on-surface">User Admin</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">45 assigned</p>
+</div>
+<span class="bg-surface-variant text-on-surface text-technical-sm font-technical-sm px-2 py-1 rounded border border-outline-variant">Medium</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom CTA -->
+<div class="fixed bottom-[76px] left-0 w-full px-margin-mobile py-md bg-gradient-to-t from-surface via-surface/90 to-transparent z-30">
+<button class="w-full bg-primary text-on-primary text-label-md font-label-md py-3 rounded-lg shadow-lg hover:opacity-90 active:scale-[0.98] transition-all flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">edit_document</span>
+            Request Role Change
+        </button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-inverse-surface border-t border-outline-variant shadow-lg pb-[env(safe-area-inset-bottom,12px)]">
+<!-- Inactive Tab -->
+<a class="flex flex-col items-center justify-center text-outline-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-150 w-16" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="text-[10px] font-label-md">Home</span>
+</a>
+<!-- Active Tab (Users maps to Role Governance) -->
+<a class="flex flex-col items-center justify-center text-primary-fixed-dim bg-white/10 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-150 w-16" href="#">
+<span class="material-symbols-outlined icon-fill mb-1">group</span>
+<span class="text-[10px] font-label-md">Users</span>
+</a>
+<!-- Inactive Tab -->
+<a class="flex flex-col items-center justify-center text-outline-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-150 w-16" href="#">
+<span class="material-symbols-outlined mb-1">verified_user</span>
+<span class="text-[10px] font-label-md">Approvals</span>
+</a>
+<!-- Inactive Tab -->
+<a class="flex flex-col items-center justify-center text-outline-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-150 w-16" href="#">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+<span class="text-[10px] font-label-md">Logs</span>
+</a>
+<!-- Inactive Tab -->
+<a class="flex flex-col items-center justify-center text-outline-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-150 w-16" href="#">
+<span class="material-symbols-outlined mb-1">menu</span>
+<span class="text-[10px] font-label-md">More</span>
+</a>
+</nav>
+</body></html>

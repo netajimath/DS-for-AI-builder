@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lexicon Support - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#213145",
+                      "surface": "#f8f9ff",
+                      "on-tertiary-fixed": "#00201d",
+                      "secondary-fixed": "#dbe1ff",
+                      "secondary-container": "#316bf3",
+                      "on-secondary-container": "#fefcff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "surface-tint": "#4d44e3",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-background": "#0b1c30",
+                      "surface-dim": "#cbdbf5",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "on-error-container": "#93000a",
+                      "tertiary-container": "#006c64",
+                      "on-primary-container": "#dad7ff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#94eae0",
+                      "inverse-primary": "#c3c0ff",
+                      "secondary": "#0051d5",
+                      "surface-variant": "#d3e4fe",
+                      "on-surface": "#0b1c30",
+                      "background": "#f8f9ff",
+                      "primary": "#3525cd",
+                      "outline": "#777587",
+                      "surface-bright": "#f8f9ff",
+                      "tertiary": "#00524c",
+                      "primary-container": "#4f46e5",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#e5eeff",
+                      "surface-container-low": "#eff4ff",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#0f0069",
+                      "tertiary-fixed-dim": "#80d5cb",
+                      "on-surface-variant": "#464555",
+                      "outline-variant": "#c7c4d8",
+                      "on-secondary-fixed": "#00174b",
+                      "surface-container-highest": "#d3e4fe",
+                      "tertiary-fixed": "#9cf2e8",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "primary-fixed": "#e2dfff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "margin-desktop": "32px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "rhythm": "8px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            bottom: -24px;
+            left: 11px;
+            width: 2px;
+            background-color: #3525cd;
+            z-index: 0;
+        }
+        .timeline-item:last-child .timeline-line::before {
+            display: none;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-full py-md gap-xs overflow-y-auto docked left-0 h-screen w-64 border-r border-outline-variant bg-surface-container-low sticky top-0 shrink-0">
+<div class="px-md mb-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Lexicon</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Support Engine</p>
+</div>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high transition-all duration-200 mx-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">confirmation_number</span>
+            Tickets
+        </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high transition-all duration-200 mx-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">chat</span>
+            Conversations
+        </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high transition-all duration-200 mx-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bolt</span>
+            Macros
+        </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high transition-all duration-200 mx-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">sentiment_satisfied</span>
+            CSAT
+        </a>
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-md py-sm font-semibold hover:bg-surface-container-high transition-all duration-200 mx-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+            Dashboard
+        </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high transition-all duration-200 mx-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">database</span>
+            Records
+        </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high transition-all duration-200 mx-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_tree</span>
+            Workflows
+        </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high transition-all duration-200 mx-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">assignment</span>
+            Tasks
+        </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high transition-all duration-200 mx-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">fact_check</span>
+            Approvals
+        </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high transition-all duration-200 mx-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+            Reports
+        </a>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col w-full min-h-screen">
+<!-- TopNavBar (Mobile only) -->
+<header class="md:hidden flex justify-between items-center w-full h-16 px-md sticky top-0 z-50 bg-surface shadow-sm">
+<div class="flex items-center gap-sm">
+<span class="font-headline-md text-headline-md font-bold text-primary">Lexicon Support</span>
+</div>
+<div class="flex items-center gap-md text-primary">
+<button class="hover:bg-surface-container p-sm rounded-full transition-colors duration-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-surface-container p-sm rounded-full transition-colors duration-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">help</span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVxnfpcPwConfPU_tojSBgOob2L-jXbs_aLHlA_c7kQe9UJNIaK0jj_w0kzrBb4oN3oNLUodERrX42qfQBTB95OFCkyMUyZHXOcyQnFSGDKHfLlij6DNbRh8c5WxXPX-KbrXuCAbCfwtXXpS7cg2fMAUXrbWNeQRIkZ-UlTwcqv85TSgv5EB-2IYhXlY7gMsvQcEq72Ws6Ms7ByOr9ZJQBYNkJhrEf_HQ4zd_kZ-PTHPNngvARFFEtY4BleENE08I1Kpz88xnHcw"/>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop overflow-y-auto">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-background">Overview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Real-time performance metrics and active workflows.</p>
+</div>
+<div class="hidden md:flex gap-sm">
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-label-md text-label-md text-primary hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; font-size: 18px;">bolt</span>
+                        Search Macros
+                    </button>
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-label-md text-label-md text-primary hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; font-size: 18px;">analytics</span>
+                        View Reports
+                    </button>
+<button class="flex items-center gap-xs px-md py-sm bg-gradient-to-r from-primary to-secondary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 18px;">add</span>
+                        Create Ticket
+                    </button>
+</div>
+</div>
+<!-- Quick Actions (Mobile) -->
+<div class="flex md:hidden gap-sm mb-lg overflow-x-auto pb-sm snap-x">
+<button class="snap-start shrink-0 flex items-center gap-xs px-md py-sm bg-gradient-to-r from-primary to-secondary text-on-primary rounded-lg font-label-md text-label-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 18px;">add</span>
+                    Create Ticket
+                </button>
+<button class="snap-start shrink-0 flex items-center gap-xs px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-label-md text-label-md text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; font-size: 18px;">bolt</span>
+                    Search Macros
+                </button>
+<button class="snap-start shrink-0 flex items-center gap-xs px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-label-md text-label-md text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; font-size: 18px;">analytics</span>
+                    View Reports
+                </button>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter mb-xl">
+<!-- Open Tickets -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] p-md shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="flex justify-between items-start mb-sm">
+<p class="font-label-md text-label-md text-on-surface-variant">Open Tickets</p>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">confirmation_number</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<h3 class="font-display-lg text-display-lg text-on-background">142</h3>
+<span class="font-label-sm text-label-sm text-error bg-error-container px-xs py-[2px] rounded-full flex items-center">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 12%
+                        </span>
+</div>
+</div>
+<!-- Avg. Response Time -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] p-md shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="flex justify-between items-start mb-sm">
+<p class="font-label-md text-label-md text-on-surface-variant">Avg. Response Time</p>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">schedule</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<h3 class="font-display-lg text-display-lg text-on-background">14m</h3>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-fixed-dim px-xs py-[2px] rounded-full flex items-center">
+<span class="material-symbols-outlined text-[14px]">trending_down</span> 5%
+                        </span>
+</div>
+</div>
+<!-- CSAT Score -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] p-md shadow-sm hover:shadow-md transition-shadow duration-200 relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 bg-gradient-to-br from-primary to-secondary pointer-events-none"></div>
+<div class="flex justify-between items-start mb-sm relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant">CSAT Score</p>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">sentiment_satisfied</span>
+</div>
+<div class="flex items-baseline gap-sm relative z-10">
+<h3 class="font-display-lg text-display-lg text-on-background">88%</h3>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-fixed-dim px-xs py-[2px] rounded-full flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> 2%
+                        </span>
+</div>
+</div>
+<!-- Active Agents -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] p-md shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="flex justify-between items-start mb-sm">
+<p class="font-label-md text-label-md text-on-surface-variant">Active Agents</p>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">support_agent</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<h3 class="font-display-lg text-display-lg text-on-background">24</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 30 online</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout for Main Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Ticket Volume Trends Chart (Spans 2 columns on large screens) -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-[16px] p-lg shadow-sm">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-background">Ticket Volume Trends</h3>
+<div class="flex bg-surface-container-low rounded-lg p-[2px]">
+<button class="px-sm py-xs font-label-sm text-label-sm rounded-md bg-surface-container-lowest text-on-background shadow-sm">24h</button>
+<button class="px-sm py-xs font-label-sm text-label-sm rounded-md text-on-surface-variant hover:bg-surface-container">7d</button>
+</div>
+</div>
+<!-- Placeholder for Chart -->
+<div class="h-64 w-full bg-surface-container-low rounded-lg flex items-center justify-center border border-dashed border-outline-variant relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9IiNjN2M0ZDgiLz48L3N2Zz4=')] opacity-30"></div>
+<!-- Simulated Chart Lines using Tailwind Gradients -->
+<div class="absolute bottom-0 left-0 right-0 h-48 flex items-end px-md gap-sm z-10">
+<div class="w-full h-[40%] bg-gradient-to-t from-primary-container/20 to-transparent rounded-t-sm border-t-2 border-primary"></div>
+<div class="w-full h-[60%] bg-gradient-to-t from-primary-container/20 to-transparent rounded-t-sm border-t-2 border-primary"></div>
+<div class="w-full h-[30%] bg-gradient-to-t from-primary-container/20 to-transparent rounded-t-sm border-t-2 border-primary"></div>
+<div class="w-full h-[80%] bg-gradient-to-t from-primary-container/20 to-transparent rounded-t-sm border-t-2 border-primary"></div>
+<div class="w-full h-[50%] bg-gradient-to-t from-primary-container/20 to-transparent rounded-t-sm border-t-2 border-primary"></div>
+<div class="w-full h-[90%] bg-gradient-to-t from-primary-container/20 to-transparent rounded-t-sm border-t-2 border-primary"></div>
+<div class="w-full h-[70%] bg-gradient-to-t from-primary-container/20 to-transparent rounded-t-sm border-t-2 border-primary"></div>
+</div>
+</div>
+</div>
+<!-- Priority Queue -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] p-lg shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-background flex items-center gap-xs">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+                            Priority Queue
+                        </h3>
+<button class="font-label-sm text-label-sm text-primary hover:underline">View All</button>
+</div>
+<div class="flex-1 overflow-y-auto pr-xs space-y-sm">
+<!-- Priority Item 1 -->
+<div class="p-sm bg-surface-container-low rounded-lg border-l-4 border-error hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">#TK-8992</span>
+<span class="font-label-sm text-label-sm text-error bg-error-container px-xs py-[2px] rounded-full">Urgent</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-background mb-xs truncate">Payment Gateway Failure</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Enterprise client unable to process transactions.</p>
+<div class="mt-sm flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="font-label-sm text-label-sm">5m ago</span>
+</div>
+</div>
+<!-- Priority Item 2 -->
+<div class="p-sm bg-surface-container-low rounded-lg border-l-4 border-error hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">#TK-8987</span>
+<span class="font-label-sm text-label-sm text-error bg-error-container px-xs py-[2px] rounded-full">Urgent</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-background mb-xs truncate">Data Loss Report</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">User reports missing files after sync.</p>
+<div class="mt-sm flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="font-label-sm text-label-sm">12m ago</span>
+</div>
+</div>
+<!-- Priority Item 3 -->
+<div class="p-sm bg-surface-container-low rounded-lg border-l-4 border-secondary hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">#TK-8985</span>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed-dim px-xs py-[2px] rounded-full">High</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-background mb-xs truncate">API Rate Limit Exceeded</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Integration failing for partner account.</p>
+<div class="mt-sm flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="font-label-sm text-label-sm">28m ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Customer Activity (Full Width in Grid) -->
+<div class="lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-[16px] p-lg shadow-sm mt-lg">
+<div class="flex justify-between items-center mb-md border-b border-outline-variant pb-sm">
+<h3 class="font-headline-md text-headline-md text-on-background">Recent Customer Activity</h3>
+</div>
+<div class="flex flex-col">
+<!-- Activity List Items using Timeline Pattern -->
+<div class="relative pl-md py-sm">
+<!-- Item 1 -->
+<div class="timeline-item relative pb-md">
+<div class="timeline-line"></div>
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-primary flex items-center justify-center z-10 -ml-3">
+<span class="material-symbols-outlined text-[14px] text-primary">chat</span>
+</div>
+<div class="ml-lg">
+<div class="flex justify-between items-start">
+<p class="font-label-md text-label-md text-on-background">Sarah Jenkins <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">replied to</span> #TK-8950</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Just now</span>
+</div>
+<div class="mt-xs p-sm bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="font-body-sm text-body-sm text-on-surface-variant">"Yes, clearing the cache resolved the issue. Thank you for the quick help!"</p>
+</div>
+<div class="mt-sm">
+<span class="font-label-sm text-label-sm px-xs py-[2px] bg-tertiary-fixed text-on-tertiary-fixed rounded-full">Resolved</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="timeline-item relative pb-md">
+<div class="timeline-line"></div>
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-secondary flex items-center justify-center z-10 -ml-3">
+<span class="material-symbols-outlined text-[14px] text-secondary">add_circle</span>
+</div>
+<div class="ml-lg">
+<div class="flex justify-between items-start">
+<p class="font-label-md text-label-md text-on-background">Acme Corp <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">submitted new ticket</span> #TK-8995</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">15m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-background mt-xs">Dashboard export failing consistently.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="timeline-item relative pb-xs">
+<div class="timeline-line"></div>
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-outline flex items-center justify-center z-10 -ml-3">
+<span class="material-symbols-outlined text-[14px] text-outline">thumb_up</span>
+</div>
+<div class="ml-lg">
+<div class="flex justify-between items-start">
+<p class="font-label-md text-label-md text-on-background">System <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">recorded positive CSAT rating for</span> #TK-8912</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Agent: Michael Chang. Score: 5/5.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="flex flex-col md:flex-row justify-between items-center w-full px-xl py-lg mt-auto bg-surface-container-lowest border-t border-outline-variant flat no shadows">
+<div class="flex items-center gap-sm mb-sm md:mb-0">
+<span class="font-label-md text-label-md font-bold text-on-surface">Lexicon</span>
+<span class="font-body-sm text-body-sm text-secondary">© 2024 Lexicon Support Engine</span>
+</div>
+<div class="flex gap-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#">Help Center</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
+</div>
+</footer>
+</div>
+</body></html>

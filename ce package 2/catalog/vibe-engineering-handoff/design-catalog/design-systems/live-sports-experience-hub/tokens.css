@@ -1,0 +1,26 @@
+/* Nexu-compatible flexible tokens. User/brand override layer included. */
+:root {
+  --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --surface-3:#E2E8F0;
+  --fg:#0F172A; --fg-2:#475569; --muted:#64748B; --border:#CBD5E1; --border-soft:#E2E8F0;
+  --brand-primary:#0F172A; --brand-primary-deep:#2563EB; --brand-primary-soft:#F8FAFC; --brand-primary-on:#FFFFFF;
+  --brand-secondary:#DC2626; --brand-secondary-deep:#991B1B; --brand-secondary-soft:#FEF2F2;
+  --user-brand-primary:var(--brand-primary); --user-brand-secondary:var(--brand-secondary);
+  --accent:var(--user-brand-primary); --accent-2:var(--user-brand-secondary); --accent-on:var(--brand-primary-on);
+  --accent-soft:color-mix(in oklab, var(--accent), white 88%); --accent-hover:color-mix(in oklab, var(--accent), black 10%);
+  --success:#16A34A; --warn:#D97706; --danger:#DC2626; --info:#2563EB;
+  --font-display:Inter, ui-sans-serif, system-ui, sans-serif; --font-body:Inter, ui-sans-serif, system-ui, sans-serif; --font-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --text-xs:12px; --text-sm:13px; --text-base:15px; --text-lg:18px; --text-xl:22px; --text-2xl:30px; --text-3xl:42px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-8:32px; --space-10:40px;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:20px; --radius-xl:28px; --radius-pill:999px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.08); --shadow-md:0 18px 48px rgba(15,23,42,.14);
+  --focus:0 0 0 4px color-mix(in oklab, var(--accent), transparent 72%);
+  --motion-fast:130ms; --motion-base:220ms; --ease-standard:cubic-bezier(.2,0,0,1);
+  --control-h:42px; --card-pad:20px; --vibe-grid-gap:16px; --vibe-density-control:42px;
+}
+[data-brand-theme="custom"] { --user-brand-primary:#004994; --user-brand-secondary:#FF7C04; }
+[data-color-family="green"] { --user-brand-primary:#16A34A; --user-brand-secondary:#0F766E; }
+[data-color-family="turquoise"] { --user-brand-primary:#0891B2; --user-brand-secondary:#14B8A6; }
+[data-color-family="blue"] { --user-brand-primary:#2563EB; --user-brand-secondary:#0EA5E9; }
+[data-color-family="red"] { --user-brand-primary:#DC2626; --user-brand-secondary:#F97316; }
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

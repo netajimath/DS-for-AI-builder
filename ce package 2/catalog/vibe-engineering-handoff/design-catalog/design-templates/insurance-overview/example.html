@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Insurance Portal Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3f5",
+                        "surface": "#fcf8fa",
+                        "secondary": "#1d4ed8",
+                        "surface-container-high": "#eae7e9",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#303032",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "surface-container-highest": "#e4e2e4",
+                        "surface-variant": "#e4e2e4",
+                        "on-background": "#1b1b1d",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-tint": "#565e74",
+                        "on-primary-container": "#7c839b",
+                        "tertiary": "#000000",
+                        "on-surface": "#1b1b1d",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-bright": "#fcf8fa",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "surface-dim": "#dcd9db",
+                        "primary-container": "#131b2e",
+                        "on-secondary-fixed": "#001551",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#dce1ff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#271901",
+                        "background": "#fcf8fa",
+                        "on-tertiary-container": "#98805d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "outline": "#76777d",
+                        "surface-container": "#f0edef",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#271901",
+                        "inverse-on-surface": "#f3f0f2",
+                        "secondary-container": "#4069f2",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "primary-fixed-dim": "#bec6e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "margin": "32px",
+                        "xxl": "48px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "headline-sm": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "hero-title": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pt-[72px] pb-[96px] overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-container">
+<nav class="fixed top-0 w-full z-50 bg-surface dark:bg-inverse-surface shadow-sm flex justify-between items-center px-4 h-16 transition-colors duration-200 ease-in-out md:hidden">
+<button class="text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-highest p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-on-primary-fixed">
+            Insurance Portal
+        </div>
+<button class="text-on-surface-variant dark:text-outline hover:bg-surface-container-low dark:hover:bg-surface-container-highest p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</nav>
+<main class="w-full max-w-[1440px] mx-auto">
+<section class="bg-gradient-to-br from-primary-container to-secondary-container text-on-primary rounded-xl mx-md mt-sm p-lg shadow-lg relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-40 h-40 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile mb-xs relative z-10">Good morning, Sarah</h1>
+<p class="font-body-md text-body-md text-primary-fixed-dim opacity-90 relative z-10">Your portfolio is secure and up to date.</p>
+</section>
+<section class="px-md mt-lg grid grid-cols-2 gap-sm">
+<div class="col-span-2 bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-surface-container flex flex-col justify-between relative overflow-hidden group hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)] transition-shadow duration-300">
+<div class="flex justify-between items-start mb-xl relative z-10">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Total Coverage</p>
+<h2 class="font-hero-title text-hero-title text-on-surface">$1.2M</h2>
+</div>
+<div class="bg-secondary/10 p-2 rounded-full text-secondary">
+<span class="material-symbols-outlined">shield</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden relative z-10">
+<div class="bg-secondary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-surface-container flex flex-col items-start justify-between hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)] transition-shadow duration-300">
+<span class="material-symbols-outlined text-secondary mb-sm">library_books</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">3</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Active Policies</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-surface-container flex flex-col items-start justify-between hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)] transition-shadow duration-300">
+<span class="material-symbols-outlined text-error mb-sm">warning</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">1</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Open Claim</p>
+</div>
+</div>
+</section>
+<section class="px-md mt-sm">
+<div class="bg-surface-container rounded-xl p-md flex items-center justify-between border-l-4 border-tertiary-fixed-dim shadow-[0_4px_20px_rgba(15,23,42,0.05)]">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-xs">Next Renewal</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">Auto Policy</p>
+</div>
+<div class="text-right flex items-baseline gap-1">
+<p class="font-headline-md text-headline-md text-on-surface">14</p>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Days</p>
+</div>
+</div>
+</section>
+<section class="px-md mt-lg">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Quick Actions</h3>
+<div class="grid grid-cols-3 gap-sm">
+<button class="bg-surface-container-lowest border border-surface-container rounded-xl p-sm flex flex-col items-center justify-center text-center shadow-[0_4px_20px_rgba(15,23,42,0.05)] hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)] transition-shadow duration-200">
+<div class="bg-primary/5 p-2 rounded-full text-primary mb-2">
+<span class="material-symbols-outlined">assignment_add</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">File Claim</span>
+</button>
+<button class="bg-surface-container-lowest border border-surface-container rounded-xl p-sm flex flex-col items-center justify-center text-center shadow-[0_4px_20px_rgba(15,23,42,0.05)] hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)] transition-shadow duration-200">
+<div class="bg-secondary/5 p-2 rounded-full text-secondary mb-2">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Pay Premium</span>
+</button>
+<button class="bg-surface-container-lowest border border-surface-container rounded-xl p-sm flex flex-col items-center justify-center text-center shadow-[0_4px_20px_rgba(15,23,42,0.05)] hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)] transition-shadow duration-200">
+<div class="bg-tertiary-fixed-dim/20 p-2 rounded-full text-on-tertiary-fixed-variant mb-2">
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Contact Agent</span>
+</button>
+</div>
+</section>
+<section class="px-md mt-lg mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Recent Activity</h3>
+<button class="font-label-md text-label-md text-secondary hover:text-secondary-container transition-colors">View All</button>
+</div>
+<div class="space-y-sm">
+<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container shadow-[0_4px_20px_rgba(15,23,42,0.05)] flex items-start gap-md">
+<div class="bg-surface-container p-2 rounded-full text-on-surface-variant flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined">upload_file</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Homeowners Appraisal</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Today, 10:45 AM</p>
+</div>
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded-full font-label-md text-label-md whitespace-nowrap self-center">Under Review</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container shadow-[0_4px_20px_rgba(15,23,42,0.05)] flex items-start gap-md">
+<div class="bg-surface-container p-2 rounded-full text-on-surface-variant flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Auto Claim #AC-9921</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Yesterday</p>
+</div>
+<span class="bg-error/10 text-error px-2 py-1 rounded-full font-label-md text-label-md whitespace-nowrap self-center">Action Required</span>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface dark:bg-inverse-surface shadow-[0_-4px_20px_rgba(15,23,42,0.05)] flex justify-around items-center h-20 px-2 pb-safe md:hidden">
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 scale-95 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Overview</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 scale-95 active:scale-90 transition-transform duration-150 hover:text-primary dark:hover:text-inverse-primary">
+<span class="material-symbols-outlined">policy</span>
+<span class="font-label-md text-label-md mt-1">Policies</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 scale-95 active:scale-90 transition-transform duration-150 hover:text-primary dark:hover:text-inverse-primary">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md mt-1">Claims</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 scale-95 active:scale-90 transition-transform duration-150 hover:text-primary dark:hover:text-inverse-primary">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-label-md text-label-md mt-1">Documents</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 scale-95 active:scale-90 transition-transform duration-150 hover:text-primary dark:hover:text-inverse-primary">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

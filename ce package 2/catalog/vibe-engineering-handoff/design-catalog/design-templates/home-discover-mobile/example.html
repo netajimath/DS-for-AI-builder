@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Streamly - Discover</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Inter:wght@400;500&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-low": "#171b2a",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "secondary": "#ffb1c7",
+                        "on-tertiary-fixed": "#00174b",
+                        "on-secondary-container": "#ffd0dc",
+                        "secondary-container": "#be0062",
+                        "on-primary": "#3f008e",
+                        "on-error": "#690005",
+                        "inverse-primary": "#732ee4",
+                        "surface-tint": "#d2bbff",
+                        "surface-container-highest": "#303444",
+                        "on-background": "#dfe1f6",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "on-primary-fixed": "#25005a",
+                        "outline": "#958da1",
+                        "tertiary": "#b4c5ff",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#d2bbff",
+                        "surface": "#0f1321",
+                        "surface-container-high": "#262939",
+                        "surface-variant": "#303444",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed": "#dbe1ff",
+                        "primary-fixed": "#eaddff",
+                        "secondary-fixed": "#ffd9e2",
+                        "on-primary-container": "#ede0ff",
+                        "on-tertiary-container": "#e0e5ff",
+                        "inverse-on-surface": "#2c303f",
+                        "on-surface-variant": "#ccc3d8",
+                        "inverse-surface": "#dfe1f6",
+                        "outline-variant": "#4a4455",
+                        "tertiary-container": "#185ce4",
+                        "primary-container": "#7c3aed",
+                        "primary-fixed-dim": "#d2bbff",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0a0d1c",
+                        "on-surface": "#dfe1f6",
+                        "surface-dim": "#0f1321",
+                        "background": "#0f1321",
+                        "on-tertiary": "#002a78",
+                        "on-secondary-fixed": "#3f001c",
+                        "surface-bright": "#353849",
+                        "on-secondary": "#650031",
+                        "surface-container": "#1b1f2e"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-mobile": "16px",
+                        "rail-gap": "20px",
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "gutter-mobile": "16px",
+                        "gutter-desktop": "24px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Sora"],
+                        "display-hero": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "table-data": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-mono": ["IBM Plex Mono"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "display-hero": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-md": ["20px", { lineHeight: "1.3", fontWeight: "600" }],
+                        "table-data": ["13px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "body-sm": ["14px", { lineHeight: "1.4", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "label-mono": ["13px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "500" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            background: rgba(48, 52, 68, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:hidden">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl fixed top-0 w-full z-50 shadow-2xl shadow-secondary/20 flex items-center justify-between px-margin-mobile h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">STREAMLY</span>
+</div>
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfXucj2l_exEqeDjtC0WqdGE5Yus9dpzbMKievXmFzcf46lpq7jZO9kxdCWkKAn6MHJxeYLB_deGM5cDX3N8m8gtciiyJCdbkyrYVRcuURT9pTcuWhJhUv4_gQO1NjC4Bg4dAzHP-x71eLPRiHV0RZBQpq7vTqj6dtlI0QFcZoYQxh5t_-S7gxYRp08h4IDBPG4BT7qfyZsj1tXwjtUEeLuOXVprniSfgjDUn6AO4fC-oHj_34oAGeEBAOaJhZehiqHw91LPo2xg8"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile space-y-8">
+<!-- Categories -->
+<section class="flex gap-3 overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile pb-2">
+<button class="glass-panel px-4 py-2 rounded-full font-label-mono text-label-mono text-on-surface whitespace-nowrap active:scale-95 transition-transform bg-primary-container/20 border-primary/30 text-primary">All</button>
+<button class="glass-panel px-4 py-2 rounded-full font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap active:scale-95 transition-transform">AI</button>
+<button class="glass-panel px-4 py-2 rounded-full font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap active:scale-95 transition-transform">UX Design</button>
+<button class="glass-panel px-4 py-2 rounded-full font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap active:scale-95 transition-transform">Tech</button>
+<button class="glass-panel px-4 py-2 rounded-full font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap active:scale-95 transition-transform">Gaming</button>
+</section>
+<!-- Featured Hero Card -->
+<section>
+<div class="relative w-full aspect-video rounded-xl overflow-hidden group cursor-pointer shadow-lg shadow-surface-container-lowest/50">
+<img alt="Hero Video" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A futuristic digital interface showing artificial intelligence concepts, glowing nodes connected by bright purple and blue neon light trails against a deep space black background. The visual style is highly technical, cinematic, and immersive, fitting a dark-themed premium streaming platform highlighting advanced technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFrq0z96IR6xwAO3-26d1BQWUD90gLz4vrMCw1xxLJvl8HJ3P46HTSz2qPBIh-ppG0ZQO8eKPm8Fw80IeYx4Ji4itSlF3hmLvtxC2q06uSB2sbmgSmm96jsUJTrPupt20xE6Ji1jNz1hJ0iGgwYGITgAayhFAjPd2upjQAO2vN9poiIBTYUFZzrVhgTiLVy70a_BSs1bKFfaBGVHaBmB1mYQJQ8BVmnqW6aXgSj-uatg_CTQUJ5e5GjcT9RmQtcKwcwayJEics6pI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary text-on-primary font-label-mono text-[10px] px-2 py-1 rounded-sm uppercase font-bold tracking-wider">Featured</span>
+<span class="glass-panel text-on-surface font-label-mono text-[10px] px-2 py-1 rounded-sm">18:24</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white mb-1 line-clamp-2">The Future of AI Product Design</h2>
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full overflow-hidden">
+<img alt="Maya Rao" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWeaG7IBnrWKEijs29G6WUr0OI2twR_Zb21y4tNjA8KsawGkk9zlpPi4ohqvR0F9MArk-_gUlzVBsdbMvKMGTvWBxFFmLIPG6oyVVC55qXG8UhjPo_3LZ4USDskEkv6EIfiBPQixX8trqACz6g_AuLD8VaIPouah0LhZmTWibhVrkYRTI36eZV-nBdbU92eMwXkg4HLZnItt1nd_hRCwV2nagupwyvNS0fYwllorIFyEIQKUfV_p6nEE_pqSe860Z3gQ8BYO_3SSk"/>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maya Rao • 1.2M views • 2 days ago</p>
+</div>
+</div>
+<!-- Hover Progress Overlay -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-variant/50">
+<div class="h-full bg-primary w-0 group-hover:w-1/3 transition-all duration-1000 ease-out shadow-[0_0_8px_rgba(210,187,255,0.8)]"></div>
+</div>
+</div>
+</section>
+<!-- Continue Watching -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Continue watching</h3>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2 cursor-pointer group">
+<div class="relative aspect-video rounded-lg overflow-hidden glass-panel">
+<img alt="Video" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A vintage retro arcade machine glowing in a dark room with vibrant neon pink and cyan lights reflecting off its screen. The mood is nostalgic yet energetic, designed for a premium cinematic dark-mode video platform. Deep shadows contrast with bright arcade typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsqZflCfOnxVwMeQXSftARhyAKUbgBPpulB3IlrwDTDDfZTBOpOAegKbUYvsptJY3TT0nd-F-258Yd6iNhX31oPwaO8lm8kQFXO0yKrQx4GW6mtuoBXKTtzHNDXGhbxCmO9eJMcZQlLNs21RkpGqp0VFzh6MGWy5ugY-2PheMpmFXdlPYmslG71NQlfFJJxAph0LX7oE6FM0_sW9nkWN9SK5MzEO1hAKvO9OgAnV9HLjTxidtYJv-86KOemjwZuKvwKhjpNP6pRZU"/>
+<div class="absolute bottom-1 right-1 glass-panel text-on-surface font-label-mono text-[10px] px-1.5 py-0.5 rounded-sm">45:12</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-variant">
+<div class="h-full bg-primary w-[60%] shadow-[0_0_4px_rgba(210,187,255,0.5)]"></div>
+</div>
+</div>
+<div>
+<h4 class="font-body-sm text-body-sm text-on-surface line-clamp-2 leading-snug">Building a Retro Console from Scratch (Part 2)</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1">TechMaker</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface/90 dark:bg-surface/90 backdrop-blur-2xl fixed bottom-0 w-full z-50 pb-safe shadow-[0_-8px_30px_rgb(0,0,0,0.12)] flex justify-around items-center h-16 px-2">
+<button class="flex flex-col items-center justify-center text-primary font-bold active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-mono text-label-mono mt-1 text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary/80 transition-colors active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-label-mono text-label-mono mt-1 text-[10px]">Shorts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary/80 transition-colors active:scale-90 transition-transform duration-200">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</div>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary/80 transition-colors active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">subscriptions</span>
+<span class="font-label-mono text-label-mono mt-1 text-[10px]">Subs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary/80 transition-colors active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">video_library</span>
+<span class="font-label-mono text-label-mono mt-1 text-[10px]">Library</span>
+</button>
+</nav>
+</body></html>

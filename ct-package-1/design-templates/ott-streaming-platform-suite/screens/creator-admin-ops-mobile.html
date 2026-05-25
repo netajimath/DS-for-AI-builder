@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creator Admin Ops - OTT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#272a34",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed": "#dbe1ff",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "surface-container-lowest": "#0b0e17",
+                      "surface-bright": "#363943",
+                      "on-tertiary": "#002a78",
+                      "surface-tint": "#d2bbff",
+                      "surface": "#10131c",
+                      "on-surface": "#e0e2ef",
+                      "tertiary-container": "#185ce4",
+                      "surface-dim": "#10131c",
+                      "surface-container-highest": "#31343f",
+                      "on-secondary-container": "#ffd0dc",
+                      "on-error-container": "#ffdad6",
+                      "outline-variant": "#4a4455",
+                      "primary-fixed-dim": "#d2bbff",
+                      "secondary-fixed-dim": "#ffb1c7",
+                      "inverse-on-surface": "#2d303a",
+                      "tertiary-fixed-dim": "#b4c5ff",
+                      "on-background": "#e0e2ef",
+                      "on-primary": "#3f008e",
+                      "surface-container": "#1c1f29",
+                      "tertiary": "#b4c5ff",
+                      "on-error": "#690005",
+                      "on-secondary-fixed-variant": "#8e0048",
+                      "error-container": "#93000a",
+                      "inverse-surface": "#e0e2ef",
+                      "on-secondary-fixed": "#3f001c",
+                      "on-secondary": "#650031",
+                      "on-surface-variant": "#ccc3d8",
+                      "surface-container-low": "#181b25",
+                      "on-primary-fixed": "#25005a",
+                      "on-tertiary-fixed-variant": "#003ea8",
+                      "surface-variant": "#31343f",
+                      "primary": "#d2bbff",
+                      "on-primary-container": "#ede0ff",
+                      "secondary-fixed": "#ffd9e2",
+                      "background": "#10131c",
+                      "primary-fixed": "#eaddff",
+                      "secondary": "#ffb1c7",
+                      "primary-container": "#7c3aed",
+                      "outline": "#958da1",
+                      "on-tertiary-container": "#e0e5ff",
+                      "secondary-container": "#be0062",
+                      "inverse-primary": "#732ee4",
+                      "on-tertiary-fixed": "#00174b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "hero-gap": "48px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "64px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-hero": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "tabular-nums": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-hero-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-hero": [
+                              "72px",
+                              {
+                                      "lineHeight": "80px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "tabular-nums": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "38px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-hero-mobile": [
+                              "40px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 md:pb-0 pt-16 selection:bg-primary/30 selection:text-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile py-unit h-16 bg-surface/10 dark:bg-surface/10 backdrop-blur-xl border-b border-outline-variant/20 shadow-none">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200 hover:opacity-80 transition-opacity">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAXbFo3GrC-bRfEGb25Pr9ai4H4ed_uYyXRMNvSpvF_m5EnAGRa-ud0u606rr766Eqvmh1v974us2wVajxi9958YCvI69vC1-aCC8vO-pLg78LYvlRfZfPsyXDKeiIzRBqX2adNb1im-2JfM9ncHfh9BHmiajznQcG95jJAXaUWFOq37uWAWrhff_5r0Rl34xtXRUNA0lT6hzWckvyXg3k0DFi9BflQJnow0crx_cwdqASxqEoByw41d_qHHJkOVbIIgLGByVBcGI"/>
+</button>
+<span class="font-display-hero-mobile text-display-hero-mobile bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tighter">OTT</span>
+</div>
+<button class="text-on-surface-variant dark:text-on-surface-variant active:scale-95 transition-transform duration-200 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</button>
+</header>
+<main class="px-margin-mobile py-6 space-y-8">
+<!-- Header Section -->
+<section>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Content Ops</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Admin task-focused view</p>
+</section>
+<!-- KPI Bento Grid -->
+<section class="grid grid-cols-2 gap-4">
+<div class="col-span-2 bg-surface-container/40 border border-outline-variant/20 rounded-xl p-4 flex items-center justify-between backdrop-blur-md relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-error/10 to-transparent pointer-events-none"></div>
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-1">Metadata Issues</h3>
+<p class="font-headline-md text-headline-md text-error">7</p>
+</div>
+<span class="material-symbols-outlined text-error opacity-80" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="bg-surface-container/40 border border-outline-variant/20 rounded-xl p-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary-container/20 to-transparent pointer-events-none"></div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-1">Live Events Today</h3>
+<p class="font-headline-md text-headline-md text-secondary">4</p>
+<div class="absolute bottom-4 right-4 w-2 h-2 rounded-full bg-error animate-pulse shadow-[0_0_8px_rgba(255,180,171,0.8)]"></div>
+</div>
+<div class="bg-surface-container/40 border border-outline-variant/20 rounded-xl p-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary/10 to-transparent pointer-events-none"></div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-1">Moderation Queue</h3>
+<p class="font-headline-md text-headline-md text-tertiary">23</p>
+</div>
+</section>
+<!-- Assigned Queue -->
+<section class="space-y-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Assigned Queue</h2>
+<!-- Card 1: Needs Metadata Review -->
+<div class="bg-[#111827] border-t border-l border-outline-variant/30 rounded-xl p-4 shadow-lg relative group">
+<div class="flex items-start gap-4">
+<div class="w-16 h-24 rounded bg-surface-container-high overflow-hidden shrink-0 relative">
+<img alt="Movie poster for Desert Signal." class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A gritty, cinematic poster for a movie titled Desert Signal. A solitary figure stands silhouetted against a vast, scorching desert landscape under a blazing, high-contrast sun. The color palette is dominated by intense oranges, deep shadows, and cinematic teal skies, reflecting a high-end, dramatic streaming platform aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEVpLFbeGdbSwC6iWx6WsaB9Stlx8mexppNnl-WbroMh3BkOgy7EapVdygtQBvUMGH2e68ozyJpH-qP3C2kwXLoPnYBN-cwEyFfxh2T8dZy7GhenK-yStzIfFWDU4Rf74seDvDS90mS8RgjHhLLf2WHCeZmY1HqRDEAAKmtnuHTO_V3lkysuD1GS_vrp2apye91vkyzW40rCHhVkKomQkNYy_MNdZQ5P80B0rLfBcXx5Xfck5cumPavYVyW5fds523ZjwFR41fGhM"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-error/20 text-error font-tabular-nums text-tabular-nums text-[10px] tracking-wide uppercase border border-error/30">Needs Metadata Review</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface mb-1">Desert Signal</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-3">Original Film</p>
+<button class="flex items-center gap-2 bg-primary/10 hover:bg-primary/20 text-primary font-tabular-nums text-tabular-nums py-2 px-4 rounded-full transition-colors border border-primary/20 w-full justify-center" onclick="document.getElementById('metadata-sheet').classList.remove('translate-y-full')">
+<span class="material-symbols-outlined text-[18px]">rule</span>
+                            Review Checklist
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 2: Scheduled Event -->
+<div class="bg-[#111827] border-t border-l border-outline-variant/30 rounded-xl p-4 shadow-lg relative group">
+<div class="flex items-start gap-4">
+<div class="w-24 h-16 rounded bg-surface-container-high overflow-hidden shrink-0 relative">
+<img alt="Sports stadium lights." class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A dramatic view of a cricket stadium under bright, towering floodlights against a dark night sky. The scene is high-contrast, moody, and atmospheric, emphasizing the tension of a live sports event. The visual style aligns with a premium sports broadcast interface, utilizing deep navy tones and stark white light flares." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrKzsvn9VTqB5Eh0MMvj-dmj1aTPOpzNijfKMQtaJM-PuXe7e3OkDzuvCfwu0FbjQ6IPUb_f4Z9BrLJa31n3MEvzVtPAVGm_GPfQpAQ4tZdM4be5ur-1AH4oet9TKt03vHuOdUfFkGc31OhXSGgZIes2-QXLytoUU-Wz7N_xFMKR72tjrDVC66M-ytDtD2f1PtdVxJiO-N4OxpQQd1HA8VB5w3wvlH-sEdUccQET7M9qoKVQqsiId-ZaShmMpPb_UHCUSgj-S6Uoo"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-tertiary-container text-on-tertiary-container font-tabular-nums text-tabular-nums text-[10px] tracking-wide uppercase border border-tertiary/30">Scheduled</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface mb-1">World Cricket Tonight</h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-tabular-nums text-tabular-nums text-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                            7:30 PM
+                        </div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Sheet for Metadata Checklist -->
+<div class="fixed inset-x-0 bottom-0 z-[60] bg-surface-container-highest/95 backdrop-blur-2xl rounded-t-xl border-t border-outline-variant/30 transform translate-y-full transition-transform duration-300 ease-in-out shadow-[0_-8px_32px_rgba(0,0,0,0.8)] pb-safe" id="metadata-sheet">
+<div class="p-4">
+<div class="w-12 h-1 bg-outline-variant/50 rounded-full mx-auto mb-6"></div>
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Metadata Checklist</h3>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="document.getElementById('metadata-sheet').classList.add('translate-y-full')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-4 mb-6">
+<label class="flex items-center gap-3 p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors border border-outline-variant/10">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface bg-transparent" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Verify Title &amp; Synopsis</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg bg-error/5 hover:bg-error/10 transition-colors border border-error/20">
+<input class="w-5 h-5 rounded border-error/50 text-error focus:ring-error focus:ring-offset-surface bg-transparent" type="checkbox"/>
+<span class="font-body-md text-body-md text-error">Check Age Rating Compliance</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors border border-outline-variant/10">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface bg-transparent" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Confirm Cast &amp; Crew tags</span>
+</label>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-secondary text-on-primary font-tabular-nums text-tabular-nums py-3 rounded-lg shadow-[0_0_15px_rgba(210,187,255,0.3)] hover:opacity-90 transition-opacity">
+                Save &amp; Approve
+            </button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface-container/10 dark:bg-surface-container/10 backdrop-blur-2xl rounded-t-lg border-t border-outline-variant/10 shadow-[0_-8px_32px_rgba(0,0,0,0.5)] md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150 group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary transition-colors">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150 group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary transition-colors">search</span>
+<span class="font-label-caps text-label-caps">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150 group relative">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary transition-colors">live_tv</span>
+<span class="font-label-caps text-label-caps">Live</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150 group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary transition-colors">bookmark</span>
+<span class="font-label-caps text-label-caps">My List</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim scale-110 transition-all hover:text-primary/80 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</button>
+</nav>
+<!-- Overlay for Bottom Sheet (Optional, adds context) -->
+<div class="fixed inset-0 bg-black/60 z-50 hidden transition-opacity" id="sheet-overlay" onclick="document.getElementById('metadata-sheet').classList.add('translate-y-full'); this.classList.add('hidden')"></div>
+<script>
+        // Simple script to handle bottom sheet overlay
+        const sheet = document.getElementById('metadata-sheet');
+        const overlay = document.getElementById('sheet-overlay');
+        
+        // Observer to show/hide overlay based on sheet transform
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'class') {
+                    if (sheet.classList.contains('translate-y-full')) {
+                        overlay.classList.add('hidden');
+                    } else {
+                        overlay.classList.remove('hidden');
+                    }
+                }
+            });
+        });
+        
+        observer.observe(sheet, { attributes: true });
+    </script>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

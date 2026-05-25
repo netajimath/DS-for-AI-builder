@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kartify — components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg-page:#F0F2F8;--bg-surface:#FFFFFF;--bg-sunken:#E8ECF5;
+    --text-primary:#0F1523;--text-secondary-alt:#4B5670;--text-secondary:#4B5670;--text-tertiary:#8390AB;
+    --border:#CBD2E4;--border-subtle:#DDE2EF;
+    --brand:#2D4FD6;--text-on-brand:#FFFFFF;--brand-hover:#2342C4;
+    --brand-subtle:#EBF0FF;
+    --ok-fg:#16A34A;--ok-bg:#DCFCE7;--ok-bd:#16A34A;
+    --warn-fg:#D97706;--warn-bg:#FEF3C7;--warn-bd:#D97706;
+    --err-fg:#DC2626;--err-bg:#FEE2E2;--err-bd:#DC2626;
+    --font-display:'Plus Jakarta Sans',Inter,sans-serif;
+    --font-body:Inter,sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+    --radius-control:6px;--radius-card:10px;--radius-pill:9999px;
+    --shadow-1:0 1px 6px rgba(15,21,35,.08);
+    --shadow-2:0 4px 16px rgba(15,21,35,.10);
+    --focus-ring:0 0 0 3px rgba(45,79,214,.25);
+    --motion-fast:120ms;--ease:cubic-bezier(.2,0,0,1)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font-body);background:var(--bg-page);color:var(--text-primary);padding:28px;font-size:13px}
+    .wrap{max-width:1040px;margin:0 auto}
+    h1{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:3px}
+    .sub{color:var(--text-tertiary);font-size:11px;margin-bottom:32px;font-family:var(--font-mono)}
+    section{margin-bottom:36px}
+    h2{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;
+       color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:5px;margin-bottom:14px}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+
+    /* Metric cards */
+    .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .metric-card{background:var(--bg-surface);border-radius:var(--radius-card);
+      padding:14px 16px;box-shadow:var(--shadow-1)}
+    .metric-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+      color:var(--text-tertiary);margin-bottom:6px;font-family:var(--font-display)}
+    .metric-value{font-size:24px;font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums;
+      line-height:1;margin-bottom:5px}
+    .metric-trend{font-size:11px;font-weight:500;display:flex;align-items:center;gap:3px}
+    .trend-up{color:var(--ok-fg)}
+    .trend-dn{color:var(--err-fg)}
+    .sparkline{height:24px;display:flex;align-items:flex-end;gap:2px;margin-top:8px}
+    .spark-bar{width:6px;background:var(--brand);border-radius:2px 2px 0 0;opacity:.6}
+
+    /* Orders table */
+    .orders-table{background:var(--bg-surface);border-radius:var(--radius-card);
+      overflow:hidden;box-shadow:var(--shadow-1);width:100%}
+    .orders-table table{width:100%;border-collapse:collapse;font-size:12px}
+    .orders-table th{background:var(--bg-sunken);color:var(--text-tertiary);
+      font-family:var(--font-display);font-size:10px;font-weight:600;
+      text-transform:uppercase;letter-spacing:.05em;padding:8px 14px;
+      border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+    .orders-table td{padding:9px 14px;border-bottom:1px solid var(--border-subtle);color:var(--text-primary)}
+    .orders-table tr:last-child td{border:none}
+    .orders-table tr:hover td{background:var(--bg-page)}
+    .order-id{font-family:var(--font-mono);font-size:11px;color:var(--brand)}
+    .order-total{font-weight:600;font-variant-numeric:tabular-nums}
+
+    /* Badges */
+    .badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;
+      border-radius:var(--radius-pill);font-size:11px;font-weight:600;border:1px solid}
+    .badge.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+    .badge.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+    .badge.err{background:var(--err-bg);color:var(--err-fg);border-color:var(--err-bd)}
+    .badge.blue{background:var(--brand-subtle);color:var(--brand);border-color:var(--brand)}
+
+    /* Product card */
+    .product-card{background:var(--bg-surface);border-radius:var(--radius-card);
+      padding:12px;display:flex;gap:12px;align-items:center;
+      box-shadow:var(--shadow-1);width:320px}
+    .product-img{width:64px;height:64px;border-radius:var(--radius-control);
+      background:var(--bg-sunken);display:flex;align-items:center;
+      justify-content:center;font-size:28px;flex:none}
+    .product-name{font-family:var(--font-display);font-size:13px;font-weight:600;margin-bottom:2px}
+    .product-sku{font-family:var(--font-mono);font-size:10px;color:var(--text-tertiary);margin-bottom:5px}
+    .product-footer{display:flex;align-items:center;justify-content:space-between}
+    .product-price{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+    .inv-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;
+      border-radius:var(--radius-control);border:1px solid transparent;font-family:var(--font-display);
+      font-size:12px;font-weight:600;cursor:pointer;transition:background var(--motion-fast)}
+    .btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+    .btn.primary{background:var(--brand);color:var(--text-on-brand)}
+    .btn.primary:hover{background:var(--brand-hover)}
+    .btn.secondary{background:var(--bg-surface);color:var(--text-primary);border-color:var(--border)}
+    .btn.secondary:hover{background:var(--bg-sunken)}
+  </style>
+<style>
+/*
+ * Kartify — tokens.css
+ * Navy-slate merchant commerce platform.
+ * Vibe Design System — vibe-design-system/v1
+ * "Your store. Your rules. Your brand."
+ */
+
+:root {
+  /* ── Backgrounds ─────────────────────────────────────────── */
+  --bg-page:    #F0F2F8;
+  --bg-surface: #FFFFFF;
+  --bg-sunken:  #E8ECF5;
+  --bg-field:   #FFFFFF;
+
+  /* ── Text ────────────────────────────────────────────────── */
+  --text-primary:   #0F1523;
+  --text-secondary: #4B5670;
+  --text-tertiary:  #8390AB;
+  --text-on-brand:  #FFFFFF;
+  --text-link:      var(--brand);
+
+  /* ── Border ──────────────────────────────────────────────── */
+  --border:         #CBD2E4;
+  --border-subtle:  #DDE2EF;
+  --border-divider: #E8EEFA;
+  --border-focus:   var(--brand);
+
+  /* ── Brand — deep navy-indigo ────────────────────────────── */
+  --brand:         #2D4FD6;
+  --brand-hover:   #2342C4;
+  --brand-pressed: #1A35B2;
+  --brand-subtle:  #EBF0FF;
+
+  /* ── Status ──────────────────────────────────────────────── */
+  --ok-fg: #16A34A; --ok-bg: #DCFCE7; --ok-bd: #16A34A;
+  --warn-fg: #D97706; --warn-bg: #FEF3C7; --warn-bd: #D97706;
+  --err-fg: #DC2626; --err-bg: #FEE2E2; --err-bd: #DC2626;
+  --crit-fg: #7F1D1D; --crit-bg: #FEE2E2; --crit-bd: #7F1D1D;
+  --info-fg: #2563EB; --info-bg: #DBEAFE; --info-bd: #2563EB;
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-display: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  --font-body:    Inter, system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* ── Spacing ─────────────────────────────────────────────── */
+  --space-4:  4px;  --space-8:  8px;  --space-12: 12px;
+  --space-16: 16px; --space-20: 20px; --space-24: 24px;
+  --space-32: 32px; --space-40: 40px; --space-48: 48px;
+  --space-64: 64px;
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --radius-control: 6px;
+  --radius-card:    10px;
+  --radius-overlay: 16px;
+  --radius-pill:    9999px;
+
+  /* ── Elevation ───────────────────────────────────────────── */
+  --shadow-ring: 0 0 0 1px var(--border);
+  --shadow-1:    0 1px 6px rgba(15,21,35,.08);
+  --shadow-2:    0 4px 16px rgba(15,21,35,.10);
+  --shadow-3:    0 16px 40px rgba(15,21,35,.14);
+
+  /* ── Focus ───────────────────────────────────────────────── */
+  --focus-ring: 0 0 0 3px rgba(45,79,214,.25);
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --motion-fast:     120ms;
+  --motion-standard: 200ms;
+  --motion-enter:    240ms;
+  --motion-exit:     160ms;
+  --ease:            cubic-bezier(.2,0,0,1);
+  --ease-enter:      cubic-bezier(.16,1,.3,1);
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Kartify</h1>
+  <p class="sub">Navy-slate merchant platform · Your store. Your rules. Your brand.</p>
+
+  <section>
+    <h2>Revenue metrics</h2>
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-label">Today's revenue</div>
+        <div class="metric-value">£4,820</div>
+        <div class="metric-trend trend-up">▲ +18.4% vs yesterday</div>
+        <div class="sparkline">
+          <div class="spark-bar" style="height:10px"></div><div class="spark-bar" style="height:14px"></div>
+          <div class="spark-bar" style="height:8px"></div><div class="spark-bar" style="height:18px"></div>
+          <div class="spark-bar" style="height:16px"></div><div class="spark-bar" style="height:22px;opacity:1"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Orders</div>
+        <div class="metric-value">47</div>
+        <div class="metric-trend trend-up">▲ +6 vs yesterday</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Avg order value</div>
+        <div class="metric-value">£102</div>
+        <div class="metric-trend trend-dn">▼ −£8 vs yesterday</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Conversion rate</div>
+        <div class="metric-value">3.8%</div>
+        <div class="metric-trend trend-up">▲ +0.4%</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Orders</h2>
+    <div class="orders-table">
+      <table>
+        <thead><tr>
+          <th>Order</th><th>Customer</th><th>Items</th>
+          <th>Total</th><th>Status</th><th>Date</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="order-id">#KAR-00481</td><td>Sofia Andersen</td><td>3</td>
+            <td class="order-total">£184.00</td>
+            <td><span class="badge ok">Fulfilled</span></td>
+            <td style="color:var(--text-tertiary)">21 May</td></tr>
+          <tr><td class="order-id">#KAR-00480</td><td>Marcus Webb</td><td>1</td>
+            <td class="order-total">£49.99</td>
+            <td><span class="badge blue">Processing</span></td>
+            <td style="color:var(--text-tertiary)">21 May</td></tr>
+          <tr><td class="order-id">#KAR-00479</td><td>Priya Sharma</td><td>5</td>
+            <td class="order-total">£312.50</td>
+            <td><span class="badge warn">On hold</span></td>
+            <td style="color:var(--text-tertiary)">20 May</td></tr>
+          <tr><td class="order-id">#KAR-00478</td><td>Tom Novak</td><td>2</td>
+            <td class="order-total">£89.00</td>
+            <td><span class="badge err">Refunded</span></td>
+            <td style="color:var(--text-tertiary)">20 May</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Products</h2>
+    <div class="row">
+      <div class="product-card">
+        <div class="product-img">👟</div>
+        <div style="flex:1;min-width:0">
+          <div class="product-name">Trail Runner Pro</div>
+          <div class="product-sku">SKU-TRP-42-BLK</div>
+          <div class="product-footer">
+            <span class="product-price">£84.99</span>
+            <span style="font-size:11px;color:var(--ok-fg)">
+              <span class="inv-dot" style="background:var(--ok-fg)"></span>142 in stock
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🎒</div>
+        <div style="flex:1;min-width:0">
+          <div class="product-name">Summit 30L Pack</div>
+          <div class="product-sku">SKU-S30-GRY</div>
+          <div class="product-footer">
+            <span class="product-price">£129.00</span>
+            <span style="font-size:11px;color:var(--warn-fg)">
+              <span class="inv-dot" style="background:var(--warn-fg)"></span>9 in stock
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Actions</h2>
+    <div class="row">
+      <button class="btn primary">Add product</button>
+      <button class="btn secondary">Export orders</button>
+      <button class="btn secondary">Manage inventory</button>
+    </div>
+  </section>
+</div>
+</body>
+</html>

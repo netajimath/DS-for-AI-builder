@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transaction Detail - VoltRisk</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f2f0f3",
+                        "outline": "#75777e",
+                        "tertiary-fixed": "#ffdcc1",
+                        "on-secondary-container": "#fffbff",
+                        "error": "#ba1a1a",
+                        "background": "#fbf9fb",
+                        "surface-container-highest": "#e4e2e5",
+                        "on-surface": "#1b1b1e",
+                        "tertiary": "#0d0400",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#d6e3ff",
+                        "on-primary-fixed-variant": "#364764",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#0b1f3a",
+                        "on-surface-variant": "#44474d",
+                        "inverse-primary": "#b5c7ea",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "surface-dim": "#dbd9dc",
+                        "surface-tint": "#4d5f7d",
+                        "surface": "#fbf9fb",
+                        "on-primary-fixed": "#071c36",
+                        "on-primary-container": "#7587a7",
+                        "tertiary-container": "#321800",
+                        "inverse-surface": "#303033",
+                        "secondary-container": "#4069f2",
+                        "surface-container-high": "#e9e7ea",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-bright": "#fbf9fb",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-container": "#efedf0",
+                        "surface-container-low": "#f5f3f6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#b5c7ea",
+                        "secondary": "#1d4ed8",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001551",
+                        "primary": "#000615",
+                        "outline-variant": "#c4c6ce",
+                        "on-background": "#1b1b1e",
+                        "on-tertiary-container": "#a87e59",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e4e2e5",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "tertiary-fixed-dim": "#eebd94",
+                        "on-tertiary-fixed-variant": "#613f20"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "base": "4px",
+                        "stack-sm": "8px",
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "margin": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px"
+                    },
+                    fontFamily: {
+                        "page-title": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "hero-lg": ["Inter"],
+                        "data-tabular": ["IBM Plex Mono"],
+                        "body-lg": ["Inter"],
+                        "section-title": ["Inter"],
+                        "data-compact": ["IBM Plex Mono"]
+                    },
+                    fontSize: {
+                        "page-title": ["28px", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "label-sm": ["14px", { lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "hero-lg": ["40px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "data-tabular": ["14px", { lineHeight: "1.2", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "section-title": ["22px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "data-compact": ["12px", { lineHeight: "1", fontWeight: "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-surface antialiased min-h-screen flex flex-col pb-24">
+<!-- Header (Task-Focused, Nav Suppressed) -->
+<header class="fixed top-0 left-0 w-full h-14 bg-surface/90 backdrop-blur-md border-b border-outline-variant flex items-center px-gutter z-50">
+<a class="p-2 -ml-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant flex items-center justify-center" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</a>
+<h1 class="font-section-title text-section-title flex-1 text-center truncate pr-8">Transaction Details</h1>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-gutter pt-[72px] pb-margin flex flex-col gap-stack-lg max-w-lg mx-auto w-full">
+<!-- Summary Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-margin shadow-[0_4px_12px_-4px_rgba(11,31,58,0.05)] flex flex-col gap-stack-md">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-base">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Transaction ID</span>
+<span class="font-data-tabular text-data-tabular text-on-surface font-medium bg-surface-container px-2 py-1 rounded-md inline-flex w-fit">TX-9042</span>
+</div>
+<div class="bg-tertiary-fixed/20 border border-tertiary-fixed-dim rounded-lg px-3 py-1.5 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant">Pending Approval</span>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant opacity-50 my-stack-sm"></div>
+<div class="flex flex-col gap-base">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Value</span>
+<span class="font-hero-lg text-hero-lg text-primary tracking-tight">$1.2M</span>
+</div>
+</section>
+<!-- Detailed Breakdown (Bento Grid) -->
+<section class="flex flex-col gap-stack-md">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider pl-1">Execution Details</h2>
+<div class="grid grid-cols-2 gap-stack-sm">
+<!-- Counterparty -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-stack-md flex flex-col gap-stack-sm col-span-2 relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-24 h-full bg-gradient-to-l from-primary-fixed/20 to-transparent opacity-50"></div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[18px]">business</span>
+<span class="font-label-sm text-label-sm uppercase">Counterparty</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface font-medium">Apex Energy Group Ltd.</span>
+</div>
+<!-- Delivery Window -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-stack-md flex flex-col gap-stack-sm">
+<div class="flex items-center gap-2 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span class="font-label-sm text-label-sm uppercase">Delivery</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Q3 2024</span>
+</div>
+<!-- Energy Type -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-stack-md flex flex-col gap-stack-sm relative overflow-hidden">
+<span class="material-symbols-outlined absolute -bottom-4 -right-2 text-[64px] text-surface-tint opacity-5" style="font-variation-settings: 'FILL' 1;">solar_power</span>
+<div class="flex items-center gap-2 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="font-label-sm text-label-sm uppercase">Type</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-medium z-10">Solar PV</span>
+</div>
+<!-- Price -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-stack-md flex flex-col gap-stack-sm col-span-2">
+<div class="flex items-center gap-2 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[18px]">sell</span>
+<span class="font-label-sm text-label-sm uppercase">Price Execution</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="font-data-tabular text-data-tabular text-primary text-xl">$45.50</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant pb-0.5">/ MWh</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Activity History -->
+<section class="flex flex-col gap-stack-md">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider pl-1">Activity History</h2>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-margin relative">
+<!-- Timeline Line -->
+<div class="absolute left-[39px] top-[32px] bottom-[32px] w-[2px] bg-outline-variant opacity-30"></div>
+<div class="flex flex-col gap-stack-lg">
+<!-- Event 1 -->
+<div class="flex gap-stack-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center border-2 border-surface-container-lowest shrink-0">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<div class="flex flex-col gap-base pt-1">
+<span class="font-body-md text-body-md text-on-surface font-medium">Approval Requested</span>
+<span class="font-data-compact text-data-compact text-on-surface-variant">Today, 09:42 AM</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">By Risk System Auto-trigger</span>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="flex gap-stack-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center border-2 border-surface-container-lowest shrink-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col gap-base pt-1">
+<span class="font-body-md text-body-md text-on-surface font-medium">Compliance Check Passed</span>
+<span class="font-data-compact text-data-compact text-on-surface-variant">Today, 09:41 AM</span>
+</div>
+</div>
+<!-- Event 3 -->
+<div class="flex gap-stack-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center border-2 border-surface-container-lowest shrink-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">edit_document</span>
+</div>
+<div class="flex flex-col gap-base pt-1">
+<span class="font-body-md text-body-md text-on-surface font-medium">Transaction Drafted</span>
+<span class="font-data-compact text-data-compact text-on-surface-variant">Yesterday, 16:30 PM</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">By J. Doe (Desk 4)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Action (Task-Focused FAB equivalent) -->
+<div class="fixed bottom-0 left-0 w-full bg-surface/95 backdrop-blur-md border-t border-outline-variant p-gutter pb-[max(16px,env(safe-area-inset-bottom))] z-50 flex gap-stack-md">
+<button class="flex-1 h-12 bg-surface-container border border-outline-variant rounded-lg font-label-sm text-label-sm text-on-surface hover:bg-surface-container-high transition-colors active:scale-[0.98]">
+            Reject
+        </button>
+<button class="flex-[2] h-12 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm shadow-[0_4px_10px_-2px_rgba(0,6,21,0.3)] hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+            Approve Transaction
+        </button>
+</div>
+</body></html>

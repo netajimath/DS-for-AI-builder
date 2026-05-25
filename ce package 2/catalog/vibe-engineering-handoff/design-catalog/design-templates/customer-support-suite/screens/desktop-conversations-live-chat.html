@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lexicon Support - Conversations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#213145",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed": "#00201d",
+                        "secondary-fixed": "#dbe1ff",
+                        "secondary-container": "#316bf3",
+                        "on-secondary-container": "#fefcff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-tint": "#4d44e3",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-background": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#006c64",
+                        "on-primary-container": "#dad7ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#94eae0",
+                        "inverse-primary": "#c3c0ff",
+                        "secondary": "#0051d5",
+                        "surface-variant": "#d3e4fe",
+                        "on-surface": "#0b1c30",
+                        "background": "#f8f9ff",
+                        "primary": "#3525cd",
+                        "outline": "#777587",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#00524c",
+                        "primary-container": "#4f46e5",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#0f0069",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "on-surface-variant": "#464555",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "primary-fixed": "#e2dfff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "rhythm": "8px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-surface text-on-surface font-body-md h-full flex overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<nav class="docked left-0 h-full w-64 border-r border-outline-variant bg-surface-container-low flex flex-col py-md gap-xs overflow-y-auto hidden md:flex shrink-0 z-40">
+<div class="px-lg pb-md mb-sm flex flex-col border-b border-outline-variant/50">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[32px] icon-filled" data-icon="support_agent">support_agent</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">Lexicon</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs pl-1">Support Engine</span>
+</div>
+<div class="flex-1 px-sm space-y-1">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="font-label-md text-label-md">Tickets</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-md py-sm font-semibold active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined icon-filled" data-icon="chat">chat</span>
+<span class="font-label-md text-label-md">Conversations</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-label-md text-label-md">Macros</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+<span class="font-label-md text-label-md">CSAT</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span class="font-label-md text-label-md">Records</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-label-md text-label-md">Workflows</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</div>
+<div class="mt-auto px-lg pt-md border-t border-outline-variant/50">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant overflow-hidden">
+<img alt="Agent Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a female customer support agent with a warm smile, wearing a headset, set against a modern office background. High quality, well-lit, corporate style, integrating with a modern UI color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5mg2U8ZJN5EnrBGFmA-x8kM8eYOwoomkQ6ASXNhZf9Mge8KfgPCU0xk6L-zcvSuesFsyKlrRZYOCHisObII-hWh9MiU4PWEDGinA7xQg2zo9KW3bW45MWDDKSasLvzSh7kaX2loB8QCWBeRDsups26zXM8tD-VFqBVM-Pa5lBOcUkd_WRsGrZE5opWW9nV27Kw7qp3kKO-PhVkBq-i0wRQrU6qmA6HhX5ftmrN418lTDXVpou6HeCncdCGKT0xULc-zuSCsGBBw"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Sarah J.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 h-full relative">
+<!-- TopNavBar (Mobile Only) -->
+<header class="flex justify-between items-center w-full h-16 px-md sticky top-0 z-50 bg-surface shadow-sm md:hidden shrink-0">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[28px] icon-filled" data-icon="support_agent">support_agent</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">Lexicon Support</span>
+</div>
+<div class="flex items-center gap-sm text-primary">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</header>
+<!-- Split View Container -->
+<div class="flex-1 flex h-full overflow-hidden bg-surface-container-lowest">
+<!-- Left Pane: Thread List -->
+<aside class="w-full md:w-80 lg:w-96 flex-shrink-0 flex flex-col border-r border-outline-variant bg-surface-bright h-full z-10 transition-transform duration-300 transform md:translate-x-0 absolute md:relative">
+<!-- Search & Filters -->
+<div class="p-md border-b border-outline-variant flex flex-col gap-md shrink-0 bg-surface-bright">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface">Active Queue</h2>
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full">12</span>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow placeholder:text-on-surface-variant" placeholder="Search conversations..." type="text"/>
+</div>
+<div class="flex gap-sm overflow-x-auto pb-1 no-scrollbar">
+<button class="bg-surface-variant text-on-surface-variant font-label-sm text-label-sm px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-surface-container-highest transition-colors">All</button>
+<button class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm">Unassigned</button>
+<button class="bg-surface-variant text-on-surface-variant font-label-sm text-label-sm px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-surface-container-highest transition-colors">VIP</button>
+</div>
+</div>
+<!-- List -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden p-sm space-y-1 custom-scrollbar">
+<!-- Thread Item (Active) -->
+<div class="p-3 rounded-xl bg-surface-container-low border border-primary/20 shadow-[0_2px_8px_rgba(53,37,205,0.08)] cursor-pointer flex flex-col gap-xs relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-l-xl"></div>
+<div class="flex justify-between items-start pl-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-label-md shrink-0">JD</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate pr-2">Jason Derulo</span>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="shopping_cart">shopping_cart</span> Order #9921
+                                    </span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0 mt-0.5">2m ago</span>
+</div>
+<div class="pl-2">
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 leading-relaxed">I received the wrong item in my recent delivery. Can we sort this out quickly?</p>
+</div>
+</div>
+<!-- Thread Item (Unread) -->
+<div class="p-3 rounded-xl hover:bg-surface-container-lowest border border-transparent hover:border-outline-variant/50 cursor-pointer flex flex-col gap-xs transition-colors group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-label-md shrink-0">EK</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate pr-2">Elena Kravitz</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="chat_bubble">chat_bubble</span> General Inquiry
+                                    </span>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0 mt-0.5">
+<span class="font-label-sm text-label-sm text-on-surface font-medium">14m ago</span>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium line-clamp-1">How do I upgrade my current plan to enterprise?</p>
+</div>
+</div>
+<!-- Thread Item (Read) -->
+<div class="p-3 rounded-xl hover:bg-surface-container-lowest border border-transparent hover:border-outline-variant/50 cursor-pointer flex flex-col gap-xs transition-colors group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant font-label-md shrink-0">
+<img alt="Customer" class="w-full h-full rounded-full object-cover" data-alt="A small circular avatar showing a professional headshot of a middle-aged man with glasses, set against a light grey background. Used in a modern UI chat interface to represent a customer profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvxJvrZksC9MaJBPlfZDIr7j5EeCLOGivIa1mhzdmoawkOjL3YPSwUcaHCs34rjWbL-yVw1RfgviJgWGMWjL23pOAVHPWibgppXjBQMwSgLS_oWXlGgYi1drHNE7C0iegGcIb8vTurspaQ8caesNebOQfAhCqWZtjMhOHFCqzRNLRlWXP-8NSKkm4o1dOHjfGgltvIVgk6jleHaU1jm6nw_2sqNGoeMtw6PRlOeW-PN9b2aVZ2OKs945bV_P6rssWcqtsrQkSAIQ"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate pr-2">Marcus Vance</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="mail">mail</span> Billing Support
+                                    </span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0 mt-0.5">1h ago</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">Thanks for clarifying the invoice details.</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Pane: Active Conversation -->
+<section class="flex-1 flex flex-col min-w-0 bg-surface-container-lowest relative z-0 shadow-[-4px_0_12px_rgba(0,0,0,0.02)] border-r border-outline-variant">
+<!-- Thread Header -->
+<header class="h-auto min-h-[72px] px-lg py-sm border-b border-outline-variant flex items-center justify-between shrink-0 bg-surface-container-lowest">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-2 -ml-2 text-on-surface-variant hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md font-semibold text-on-surface flex items-center gap-2">
+                                Jason Derulo 
+                                <span class="bg-error-container text-on-error-container text-[10px] uppercase font-bold px-2 py-0.5 rounded-full tracking-wider">Urgent</span>
+</h1>
+<div class="flex items-center gap-3 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="chat">chat</span> Live Chat</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Wait time: 4m</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="px-4 py-2 border border-outline-variant text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+                            Resolve
+                        </button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors hidden sm:block">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Message Timeline -->
+<div class="flex-1 overflow-y-auto p-lg flex flex-col gap-lg custom-scrollbar bg-surface-bright">
+<!-- System Message -->
+<div class="flex justify-center my-2">
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-4 py-1 rounded-full">Chat started at 10:42 AM</span>
+</div>
+<!-- Customer Message -->
+<div class="flex gap-md max-w-[85%]">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-label-md shrink-0 shadow-sm">JD</div>
+<div class="flex flex-col gap-1 items-start">
+<div class="flex items-center gap-2 px-1">
+<span class="font-label-md text-label-md text-on-surface font-medium">Jason Derulo</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10:43 AM</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/30 text-on-surface font-body-md text-body-md p-4 rounded-2xl rounded-tl-sm shadow-[0_2px_4px_rgba(0,0,0,0.02)]">
+<p>Hi, I received my order #9921 today, but it contains the wrong item. I ordered the X-Pro Model but got the standard one.</p>
+</div>
+</div>
+</div>
+<!-- Internal Note (Agent view only) -->
+<div class="flex gap-md max-w-[85%] ml-12 relative">
+<div class="absolute -left-[28px] top-4 bottom-[-16px] w-px bg-tertiary/20"></div>
+<div class="absolute -left-[32px] top-4 w-2 h-2 rounded-full bg-tertiary border-2 border-surface-bright"></div>
+<div class="flex flex-col gap-1 items-start w-full">
+<div class="flex items-center gap-2 px-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]" data-icon="visibility_off">visibility_off</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wide">Internal Note</span>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm p-3 rounded-xl w-full border border-tertiary-container/30">
+<p>Checked order history. Fulfillment error flagged in warehouse C. We have the X-Pro in stock. Authorize immediate replacement.</p>
+</div>
+</div>
+</div>
+<!-- Agent Message -->
+<div class="flex gap-md max-w-[85%] self-end flex-row-reverse">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant overflow-hidden shrink-0 shadow-sm">
+<img alt="Agent" class="w-full h-full object-cover" data-alt="A professional headshot of a female customer support agent with a warm smile, wearing a headset, set against a modern office background. High quality, well-lit, corporate style, integrating with a modern UI color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcOQWWhaQ0y11rmmpFkn9x8SKC2ADH5JWzDHFSY8WRW4zxFwYbNLlijZ-UFLfUhyv3GII_8GMu9JMwjhUPzfC3gGVl_JNAiGWTULoxsVONuJMbLwzQ_0OOfa6YmZvG9OParZLuPHxeqHNH0YPM-yS80LEb6eI_8o2XumUpBqWgcEZOwurkCXhngpklsyTgBl3AJlvWzmKCUnJkvPqp4MJI8AQVyBZl_mZVcjeLXHGQhT-sq3Ct1bcylvJvPVhyl1udGSZgB0fcSQ"/>
+</div>
+<div class="flex flex-col gap-1 items-end">
+<div class="flex items-center gap-2 px-1 flex-row-reverse">
+<span class="font-label-md text-label-md text-on-surface font-medium">Sarah J. (You)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10:48 AM</span>
+</div>
+<div class="bg-primary text-on-primary font-body-md text-body-md p-4 rounded-2xl rounded-tr-sm shadow-[0_4px_12px_rgba(53,37,205,0.15)] bg-gradient-to-br from-primary to-[#4A3AFF]">
+<p>Hello Jason! I sincerely apologize for the mix-up with your order #9921. I've looked into this and you are absolutely right.</p>
+<p class="mt-2">I can issue an immediate replacement for the X-Pro Model right now. Would you like me to process that to the same shipping address?</p>
+</div>
+</div>
+</div>
+<!-- Customer Message -->
+<div class="flex gap-md max-w-[85%]">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-label-md shrink-0 shadow-sm">JD</div>
+<div class="flex flex-col gap-1 items-start">
+<div class="flex items-center gap-2 px-1">
+<span class="font-label-md text-label-md text-on-surface font-medium">Jason Derulo</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10:50 AM</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/30 text-on-surface font-body-md text-body-md p-4 rounded-2xl rounded-tl-sm shadow-[0_2px_4px_rgba(0,0,0,0.02)]">
+<p>Yes please, same address. What should I do with the standard model?</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Composer Area -->
+<div class="p-lg bg-surface-container-lowest border-t border-outline-variant shrink-0 relative">
+<!-- Tools Row -->
+<div class="flex items-center gap-2 mb-2">
+<button class="text-on-surface-variant hover:text-primary p-1.5 rounded-md hover:bg-surface-container transition-colors" title="Insert Macro">
+<span class="material-symbols-outlined text-[20px]" data-icon="bolt">bolt</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary p-1.5 rounded-md hover:bg-surface-container transition-colors" title="Attach File">
+<span class="material-symbols-outlined text-[20px]" data-icon="attach_file">attach_file</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary p-1.5 rounded-md hover:bg-surface-container transition-colors" title="Insert Knowledge Article">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu_book">menu_book</span>
+</button>
+<div class="w-px h-4 bg-outline-variant mx-1"></div>
+<button class="text-tertiary hover:bg-tertiary-container/20 px-2 py-1 rounded-md transition-colors flex items-center gap-1 font-label-sm text-label-sm font-medium" title="Add Internal Note">
+<span class="material-symbols-outlined text-[16px]" data-icon="note_add">note_add</span>
+                            Internal Note
+                        </button>
+</div>
+<!-- Input -->
+<div class="relative bg-surface rounded-xl border border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all shadow-sm">
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none p-4 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant min-h-[80px]" placeholder="Type your message here... (Press Enter to send)"></textarea>
+<div class="absolute bottom-3 right-3 flex items-center gap-2">
+<select class="bg-surface-variant border-none text-on-surface-variant font-label-sm text-label-sm py-1 pl-2 pr-6 rounded-md focus:ring-0 hidden sm:block">
+<option>Send</option>
+<option>Send &amp; Resolve</option>
+<option>Send &amp; Pending</option>
+</select>
+<button class="bg-primary text-on-primary w-8 h-8 rounded-lg flex items-center justify-center hover:bg-primary-container transition-colors shadow-md active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Pane: Context Sidebar -->
+<aside class="w-80 flex-shrink-0 bg-surface-container-lowest hidden xl:flex flex-col h-full overflow-y-auto border-l border-outline-variant p-lg gap-lg custom-scrollbar">
+<!-- Customer Profile Card -->
+<div class="flex flex-col items-center text-center p-md bg-surface-container-low rounded-2xl border border-outline-variant/50 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-secondary to-primary"></div>
+<div class="w-16 h-16 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-headline-lg text-headline-lg mb-3 shadow-sm border-2 border-surface">JD</div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface">Jason Derulo</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">jason.d@example.com</p>
+<div class="flex justify-center gap-sm w-full">
+<button class="flex-1 py-1.5 bg-surface border border-outline-variant rounded-md font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-colors">Profile</button>
+<button class="flex-1 py-1.5 bg-surface border border-outline-variant rounded-md font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-colors">Edit</button>
+</div>
+</div>
+<!-- Key Metrics Bento Grid -->
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-surface-container p-sm rounded-xl border border-outline-variant/30 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="loyalty">loyalty</span> LTV</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">$1,240</span>
+</div>
+<div class="bg-surface-container p-sm rounded-xl border border-outline-variant/30 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="sentiment_satisfied">sentiment_satisfied</span> CSAT</span>
+<span class="font-headline-md text-headline-md font-bold text-tertiary">4.8/5</span>
+</div>
+</div>
+<!-- Recent Orders -->
+<div class="flex flex-col gap-md">
+<h4 class="font-label-md text-label-md font-semibold text-on-surface uppercase tracking-wider">Recent Orders</h4>
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-3 border-b border-outline-variant/50 bg-surface-container-low flex justify-between items-center">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">#9921</span>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">Delivered</span>
+</div>
+<div class="p-3 flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-variant rounded border border-outline-variant/50 shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-on-surface line-clamp-1">X-Pro Headphones</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">$299.00 • Oct 24</span>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full text-center py-2 text-primary font-label-sm text-label-sm hover:underline">View all orders</button>
+</div>
+<!-- Agent Actions -->
+<div class="mt-auto pt-lg border-t border-outline-variant flex flex-col gap-sm">
+<h4 class="font-label-md text-label-md font-semibold text-on-surface uppercase tracking-wider mb-1">Actions</h4>
+<button class="flex items-center gap-2 p-2 hover:bg-surface-container rounded-lg text-on-surface font-body-sm text-body-sm transition-colors w-full text-left">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="swap_horiz">swap_horiz</span>
+                        Transfer Chat
+                    </button>
+<button class="flex items-center gap-2 p-2 hover:bg-surface-container rounded-lg text-on-surface font-body-sm text-body-sm transition-colors w-full text-left">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="add_task">add_task</span>
+                        Create Jira Issue
+                    </button>
+<button class="flex items-center gap-2 p-2 hover:bg-error-container hover:text-on-error-container rounded-lg text-error font-body-sm text-body-sm transition-colors w-full text-left">
+<span class="material-symbols-outlined" data-icon="block">block</span>
+                        Block User
+                    </button>
+</div>
+</aside>
+</div>
+</main>
+<style>
+        /* Custom Scrollbar for inner elements to keep UI clean */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</body></html>

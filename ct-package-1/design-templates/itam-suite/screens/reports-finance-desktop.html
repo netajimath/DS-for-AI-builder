@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ITAM Command | Reports, Risk &amp; Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#389189",
+                      "tertiary-fixed": "#9cf2e8",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#eceef0",
+                      "on-secondary-container": "#fefcff",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "tertiary-fixed-dim": "#80d5cb",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "outline": "#76777d",
+                      "secondary-container": "#316bf3",
+                      "on-primary-container": "#7c839b",
+                      "on-surface": "#191c1e",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#565e74",
+                      "surface-container-high": "#e6e8ea",
+                      "tertiary-container": "#00201d",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-low": "#f2f4f6",
+                      "primary-container": "#131b2e",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#dbe1ff",
+                      "secondary": "#0051d5",
+                      "on-background": "#191c1e",
+                      "error": "#ba1a1a",
+                      "tertiary": "#000000",
+                      "surface-bright": "#f7f9fb",
+                      "inverse-primary": "#bec6e0",
+                      "primary": "#000000",
+                      "outline-variant": "#c6c6cd",
+                      "on-surface-variant": "#45464d",
+                      "inverse-surface": "#2d3133",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-error": "#ffffff",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-primary-fixed": "#131b2e",
+                      "primary-fixed": "#dae2fd",
+                      "on-tertiary-fixed": "#00201d",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "on-secondary-fixed": "#00174b",
+                      "surface-dim": "#d8dadc",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-primary": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "background": "#f7f9fb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "base": "4px",
+                      "unit": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-lg": ["IBM Plex Sans"],
+                      "headline-md": ["IBM Plex Sans"],
+                      "display-lg": ["IBM Plex Sans"],
+                      "body-md": ["Inter"],
+                      "metric-md": ["IBM Plex Sans"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "metric-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .command-sidebar {
+            width: 280px;
+            background: #0B1026;
+        }
+        .asset-card-shadow {
+            shadow: 0 2px 4px rgba(15, 23, 42, 0.04);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body data-show-widget="true" class="flex min-h-screen">
+<!-- Sidebar (Command Panel) -->
+<aside class="command-sidebar fixed top-0 left-0 h-full z-50 flex flex-col p-6 text-white overflow-y-auto hidden md:flex">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-8 h-8 bg-secondary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-white">ITAM Command</h1>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant opacity-60 hover:opacity-100 hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant opacity-60 hover:opacity-100 hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant opacity-60 hover:opacity-100 hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md text-label-md">Software</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary/20 border-l-4 border-secondary text-secondary-fixed transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-md text-label-md">Reports &amp; Risk</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant opacity-60 hover:opacity-100 hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Finance</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/10">
+<div class="p-4 rounded-xl glass-panel bg-white/5 border-white/10">
+<p class="text-[10px] uppercase tracking-widest text-white/40 mb-2">Integration Health</p>
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-medium">Azure AD</span>
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed shadow-[0_0_8px_#9cf2e8]"></span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium">AWS Cloud</span>
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed shadow-[0_0_8px_#9cf2e8]"></span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-[280px] min-h-screen bg-background pb-20 md:pb-10">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 md:left-[280px] right-0 h-16 bg-surface dark:bg-inverse-surface border-b border-outline-variant z-40 flex items-center justify-between px-6">
+<div class="flex items-center gap-4">
+<div class="md:hidden">
+<span class="material-symbols-outlined text-secondary">menu</span>
+</div>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Governance Workspace</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant cursor-pointer hover:bg-surface-container-high transition-colors">
+<img alt="Workspace" class="w-5 h-5 rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC3DS0qHY9fNh0oM9vQVn1gT_DfvCP1dw50L4GkHC0pfOORBMOVlBuTmM1N4n7Pnl7Z0xzSVF2ZwKg4tNDDRw3TkW5qP-oml6J5ihqmfBf14oJiXNFpKLALfCU-Owp9UQH_e6Oj0G05M8QOPAziKNg6LmITqzLPGeFKejN9ysiJXpW4-P4vKQQpX_ypbEe7fLUb9X-i9bvbIx47bWduiiZ7X74StVpwP09-J05GbABN-jmClqgSuY-DbI_RytmPcMicitNcQX85y0"/>
+<span class="text-label-md font-label-md text-on-surface-variant">CorpHQ_Finance</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+<button class="relative text-secondary">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">
+                    JD
+                </div>
+</div>
+</header>
+<div class="pt-24 px-6 md:px-10 max-w-7xl mx-auto space-y-8">
+<!-- Financial KPI Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Total Asset Value</p>
+<h3 class="font-display-lg text-display-lg text-primary">₹42.8 Cr</h3>
+<div class="mt-4 flex items-center text-tertiary-fixed-dim text-xs font-bold bg-on-tertiary-container/10 w-fit px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs mr-1">trending_up</span> +4.2%
+                    </div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Annual Spend (FY24)</p>
+<h3 class="font-display-lg text-display-lg text-primary">₹12.4 Cr</h3>
+<div class="mt-4 flex items-center text-on-surface-variant text-xs font-medium">
+                        Budget Utilized: 78%
+                    </div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Financial Risk Exposure</p>
+<h3 class="font-display-lg text-display-lg text-error">₹1.2 Cr</h3>
+<div class="mt-4 flex items-center text-error text-xs font-bold bg-error-container/20 w-fit px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs mr-1">warning</span> Critical
+                    </div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Chargeback Recovered</p>
+<h3 class="font-display-lg text-display-lg text-secondary">₹84.5 L</h3>
+<div class="mt-4 flex items-center text-secondary text-xs font-bold bg-secondary-container/10 w-fit px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs mr-1">check_circle</span> Efficiency +12%
+                    </div>
+</div>
+</div>
+<!-- Analytics Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Cost Analytics: Spend by Department -->
+<div class="lg:col-span-8 bg-white rounded-xl border border-outline-variant p-6">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-md text-headline-md text-primary">Cost Analytics</h4>
+<div class="flex gap-2">
+<button class="text-xs font-bold px-3 py-1 rounded bg-secondary-container text-on-secondary-container">Spend by Dept</button>
+<button class="text-xs font-bold px-3 py-1 rounded hover:bg-surface-container">By Publisher</button>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 px-4">
+<!-- Simulated Bar Chart -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container/30 rounded-t-lg relative group-hover:bg-secondary-container transition-colors" style="height: 60%">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">₹3.2 Cr</div>
+</div>
+<span class="text-[10px] mt-2 font-medium text-on-surface-variant">Engineering</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container/30 rounded-t-lg relative group-hover:bg-secondary-container transition-colors" style="height: 45%">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">₹2.1 Cr</div>
+</div>
+<span class="text-[10px] mt-2 font-medium text-on-surface-variant">Marketing</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container/30 rounded-t-lg relative group-hover:bg-secondary-container transition-colors" style="height: 85%">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">₹5.4 Cr</div>
+</div>
+<span class="text-[10px] mt-2 font-medium text-on-surface-variant">Operations</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container/30 rounded-t-lg relative group-hover:bg-secondary-container transition-colors" style="height: 30%">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">₹1.2 Cr</div>
+</div>
+<span class="text-[10px] mt-2 font-medium text-on-surface-variant">HR &amp; Admin</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container/30 rounded-t-lg relative group-hover:bg-secondary-container transition-colors" style="height: 50%">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">₹2.8 Cr</div>
+</div>
+<span class="text-[10px] mt-2 font-medium text-on-surface-variant">Sales</span>
+</div>
+</div>
+</div>
+<!-- Risk Report Panel -->
+<div class="lg:col-span-4 bg-primary-container text-white rounded-xl p-6 shadow-xl relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-error">gpp_maybe</span>
+<h4 class="font-headline-md text-headline-md">Risk Exposure</h4>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10">
+<div>
+<p class="text-xs text-white/60 font-medium">EOL Devices</p>
+<p class="font-bold text-lg">124 Units</p>
+</div>
+<span class="material-symbols-outlined text-error">report_problem</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10">
+<div>
+<p class="text-xs text-white/60 font-medium">Unencrypted Assets</p>
+<p class="font-bold text-lg">18 Critical</p>
+</div>
+<span class="material-symbols-outlined text-error">lock_open</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10">
+<div>
+<p class="text-xs text-white/60 font-medium">Unknown Ownership</p>
+<p class="font-bold text-lg">42 Assets</p>
+</div>
+<span class="material-symbols-outlined text-tertiary-fixed">help</span>
+</div>
+</div>
+<button class="mt-6 w-full py-3 bg-secondary rounded-lg font-bold text-sm flex items-center justify-center gap-2 hover:bg-secondary/90 transition-colors">
+                            Mitigate Risks <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Background abstract shape -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-secondary/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+<!-- Tables Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Depreciation Table -->
+<div class="bg-white rounded-xl border border-outline-variant overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-md text-headline-md text-primary">Depreciation (Straight-Line)</h4>
+<span class="text-xs font-medium text-on-surface-variant">FY 2024-25 Q2</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Asset Class</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Current Val</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Dep. Rate</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Projected EOY</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">MacBook Pro M3 Max</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹1.8 Cr</td>
+<td class="px-6 py-4 font-body-md text-body-md">20%</td>
+<td class="px-6 py-4 font-body-md text-body-md font-bold">₹1.44 Cr</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">Dell Precision 7000</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹85.2 L</td>
+<td class="px-6 py-4 font-body-md text-body-md">25%</td>
+<td class="px-6 py-4 font-body-md text-body-md font-bold">₹63.9 L</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">iPad Pro 12.9"</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹24.5 L</td>
+<td class="px-6 py-4 font-body-md text-body-md">33%</td>
+<td class="px-6 py-4 font-body-md text-body-md font-bold">₹16.4 L</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Chargeback Report -->
+<div class="bg-white rounded-xl border border-outline-variant overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-md text-headline-md text-primary">Chargeback Summary</h4>
+<button class="text-secondary text-xs font-bold flex items-center">Download PDF <span class="material-symbols-outlined text-sm ml-1">download</span></button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Cost Center</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Software Lic</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Cloud Infrastructure</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">R&amp;D Lab</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹12.4 L</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹45.0 L</td>
+<td class="px-6 py-4 font-body-md text-body-md font-bold">₹57.4 L</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">Data Science</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹8.2 L</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹32.1 L</td>
+<td class="px-6 py-4 font-body-md text-body-md font-bold">₹40.3 L</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">Product Design</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹15.6 L</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹4.2 L</td>
+<td class="px-6 py-4 font-body-md text-body-md font-bold">₹19.8 L</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Audit Log and Settings Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Audit Log -->
+<div class="lg:col-span-2 bg-white rounded-xl border border-outline-variant p-6">
+<h4 class="font-headline-md text-headline-md text-primary mb-6">Historical Governance Actions</h4>
+<div class="space-y-4">
+<div class="flex items-start gap-4 p-3 rounded-lg hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed-dim/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-container">history</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium">Auto-Mitigation: EOL Hardware</p>
+<p class="text-xs text-on-surface-variant">42 devices flagged for replacement. Approval sent to procurement.</p>
+<p class="text-[10px] text-outline mt-1 uppercase font-bold">Today, 10:45 AM • BY SYSTEM</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-3 rounded-lg hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium">Compliance Audit Passed</p>
+<p class="text-xs text-on-surface-variant">Microsoft Azure EA license reconciliation completed. 100% compliant.</p>
+<p class="text-[10px] text-outline mt-1 uppercase font-bold">Yesterday, 4:12 PM • BY JD_ADMIN</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Admin & Integration Health -->
+<div class="space-y-6">
+<div class="bg-white rounded-xl border border-outline-variant p-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary">settings</span>
+<h4 class="font-headline-md text-headline-md">Admin Settings</h4>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-2 hover:bg-surface-container rounded-lg cursor-pointer">
+<span class="text-sm">Budget Thresholds</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-2 hover:bg-surface-container rounded-lg cursor-pointer">
+<span class="text-sm">Risk Scoring Rules</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-2 hover:bg-surface-container rounded-lg cursor-pointer">
+<span class="text-sm">Finance Export Map</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Integration Health Visualizer -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase">Data Flow Sync</h4>
+<div class="flex items-center justify-between">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full border-2 border-secondary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-secondary">cloud</span>
+</div>
+<span class="text-[10px] font-bold">Azure</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-2 relative">
+<div class="absolute top-1/2 left-0 -translate-y-1/2 w-2 h-2 rounded-full bg-secondary animate-pulse" style="left: 40%"></div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary">hub</span>
+</div>
+<span class="text-[10px] font-bold">ITAM Hub</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-2 relative">
+<div class="absolute top-1/2 left-0 -translate-y-1/2 w-2 h-2 rounded-full bg-tertiary-fixed animate-pulse" style="left: 60%"></div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full border-2 border-on-tertiary-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-tertiary-container">account_balance</span>
+</div>
+<span class="text-[10px] font-bold">SAP FICO</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Margin for Mobile -->
+<div class="h-10 md:hidden"></div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-surface-container dark:bg-inverse-surface border-t border-outline-variant shadow-lg flex justify-around items-center pt-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md mt-1">Assets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md text-label-md mt-1">Software</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-label-md mt-1">More</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for bars
+        document.querySelectorAll('.group').forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.querySelector('div').classList.add('scale-x-105');
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.querySelector('div').classList.remove('scale-x-105');
+            });
+        });
+    </script>
+</body></html>

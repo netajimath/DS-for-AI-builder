@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Secure Lending - Application Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#071c36",
+                        "primary": "#000615",
+                        "error-container": "#ffdad6",
+                        "secondary": "#1d4ed8",
+                        "surface-container": "#efedf0",
+                        "on-tertiary-fixed-variant": "#613f20",
+                        "outline": "#75777e",
+                        "on-primary-fixed-variant": "#364764",
+                        "surface-container-low": "#f5f3f6",
+                        "secondary-container": "#4069f2",
+                        "secondary-fixed": "#dce1ff",
+                        "tertiary-fixed": "#ffdcc1",
+                        "tertiary-container": "#321800",
+                        "on-background": "#1b1b1e",
+                        "primary-fixed-dim": "#b5c7ea",
+                        "on-tertiary-container": "#a87e59",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dbd9dc",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f2f0f3",
+                        "surface-tint": "#4d5f7d",
+                        "on-surface-variant": "#44474d",
+                        "primary-fixed": "#d6e3ff",
+                        "surface": "#fbf9fb",
+                        "on-tertiary-fixed": "#2e1500",
+                        "primary-container": "#0b1f3a",
+                        "outline-variant": "#c4c6ce",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "on-primary-container": "#7587a7",
+                        "on-primary": "#ffffff",
+                        "background": "#fbf9fb",
+                        "inverse-surface": "#303033",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "on-secondary-fixed": "#001551",
+                        "inverse-primary": "#b5c7ea",
+                        "surface-container-high": "#e9e7ea",
+                        "tertiary-fixed-dim": "#eebd94",
+                        "surface-container-highest": "#e4e2e5",
+                        "tertiary": "#0d0400",
+                        "surface-bright": "#fbf9fb",
+                        "on-surface": "#1b1b1e",
+                        "surface-variant": "#e4e2e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max-width": "1280px",
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "margin-desktop": "40px",
+                        "stack-md": "16px",
+                        "base": "8px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Sora"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Sora"],
+                        "display-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-gradient {
+            background: linear-gradient(90deg, #1d4ed8 0%, #4069f2 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface shadow-sm docked full-width top-0 sticky z-50 transition-colors duration-200">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max-width mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed" data-icon="security">security</span>
+<h1 class="font-headline-sm-mobile text-headline-sm-mobile font-bold text-primary dark:text-primary-fixed-dim">Secure Lending</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant dark:text-outline-variant hover:bg-surface-container p-2 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<div class="hidden md:flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full">
+<div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Secure Session</span>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-8 pb-32">
+<!-- Application Header Section -->
+<div class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Application ID: LOAN-2026-88421</span>
+<h2 class="font-headline-md text-headline-md mt-1">Hello, Welcome back</h2>
+<p class="text-on-surface-variant mt-2">Your loan application is currently in <span class="font-bold text-on-surface">Document verification</span> phase.</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md">Completion</span>
+<span class="font-headline-sm text-headline-sm text-secondary">72%</span>
+</div>
+<div class="w-48 h-2 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full progress-gradient w-[72%] transition-all duration-1000 ease-out"></div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Step Progress Stepper (Vertical/Horizontal Adaptive) -->
+<section class="md:col-span-12 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-sm">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 relative">
+<!-- Progress Line -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-outline-variant/30 hidden md:block -translate-y-1/2 z-0"></div>
+<!-- Steps -->
+<div class="z-10 flex items-center gap-4 group">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Eligibility</p>
+<p class="text-[10px] text-on-surface-variant">Completed</p>
+</div>
+</div>
+<div class="z-10 flex items-center gap-4 group">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Basic Info</p>
+<p class="text-[10px] text-on-surface-variant">Completed</p>
+</div>
+</div>
+<div class="z-10 flex items-center gap-4 group">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary border-4 border-secondary-container flex items-center justify-center font-bold">
+<span class="text-on-secondary text-sm">03</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-secondary font-bold">Documents</p>
+<p class="text-[10px] text-secondary">In Progress</p>
+</div>
+</div>
+<div class="z-10 flex items-center gap-4 group opacity-40">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold">
+<span class="text-sm">04</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Verification</p>
+<p class="text-[10px] text-on-surface-variant">Pending</p>
+</div>
+</div>
+<div class="z-10 flex items-center gap-4 group opacity-40">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold">
+<span class="text-sm">05</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Disbursement</p>
+<p class="text-[10px] text-on-surface-variant">Final Stage</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Eligibility Card (Main Highlight) -->
+<section class="md:col-span-8 space-y-gutter">
+<div class="bg-primary text-on-primary p-8 rounded-xl relative overflow-hidden shadow-lg min-h-[320px] flex flex-col justify-between">
+<!-- Background Decor -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-secondary rounded-full opacity-20 blur-3xl"></div>
+<div class="absolute -bottom-12 -left-12 w-48 h-48 bg-primary-fixed-dim rounded-full opacity-10 blur-2xl"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="verified">verified</span>
+<span class="font-label-md text-label-md uppercase tracking-widest text-on-primary-container">Pre-Approved Offer</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-2">You are eligible for up to</p>
+<h3 class="font-display-lg text-display-lg text-on-primary">₹15,00,000</h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-6 mt-10">
+<div>
+<p class="text-[12px] text-on-primary-container uppercase font-bold">Interest Rate</p>
+<p class="text-xl font-bold">10.49% p.a.</p>
+</div>
+<div>
+<p class="text-[12px] text-on-primary-container uppercase font-bold">Max Tenure</p>
+<p class="text-xl font-bold">60 Months</p>
+</div>
+<div class="hidden md:block">
+<p class="text-[12px] text-on-primary-container uppercase font-bold">Processing Fee</p>
+<p class="text-xl font-bold">0.5%</p>
+</div>
+</div>
+</div>
+<div class="relative z-10 flex flex-wrap gap-4 pt-8">
+<button class="bg-secondary hover:bg-secondary-container text-on-secondary px-8 py-3 rounded-lg font-label-md text-label-md transition-all active:scale-95 shadow-md">Continue Application</button>
+<button class="border border-outline-variant hover:bg-white/10 text-on-primary px-8 py-3 rounded-lg font-label-md text-label-md transition-all">Check Detailed Eligibility</button>
+</div>
+</div>
+<!-- Affordability Insights -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-white p-6 rounded-xl border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-green-50 text-green-700 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="speed">speed</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Credit Score</p>
+<p class="font-headline-sm text-headline-sm">782 <span class="text-xs text-green-600 font-normal">Excellent</span></p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-sm text-label-sm">DTI Ratio</p>
+<p class="font-headline-sm text-headline-sm">32% <span class="text-xs text-secondary font-normal">Healthy</span></p>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar Panels -->
+<aside class="md:col-span-4 space-y-gutter">
+<!-- Next Step Panel -->
+<div class="bg-secondary-fixed text-on-secondary-fixed p-6 rounded-xl shadow-sm border border-secondary/10 flex flex-col justify-between min-h-[220px]">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="pending_actions">pending_actions</span>
+<span class="font-label-md text-label-md font-bold uppercase">Pending Action</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mb-2">Upload latest bank statement</h4>
+<p class="text-body-sm text-on-secondary-fixed-variant opacity-80">We need your last 6 months' primary account statement to finalize the income verification.</p>
+</div>
+<button class="mt-6 w-full flex items-center justify-center gap-2 bg-secondary text-white py-4 rounded-xl hover:bg-on-secondary-fixed-variant transition-colors shadow-lg active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm" data-icon="upload">upload</span>
+<span class="font-label-md text-label-md">Upload Documents</span>
+</button>
+</div>
+<!-- AI Risk Insight Card -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/50 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded text-[10px] font-bold uppercase">AI Analysis</span>
+</div>
+<h4 class="font-label-md text-label-md font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="psychology">psychology</span>
+                        Approval Insights
+                    </h4>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-green-500 text-sm" data-icon="trending_up">trending_up</span>
+<p class="text-body-sm text-on-surface-variant">Consistent savings growth detected in primary accounts.</p>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-green-500 text-sm" data-icon="history">history</span>
+<p class="text-body-sm text-on-surface-variant">Zero credit defaults in the last 48 months.</p>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="lightbulb">lightbulb</span>
+<p class="text-body-sm text-on-surface-variant">Your profile is trending towards <span class="font-bold text-secondary">Premium Tier</span> pricing.</p>
+</li>
+</ul>
+</div>
+<!-- Quick Support -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant/30">
+<p class="font-label-md text-label-md mb-3">Need assistance?</p>
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Support Agent" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm" data-alt="A professional banking relationship manager smiling warmly, representing high-end financial services. She is dressed in a navy blue business suit, appearing trustworthy and competent against a softly blurred modern office background with warm wooden accents and natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiaYQyeo9IN6ruqsvIDgjvw8deSlS6k_wZBmz5GAJvUr9bdspas_V4HhRNvyEvinhbjkNxEP4HWbQEKuKEQccYD1bawDU8Ru9ddQ75DC0U1gC6F8dJo2QSj66zgJqfiPuR5_k8LdH4UHh82o2vtFJGmTwuc086xUVLI6ZXYeX0bg_ec4hGqM5l78nDCEapYb5IDQccxG8pwkr5srTYzrSKnZ3-rS_FU_bfXfG4aACu29Ki--6EZyZILPCWe4bHpR5cRaQZ5cSBuRg"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm font-bold">Priya Sharma</p>
+<p class="text-[10px] text-on-surface-variant">Relationship Manager (Online)</p>
+</div>
+<button class="ml-auto w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="chat">chat</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface dark:bg-inverse-surface pb-safe pt-2 px-2 border-t border-outline-variant shadow-lg">
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-2 py-1 transition-transform duration-150 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-2 py-1 hover:bg-surface-container-low transition-transform duration-150 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-sm text-label-sm">Documents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-2 py-1 hover:bg-surface-container-low transition-transform duration-150 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="request_quote">request_quote</span>
+<span class="font-label-sm text-label-sm">Offers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-2 py-1 hover:bg-surface-container-low transition-transform duration-150 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-2 py-1 hover:bg-surface-container-low transition-transform duration-150 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-sm text-label-sm">Ops</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for smooth dashboard feel
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.querySelector('.progress-gradient');
+            if (progressBar) {
+                // Animate progress bar from 0 to target on load
+                setTimeout(() => {
+                    progressBar.style.width = '72%';
+                }, 300);
+            }
+
+            // Click effects for buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => {
+                    btn.classList.add('scale-95');
+                });
+                btn.addEventListener('mouseup', () => {
+                    btn.classList.remove('scale-95');
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.classList.remove('scale-95');
+                });
+            });
+        });
+    </script>
+</body></html>

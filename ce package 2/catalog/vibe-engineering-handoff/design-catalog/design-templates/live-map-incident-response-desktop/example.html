@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Command Suite - Live Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f2ff",
+                        "tertiary-fixed": "#b7eaff",
+                        "secondary": "#006a63",
+                        "on-surface-variant": "#434655",
+                        "on-secondary-container": "#006f67",
+                        "surface": "#fbf8ff",
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "background": "#fbf8ff",
+                        "primary": "#0037b0",
+                        "on-background": "#151a31",
+                        "surface-container-highest": "#dde1ff",
+                        "secondary-fixed": "#9cf2e8",
+                        "tertiary": "#004b5d",
+                        "secondary-container": "#99efe5",
+                        "inverse-on-surface": "#f0efff",
+                        "surface-variant": "#dde1ff",
+                        "on-secondary-fixed": "#00201d",
+                        "secondary-fixed-dim": "#80d5cb",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e5e7ff",
+                        "on-primary-fixed": "#001551",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b7c4ff",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "on-tertiary-fixed": "#001f28",
+                        "surface-bright": "#fbf8ff",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "surface-dim": "#d4d8f7",
+                        "primary-container": "#1d4ed8",
+                        "surface-tint": "#2151da",
+                        "surface-container": "#ececff",
+                        "outline-variant": "#c4c5d7",
+                        "on-tertiary-container": "#8ae0ff",
+                        "inverse-surface": "#2a2f47",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "outline": "#747686",
+                        "on-surface": "#151a31",
+                        "on-primary-container": "#cad3ff",
+                        "on-primary-fixed-variant": "#0039b5",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#00647c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "panel-padding": "24px",
+                        "data-gap": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-mono-xs": ["IBM Plex Mono"],
+                        "data-mono": ["IBM Plex Mono"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "data-mono-xs": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark-glass-panel {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .status-critical { border-left: 4px solid #DC2626; background-color: rgba(220, 38, 38, 0.05); }
+        .status-warning { border-left: 4px solid #D97706; background-color: rgba(217, 119, 6, 0.05); }
+        .status-active { border-left: 4px solid #2563EB; }
+        
+        /* Map glow effects */
+        .robot-marker {
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.8);
+            animation: pulse-glow 2s infinite;
+        }
+        .robot-marker-critical {
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.9);
+            animation: pulse-glow-critical 1.5s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 5px rgba(37, 99, 235, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(37, 99, 235, 0.9); }
+            100% { box-shadow: 0 0 5px rgba(37, 99, 235, 0.5); }
+        }
+        @keyframes pulse-glow-critical {
+            0% { box-shadow: 0 0 5px rgba(220, 38, 38, 0.6); }
+            50% { box-shadow: 0 0 20px rgba(220, 38, 38, 1); }
+            100% { box-shadow: 0 0 5px rgba(220, 38, 38, 0.6); }
+        }
+        .map-bg {
+            background-color: #111827;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .zone-restricted {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(220, 38, 38, 0.1),
+                rgba(220, 38, 38, 0.1) 10px,
+                rgba(220, 38, 38, 0.2) 10px,
+                rgba(220, 38, 38, 0.2) 20px
+            );
+            border: 1px dashed rgba(220, 38, 38, 0.5);
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-hidden flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="w-[280px] h-screen fixed left-0 top-0 border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none bg-surface-container-lowest dark:bg-surface-container-low flex flex-col h-full py-panel-padding z-50">
+<!-- Header -->
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed mb-1">Robotics Control</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Precision Systems</p>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex-1 flex flex-col gap-2 px-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:opacity-80 scale-[0.99] transition-all duration-150">dashboard</span>
+<span class="font-headline-sm text-headline-sm">Fleet Command</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:opacity-80 scale-[0.99] transition-all duration-150">assignment</span>
+<span class="font-headline-sm text-headline-sm">Mission Queue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary dark:text-primary-fixed border-r-4 border-primary dark:border-primary-fixed bg-primary-container/10 group" href="#">
+<span class="material-symbols-outlined opacity-80 scale-[0.99] transition-all duration-150" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-headline-sm text-headline-sm font-bold">Live Map</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:opacity-80 scale-[0.99] transition-all duration-150">precision_manufacturing</span>
+<span class="font-headline-sm text-headline-sm">Robot Detail</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:opacity-80 scale-[0.99] transition-all duration-150">analytics</span>
+<span class="font-headline-sm text-headline-sm">Fleet Analytics</span>
+</a>
+</div>
+<!-- E-Stop CTA -->
+<div class="px-6 mt-auto mb-6">
+<button class="w-full flex items-center justify-center gap-2 py-4 rounded-full border-4 border-error text-error bg-error/10 hover:bg-error hover:text-on-error transition-colors font-headline-sm text-headline-sm font-bold uppercase tracking-wider relative overflow-hidden group shadow-lg">
+<span class="material-symbols-outlined">warning</span>
+                E-Stop
+                <!-- Pulse effect behind button -->
+<div class="absolute inset-0 rounded-full border-4 border-error animate-ping opacity-20 group-hover:hidden"></div>
+</button>
+</div>
+<!-- Footer Tabs -->
+<div class="border-t border-outline-variant pt-4 px-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-[280px] flex-1 flex flex-col h-screen relative">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 left-[280px] h-16 border-b border-outline-variant dark:border-outline bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 flex items-center justify-between px-margin-desktop w-[calc(100%-280px)] z-40">
+<div class="flex items-center gap-6 h-full">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface mr-4">Command Suite</span>
+<nav class="flex h-full items-center gap-6">
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors flex items-center h-full" href="#">Site Alpha</a>
+<a class="font-label-caps text-label-caps text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed h-full flex items-center scale-95 duration-75" href="#">Site Beta</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors flex items-center h-full" href="#">Global</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative bg-surface-container-high rounded-full flex items-center px-3 py-1 mr-4">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm w-48 py-1 px-0 text-on-surface placeholder:text-on-surface-variant/50" placeholder="Search robots, zones..." type="text"/>
+</div>
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4">
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-outline text-primary font-label-caps text-label-caps rounded-lg hover:bg-surface-container transition-colors">Export Log</button>
+<button class="px-4 py-2 bg-primary text-on-primary font-label-caps text-label-caps rounded-lg hover:bg-surface-tint transition-colors shadow-sm">Deploy Robot</button>
+</div>
+</div>
+</header>
+<!-- Map Workspace -->
+<div class="flex-1 mt-16 relative map-bg overflow-hidden flex">
+<!-- Map Canvas Area -->
+<div class="flex-1 relative">
+<!-- Grid Lines (CSS based in map-bg) -->
+<!-- Facility Layout Elements -->
+<div class="absolute inset-0 p-12">
+<!-- Racking Lines -->
+<div class="w-full h-full border border-white/10 rounded-lg relative">
+<!-- Aisle 1-4 -->
+<div class="absolute top-[10%] left-[10%] w-[30%] h-[15%] border border-white/20 bg-white/5 rounded">
+<span class="absolute -top-6 left-2 font-data-mono-xs text-data-mono-xs text-white/50">ZONE A - STORAGE</span>
+</div>
+<div class="absolute top-[30%] left-[10%] w-[30%] h-[15%] border border-white/20 bg-white/5 rounded"></div>
+<div class="absolute top-[50%] left-[10%] w-[30%] h-[15%] border border-white/20 bg-white/5 rounded"></div>
+<div class="absolute top-[70%] left-[10%] w-[30%] h-[15%] border border-white/20 bg-white/5 rounded"></div>
+<!-- Sorting Area -->
+<div class="absolute top-[10%] right-[10%] w-[40%] h-[40%] border border-white/20 bg-white/5 rounded">
+<span class="absolute -top-6 left-2 font-data-mono-xs text-data-mono-xs text-white/50">ZONE B - SORTING</span>
+</div>
+<!-- Restricted Zone -->
+<div class="absolute top-[60%] right-[10%] w-[20%] h-[25%] zone-restricted rounded flex items-center justify-center">
+<div class="bg-black/60 px-2 py-1 rounded border border-error/50 flex items-center gap-1">
+<span class="material-symbols-outlined text-error text-[16px]">warning</span>
+<span class="font-data-mono-xs text-data-mono-xs text-error">MAINTENANCE</span>
+</div>
+</div>
+<!-- Charging Docks -->
+<div class="absolute bottom-4 left-4 flex gap-2">
+<div class="w-8 h-12 border-2 border-secondary bg-secondary/20 rounded-t-lg flex flex-col items-center justify-end pb-1">
+<span class="material-symbols-outlined text-secondary text-[14px]">bolt</span>
+</div>
+<div class="w-8 h-12 border-2 border-secondary bg-secondary/20 rounded-t-lg flex flex-col items-center justify-end pb-1">
+<span class="material-symbols-outlined text-secondary text-[14px]">bolt</span>
+</div>
+<div class="w-8 h-12 border-2 border-white/20 bg-white/5 rounded-t-lg"></div>
+</div>
+<!-- Live Robots -->
+<!-- AMR-042 (Normal) -->
+<div class="absolute top-[35%] left-[45%] w-8 h-8 bg-surface rounded-full flex items-center justify-center robot-marker z-10 cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[18px]">precision_manufacturing</span>
+<!-- Label -->
+<div class="absolute -bottom-6 bg-surface px-2 py-0.5 rounded shadow text-on-surface font-data-mono-xs text-data-mono-xs whitespace-nowrap border border-outline-variant">
+                                AMR-042
+                            </div>
+</div>
+<!-- Orion-42 (Incident) -->
+<div class="absolute top-[25%] right-[35%] w-10 h-10 bg-error rounded-full flex items-center justify-center robot-marker-critical z-20 cursor-pointer">
+<span class="material-symbols-outlined text-on-error text-[24px]">warning</span>
+<!-- Pulse Ring -->
+<div class="absolute inset-0 rounded-full border border-error animate-ping opacity-50"></div>
+<!-- Label -->
+<div class="absolute -bottom-8 bg-error px-2 py-1 rounded shadow text-on-error font-data-mono-xs text-data-mono-xs whitespace-nowrap border border-error-container font-bold">
+                                Orion-42 <span class="ml-1 opacity-80">ERR</span>
+</div>
+<!-- Path to obstacle -->
+<svg class="absolute top-1/2 left-1/2 w-32 h-32 overflow-visible pointer-events-none -z-10">
+<line stroke="#DC2626" stroke-dasharray="4 4" stroke-width="2" x1="0" x2="80" y1="0" y2="40"></line>
+<circle cx="80" cy="40" fill="none" r="4" stroke="#DC2626" stroke-width="2"></circle>
+</svg>
+</div>
+<!-- Moving AMR -->
+<div class="absolute top-[75%] left-[25%] w-6 h-6 bg-surface rounded-full flex items-center justify-center shadow-sm opacity-60 z-10">
+<span class="material-symbols-outlined text-primary text-[14px]">precision_manufacturing</span>
+</div>
+</div>
+</div>
+<!-- Floating Controls (Bottom Left) -->
+<div class="absolute bottom-6 left-6 flex gap-4">
+<div class="dark-glass-panel rounded-xl p-2 flex flex-col gap-2 shadow-lg">
+<button class="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" title="Zoom In">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" title="Zoom Out">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<div class="h-px bg-white/20 my-1"></div>
+<button class="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" title="Reset View">
+<span class="material-symbols-outlined">center_focus_strong</span>
+</button>
+</div>
+<div class="dark-glass-panel rounded-xl p-3 shadow-lg flex flex-col gap-3 min-w-[160px]">
+<span class="font-label-caps text-label-caps text-white/70 uppercase tracking-widest border-b border-white/10 pb-2">Layers</span>
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="relative w-8 h-4 bg-primary/40 rounded-full peer-focus:outline-none transition-colors group-hover:bg-primary/60">
+<div class="absolute top-[2px] left-[18px] bg-white border-white border rounded-full h-3 w-3 transition-all"></div>
+</div>
+<span class="font-body-sm text-body-sm text-white">Robots</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="relative w-8 h-4 bg-primary/40 rounded-full peer-focus:outline-none transition-colors group-hover:bg-primary/60">
+<div class="absolute top-[2px] left-[18px] bg-white border-white border rounded-full h-3 w-3 transition-all"></div>
+</div>
+<span class="font-body-sm text-body-sm text-white">Restricted Zones</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="relative w-8 h-4 bg-white/20 rounded-full peer-focus:outline-none transition-colors group-hover:bg-white/30">
+<div class="absolute top-[2px] left-[2px] bg-white/50 rounded-full h-3 w-3 transition-all"></div>
+</div>
+<span class="font-body-sm text-body-sm text-white/70">Heatmap</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Incident Response Panel (Right Side Fixed 400px) -->
+<aside class="w-[400px] h-full bg-surface border-l border-outline-variant shadow-[-4px_0_12px_rgba(11,16,38,0.05)] flex flex-col z-30">
+<!-- Panel Header -->
+<div class="p-6 border-b border-outline-variant bg-error-container/20">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined">warning</span>
+<h2 class="font-headline-sm text-headline-sm font-bold">Active Incident</h2>
+</div>
+<span class="font-data-mono-xs text-data-mono-xs bg-error/10 text-error px-2 py-1 rounded border border-error/20">INC-2026-1186</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-2 font-medium">Obstacle confidence low</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Robot requires operator confirmation to proceed or reroute.</p>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
+<!-- Robot Identity Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-sm status-critical relative overflow-hidden">
+<span class="absolute top-4 right-4 font-data-mono-xs text-data-mono-xs text-on-surface-variant opacity-70">ID: Orion-42</span>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">precision_manufacturing</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Orion-42</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-body-sm text-body-sm text-error font-medium">Halted</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4 border-t border-outline-variant/50">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Payload</span>
+<span class="font-data-mono text-data-mono text-on-surface">Pallet_A4 (420kg)</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Battery</span>
+<div class="flex items-center gap-2">
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full w-[78%]"></div>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface">78%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Camera Feeds -->
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-3">Live Telemetry &amp; Feeds</h4>
+<div class="bg-black rounded-xl overflow-hidden relative group aspect-video">
+<!-- Placeholder for Camera Stream -->
+<div class="absolute inset-0 bg-surface-container-highest flex items-center justify-center" style="background-image: repeating-linear-gradient(45deg, #111827 0, #111827 1px, transparent 1px, transparent 10px), repeating-linear-gradient(-45deg, #111827 0, #111827 1px, transparent 1px, transparent 10px); background-size: 20px 20px;">
+<div class="text-center p-4">
+<span class="material-symbols-outlined text-white/50 text-[32px] mb-2">videocam</span>
+<p class="font-data-mono-xs text-data-mono-xs text-white/70">FEED_FRONT_PRIMARY</p>
+</div>
+</div>
+<!-- Bounding box overlay for obstacle -->
+<div class="absolute top-[40%] left-[30%] w-[30%] h-[40%] border-2 border-error border-dashed z-10 flex items-start justify-start p-1">
+<span class="bg-error text-on-error font-data-mono-xs text-data-mono-xs px-1 text-[10px]">CONF: 32%</span>
+</div>
+<!-- Feed UI Overlays -->
+<div class="absolute top-2 left-2 bg-black/60 px-2 py-1 rounded flex items-center gap-2 z-20">
+<span class="w-1.5 h-1.5 bg-error rounded-full animate-pulse"></span>
+<span class="font-data-mono-xs text-data-mono-xs text-white">LIVE</span>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/60 px-2 py-1 rounded z-20">
+<span class="font-data-mono-xs text-data-mono-xs text-white">24 FPS | 42ms ping</span>
+</div>
+</div>
+<!-- Secondary Cameras -->
+<div class="grid grid-cols-2 gap-2 mt-2">
+<div class="bg-black rounded-lg aspect-video relative flex items-center justify-center border border-outline-variant">
+<span class="font-data-mono-xs text-data-mono-xs text-white/50">LIDAR_SCAN</span>
+<span class="material-symbols-outlined absolute text-white/20 text-[48px]">radar</span>
+</div>
+<div class="bg-black rounded-lg aspect-video relative flex items-center justify-center border border-outline-variant">
+<span class="font-data-mono-xs text-data-mono-xs text-white/50">CAM_REAR</span>
+</div>
+</div>
+</div>
+<!-- Remote Assist Actions -->
+<div class="mt-auto pt-4">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-3">Resolution Actions</h4>
+<div class="flex flex-col gap-3">
+<button class="w-full py-3 px-4 rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined">check_circle</span>
+                                Clear Obstacle &amp; Resume
+                            </button>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-2.5 px-4 rounded-xl bg-surface-container-high text-on-surface font-body-sm text-body-sm font-medium flex items-center justify-center gap-2 hover:bg-surface-container-highest transition-colors border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">alt_route</span>
+                                    Force Reroute
+                                </button>
+<button class="py-2.5 px-4 rounded-xl bg-surface-container-high text-on-surface font-body-sm text-body-sm font-medium flex items-center justify-center gap-2 hover:bg-surface-container-highest transition-colors border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">gamepad</span>
+                                    Teleop
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

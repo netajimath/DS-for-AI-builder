@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .audit-gradient {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-container": "#316bf3",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#000000",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c6c6cd",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#bec6e0",
+                        "outline": "#76777d",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary": "#0051d5",
+                        "primary-container": "#131b2e",
+                        "on-primary-container": "#7c839b",
+                        "tertiary-container": "#00201d",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "inverse-surface": "#213145",
+                        "background": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-container": "#389189",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "on-secondary-fixed": "#00174b",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-fixed": "#00201d",
+                        "tertiary-fixed": "#9cf2e8",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#45464d",
+                        "surface-dim": "#cbdbf5",
+                        "surface-tint": "#565e74",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-primary-fixed-variant": "#3f465c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "rhythm": "8px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "desktop-max-width": "1440px",
+                        "margin": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "mono-data": ["IBM Plex Mono"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "450"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-50 bg-surface-container-lowest dark:bg-surface-container-low border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-6">
+<span class="text-headline-md font-headline-md font-black tracking-tighter text-primary dark:text-on-primary-fixed">FAI</span>
+<div class="hidden md:flex items-center gap-6 h-full ml-4">
+<span class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md cursor-pointer hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors px-3 py-1 rounded">Dashboard</span>
+<span class="text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary font-label-md text-label-md px-3 py-1">Invoice Intake</span>
+<span class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md cursor-pointer hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors px-3 py-1 rounded">Audit Reports</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant p-2 cursor-pointer rounded-full hover:bg-surface-container-low transition-all" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant p-2 cursor-pointer rounded-full hover:bg-surface-container-low transition-all" data-icon="settings">settings</span>
+<span class="material-symbols-outlined text-on-surface-variant p-2 cursor-pointer rounded-full hover:bg-surface-container-low transition-all" data-icon="help">help</span>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Financial Controller Profile" data-alt="Professional portrait of a confident financial controller in a high-tech corporate office. The background is softly blurred with subtle blue and white tones matching the corporate brand identity. Lighting is professional and clean, highlighting a focused expression appropriate for a senior freight audit role." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJWtaJPx9wptJe5ywCm2qJ0H0N2OoHAujexis7AdKo-hQ4r0_SnUkW0azw17RCn5-BRaQtZ1N-5FPMYY7meefvHZPfuerCk7P7CzIpgUsibgaFANctdxZ02ZsJLktwj2qEOkGXZ46iQcvQy-CJh11okrzqe-YBQASvjd2m8nv8DYavs5lBVZSL8YQL4kXXnG3PMjhjNkK3u00dlqna0rm9wULVcstydcenruHR3AAPr2dWqjrSRGXxAin47kJw130KeFKN7sJXv3c"/>
+</div>
+</div>
+</header>
+<div class="flex h-[calc(100vh-64px)] overflow-hidden">
+<!-- SideNavBar -->
+<nav class="flex flex-col h-full w-[280px] z-40 bg-primary-container dark:bg-primary-container border-r border-outline-variant/10">
+<div class="p-6">
+<div class="flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-primary">Freight Audit</span>
+<span class="text-on-primary-container/60 font-label-md text-[10px] uppercase tracking-[0.2em]">Institutional Trust</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group text-on-primary-container/70 hover:text-on-primary-container transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Command Center</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group bg-secondary-container text-on-secondary-container rounded-lg mx-2">
+<span class="material-symbols-outlined" data-icon="input">input</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Invoice Intake</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group text-on-primary-container/70 hover:text-on-primary-container transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Audit Workspace</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group text-on-primary-container/70 hover:text-on-primary-container transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Exceptions</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group text-on-primary-container/70 hover:text-on-primary-container transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Disputes</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group text-on-primary-container/70 hover:text-on-primary-container transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Contracts</span>
+</div>
+</div>
+<div class="mt-auto p-4 border-t border-on-primary-container/10">
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group text-on-primary-container/70 hover:text-on-primary-container transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Security</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group text-on-primary-container/70 hover:text-on-primary-container transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Log Out</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Area: Split Pane -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Pane: Invoice Queue (40% width) -->
+<section class="w-[400px] border-r border-outline-variant bg-surface flex flex-col">
+<div class="p-6 border-b border-outline-variant flex justify-between items-end">
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Invoice Queue</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">24 pending review</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Invoice Card 1 (Active) -->
+<div class="p-4 bg-white border-b border-primary/10 border-l-4 border-l-secondary shadow-sm cursor-pointer hover:bg-blue-50/30 transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="font-mono-data text-mono-data text-secondary font-bold">INV-FRT-2026-88421</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-error-container text-on-error-container">Exception</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface font-semibold">GTL Logistics Inc.</span>
+<span class="font-body-sm text-on-surface-variant">Oct 12, 2026 • Road Freight</span>
+</div>
+<span class="font-mono-data text-on-surface font-bold">₹12,84,600</span>
+</div>
+</div>
+<!-- Invoice Card 2 -->
+<div class="p-4 bg-surface-container-lowest border-b border-outline-variant cursor-pointer hover:bg-surface-container-low transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="font-mono-data text-mono-data text-on-surface-variant font-bold">INV-FRT-2026-88419</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-surface-container-highest text-secondary">Matched</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Swift Carrier Services</span>
+<span class="font-body-sm text-on-surface-variant">Oct 11, 2026 • Ocean Cargo</span>
+</div>
+<span class="font-mono-data text-on-surface font-bold">₹8,42,000</span>
+</div>
+</div>
+<!-- Invoice Card 3 -->
+<div class="p-4 bg-surface-container-lowest border-b border-outline-variant cursor-pointer hover:bg-surface-container-low transition-all opacity-80">
+<div class="flex justify-between items-start mb-2">
+<span class="font-mono-data text-mono-data text-on-surface-variant font-bold">INV-FRT-2026-88410</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-outline-variant text-on-surface-variant">Blocked</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Oceania Bridge Co.</span>
+<span class="font-body-sm text-on-surface-variant">Oct 10, 2026 • Intermodal</span>
+</div>
+<span class="font-mono-data text-on-surface font-bold">₹3,15,500</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Pane: Deep Audit Detail -->
+<section class="flex-1 bg-white overflow-y-auto audit-gradient">
+<div class="p-8 max-w-5xl mx-auto">
+<!-- Header Actions -->
+<div class="flex justify-between items-center mb-8">
+<div>
+<nav class="flex gap-2 text-body-sm text-on-surface-variant mb-2">
+<span class="hover:text-secondary cursor-pointer">Invoices</span>
+<span>/</span>
+<span class="text-on-surface">Audit Detail</span>
+</nav>
+<h2 class="font-display-lg text-display-lg text-on-surface flex items-center gap-3">
+                                INV-FRT-2026-88421
+                                <span class="material-symbols-outlined text-secondary" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</h2>
+</div>
+<div class="flex gap-4">
+<button class="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="cloud_download">cloud_download</span>
+                                Download Original
+                            </button>
+<button class="px-6 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-label-md text-label-md hover:shadow-lg transition-all active:scale-95">
+                                Approve for Payment
+                            </button>
+</div>
+</div>
+<!-- Variance Summary Bento -->
+<div class="grid grid-cols-3 gap-6 mb-10">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<span class="font-label-md text-label-md uppercase text-on-surface-variant tracking-wider">Total Billed</span>
+<div class="mt-2 font-display-lg text-display-lg text-on-surface">₹12,84,600</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm border-l-4 border-l-error">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md uppercase text-on-surface-variant tracking-wider">Total Variance</span>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container rounded text-[10px] font-bold">HIGH</span>
+</div>
+<div class="mt-2 font-display-lg text-display-lg text-error">₹88,200</div>
+</div>
+<div class="bg-primary-container p-6 rounded-xl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<span class="font-label-md text-label-md uppercase text-on-primary-container tracking-wider">AI Audit Rating</span>
+<div class="mt-2 font-display-lg text-display-lg text-on-secondary-container">2.4 / 5.0</div>
+<div class="mt-1 h-1 w-full bg-white/10 rounded-full">
+<div class="h-1 bg-error w-[48%] rounded-full"></div>
+</div>
+</div>
+<div class="absolute right-[-20px] top-[-20px] text-on-primary-fixed-variant/10">
+<span class="material-symbols-outlined text-[120px]" data-icon="bolt">bolt</span>
+</div>
+</div>
+</div>
+<!-- Line Item Comparison Table -->
+<div class="bg-white rounded-xl border border-outline-variant overflow-hidden shadow-sm mb-10">
+<div class="bg-surface-container-low px-6 py-4 border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Line Item Audit</h3>
+</div>
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50 border-b border-outline-variant">
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant uppercase">Charge Description</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant uppercase">Contract/Expected</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant uppercase">Actual Billed</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant uppercase">Variance</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant uppercase">Validation</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="px-6 py-4 font-body-md text-on-surface font-semibold">Base Freight (TRK-500)</td>
+<td class="px-6 py-4 font-mono-data text-on-surface-variant">₹10,50,000</td>
+<td class="px-6 py-4 font-mono-data text-on-surface">₹10,50,000</td>
+<td class="px-6 py-4 font-mono-data text-on-surface-variant">₹0</td>
+<td class="px-6 py-4">
+<span class="text-tertiary-container flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+                                            Valid
+                                        </span>
+</td>
+</tr>
+<tr class="bg-error-container/5">
+<td class="px-6 py-4 font-body-md text-on-surface font-semibold">Fuel Surcharge (FSC)</td>
+<td class="px-6 py-4 font-mono-data text-on-surface-variant">₹1,46,400</td>
+<td class="px-6 py-4 font-mono-data text-on-surface font-bold">₹2,04,600</td>
+<td class="px-6 py-4 font-mono-data text-error font-bold">+₹58,200</td>
+<td class="px-6 py-4">
+<span class="text-error flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+                                            Indexed % Conflict
+                                        </span>
+</td>
+</tr>
+<tr class="bg-error-container/5">
+<td class="px-6 py-4 font-body-md text-on-surface font-semibold">Detention Charges (DET)</td>
+<td class="px-6 py-4 font-mono-data text-on-surface-variant">₹0</td>
+<td class="px-6 py-4 font-mono-data text-on-surface font-bold">₹30,000</td>
+<td class="px-6 py-4 font-mono-data text-error font-bold">+₹30,000</td>
+<td class="px-6 py-4">
+<span class="text-error flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+                                            Wait Time Unverified
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Intelligence & Actions Panel -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Validation Checklist -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-4">Audit Checklist</h4>
+<div class="space-y-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-md text-on-surface group-hover:text-secondary transition-colors">Carrier SCAC Code Match</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-md text-on-surface group-hover:text-secondary transition-colors">Route Distance Validation (1,240km)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-md text-on-surface group-hover:text-secondary transition-colors text-error">Fuel Index Rate Correlation</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-md text-on-surface group-hover:text-secondary transition-colors text-error">Proof of Delivery (POD) Signature</span>
+</label>
+</div>
+</div>
+<!-- Short Pay Recommendation -->
+<div class="bg-primary-container p-6 rounded-xl border border-outline-variant shadow-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-[#8B5CF6]" data-icon="psychology">psychology</span>
+<h4 class="font-headline-sm text-headline-sm text-on-secondary-container">Audit Recommendation</h4>
+</div>
+<p class="font-body-md text-on-primary-container leading-relaxed mb-6">
+                                    The invoice Fuel Surcharge is calculated at 18.5%, while the contract index for this lane is currently capped at 14.2%. Additionally, Detention was billed without a supporting Logbook entry.
+                                </p>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-on-primary-fixed-variant/10 rounded-lg border border-on-primary-fixed-variant/20">
+<div class="flex justify-between items-center text-on-primary-container">
+<span class="font-label-md text-label-md uppercase">Short-Pay Total</span>
+<span class="font-mono-data text-lg font-bold">₹11,96,400</span>
+</div>
+</div>
+<button class="w-full py-3 bg-error text-white rounded-lg font-headline-sm text-headline-sm hover:bg-red-700 transition-all flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+                                    Recommend Short-Pay
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Background Decoration -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 opacity-[0.03]">
+<svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<script>
+        // Simple Interaction logic for demo
+        document.querySelectorAll('.flex-1.overflow-y-auto > div').forEach(card => {
+            card.addEventListener('click', () => {
+                // Clear active states
+                document.querySelectorAll('.flex-1.overflow-y-auto > div').forEach(c => {
+                    c.classList.remove('bg-blue-50/30', 'border-l-4', 'border-l-secondary');
+                    c.classList.add('bg-surface-container-lowest');
+                });
+                // Set active
+                card.classList.add('bg-blue-50/30', 'border-l-4', 'border-l-secondary');
+                card.classList.remove('bg-surface-container-lowest');
+            });
+        });
+    </script>
+</body></html>

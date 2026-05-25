@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Subscription &amp; Account</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,200..800;1,200..800&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#b7c4ff",
+                      "surface-tint": "#575e70",
+                      "on-surface-variant": "#45464c",
+                      "on-background": "#1b1b1d",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#fcf8fa",
+                      "tertiary-container": "#410002",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#eae7e9",
+                      "on-primary-fixed": "#141b2b",
+                      "primary-fixed-dim": "#c0c6db",
+                      "inverse-primary": "#c0c6db",
+                      "on-secondary-fixed": "#001551",
+                      "secondary-fixed": "#dce1ff",
+                      "inverse-surface": "#303031",
+                      "primary-fixed": "#dce2f7",
+                      "on-surface": "#1b1b1d",
+                      "secondary": "#1d4ed8",
+                      "on-tertiary-fixed-variant": "#93000b",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#7d8497",
+                      "surface-variant": "#e5e2e3",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c6c6cd",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "surface-container-highest": "#e5e2e3",
+                      "primary": "#000000",
+                      "inverse-on-surface": "#f3f0f1",
+                      "on-tertiary-container": "#f63a35",
+                      "surface-dim": "#dcd9db",
+                      "tertiary-fixed-dim": "#ffb4ab",
+                      "tertiary-fixed": "#ffdad6",
+                      "background": "#fcf8fa",
+                      "on-secondary-fixed-variant": "#0039b5",
+                      "primary-container": "#141b2b",
+                      "surface-container-low": "#f6f3f4",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#f0edee",
+                      "tertiary": "#000000",
+                      "surface": "#fcf8fa",
+                      "outline": "#76777d",
+                      "on-secondary-container": "#fffbff",
+                      "secondary-container": "#4069f2",
+                      "on-tertiary-fixed": "#410002",
+                      "on-primary-fixed-variant": "#404758"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "64px",
+                      "margin-desktop": "64px",
+                      "sm": "12px",
+                      "lg": "40px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "xs": "8px",
+                      "base": "4px",
+                      "md": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Newsreader"
+                      ],
+                      "masthead": [
+                              "Newsreader"
+                      ],
+                      "metadata": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Newsreader"
+                      ],
+                      "ui-body": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Newsreader"
+                      ],
+                      "article-body": [
+                              "Newsreader"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "34px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "masthead": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "metadata": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "ui-body": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "article-body": [
+                              "20px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .subscriber-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            color: white;
+        }
+        .subscriber-gold-text {
+            color: #d4af37;
+        }
+        .metered-banner {
+            background-color: #f8e5e5;
+            border-left: 4px solid #ba1a1a;
+        }
+        .hairline-border {
+            border: 1px solid rgba(118, 119, 125, 0.15);
+        }
+      ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-surface text-on-surface antialiased pb-24 md:pb-0">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-on-background border-b border-outline-variant/15 flex justify-between items-center px-margin-mobile py-sm md:hidden">
+<button class="text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-masthead text-headline-md text-primary dark:text-primary-fixed">News Editorial</h1>
+<button class="text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<main class="pt-[72px] md:pt-0 px-margin-mobile max-w-lg mx-auto">
+<!-- Metered Usage Banner -->
+<div class="metered-banner mt-sm p-sm rounded-DEFAULT mb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-error">lock</span>
+<p class="font-ui-body text-ui-body text-on-surface">You have reached your free article limit. Subscribe to continue reading.</p>
+</div>
+</div>
+<!-- Premium Subscription Hero -->
+<section class="mb-lg">
+<div class="subscriber-gold p-md rounded-lg shadow-sm text-center relative overflow-hidden">
+<!-- Abstract pattern background for the gold card -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 16px 16px;"></div>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-4xl mb-xs">workspace_premium</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-xs">Unlock Infinite Access</h2>
+<p class="font-ui-body text-ui-body mb-md opacity-90">Deep reporting, rigorous analysis, and exclusive features for our most dedicated readers.</p>
+</div>
+</div>
+</section>
+<!-- Subscription Plans (Vertical Stacking) -->
+<section class="mb-lg space-y-sm">
+<h3 class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-xs pl-xs">Select a Plan</h3>
+<!-- Plan Card 1 -->
+<div class="hairline-border rounded-lg p-sm bg-surface-container-lowest relative overflow-hidden">
+<div class="flex justify-between items-start mb-xs">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">Digital Basic</h4>
+<p class="font-ui-body text-ui-body text-on-surface-variant">Unlimited articles &amp; app access.</p>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary block">$4</span>
+<span class="font-metadata text-metadata text-outline">/week</span>
+</div>
+</div>
+<button class="w-full mt-sm py-xs border border-primary text-primary font-label-caps text-label-caps rounded-DEFAULT hover:bg-surface-variant transition-colors uppercase">Select Basic</button>
+</div>
+<!-- Plan Card 2 (Highlighted) -->
+<div class="hairline-border rounded-lg p-sm bg-surface-container-lowest border-secondary-container relative overflow-hidden ring-1 ring-secondary-container">
+<div class="absolute top-0 right-0 bg-secondary-container text-on-primary font-metadata text-metadata px-sm py-base rounded-bl-DEFAULT">Most Popular</div>
+<div class="flex justify-between items-start mb-xs mt-sm">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">Premium Annual</h4>
+<p class="font-ui-body text-ui-body text-on-surface-variant">Basic + Ad-free reading &amp; podcasts.</p>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary block">$120</span>
+<span class="font-metadata text-metadata text-outline">/year</span>
+</div>
+</div>
+<button class="w-full mt-sm py-xs bg-primary text-on-primary font-label-caps text-label-caps rounded-DEFAULT hover:opacity-90 transition-opacity uppercase">Select Premium</button>
+</div>
+<!-- Plan Card 3 -->
+<div class="hairline-border rounded-lg p-sm bg-surface-container-lowest relative overflow-hidden">
+<div class="flex justify-between items-start mb-xs">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">Family Access</h4>
+<p class="font-ui-body text-ui-body text-on-surface-variant">Premium features for up to 4 accounts.</p>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary block">$200</span>
+<span class="font-metadata text-metadata text-outline">/year</span>
+</div>
+</div>
+<button class="w-full mt-sm py-xs border border-primary text-primary font-label-caps text-label-caps rounded-DEFAULT hover:bg-surface-variant transition-colors uppercase">Select Family</button>
+</div>
+</section>
+<!-- Account Dashboard Section -->
+<hr class="border-t border-outline-variant/15 my-lg mx-[-16px]"/>
+<section class="mb-lg">
+<h3 class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-sm pl-xs">Account Details</h3>
+<div class="flex items-center gap-sm mb-md p-sm bg-surface-container-low rounded-lg">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline-md text-headline-md">
+                    PS
+                </div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary leading-tight">Pallavi Sharma</h4>
+<p class="font-ui-body text-ui-body text-on-surface-variant text-sm">pallavi.sharma@example.com</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-sm mb-md">
+<div class="hairline-border p-sm rounded-DEFAULT bg-surface-container-lowest">
+<span class="font-metadata text-metadata text-outline block mb-base">Current Status</span>
+<span class="font-ui-body text-ui-body text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">cancel</span>
+                        Expired
+                    </span>
+</div>
+<div class="hairline-border p-sm rounded-DEFAULT bg-surface-container-lowest">
+<span class="font-metadata text-metadata text-outline block mb-base">Last Renewal</span>
+<span class="font-ui-body text-ui-body text-on-surface">Oct 12, 2023</span>
+</div>
+</div>
+</section>
+<!-- Saved Stories -->
+<section class="mb-lg">
+<div class="flex justify-between items-baseline mb-sm pl-xs">
+<h3 class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Saved Stories</h3>
+<a class="font-ui-body text-ui-body text-secondary text-sm" href="#">View All</a>
+</div>
+<div class="space-y-sm">
+<!-- Saved Article 1 -->
+<div class="flex gap-sm hairline-border p-xs rounded-DEFAULT bg-surface-container-lowest items-start">
+<div class="w-20 h-20 shrink-0 bg-surface-variant rounded-sm overflow-hidden">
+<img alt="Abstract global network concept" class="w-full h-full object-cover" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnqFxJusnD6J_ACjJcJNtSqh4RvMHb-cYQPYpftMOIUD1-zJlIn26K2Uyf2JxdyTtSwH1NMXFbKK1zuPAJhVLV63E72D5lRX450nWm-a8ZWXJh-BmSNOqvtw3i41PoeHPU7JtH79O87w79M3oxyziL9YY1jrwie8mr84_Ys79o_WoC_QrBh2yKRQbAKYQDFMY9Pdy8J8Ys3XrDpcGCaMPdWtxP0_kXFUftcvrfV_I5_NIeZuS3XnbWJUVKuw6FjqRaqDyy7f4yZDg"/>
+</div>
+<div class="flex-1">
+<span class="font-metadata text-metadata text-secondary mb-base block">Technology</span>
+<h4 class="font-headline-md text-headline-md text-primary text-sm leading-snug mb-xs line-clamp-2">The Architecture of Tomorrow's Data Centers</h4>
+<span class="font-metadata text-metadata text-outline">Read 12 mins ago</span>
+</div>
+</div>
+<!-- Saved Article 2 -->
+<div class="flex gap-sm hairline-border p-xs rounded-DEFAULT bg-surface-container-lowest items-start">
+<div class="w-20 h-20 shrink-0 bg-surface-variant rounded-sm overflow-hidden">
+<img alt="Financial charts and papers" class="w-full h-full object-cover" data-alt="A close-up view of crisp, physical financial documents and charts resting on a sleek, modern corporate desk. The lighting is bright and diffuse, casting minimal shadows and highlighting the high-contrast black ink on stark white paper. Subtle accents of 'Newsroom Blue' are visible in the chart lines. The overall aesthetic is professional, rigorous, and deeply rooted in editorial authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs82xCqXoSp52gCq0XExnrOgIypiz9WTyBB0AhJbHkOgGMoz3gW7p3OsG4zjfzbatd24-XnN-pWx-kFxzcOg94S9AwVS79jDC9_iaO9VxawCqqbnX6INGDEleWbk4VSVKgRTAWGB2t3PNHQX0N-arXM2thmMMfl3AUt1vXMkgcaKqNQsqKv1OueDsAlyiGh7KTmo9anWNl-tWi7S74NgMhCBjjDZdK0Sdfk0Kcci9_l3bynD1KPZQe8994W5BeHTSWu0exDkk8FWs"/>
+</div>
+<div class="flex-1">
+<span class="font-metadata text-metadata text-secondary mb-base block">Markets</span>
+<h4 class="font-headline-md text-headline-md text-primary text-sm leading-snug mb-xs line-clamp-2">Global Markets Rally Amid Tech Sector Surge</h4>
+<span class="font-metadata text-metadata text-outline">Saved yesterday</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Preferences / Newsletters -->
+<section class="mb-xl">
+<h3 class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-sm pl-xs">Preferences</h3>
+<div class="hairline-border rounded-lg bg-surface-container-lowest divide-y divide-outline-variant/15">
+<!-- Toggle 1 -->
+<div class="p-sm flex justify-between items-center">
+<div>
+<h4 class="font-ui-body text-ui-body font-semibold text-primary">Daily Briefing Newsletter</h4>
+<p class="font-metadata text-metadata text-on-surface-variant">Top stories delivered every morning.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<!-- Toggle 2 -->
+<div class="p-sm flex justify-between items-center">
+<div>
+<h4 class="font-ui-body text-ui-body font-semibold text-primary">Breaking News Alerts</h4>
+<p class="font-metadata text-metadata text-on-surface-variant">Push notifications for major events.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pt-xs pb-safe px-base bg-surface dark:bg-on-background border-t border-outline-variant/15 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed tap-highlight-transparent scale-95 transition-transform w-16" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">today</span>
+<span class="font-label-caps text-label-caps mt-1 text-[10px]">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed tap-highlight-transparent scale-95 transition-transform w-16" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu_book</span>
+<span class="font-label-caps text-label-caps mt-1 text-[10px]">Sections</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed tap-highlight-transparent scale-95 transition-transform w-16" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bookmark</span>
+<span class="font-label-caps text-label-caps mt-1 text-[10px]">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed tap-highlight-transparent scale-95 transition-transform w-16" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications_active</span>
+<span class="font-label-caps text-label-caps mt-1 text-[10px]">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim tap-highlight-transparent scale-95 transition-transform w-16" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<span class="font-label-caps text-label-caps mt-1 text-[10px]">Account</span>
+</a>
+</nav>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Usage &amp; Analytics - Telecom Care CRM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@450&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-tint": "#4d44e3",
+                        "primary-container": "#4f46e5",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-tertiary-container": "#94eae0",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#dad7ff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-variant": "#e0e3e5",
+                        "outline": "#777587",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "primary-fixed": "#e2dfff",
+                        "on-background": "#191c1e",
+                        "on-surface-variant": "#464555",
+                        "surface": "#f7f9fb",
+                        "surface-dim": "#d8dadc",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "inverse-primary": "#c3c0ff",
+                        "inverse-surface": "#2d3133",
+                        "secondary-container": "#316bf3",
+                        "background": "#f7f9fb",
+                        "tertiary-container": "#006c64",
+                        "secondary": "#0051d5",
+                        "surface-bright": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary": "#00524c",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#dbe1ff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed": "#00174b",
+                        "tertiary-fixed": "#9cf2e8",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface": "#191c1e",
+                        "primary": "#3525cd",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "xs": "4px",
+                        "container-margin": "24px",
+                        "md": "16px",
+                        "base": "8px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "data-mono": ["IBM Plex Mono"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "data-mono": ["13px", { "lineHeight": "18px", "fontWeight": "450" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom scrollbar for data tables */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f9fb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7c4d8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #777587;
+        }
+
+        /* Glassmorphism for AI panels */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .ai-glow {
+            box-shadow: 0 4px 24px -4px rgba(79, 70, 229, 0.15);
+            background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(247,249,251,1) 100%);
+            border: 1px solid #e2dfff;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-surface font-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-lowest border-r border-outline-variant shadow-sm flex flex-col p-md gap-base z-50">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-4 mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary fill-icon">support_agent</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Telecom Care</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Enterprise CRM</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-1 flex-grow">
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">Subscribers</span>
+</a>
+<!-- Active -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary-fixed rounded-lg font-bold cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined fill-icon">bar_chart</span>
+<span class="font-body-md text-body-md">Usage</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-md text-body-md">Plans</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-body-md text-body-md">Complaints</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md text-body-md">Records</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-body-md text-body-md">Workflows</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body-md text-body-md">Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-body-md text-body-md">Approvals</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+</div>
+<!-- CTA -->
+<button class="mt-auto w-full py-3 px-4 rounded-lg bg-gradient-to-r from-primary to-secondary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 hover:shadow-md transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Ticket
+        </button>
+</nav>
+<!-- TopNavBar & Main Canvas -->
+<div class="flex-1 ml-[280px] flex flex-col h-full bg-background">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm h-16 px-container-margin flex justify-between items-center transition-all duration-300 ease-in-out">
+<!-- Search -->
+<div class="flex-1 max-w-md">
+<div class="relative flex items-center w-full h-10 rounded-lg bg-surface-container focus-within:ring-2 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="w-full h-full bg-transparent border-none focus:ring-0 pl-10 pr-4 text-body-md font-body-md text-on-surface placeholder-on-surface-variant rounded-lg" placeholder="Search MSISDN, Account ID..." type="text"/>
+</div>
+</div>
+<!-- Actions & Profile -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="p-2 rounded-full hover:bg-surface-container-high hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="w-[1px] h-8 bg-outline-variant mx-2"></div>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-primary-fixed border border-outline-variant cursor-pointer">
+<img alt="Agent Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a customer service agent smiling warmly. The agent is wearing a crisp white shirt and a subtle headset. The background is a soft, modern corporate office setting with natural light filtering through frosted glass. The image has a clean, bright, light-mode aesthetic consistent with enterprise software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfZjPgKfa4JWAN5N9Pi85DG9aZ9iSGE4_f0R-204hV2eyeXJNy6lsmOessA1Qydc9wpLVtbllkbm3_JAdMODm5nRzX0Uo8bbeEdYKPUK0v9a-DBJdmRsP7fnORUz1cNEmq5Vvh6F8HecYi-u9jCi2ioSJSFxRKnyaNX_4q-IrCdehcvAnz2Y4QZFQCXSyGOJCTbldyfCUtQPmfNL6cBEny3nr4aQuM3xg1m6BuJ5IyTJUOdHhjlAIhsI6YreIodaJjti-UGw_y8w"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto mt-16 p-container-margin">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Usage Analytics</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Sub-ID: <span class="font-data-mono text-data-mono text-primary font-semibold">987-654-3210</span> (Active)</p>
+</div>
+<!-- Time Filter -->
+<div class="flex items-center bg-surface-container-lowest rounded-lg border border-outline-variant p-1 shadow-sm">
+<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">7D</button>
+<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-primary bg-primary-fixed shadow-sm">30D</button>
+<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">90D</button>
+<div class="w-[1px] h-4 bg-outline-variant mx-1"></div>
+<button class="px-3 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                        Custom
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- AI Insight Banner (Full Width) -->
+<div class="col-span-12 rounded-xl p-md ai-glow flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Predictive Overage Alert</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-3">Based on current trajectory, this account will exceed the 50GB high-speed limit in <strong class="text-on-surface">4 days</strong>. Hotspot usage accounts for 45% of recent activity.</p>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors">Propose Data Add-on</button>
+<button class="px-4 py-2 rounded-lg border border-primary text-primary font-label-md text-label-md hover:bg-primary-fixed transition-colors">Send SMS Alert</button>
+</div>
+</div>
+</div>
+<!-- Main Chart Card (Spans 8 columns) -->
+<div class="col-span-12 xl:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col h-[400px]">
+<div class="p-md border-b border-surface-container flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Data Consumption Trend</h3>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="flex-1 p-md relative">
+<!-- Abstract CSS Representation of a Line Chart -->
+<div class="absolute inset-x-md top-md bottom-md border-b border-l border-surface-variant">
+<!-- Y-axis labels -->
+<div class="absolute -left-8 bottom-0 font-data-mono text-[10px] text-on-surface-variant">0G</div>
+<div class="absolute -left-8 top-1/2 -mt-2 font-data-mono text-[10px] text-on-surface-variant">25G</div>
+<div class="absolute -left-8 top-0 font-data-mono text-[10px] text-on-surface-variant">50G</div>
+<!-- Grid lines -->
+<div class="absolute w-full border-t border-dashed border-surface-variant top-1/4"></div>
+<div class="absolute w-full border-t border-dashed border-surface-variant top-1/2"></div>
+<div class="absolute w-full border-t border-dashed border-surface-variant top-3/4"></div>
+<!-- 5G Data Area -->
+<div class="absolute bottom-0 left-0 w-full h-[60%] bg-gradient-to-t from-primary-fixed to-transparent opacity-50" style="clip-path: polygon(0 100%, 0 40%, 20% 50%, 40% 30%, 60% 60%, 80% 20%, 100% 10%, 100% 100%);"></div>
+<!-- 5G Line -->
+<svg class="absolute inset-0 h-full w-full" preserveaspectratio="none">
+<path class="stroke-primary" d="M0 60 L 20 50 L 40 70 L 60 40 L 80 80 L 100 90" fill="none" stroke="#3525cd" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<!-- Points -->
+<circle class="fill-primary" cx="80%" cy="20%" r="4"></circle>
+<circle class="fill-primary" cx="100%" cy="10%" r="4"></circle>
+</svg>
+<!-- Hotspot Line -->
+<svg class="absolute inset-0 h-full w-full" preserveaspectratio="none">
+<path class="stroke-secondary" d="M0 90 L 20 85 L 40 80 L 60 85 L 80 50 L 100 40" fill="none" stroke="#0051d5" stroke-dasharray="4" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+<!-- Limit Line -->
+<div class="absolute w-full border-t-2 border-error top-[10%] opacity-50">
+<span class="absolute right-0 -top-5 text-[10px] text-error font-data-mono bg-surface-container-lowest px-1">Plan Limit</span>
+</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="px-md pb-md flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">5G Data</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-secondary" style="background: repeating-linear-gradient(45deg, #0051d5, #0051d5 2px, transparent 2px, transparent 4px);"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">Hotspot</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-tertiary-fixed-dim"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">Roaming</span>
+</div>
+</div>
+</div>
+<!-- Application Breakdown (Spans 4 columns) -->
+<div class="col-span-12 xl:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col h-[400px]">
+<div class="p-md border-b border-surface-container">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Usage by App Category</h3>
+</div>
+<div class="flex-1 p-md flex flex-col justify-center gap-6">
+<!-- Abstract Donut Chart -->
+<div class="relative w-40 h-40 mx-auto">
+<!-- SVG Donut -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="40" stroke="#e0e3e5" stroke-width="12"></circle>
+<circle class="stroke-primary" cx="50" cy="50" fill="none" r="40" stroke="#3525cd" stroke-dasharray="113 138" stroke-dashoffset="0" stroke-width="12"></circle> <!-- Social 45% -->
+<circle class="stroke-secondary" cx="50" cy="50" fill="none" r="40" stroke="#0051d5" stroke-dasharray="75 176" stroke-dashoffset="-113" stroke-width="12"></circle> <!-- Video 30% -->
+<circle class="stroke-tertiary-fixed-dim" cx="50" cy="50" fill="none" r="40" stroke="#80d5cb" stroke-dasharray="37 214" stroke-dashoffset="-188" stroke-width="12"></circle> <!-- Web 15% -->
+<circle class="stroke-outline" cx="50" cy="50" fill="none" r="40" stroke="#777587" stroke-dasharray="25 226" stroke-dashoffset="-225" stroke-width="12"></circle> <!-- System 10% -->
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">42.5</span>
+<span class="font-label-md text-label-md text-on-surface-variant">GB Total</span>
+</div>
+</div>
+<!-- Legend List -->
+<div class="flex flex-col gap-2 w-full px-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-body-md text-body-md text-on-surface">Social &amp; Comm</span>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface-variant">19.1 GB</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-body-md text-body-md text-on-surface">Streaming Video</span>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface-variant">12.7 GB</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="font-body-md text-body-md text-on-surface">Web Browsing</span>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface-variant">6.4 GB</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="font-body-md text-body-md text-on-surface">System &amp; Updates</span>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface-variant">4.3 GB</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Usage Days List (Spans 6 columns) -->
+<div class="col-span-12 lg:col-span-6 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-md border-b border-surface-container bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Top Usage Days</h3>
+<span class="px-2 py-1 bg-surface-container-high rounded text-label-md font-label-md text-on-surface-variant">Last 30 Days</span>
+</div>
+<div class="flex flex-col">
+<!-- Header Row -->
+<div class="grid grid-cols-4 gap-4 px-md py-2 bg-surface-container-lowest border-b border-surface-container">
+<div class="col-span-1 font-label-md text-label-md text-on-surface-variant">DATE</div>
+<div class="col-span-1 font-label-md text-label-md text-on-surface-variant text-right">TOTAL</div>
+<div class="col-span-1 font-label-md text-label-md text-on-surface-variant text-right">HOTSPOT</div>
+<div class="col-span-1 font-label-md text-label-md text-on-surface-variant text-right">ROAMING</div>
+</div>
+<!-- List Items -->
+<div class="grid grid-cols-4 gap-4 px-md py-3 border-b border-surface-container hover:bg-surface-container-lowest transition-colors items-center">
+<div class="col-span-1 font-body-md text-body-md text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[16px]">trending_up</span> Oct 12
+                            </div>
+<div class="col-span-1 font-data-mono text-data-mono text-on-surface text-right">4.2 GB</div>
+<div class="col-span-1 font-data-mono text-data-mono text-secondary text-right">3.1 GB</div>
+<div class="col-span-1 font-data-mono text-data-mono text-on-surface-variant text-right">--</div>
+</div>
+<div class="grid grid-cols-4 gap-4 px-md py-3 border-b border-surface-container hover:bg-surface-container-lowest transition-colors items-center">
+<div class="col-span-1 font-body-md text-body-md text-on-surface flex items-center gap-2">
+<div class="w-4"></div> Oct 15
+                            </div>
+<div class="col-span-1 font-data-mono text-data-mono text-on-surface text-right">2.8 GB</div>
+<div class="col-span-1 font-data-mono text-data-mono text-on-surface-variant text-right">0.5 GB</div>
+<div class="col-span-1 font-data-mono text-data-mono text-on-surface-variant text-right">--</div>
+</div>
+<div class="grid grid-cols-4 gap-4 px-md py-3 border-b border-surface-container hover:bg-surface-container-lowest transition-colors items-center">
+<div class="col-span-1 font-body-md text-body-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[16px]">flight</span> Oct 04
+                            </div>
+<div class="col-span-1 font-data-mono text-data-mono text-on-surface text-right">2.1 GB</div>
+<div class="col-span-1 font-data-mono text-data-mono text-on-surface-variant text-right">--</div>
+<div class="col-span-1 font-data-mono text-data-mono text-tertiary-fixed-dim font-bold text-right">2.1 GB</div>
+</div>
+<div class="grid grid-cols-4 gap-4 px-md py-3 hover:bg-surface-container-lowest transition-colors items-center">
+<div class="col-span-1 font-body-md text-body-md text-on-surface flex items-center gap-2">
+<div class="w-4"></div> Sep 28
+                            </div>
+<div class="col-span-1 font-data-mono text-data-mono text-on-surface text-right">1.9 GB</div>
+<div class="col-span-1 font-data-mono text-data-mono text-on-surface-variant text-right">0.2 GB</div>
+<div class="col-span-1 font-data-mono text-data-mono text-on-surface-variant text-right">--</div>
+</div>
+</div>
+</div>
+<!-- Device & Connection Profile (Spans 6 columns) -->
+<div class="col-span-12 lg:col-span-6 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-md flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Hardware Profile</h3>
+<div class="flex items-start gap-4 mb-6">
+<div class="w-16 h-24 rounded bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant">smartphone</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">iPhone 15 Pro Max</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-1">IMEI: <span class="font-data-mono text-data-mono">358129087123991</span></p>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded bg-[#e6f4ea] text-[#137333] font-label-md text-[10px] uppercase tracking-wider">5G Capable</span>
+<span class="px-2 py-0.5 rounded bg-[#fce8e6] text-[#c5221f] font-label-md text-[10px] uppercase tracking-wider">VoLTE Active</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 rounded-lg bg-surface-container-low border border-surface-container">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Avg Signal Strength</p>
+<div class="flex items-end gap-1 text-primary">
+<span class="material-symbols-outlined fill-icon text-[20px]">signal_cellular_4_bar</span>
+<span class="font-headline-sm text-headline-sm font-bold leading-none">-85 dBm</span>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low border border-surface-container">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Primary Cell Tower</p>
+<div class="flex items-end gap-1 text-on-surface">
+<span class="material-symbols-outlined text-outline text-[20px]">cell_tower</span>
+<span class="font-data-mono text-[14px] font-semibold leading-none">eNodeB 4092</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-12"></div> <!-- Bottom spacer -->
+</main>
+</div>
+</body></html>

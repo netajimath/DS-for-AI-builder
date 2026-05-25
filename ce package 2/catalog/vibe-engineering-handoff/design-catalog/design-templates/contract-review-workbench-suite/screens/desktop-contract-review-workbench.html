@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contract Review Workbench - LexWorkbench</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Source+Serif+4:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#b7c4ff",
+                      "surface-bright": "#f7f9fb",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#f2f4f6",
+                      "on-surface": "#191c1e",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#7671ff",
+                      "tertiary-container": "#0f0069",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container": "#eceef0",
+                      "on-secondary-fixed": "#001551",
+                      "surface-dim": "#d8dadc",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#bec6e0",
+                      "outline-variant": "#c6c6cd",
+                      "background": "#f7f9fb",
+                      "secondary-fixed": "#dce1ff",
+                      "on-tertiary-fixed": "#0f0069",
+                      "inverse-primary": "#bec6e0",
+                      "surface-container-highest": "#e0e3e5",
+                      "outline": "#76777d",
+                      "tertiary-fixed-dim": "#c3c0ff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#3323cc",
+                      "on-secondary-fixed-variant": "#0039b5",
+                      "surface-variant": "#e0e3e5",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed": "#dae2fd",
+                      "surface": "#f7f9fb",
+                      "surface-tint": "#565e74",
+                      "on-primary-fixed": "#131b2e",
+                      "inverse-on-surface": "#eff1f3",
+                      "secondary-container": "#4069f2",
+                      "secondary": "#1d4ed8",
+                      "on-primary-container": "#7c839b",
+                      "surface-container-high": "#e6e8ea",
+                      "on-background": "#191c1e",
+                      "primary": "#000000",
+                      "error": "#ba1a1a",
+                      "primary-container": "#131b2e",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#45464d",
+                      "inverse-surface": "#2d3133",
+                      "tertiary": "#000000",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "tertiary-fixed": "#e2dfff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "sm": "8px",
+                      "base": "8px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "panel-gap": "2px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "h3": ["Inter"],
+                      "mono-ui": ["JetBrains Mono"],
+                      "doc-heading": ["Source Serif 4"],
+                      "h1": ["Inter"],
+                      "ui-body-md": ["Inter"],
+                      "doc-text": ["Source Serif 4"],
+                      "ui-body-lg": ["Inter"],
+                      "ui-label-sm": ["Inter"],
+                      "h2": ["Inter"]
+              },
+              "fontSize": {
+                      "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "mono-ui": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "doc-heading": ["20px", {"lineHeight": "30px", "fontWeight": "700"}],
+                      "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "ui-body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "doc-text": ["17px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "ui-body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "ui-label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .ai-highlight {
+            box-shadow: inset 1px 0 0 0 #4F46E5;
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(79, 70, 229, 0.05) 100%);
+        }
+        .redline-addition {
+            color: #16A34A;
+            background-color: rgba(22, 163, 74, 0.1);
+            text-decoration: underline;
+        }
+        .redline-deletion {
+            color: #DC2626;
+            background-color: rgba(220, 38, 38, 0.1);
+            text-decoration: line-through;
+        }
+        .risk-high { border-left: 4px solid #B91C1C; }
+        .risk-medium { border-left: 4px solid #D97706; }
+        .ai-insight-card { border-top: 2px solid #4F46E5; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="h-full bg-surface-container-low text-on-surface font-ui-body-md flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-md h-16 z-50 bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline shrink-0">
+<div class="flex items-center gap-xl">
+<div class="font-h2 text-h2 font-bold text-primary dark:text-surface-bright">LexWorkbench</div>
+<nav class="hidden md:flex items-center gap-lg font-ui-body-md text-ui-body-md h-full pt-4">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors pb-1" href="#">Workspaces</a>
+<a class="text-secondary dark:text-secondary-fixed-dim border-b-2 border-secondary font-bold pb-1" href="#">Documents</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors pb-1" href="#">Playbooks</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors pb-1" href="#">Insights</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded border border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none text-ui-body-md w-64 transition-all" placeholder="Search documents..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors cursor-pointer active:opacity-70"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors cursor-pointer active:opacity-70"><span class="material-symbols-outlined">help</span></button>
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors cursor-pointer active:opacity-70"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="Legal Professional Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate lawyer in a modern office setting. The lighting is bright and clean, reflecting a trustworthy and authoritative presence. The subject is wearing a tailored navy suit against a soft, out-of-focus glass background. The image uses a cool, desaturated color palette to match the LexWorkbench enterprise aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrEEbnet11_QiiUgfsmzZN2-wxiiaz4a6BRksTv9DAFKflbkEqELYhG8KHDJOK9hKQRFPFkx8I4LNFmfA7GG9y4dENlrrKB7-qkHRh20mLDdKhpmSxI2suUnvee7CS0T_08oMOB9I5WAXPMuhewIiNmNf5ZN-PYG4uxJOlRTFqxKiJghrECNVBid0Whl1THfKMPXeYj-EDM8XPVv1Zv7Q56u4d7IJLgsQtpR-CxnXG5YpX1jn42LMRdp-Pl6lynjp3FUaPV-uDEA"/>
+</div>
+</div>
+</header>
+<!-- Contract Identity Header -->
+<div class="bg-surface border-b border-outline-variant px-lg py-md flex items-center justify-between shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.02)] z-40">
+<div>
+<div class="flex items-center gap-sm text-on-surface-variant mb-1 font-ui-label-sm text-ui-label-sm">
+<span class="material-symbols-outlined text-[16px]">folder</span>
+<span>Acme Corp M&amp;A</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Vendor Agreements</span>
+</div>
+<h1 class="font-h3 text-h3 text-on-surface">Master Services Agreement — Acme Corp x Northstar Technologies</h1>
+<div class="flex items-center gap-md mt-2 font-ui-label-sm text-ui-label-sm">
+<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">pending</span> In Legal Review</span>
+<span class="flex items-center gap-1 text-[#D97706]"><span class="material-symbols-outlined text-[16px]">warning</span> Medium Risk</span>
+<span class="text-on-surface-variant">Last edited 2 hours ago by Sarah Jenkins</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="px-4 py-2 border border-outline-variant text-on-surface rounded font-ui-label-sm text-ui-label-sm hover:bg-surface-container-low transition-colors">Export</button>
+<button class="px-4 py-2 bg-secondary text-on-primary rounded font-ui-label-sm text-ui-label-sm hover:bg-[#1e40af] transition-colors shadow-sm">Approve Document</button>
+</div>
+</div>
+<!-- Main Workbench Area -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Left Sidebar: Clause Navigator -->
+<aside class="w-64 bg-surface-container-lowest border-r border-outline-variant flex flex-col shrink-0 overflow-y-auto">
+<div class="p-md border-b border-outline-variant font-ui-label-sm text-ui-label-sm text-on-surface-variant uppercase tracking-wider">
+                Clause Navigator
+            </div>
+<div class="flex-1 py-sm">
+<!-- Tab: Clausetree (Active) -->
+<div class="px-md py-sm hover:bg-surface-container-low cursor-pointer transition-colors flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">account_tree</span>
+<span class="font-ui-body-md text-ui-body-md text-on-surface">1. Parties</span>
+</div>
+</div>
+<div class="px-md py-sm hover:bg-surface-container-low cursor-pointer transition-colors flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">article</span>
+<span class="font-ui-body-md text-ui-body-md text-on-surface">2. Scope of Services</span>
+</div>
+</div>
+<div class="px-md py-sm hover:bg-surface-container-low cursor-pointer transition-colors flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">payments</span>
+<span class="font-ui-body-md text-ui-body-md text-on-surface">3. Payment Terms</span>
+</div>
+</div>
+<div class="px-md py-sm bg-secondary-fixed text-on-secondary-fixed cursor-pointer transition-colors flex items-center justify-between border-l-4 border-secondary">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">security</span>
+<span class="font-ui-body-md text-ui-body-md font-bold">4. Data Protection</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-[#B91C1C]" title="High Risk"></span>
+</div>
+<div class="pl-xl pr-md py-xs hover:bg-surface-container-low cursor-pointer transition-colors text-on-surface-variant font-ui-body-md text-ui-body-md">
+                    4.1 Definitions
+                </div>
+<div class="pl-xl pr-md py-xs hover:bg-surface-container-low cursor-pointer transition-colors text-on-surface-variant font-ui-body-md text-ui-body-md">
+                    4.2 Security Measures
+                </div>
+<div class="pl-xl pr-md py-xs hover:bg-surface-container-low cursor-pointer transition-colors text-on-surface-variant font-ui-body-md text-ui-body-md flex justify-between items-center">
+<span>4.3 Breach Notification</span>
+<span class="w-2 h-2 rounded-full bg-[#D97706]" title="Medium Risk"></span>
+</div>
+<div class="px-md py-sm hover:bg-surface-container-low cursor-pointer transition-colors flex items-center justify-between mt-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">gavel</span>
+<span class="font-ui-body-md text-ui-body-md text-on-surface">5. Liability Cap</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-[#D97706]" title="Medium Risk"></span>
+</div>
+<div class="px-md py-sm hover:bg-surface-container-low cursor-pointer transition-colors flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">handshake</span>
+<span class="font-ui-body-md text-ui-body-md text-on-surface">6. Term &amp; Termination</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Stage: Document Viewer -->
+<section class="flex-1 bg-[#F8FAFC] overflow-y-auto relative flex justify-center py-lg px-md">
+<div class="w-full max-w-[850px] bg-surface-container-lowest border border-outline-variant shadow-sm rounded-DEFAULT p-xl relative min-h-[1056px]">
+<!-- Breadcrumb in doc -->
+<div class="font-ui-label-sm text-ui-label-sm text-[#001551] mb-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">menu_book</span> Document View
+                </div>
+<div class="font-doc-text text-doc-text text-on-surface space-y-6">
+<h2 class="font-doc-heading text-doc-heading text-center mb-10">MASTER SERVICES AGREEMENT</h2>
+<p>This Master Services Agreement ("Agreement") is entered into as of October 15, 2023, by and between Acme Corp, a Delaware corporation ("Client"), and Northstar Technologies, a California corporation ("Supplier").</p>
+<h3 class="font-doc-heading text-[18px] font-bold mt-8 mb-4">4. Data Protection and Confidentiality</h3>
+<div class="ai-highlight p-4 rounded -mx-4">
+<p class="mb-4">4.1 <span class="font-bold">Security Measures.</span> Supplier shall implement and maintain commercially reasonable technical, physical, and administrative security measures designed to protect Client Data from unauthorized access, destruction, use, modification, or disclosure.</p>
+<p class="mb-4">4.2 <span class="font-bold">Breach Notification.</span> In the event of a confirmed security breach impacting Client Data, Supplier shall notify Client without <span class="redline-deletion">unreasonable delay</span> <span class="redline-addition">undue delay, and in no event later than 72 hours after discovery</span>.</p>
+</div>
+<h3 class="font-doc-heading text-[18px] font-bold mt-8 mb-4">5. Limitation of Liability</h3>
+<p>5.1 <span class="font-bold">Exclusion of Damages.</span> The supplier shall not be liable for indirect damages<span class="redline-addition">, except in cases of confidentiality breach, data breach, fraud, or willful misconduct</span>.</p>
+<p>5.2 <span class="font-bold">Liability Cap.</span> In no event shall either party's aggregate liability arising out of or related to this Agreement exceed the total amount paid by Client hereunder in the twelve (12) months preceding the first incident out of which the liability arose.</p>
+</div>
+</div>
+</section>
+<!-- Right Utility Panel: Review Intelligence -->
+<aside class="w-[360px] bg-surface-container-lowest border-l border-outline-variant flex flex-col shrink-0 overflow-y-auto hidden lg:flex">
+<div class="p-md border-b border-outline-variant flex gap-4">
+<button class="font-ui-label-sm text-ui-label-sm font-bold text-secondary border-b-2 border-secondary pb-1">AI Insights</button>
+<button class="font-ui-label-sm text-ui-label-sm text-on-surface-variant hover:text-on-surface pb-1 transition-colors">Risks (2)</button>
+<button class="font-ui-label-sm text-ui-label-sm text-on-surface-variant hover:text-on-surface pb-1 transition-colors">Comments</button>
+</div>
+<div class="p-md space-y-4">
+<!-- AI Insight Card -->
+<div class="bg-surface rounded-DEFAULT border border-outline-variant p-4 ai-insight-card shadow-sm">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-2 text-[#4F46E5] font-ui-label-sm text-ui-label-sm">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span> AI Suggestion
+                        </div>
+<span class="font-mono-ui text-mono-ui text-on-surface-variant">Conf: 94%</span>
+</div>
+<h4 class="font-ui-body-md text-ui-body-md font-semibold mb-2 text-on-surface">Strengthen Breach Notification Timeline</h4>
+<p class="font-ui-body-md text-ui-body-md text-on-surface-variant mb-4 text-sm leading-relaxed">
+                        "Unreasonable delay" is vague. Standard market practice for enterprise agreements mandates a specific timeframe, typically 48-72 hours, to align with GDPR/CCPA requirements.
+                    </p>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 bg-[#4F46E5] text-white rounded font-ui-label-sm text-ui-label-sm hover:bg-[#4338CA] transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done</span> Accept Change
+                        </button>
+<button class="px-3 py-1.5 border border-outline-variant text-on-surface rounded font-ui-label-sm text-ui-label-sm hover:bg-surface-container transition-colors">
+                            Dismiss
+                        </button>
+</div>
+</div>
+<!-- Risk Flag: High -->
+<div class="bg-surface rounded-DEFAULT border border-outline-variant p-4 risk-high shadow-sm">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-2 text-[#B91C1C] font-ui-label-sm text-ui-label-sm font-bold">
+<span class="material-symbols-outlined text-[16px]">error</span> High Risk
+                        </div>
+</div>
+<h4 class="font-ui-body-md text-ui-body-md font-semibold mb-1 text-on-surface">Data Breach Notification Missing</h4>
+<p class="font-ui-body-md text-ui-body-md text-on-surface-variant text-sm leading-relaxed mb-3">
+                        Clause 4 lacks specific regulatory compliance language for state-level data breach notifications.
+                    </p>
+<button class="text-[#B91C1C] font-ui-label-sm text-ui-label-sm hover:underline">View Policy Rule</button>
+</div>
+<!-- Risk Flag: Medium -->
+<div class="bg-surface rounded-DEFAULT border border-outline-variant p-4 risk-medium shadow-sm">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-2 text-[#D97706] font-ui-label-sm text-ui-label-sm font-bold">
+<span class="material-symbols-outlined text-[16px]">warning</span> Medium Risk
+                        </div>
+</div>
+<h4 class="font-ui-body-md text-ui-body-md font-semibold mb-1 text-on-surface">Liability cap below threshold</h4>
+<p class="font-ui-body-md text-ui-body-md text-on-surface-variant text-sm leading-relaxed">
+                        Clause 5.2 limits liability to 12 months of fees. Standard playbook requires a minimum floor of $1M or 2x fees for data-heavy vendors.
+                    </p>
+</div>
+</div>
+</aside>
+</main>
+</body></html>

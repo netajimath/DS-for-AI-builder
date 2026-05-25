@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Restaurant Menu Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#25005a",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "surface-dim": "#d2d9f4",
+                        "primary-container": "#2563eb",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-tint": "#0053db",
+                        "on-primary-container": "#eeefff",
+                        "tertiary": "#943700",
+                        "on-surface": "#131b2e",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-highest": "#dae2fd",
+                        "on-background": "#131b2e",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-error": "#ffffff",
+                        "surface": "#faf8ff",
+                        "secondary": "#712ae2",
+                        "surface-container-high": "#e2e7ff",
+                        "inverse-surface": "#283044",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "secondary-container": "#8a4cfc",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#eaedff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#bc4800",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "outline": "#737686",
+                        "outline-variant": "#c3c6d7",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-surface-variant": "#434655",
+                        "primary": "#004ac6",
+                        "on-tertiary-fixed": "#360f00",
+                        "background": "#faf8ff",
+                        "on-tertiary-container": "#ffede6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-mobile": "16px",
+                        "stack-md": "16px",
+                        "column-mobile": "4",
+                        "stack-lg": "24px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "base-unit": "4px"
+                    },
+                    "fontFamily": {
+                        "section-title": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body": ["Inter"],
+                        "page-title": ["Inter"],
+                        "hero": ["Inter"],
+                        "hero-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "section-title": ["22px", { "lineHeight": "28px", "fontWeight": "650" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "page-title": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "hero": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "hero-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "750" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-nav {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background font-body pb-[100px] antialiased">
+<!-- Header Actions (Overlay on image) -->
+<div class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter-mobile py-4 pointer-events-none">
+<button aria-label="Go back" class="pointer-events-auto bg-surface/90 backdrop-blur-sm p-2 rounded-full shadow-sm active:scale-95 transition-transform duration-200 text-on-surface">
+<span class="material-symbols-outlined block" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<button aria-label="Favorite restaurant" class="pointer-events-auto bg-surface/90 backdrop-blur-sm p-2 rounded-full shadow-sm active:scale-95 transition-transform duration-200 text-on-surface">
+<span class="material-symbols-outlined block" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<!-- Hero Image -->
+<div class="relative h-[250px] w-full bg-surface-container-high overflow-hidden">
+<img alt="Restaurant hero image" class="w-full h-full object-cover" data-alt="A high-quality, appetizing hero shot of a modern burger joint. The image features a delicious, towering gourmet burger on a rustic wooden board, accompanied by crispy golden fries. The lighting is warm and inviting, highlighting the juicy textures of the food. The background is a slightly blurred, trendy industrial-chic restaurant interior, aligning with a premium, fast-casual dining aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVuOzcP12L66KxXRR8Ll4W-CY9eAX0sAsupfKSCnDhYkEOsFnwtDL2_P7AMamazWK3suKiE1fqIbqriXTL39loJ9jPNBjJ2TpoSaMYrkh4BYeVUubbB9Bw1LZhDGirdbyZ7B08VtoFR3nm3eFrgHfdEQcUkl0GYYD1R2Q0EgcWXhhvWikUREowjilQeTAYsJJxKLlLmuDCQEiYVjnfvv78LNHBuafqUCKvY87oP_eTX6o8gU5fq4t4QEw0YMTj2-6Lc37d8WfPGK34"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<!-- Restaurant Info Header -->
+<div class="px-gutter-mobile -mt-stack-lg relative z-10">
+<div class="bg-surface rounded-[16px] shadow-[0_4px_12px_rgba(15,23,42,0.05)] p-stack-md flex flex-col gap-stack-sm">
+<div class="flex justify-between items-start">
+<h1 class="font-page-title text-page-title-mobile text-on-surface tracking-tight">The Burger House</h1>
+<div class="bg-surface-container-high px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.8</span>
+</div>
+</div>
+<p class="font-body text-body text-on-surface-variant">Premium craft burgers &amp; hand-cut fries.</p>
+<div class="flex items-center gap-stack-md mt-base-unit pt-stack-sm border-t border-outline-variant/30">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">25-35 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">delivery_dining</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">$2.99 Delivery</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tabbed Menu Navigation -->
+<div class="sticky top-0 z-40 glass-nav border-b border-outline-variant/30 mt-stack-md">
+<div class="flex overflow-x-auto hide-scrollbar px-gutter-mobile gap-stack-lg">
+<button class="py-stack-md relative whitespace-nowrap active:scale-95 transition-transform">
+<span class="font-label-sm text-label-sm text-primary">Popular</span>
+<div class="absolute bottom-0 left-0 w-full h-[2px] bg-primary rounded-t-full"></div>
+</button>
+<button class="py-stack-md relative whitespace-nowrap active:scale-95 transition-transform">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mains</span>
+</button>
+<button class="py-stack-md relative whitespace-nowrap active:scale-95 transition-transform">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sides</span>
+</button>
+<button class="py-stack-md relative whitespace-nowrap active:scale-95 transition-transform">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Drinks</span>
+</button>
+</div>
+</div>
+<!-- Menu List -->
+<div class="px-gutter-mobile py-stack-lg flex flex-col gap-stack-md">
+<h2 class="font-section-title text-section-title text-on-surface mb-base-unit">Popular Items</h2>
+<!-- Menu Item 1 -->
+<div class="bg-surface rounded-[16px] shadow-[0_4px_12px_rgba(15,23,42,0.05)] p-stack-md flex gap-stack-md relative overflow-hidden group">
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-label-sm text-label-sm text-on-surface text-[16px]">Truffle Burger</h3>
+<span class="bg-surface-container-high text-tertiary-container font-label-sm text-[10px] px-1.5 py-0.5 rounded-sm">Popular</span>
+</div>
+<p class="font-body text-body text-on-surface-variant text-[13px] line-clamp-2 mb-2">Double beef patty, truffle mayo, swiss cheese, caramelized onions on a brioche bun.</p>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface">$14.99</div>
+</div>
+<div class="relative w-[100px] h-[100px] shrink-0">
+<img alt="Truffle Burger" class="w-full h-full object-cover rounded-[12px]" data-alt="A close-up, appetizing thumbnail image of a gourmet truffle burger. The burger features a glossy brioche bun, melted swiss cheese, and caramelized onions, presented on a clean white background. The lighting is bright and modern, emphasizing the premium quality of the ingredients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiK9CxXLc72N4Ar57h15-__dFV37XOsVfqz4_YPMAbVM-9HqvrrJ9kBzPHq_Itnm91KEIZsYHw8kFbstYP5sod17-opwcUTuNIGgh_fh7izG6T4f-lWSK2SDtIkAaZ9qVF7Y-Ok4DKsSeaTnhMfS4q1QX48NiOEdsZ7yyRcuMBW-a2wC5S7O7kO1PkxoIfcEWZ8_HjkZjoRD4p1lTO5xXzGad6Qsp13PmrNcFoeYd2xRb_kqjen3omLSwHY5RG-jzpSIKGoOcZH9Cf"/>
+<button class="absolute -bottom-2 -right-2 bg-primary text-on-primary w-8 h-8 rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+<!-- Menu Item 2 -->
+<div class="bg-surface rounded-[16px] shadow-[0_4px_12px_rgba(15,23,42,0.05)] p-stack-md flex gap-stack-md relative overflow-hidden group">
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface text-[16px] mb-1">Classic Cheeseburger</h3>
+<p class="font-body text-body text-on-surface-variant text-[13px] line-clamp-2 mb-2">Single beef patty, american cheese, house sauce, lettuce, tomato, pickles.</p>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface">$10.99</div>
+</div>
+<div class="relative w-[100px] h-[100px] shrink-0 bg-surface-container flex items-center justify-center rounded-[12px]">
+<span class="material-symbols-outlined text-[32px] text-outline-variant">fastfood</span>
+<button class="absolute -bottom-2 -right-2 bg-surface text-primary border border-outline-variant/50 w-8 h-8 rounded-full flex items-center justify-center shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+<!-- Menu Item 3 -->
+<div class="bg-surface rounded-[16px] shadow-[0_4px_12px_rgba(15,23,42,0.05)] p-stack-md flex gap-stack-md relative overflow-hidden group">
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface text-[16px] mb-1">Loaded Truffle Fries</h3>
+<p class="font-body text-body text-on-surface-variant text-[13px] line-clamp-2 mb-2">Crispy hand-cut fries tossed in truffle oil, topped with parmesan and parsley.</p>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface">$6.99</div>
+</div>
+<div class="relative w-[100px] h-[100px] shrink-0">
+<img alt="Truffle Fries" class="w-full h-full object-cover rounded-[12px]" data-alt="A close-up thumbnail image of golden, crispy french fries topped with grated parmesan cheese and herbs. The fries are presented in a modern, casual dining style with bright, clear lighting that highlights their texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx56CpI3al_qqVwQCmjni-UUi-3s1xmUlHbzG_nnbIIPHAlivKcV82bzExGweIMv219oDzjhyloQB7Nx113dFvps6jCinaZQYwfiUry3eW_w5c7bwbi0E3fp9YBYgo_C-VSxGzW3b1VFOFmyQiT7XO0z6F9zAYgPVIbFRzW7Puw4FKd52t2_7zFkgVQ9bqBZmcFwC1EQ_aX6X9i-aVFQfFNbNy8EertQcPx2lOPkR_783oifJsKnQEgmOmWpC4QdDbP7-1lTwX_YN9"/>
+<button class="absolute -bottom-2 -right-2 bg-surface text-primary border border-outline-variant/50 w-8 h-8 rounded-full flex items-center justify-center shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Floating Basket Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 px-gutter-mobile pb-safe pt-2 bg-gradient-to-t from-background to-transparent pointer-events-none pb-stack-md">
+<button class="pointer-events-auto w-full bg-gradient-primary rounded-[16px] shadow-[0_8px_24px_rgba(15,23,42,0.15)] flex justify-between items-center p-stack-md active:scale-[0.98] transition-transform">
+<div class="flex items-center gap-stack-sm">
+<div class="bg-surface/20 text-on-primary font-label-sm text-label-sm w-6 h-6 flex items-center justify-center rounded-full backdrop-blur-sm">1</div>
+<span class="font-label-sm text-label-sm text-on-primary text-[16px]">View Basket</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-primary text-[16px]">$14.99</span>
+</button>
+</div>
+</body></html>

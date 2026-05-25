@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Work Order Detail - WO-2026-08742</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#001551",
+                        "secondary-fixed": "#dce1ff",
+                        "inverse-primary": "#bec6e0",
+                        "primary-fixed-dim": "#bec6e0",
+                        "inverse-surface": "#213145",
+                        "secondary": "#1d4ed8",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-tint": "#565e74",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-container": "#00201d",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-high": "#dce9ff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "background": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "tertiary": "#000000",
+                        "surface-container-low": "#eff4ff",
+                        "error-container": "#ffdad6",
+                        "outline": "#76777d",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-container": "#4069f2",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-secondary-container": "#fffbff",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-container": "#389189",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed": "#9cf2e8",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed-dim": "#80d5cb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Sora"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "technical-id": ["IBM Plex Mono"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "technical-id": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active { font-variation-settings: 'FILL' 1; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-transform active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Work Order Detail</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-transform active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-4 md:px-margin-desktop max-w-7xl mx-auto space-y-lg">
+<!-- WO Header Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="bg-surface-container-low px-md py-sm flex justify-between items-center border-b border-outline-variant">
+<div class="flex flex-col">
+<span class="font-technical-id text-technical-id text-on-surface-variant">WO-2026-08742</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Replace Conveyor Tensioner</h2>
+</div>
+<div class="flex items-center bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">assignment_ind</span>
+<span class="font-label-sm text-label-sm">Assigned</span>
+</div>
+</div>
+<div class="p-md grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">inventory_2</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Asset Identifier</p>
+<p class="font-technical-id text-technical-id font-bold">CNV-CHE-0118</p>
+</div>
+</div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">location_on</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Location</p>
+<p class="font-body-md text-body-md">Chemistry Wing - Level 2</p>
+</div>
+</div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">priority_high</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Priority</p>
+<p class="font-body-md text-body-md text-error font-bold">High - 4h SLA</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Horizontal Status Timeline -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm overflow-x-auto no-scrollbar">
+<div class="min-w-[600px] flex items-center justify-between relative px-8">
+<!-- Timeline Connector -->
+<div class="absolute top-1/2 left-16 right-16 h-0.5 bg-outline-variant -translate-y-1/2 z-0"></div>
+<div class="absolute top-1/2 left-16 w-1/4 h-0.5 bg-secondary -translate-y-1/2 z-0"></div>
+<!-- Status Points -->
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Created</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center ring-4 ring-secondary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Assigned</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-outline-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">In-Progress</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-outline-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Review</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-outline-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Closed</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Execution Checklist (Bento Column 1 & 2) -->
+<div class="lg:col-span-2 space-y-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm">
+<div class="bg-surface-container-low px-md py-sm border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md text-on-surface">Execution Checklist</h3>
+</div>
+<div class="p-0 divide-y divide-outline-variant">
+<!-- Step 1 -->
+<div class="flex items-center gap-md p-md bg-secondary-container/10">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-grow">
+<p class="font-body-lg text-body-lg text-on-surface-variant line-through decoration-on-surface-variant/40">1. Isolate Power</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Verified by J. Doe at 09:12 AM</p>
+</div>
+<span class="material-symbols-outlined text-secondary">verified</span>
+</div>
+<!-- Step 2 -->
+<div class="flex items-center gap-md p-md bg-surface-bright border-l-4 border-secondary">
+<span class="material-symbols-outlined text-secondary animate-pulse" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+<div class="flex-grow">
+<p class="font-body-lg text-body-lg text-on-surface font-bold">2. Replace Tensioner</p>
+<div class="w-full bg-outline-variant h-1.5 rounded-full mt-2">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<button class="bg-secondary text-on-secondary px-4 py-1.5 rounded-lg font-label-sm text-label-sm active:scale-95 transition-all">Update</button>
+</div>
+<!-- Remaining Steps -->
+<div class="flex items-center gap-md p-md opacity-60">
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+<p class="font-body-lg text-body-lg text-on-surface">3. Inspect Coupling</p>
+</div>
+<div class="flex items-center gap-md p-md opacity-60">
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+<p class="font-body-lg text-body-lg text-on-surface">4. Lubricate Bearings</p>
+</div>
+<div class="flex items-center gap-md p-md opacity-60">
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+<p class="font-body-lg text-body-lg text-on-surface">5. Tension Adjustment</p>
+</div>
+<div class="flex items-center gap-md p-md opacity-60">
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+<p class="font-body-lg text-body-lg text-on-surface">6. System Load Test</p>
+</div>
+<div class="flex items-center gap-md p-md opacity-60">
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+<p class="font-body-lg text-body-lg text-on-surface">7. Safety Guard Install</p>
+</div>
+<div class="flex items-center gap-md p-md opacity-60">
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+<p class="font-body-lg text-body-lg text-on-surface">8. Cleanup and Handover</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Evidence & Tools (Column 3) -->
+<div class="space-y-md">
+<!-- Evidence Upload -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Evidence Upload</h3>
+<div class="relative group rounded-lg overflow-hidden mb-md aspect-video">
+<img alt="Tensioner Kit" class="w-full h-full object-cover transition-transform group-hover:scale-105 duration-500" data-alt="A professional close-up photograph of a heavy-duty industrial belt tensioner kit resting on a clean metallic workbench. The lighting is crisp and cool, highlighting the precision-engineered chrome and matte black components. The surrounding environment is a modern, high-tech industrial workshop with a blurred background showing organizational tools. The overall style is clean, corporate-modern, and technically focused, using a palette of slate grays and metallic silvers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGUbNfDZy3j51Xj5csW0znrsBQXdXtBNZDAjAzugK2QRqUN_Dv9zcMdVViAoy4e6RoF7iE-hGehch1pX1nnYQnaOJDNK8j7420pQK_dM1DwokRpx_mlmEaTPYkSsq7DN-KKW092Dt93GerK72Gir7ZTfuX5IMibRZ1fTnHSjYwpVr5ou38uzdTDtqiOCPVU_s8N4HybG-UaQOAotBPh_f8XNWBkOXac2BEKzN5W3jdru4QyiJJAurIREkWSJsz3POA5TWZhvecpn8"/>
+<div class="absolute inset-0 bg-on-surface/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface text-on-surface px-4 py-2 rounded-full font-label-sm text-label-sm shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">zoom_in</span> View Full Resolution
+                            </button>
+</div>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-lg flex flex-col items-center justify-center gap-sm bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant text-4xl">add_a_photo</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center">Add Repair Documentation<br/><span class="opacity-60">(JPG, PNG max 10MB)</span></p>
+</div>
+</section>
+<!-- Materials List -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Required Materials</h3>
+<span class="font-technical-id text-technical-id bg-on-surface text-surface px-2 py-0.5 rounded">2/2</span>
+</div>
+<ul class="space-y-sm">
+<li class="flex justify-between items-center p-sm bg-surface-container-low rounded-lg">
+<span class="font-body-md text-body-md">Belt Tensioner Assy</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</li>
+<li class="flex justify-between items-center p-sm bg-surface-container-low rounded-lg">
+<span class="font-body-md text-body-md">M12 Industrial Bolt (x4)</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<!-- Execution Bar (Sticky Footer Action) -->
+<div class="fixed bottom-20 left-0 w-full px-4 md:px-margin-desktop z-40 pointer-events-none">
+<div class="max-w-7xl mx-auto flex justify-end">
+<div class="pointer-events-auto bg-surface/80 backdrop-blur-md border border-outline-variant p-2 rounded-xl shadow-xl flex items-center gap-md">
+<button class="px-6 py-3 bg-error text-on-error rounded-lg font-bold flex items-center gap-2 hover:bg-error/90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">emergency_home</span> EMERGENCY STOP
+                </button>
+<button class="px-8 py-3 bg-secondary text-on-secondary rounded-lg font-bold flex items-center gap-2 shadow-lg hover:shadow-secondary/20 active:scale-95 transition-all">
+                    SUBMIT CLOSURE <span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 pb-2 h-20 bg-surface/80 backdrop-blur-md border-t border-outline-variant shadow-lg">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Overview</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5 transition-all scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+<span class="font-label-sm text-label-sm mt-1">Queue</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">distance</span>
+<span class="font-label-sm text-label-sm mt-1">Routing</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1">Materials</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-label-sm text-label-sm mt-1">More</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for checklist
+        document.querySelectorAll('.divide-y > div').forEach(item => {
+            item.addEventListener('click', () => {
+                if(!item.classList.contains('opacity-60')) {
+                    // Active step logic or toggles could go here
+                    item.classList.add('scale-[1.01]');
+                    setTimeout(() => item.classList.remove('scale-[1.01]'), 200);
+                }
+            });
+        });
+    </script>
+</body></html>

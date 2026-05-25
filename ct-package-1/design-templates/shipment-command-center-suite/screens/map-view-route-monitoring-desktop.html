@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Control Tower | Global Logistics Monitoring</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-primary-container": "#7c839b",
+                        "background": "#f8f9ff",
+                        "on-background": "#0b1c30",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "surface-tint": "#565e74",
+                        "primary": "#000000",
+                        "secondary-container": "#4069f2",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed": "#9cf2e8",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "on-secondary-fixed": "#001551",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "inverse-surface": "#213145",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed": "#dce1ff",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-container": "#e5eeff",
+                        "secondary": "#1d4ed8",
+                        "outline": "#76777d",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-container": "#00201d",
+                        "on-surface-variant": "#45464d",
+                        "on-surface": "#0b1c30",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary-container": "#389189",
+                        "primary-fixed": "#dae2fd",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "primary-container": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "4px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "16px",
+                        "base": "4px",
+                        "rhythm": "8px",
+                        "container-padding-desktop": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "technical-label": ["IBM Plex Mono"],
+                        "technical-data": ["IBM Plex Mono"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "technical-label": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                        "technical-data": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .7; transform: scale(1.15); }
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-base overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full h-16 flex items-center justify-between px-6 z-50 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">Control Tower</span>
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-lg gap-3 w-96 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full" placeholder="Search shipments, carriers, or assets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 border-r border-outline-variant pr-6">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors" data-icon="settings">settings</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors" data-icon="help">help</span>
+</div>
+<div class="flex items-center gap-3 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl-efSDKuqEkarIvc8gCWgbTzIl5-Ru3CFxOGdiH5pDZHiIs5cBHiSssh_3VhzRMQsvAirtmrtDGAOpAh-YeeWMx15mxk1L7heCCLDcnikIH06kdLU-P2bA_O-LSfkwzuNGNsTr9EZRKWPi71i5zj7lJCZ8HYAzN48FCzoYtIWxVegTG9IX9wLYgaLxuc7unMGCmZNR2JXICdceJvfIsGfwfoveQ1uR2skOaSLs5xjlGtR0sKeSa1Wi2NFTle_oVsQ782UoU4lxi8"/>
+</div>
+<div class="hidden lg:block text-left">
+<p class="font-bold text-body-sm leading-none">Ops Lead</p>
+<p class="text-[11px] text-on-surface-variant">Global Logistics</p>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 flex flex-col z-40 py-4 bg-surface-container-low border-r border-outline-variant">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary text-on-primary rounded flex items-center justify-center font-bold">GL</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Global Logistics</h2>
+<p class="text-[11px] text-on-surface-variant uppercase tracking-wider">Operational View</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant font-normal hover:bg-surface-container-high transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Command Center</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant font-normal hover:bg-surface-container-high transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Shipment Queue</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-primary font-bold bg-secondary-container/10 border-r-4 border-secondary transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>Map View</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant font-normal hover:bg-surface-container-high transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined text-error" data-icon="report_problem">report_problem</span>
+<span>Exceptions</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant font-normal hover:bg-surface-container-high transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant font-normal hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant font-normal hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 pt-16 h-screen flex relative overflow-hidden">
+<!-- shipmentMapView -->
+<section class="flex-1 relative bg-[#0F172A] overflow-hidden">
+<!-- Map Simulation Overlay -->
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#334155 1px, transparent 1px); background-size: 40px 40px;"></div>
+<!-- Path Graphics (Simplified) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" viewbox="0 0 1000 800">
+<path d="M300 200 L600 500 L850 700" fill="none" opacity="0.6" stroke="#1d4ed8" stroke-dasharray="8 4" stroke-width="4"></path>
+<path d="M300 200 L550 450" fill="none" stroke="#1d4ed8" stroke-width="4"></path>
+<path d="M550 450 L600 500" fill="none" stroke="#ba1a1a" stroke-dasharray="10 5" stroke-width="4"></path>
+<!-- Pune Marker -->
+<circle cx="300" cy="200" fill="#1d4ed8" r="6"></circle>
+<!-- Bengaluru Marker -->
+<circle cx="600" cy="500" fill="#1d4ed8" r="6"></circle>
+<!-- Chennai Marker -->
+<circle cx="850" cy="700" fill="#1d4ed8" r="6"></circle>
+<!-- Exception Point -->
+<circle class="map-pulse" cx="575" cy="475" fill="rgba(186, 26, 26, 0.2)" r="12"></circle>
+<circle cx="575" cy="475" fill="#ba1a1a" r="4"></circle>
+</svg>
+<!-- Map UI Controls -->
+<div class="absolute top-6 left-6 flex flex-col gap-2">
+<div class="bg-surface-container-lowest/90 backdrop-blur-md p-3 rounded-lg border border-outline-variant shadow-lg">
+<p class="font-technical-label text-technical-label text-on-surface-variant uppercase mb-2">Map Layers</p>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded bg-secondary text-on-secondary shadow-inner"><span class="material-symbols-outlined text-[20px]">traffic</span></button>
+<button class="p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">cloud</span></button>
+<button class="p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">hub</span></button>
+</div>
+</div>
+<div class="slaRiskSummary bg-error-container/95 border border-error p-3 rounded-lg shadow-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-weight="fill">warning</span>
+<div>
+<p class="text-error font-bold text-body-sm leading-tight">12 Shipments at Critical Risk</p>
+<p class="text-[11px] text-on-error-container">Severe congestion near Hub-42 (Hubli)</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-6 left-6 bg-surface-container-lowest/90 backdrop-blur-md p-4 rounded-xl border border-outline-variant w-72">
+<div class="flex items-center justify-between mb-3">
+<span class="font-technical-label text-technical-label text-on-surface-variant">FLEET UTILIZATION</span>
+<span class="text-secondary font-bold text-body-sm">84%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mb-4">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 84%"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-[11px] text-on-surface-variant uppercase">Active Routes</p>
+<p class="font-technical-data text-technical-data text-headline-sm">1,242</p>
+</div>
+<div>
+<p class="text-[11px] text-on-surface-variant uppercase">Carrier NPS</p>
+<p class="font-technical-data text-technical-data text-headline-sm">4.8</p>
+</div>
+</div>
+</div>
+<!-- City Labels -->
+<div class="absolute top-[180px] left-[320px] text-white font-bold text-body-sm drop-shadow-md">PUNE (PNQ)</div>
+<div class="absolute top-[510px] left-[615px] text-white font-bold text-body-sm drop-shadow-md">BENGALURU (BLR)</div>
+<div class="absolute top-[710px] left-[865px] text-white font-bold text-body-sm drop-shadow-md">CHENNAI (MAA)</div>
+</section>
+<!-- shipmentDetailDrawer -->
+<section class="w-[420px] h-full bg-surface-container-lowest border-l border-outline-variant flex flex-col z-10 shadow-2xl overflow-y-auto custom-scrollbar">
+<div class="p-6 border-b border-outline-variant">
+<div class="flex items-center justify-between mb-4">
+<span class="bg-surface-container-high px-3 py-1 rounded text-technical-data font-technical-data text-on-surface-variant">SHP-2026-77291</span>
+<div class="flex items-center gap-2 text-error bg-error-container/20 px-2 py-1 rounded border border-error/30">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+<span class="font-technical-label text-[10px] uppercase">Urgent Exception</span>
+</div>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary mb-1">Delayed Shipment</h1>
+<p class="text-on-surface-variant text-body-base">Multi-leg haul from Pune Origin to Chennai Hub.</p>
+</div>
+<div class="p-6 flex-1 space-y-8">
+<!-- Status & Delay Card -->
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-5">
+<span class="material-symbols-outlined text-[80px]">schedule</span>
+</div>
+<p class="text-[11px] font-technical-label text-on-surface-variant uppercase mb-1">Current Delay</p>
+<div class="flex items-baseline gap-2">
+<span class="text-display-lg font-display-lg text-error">15.5h</span>
+<span class="text-on-surface-variant text-body-sm">Est. arrival: +1 day</span>
+</div>
+<div class="mt-4 bg-white/50 rounded-lg p-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error">location_on</span>
+<span class="text-body-sm font-bold">Stalled at Hubli</span>
+</div>
+<span class="text-technical-data text-on-surface-variant">320km from BLR</span>
+</div>
+</div>
+<!-- routeTimeline -->
+<div>
+<h3 class="text-technical-label text-on-surface-variant uppercase mb-4 tracking-widest">Route Progression</h3>
+<div class="space-y-0 relative ml-2">
+<div class="absolute left-2.5 top-0 bottom-0 w-0.5 bg-outline-variant"></div>
+<div class="relative pl-10 pb-6">
+<div class="absolute left-0 top-1 w-5 h-5 rounded-full bg-secondary flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-on-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<p class="font-bold text-body-base leading-none">Departure: Pune (PNQ)</p>
+<p class="text-body-sm text-on-surface-variant">Completed Oct 12, 04:30 AM</p>
+</div>
+<div class="relative pl-10 pb-6">
+<div class="absolute left-0 top-1 w-5 h-5 rounded-full bg-surface-container-lowest border-2 border-error flex items-center justify-center z-10">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+</div>
+<p class="font-bold text-body-base text-error leading-none">Exception: Route Disruption</p>
+<p class="text-body-sm text-on-surface-variant">National Highway 48 Traffic (Hubli)</p>
+</div>
+<div class="relative pl-10 pb-6 opacity-40">
+<div class="absolute left-0 top-1 w-5 h-5 rounded-full bg-surface-container border-2 border-outline flex items-center justify-center z-10"></div>
+<p class="font-bold text-body-base leading-none">Checkpoint: Bengaluru (BLR)</p>
+<p class="text-body-sm text-on-surface-variant">Pending (Next stop)</p>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-5 h-5 rounded-full bg-surface-container border-2 border-outline flex items-center justify-center z-10"></div>
+<p class="font-bold text-body-base leading-none">Destination: Chennai (MAA)</p>
+<p class="text-body-sm text-on-surface-variant">Scheduled Oct 14</p>
+</div>
+</div>
+</div>
+<!-- carrierHealthCard -->
+<div class="carrierHealthCard border border-outline-variant rounded-xl overflow-hidden">
+<div class="bg-surface-container-high p-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Carrier Logo" class="w-8 h-8 rounded bg-white p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWxNwfGgGpvWiH6w_hHeg-x_JYlDv51hM6C05CuclMcuE3nXS6LqOYwMeWRtbuYapeUja3PJFkWenFnwridi2auZ-QYle9mnaITpBvWpk1SFzT0Et44CjVnro60cFEKeW6emrrfp4KPRzN1VBtrwjnAtAchRDBxeGYizzouk1G53hSjH3Hevx0-6jMx5uG5c4JSvQf1m17LJuTcDJFj4WMd3ot2LSQIPxBC79GQG7ZrhP-mobvIQQpkBsOO8raWgLxRCijqZfXDwI"/>
+<div>
+<p class="font-bold text-body-base leading-tight">VRL Logistics</p>
+<p class="text-[11px] text-on-surface-variant uppercase">Primary Carrier</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-technical-data text-technical-data text-secondary">A+ Rating</p>
+</div>
+</div>
+<div class="p-4 grid grid-cols-2 gap-4 bg-surface-container-lowest">
+<div>
+<p class="text-[11px] text-on-surface-variant uppercase mb-1">On-Time Reliability</p>
+<p class="font-technical-data text-body-base">92.4%</p>
+</div>
+<div>
+<p class="text-[11px] text-on-surface-variant uppercase mb-1">Safety Index</p>
+<p class="font-technical-data text-body-base">0.98</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-6 bg-surface-container-low border-t border-outline-variant sticky bottom-0">
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 bg-primary text-on-primary py-3 px-4 rounded-lg font-bold text-body-base hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">directions</span>
+                        Reroute Shipment
+                    </button>
+<button class="flex items-center justify-center gap-2 bg-transparent border border-outline text-primary py-3 px-4 rounded-lg font-bold text-body-base hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">call</span>
+                        Call Carrier
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Map UI Visual Decorations -->
+<div class="fixed bottom-10 right-[440px] pointer-events-none group">
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-full border border-outline-variant shadow-lg hover:scale-105 transition-transform cursor-pointer pointer-events-auto">
+<span class="material-symbols-outlined p-2 bg-secondary text-on-secondary rounded-full">zoom_in</span>
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full">zoom_out</span>
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full">layers</span>
+</div>
+</div>
+</body></html>

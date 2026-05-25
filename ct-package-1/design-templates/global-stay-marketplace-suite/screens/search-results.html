@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search Results - Global Stay</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Style Guidance -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#eeefff",
+                    "secondary-container": "#8a4cfc",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-container": "#ffece5",
+                    "on-secondary-container": "#fffbff",
+                    "tertiary-fixed": "#ffdbca",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "tertiary-fixed-dim": "#ffb690",
+                    "outline": "#737686",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary-container": "#b54e00",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-container": "#2563eb",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#0053db",
+                    "tertiary": "#8e3c00",
+                    "secondary-fixed": "#eaddff",
+                    "secondary": "#712ae2",
+                    "on-background": "#191c1e",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#434655",
+                    "inverse-surface": "#2d3133",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-bright": "#f7f9fb",
+                    "inverse-primary": "#b4c5ff",
+                    "primary": "#004ac6",
+                    "outline-variant": "#c3c6d7",
+                    "primary-fixed": "#dbe1ff",
+                    "on-tertiary-fixed": "#341100",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed": "#00174b",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#25005a",
+                    "surface-dim": "#d8dadc",
+                    "on-tertiary-fixed-variant": "#783200",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "background": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "rhythm": "8px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "base": "4px",
+                    "max-width": "1280px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "page-title": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "hero-title-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "hero-title": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "page-title": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "hero-title-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "hero-title": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Hide scrollbar for clean horizontal scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-surface text-on-surface font-body-md text-body-md antialiased pb-24 relative min-h-screen">
+<!-- TopAppBar (From JSON) -->
+<header class="bg-surface text-primary shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex items-center justify-between px-margin-mobile h-16 w-full z-50 sticky top-0">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex-shrink-0 border border-outline-variant">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of a young professional in a modern, brightly lit environment. The lighting is soft and natural, emphasizing a clean, contemporary aesthetic consistent with a premium digital platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj0qkMPPHxJFqUb071UEAZwuvvO_JhL1vfC__KDtJk9HEKCTbJg0EdDetw-i2XuIE474NhhKSMThob2IzZOzP7MTR8VZ8LQ7IH4xuMvGsK4hsA3O79bphMK10oc7C2vGkf3P0IaBf_Cw36eVNW_I1guJKww_bO5--Vp3SPsHqYBVUvDnz63_RaxoI2WmcLaKSlotTAMeWW-JKkTxP3dfRHx9DLKigvyo2XlVc968ArZX0H51dPOdX6Z4WiuNEUxEvkkHwWbeBjTys"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Global Stay</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</header>
+<!-- Search Context & Active Filters -->
+<section class="pt-4 pb-2 bg-surface sticky top-16 z-40 border-b border-outline-variant/30 shadow-[0px_4px_12px_rgba(0,0,0,0.02)]">
+<div class="px-margin-mobile flex justify-between items-end mb-3">
+<h2 class="font-page-title text-page-title">142 stays in Bali</h2>
+</div>
+<!-- Filter Chips Carousel -->
+<div class="flex overflow-x-auto no-scrollbar px-margin-mobile gap-2 pb-2">
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary-container/10 border border-primary/20 text-primary whitespace-nowrap active:scale-95 transition-transform">
+<span class="font-label-sm text-label-sm">Apr 12 - 19</span>
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary-container/10 border border-primary/20 text-primary whitespace-nowrap active:scale-95 transition-transform">
+<span class="font-label-sm text-label-sm">2 Guests</span>
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant whitespace-nowrap hover:bg-surface-variant/50 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">home</span>
+<span class="font-label-sm text-label-sm">Villa</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant whitespace-nowrap hover:bg-surface-variant/50 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+<span class="font-label-sm text-label-sm">Price</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</section>
+<!-- Content Canvas (Result Cards) -->
+<main class="px-margin-mobile flex flex-col gap-6 pt-4 pb-8">
+<!-- Property Card 1 -->
+<article class="bg-surface-container-lowest rounded-[16px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] overflow-hidden flex flex-col relative group">
+<!-- Image Carousel Area -->
+<div class="relative w-full aspect-[4/3] bg-surface-variant overflow-hidden">
+<img alt="Luxury Villa" class="w-full h-full object-cover" data-alt="A stunning, modern luxury villa featuring a large infinity pool reflecting a clear blue sky. The architecture is characterized by clean, minimalist lines, expansive floor-to-ceiling glass windows, and pristine white surfaces. The scene is bathed in bright, natural sunlight, exuding a high-end, aspirational vacation atmosphere consistent with a premium travel brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuEtI2V5SujDQJT9bje82RjenVWOpPbywzAFIppY4AEmJZ_Jzu3V7jhRVY4KN9g7iDbUYeF1LmL0r8tvCxipX4HmxFrHX6c4JIVnvCKZCKGLMGhSzK5sJzY1RRdnNO4l7FX_4LUcXnXg6Twt0aMhFDnauIFNvXPTVpU4VAFS15VDFktRW__IgTgBPDzDFB8ZR7X2xRqhhQkhMmzMnr7k5Yf8pSwqx2e1k6d7-12Xgky5XT2Zaxg2oBlZ3wx5rZTynM0RSzqmJKfL4"/>
+<!-- Superhost Badge -->
+<div class="absolute top-4 left-4 bg-tertiary-container text-on-primary font-label-sm text-label-sm px-2 py-1 rounded-[4px] shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                    Superhost
+                </div>
+<!-- Favorite Button -->
+<button class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface hover:text-error transition-colors active:scale-90">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<!-- Carousel Indicators -->
+<div class="absolute bottom-3 left-0 w-full flex justify-center gap-1.5 z-10">
+<div class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/50"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/50"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/50"></div>
+</div>
+</div>
+<!-- Card Details -->
+<div class="p-4 flex flex-col gap-1">
+<div class="flex justify-between items-start gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface truncate">Uluwatu Cliffside Villa</h3>
+<div class="flex items-center gap-1 text-on-surface flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.96</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Uluwatu, Bali · Beachfront</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Apr 12 - 19</p>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-body-lg text-body-lg font-bold text-on-surface">$2,450</span>
+<span class="font-body-md text-body-md text-on-surface-variant">total before taxes</span>
+</div>
+</div>
+</article>
+<!-- Property Card 2 -->
+<article class="bg-surface-container-lowest rounded-[16px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] overflow-hidden flex flex-col relative group">
+<!-- Image Carousel Area -->
+<div class="relative w-full aspect-[4/3] bg-surface-variant overflow-hidden">
+<img alt="Modern Tropical Home" class="w-full h-full object-cover" data-alt="A beautiful modern tropical residence seamlessly blending indoor and outdoor living. Features include lush green landscaping, a wooden deck, and a serene, minimalist architectural style. The lighting is soft and inviting, emphasizing the high-quality materials and creating a relaxing, premium retreat vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_2UP0seKKF62DExEnj3SdUGCNiHPgcZaSfa-A1hnBuwFm18LwQ54TSiP4pibt5JGwMGqNSZNJhxTt7pvqHiC1b7y3T3EZxGBfVbxOhO7uF3yGHQswN5_ce1rEnddlXn5_POu4wxayAR_MmH4yh34SmlrlyYif61uBAeK_FNfgN7Dr7oQgeQV2tiZbSwhuM_7Be561CegQFTDT9RyYv0DUs8T7aUQwKBg3YIeZDLRbmL_VKC_RbmfrG9v5H2r1seNZdFznJl1pc4E"/>
+<!-- Favorite Button -->
+<button class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface hover:text-error transition-colors active:scale-90">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<!-- Card Details -->
+<div class="p-4 flex flex-col gap-1">
+<div class="flex justify-between items-start gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface truncate">Serene Jungle Retreat</h3>
+<div class="flex items-center gap-1 text-on-surface flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.88</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Ubud, Bali · 2km from center</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Apr 12 - 19</p>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-body-lg text-body-lg font-bold text-on-surface">$1,120</span>
+<span class="font-body-md text-body-md text-on-surface-variant">total before taxes</span>
+</div>
+</div>
+</article>
+<!-- Subtle Bottom Sheet Hint -->
+<div class="w-full flex justify-center py-4 opacity-50">
+<div class="w-12 h-1.5 rounded-full bg-outline-variant"></div>
+</div>
+</main>
+<!-- Floating Map Toggle Button -->
+<button class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 bg-on-surface text-surface-container-lowest px-5 py-3 rounded-full flex items-center gap-2 shadow-[0px_12px_32px_rgba(0,0,0,0.15)] active:scale-95 transition-transform">
+<span class="font-label-sm text-label-sm tracking-wide">Map</span>
+<span class="material-symbols-outlined text-[18px]">map</span>
+</button>
+<!-- BottomNavBar (From JSON - Search is Active) -->
+<nav class="bg-surface shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] docked full-width bottom-0 rounded-t-xl fixed left-0 w-full z-50 flex justify-around items-center px-4 py-3">
+<!-- Inactive: Home -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg p-2 active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<!-- Active: Search -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1.5 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined mb-0.5" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</button>
+<!-- Inactive: Bookings -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg p-2 active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</button>
+<!-- Inactive: Profile -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg p-2 active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+</body></html>

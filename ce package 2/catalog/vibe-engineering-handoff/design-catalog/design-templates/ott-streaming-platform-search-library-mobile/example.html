@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OTT Search &amp; Subscriptions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#272a34",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-container-lowest": "#0b0e17",
+                        "surface-bright": "#363943",
+                        "on-tertiary": "#002a78",
+                        "surface-tint": "#d2bbff",
+                        "surface": "#10131c",
+                        "on-surface": "#e0e2ef",
+                        "tertiary-container": "#185ce4",
+                        "surface-dim": "#10131c",
+                        "surface-container-highest": "#31343f",
+                        "on-secondary-container": "#ffd0dc",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#4a4455",
+                        "primary-fixed-dim": "#d2bbff",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "inverse-on-surface": "#2d303a",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "on-background": "#e0e2ef",
+                        "on-primary": "#3f008e",
+                        "surface-container": "#1c1f29",
+                        "tertiary": "#b4c5ff",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "error-container": "#93000a",
+                        "inverse-surface": "#e0e2ef",
+                        "on-secondary-fixed": "#3f001c",
+                        "on-secondary": "#650031",
+                        "on-surface-variant": "#ccc3d8",
+                        "surface-container-low": "#181b25",
+                        "on-primary-fixed": "#25005a",
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "surface-variant": "#31343f",
+                        "primary": "#d2bbff",
+                        "on-primary-container": "#ede0ff",
+                        "secondary-fixed": "#ffd9e2",
+                        "background": "#10131c",
+                        "primary-fixed": "#eaddff",
+                        "secondary": "#ffb1c7",
+                        "primary-container": "#7c3aed",
+                        "outline": "#958da1",
+                        "on-tertiary-container": "#e0e5ff",
+                        "secondary-container": "#be0062",
+                        "inverse-primary": "#732ee4",
+                        "on-tertiary-fixed": "#00174b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "hero-gap": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "display-hero": ["Plus Jakarta Sans"],
+                        "tabular-nums": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-hero-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-hero": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "tabular-nums": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "38px", "fontWeight": "700" }],
+                        "display-hero-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #10131c;
+            color: #e0e2ef;
+        }
+        /* Custom scrollbar hiding for clean UI */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ambient-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(16, 19, 28, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-surface antialiased overflow-x-hidden min-h-screen relative pb-24 md:pb-0">
+<!-- Top AppBar (Mobile) -->
+<header class="md:hidden fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile py-unit h-16 bg-surface/10 dark:bg-surface/10 backdrop-blur-xl border-b border-outline-variant/20 shadow-none">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">person</span>
+</div>
+<span class="font-display-hero-mobile text-[24px] font-extrabold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tighter">OTT</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile md:px-margin-desktop md:pt-margin-desktop max-w-[1440px] mx-auto z-10 relative">
+<!-- Ambient Background Glows -->
+<div class="ambient-glow top-0 right-0"></div>
+<div class="ambient-glow top-[40%] left-[-100px] opacity-60"></div>
+<!-- Search Input Area -->
+<section class="mb-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container/50 border border-outline-variant/30 text-on-surface rounded-full py-4 pl-12 pr-4 font-body-lg text-body-lg focus:outline-none focus:border-primary/50 focus:bg-surface-container backdrop-blur-md transition-all placeholder:text-on-surface-variant/50 shadow-[inset_0_2px_10px_rgba(0,0,0,0.2)]" placeholder="Search movies, shows, genres..." type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 transform -translate-y-1/2 text-primary cursor-pointer hover:opacity-80">mic</span>
+</div>
+<!-- Filter Chips -->
+<div class="flex overflow-x-auto hide-scrollbar gap-2 mt-4 pb-2">
+<button class="px-5 py-2 rounded-full glass-panel border border-primary text-primary font-body-md text-body-md whitespace-nowrap active:scale-95 transition-transform">All</button>
+<button class="px-5 py-2 rounded-full bg-surface-container border border-outline-variant/30 text-on-surface-variant font-body-md text-body-md whitespace-nowrap hover:bg-surface-container-high transition-colors">Movies</button>
+<button class="px-5 py-2 rounded-full bg-surface-container border border-outline-variant/30 text-on-surface-variant font-body-md text-body-md whitespace-nowrap hover:bg-surface-container-high transition-colors">Series</button>
+<button class="px-5 py-2 rounded-full bg-surface-container border border-outline-variant/30 text-on-surface-variant font-body-md text-body-md whitespace-nowrap hover:bg-surface-container-high transition-colors flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                    Live
+                </button>
+<button class="px-5 py-2 rounded-full bg-surface-container border border-outline-variant/30 text-on-surface-variant font-body-md text-body-md whitespace-nowrap hover:bg-surface-container-high transition-colors">4K</button>
+</div>
+</section>
+<!-- Recent Searches -->
+<section class="mb-10">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Recent Searches</h2>
+<div class="flex flex-wrap gap-3">
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant/20 hover:border-outline-variant/50 cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">history</span>
+<span class="font-body-md text-body-md text-on-surface">cricket live</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant/20 hover:border-outline-variant/50 cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">history</span>
+<span class="font-body-md text-body-md text-on-surface">spy thriller</span>
+</div>
+</div>
+</section>
+<!-- Watchlist / Downloads (Bento Grid Style) -->
+<section class="mb-10">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Downloads</h2>
+<span class="text-primary font-body-md text-body-md cursor-pointer hover:underline">See all</span>
+</div>
+<div class="glass-panel rounded-xl p-4 flex gap-4 items-center relative overflow-hidden group">
+<!-- Subtle gradient overlay for card -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-surface-container/80 z-0"></div>
+<div class="w-24 h-36 rounded-lg bg-surface-container-high overflow-hidden shrink-0 relative z-10 border border-outline-variant/20">
+<!-- Placeholder for image -->
+<div class="w-full h-full bg-[url('https://images.unsplash.com/photo-1618588507085-c79565432917?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=60')] bg-cover bg-center" data-alt="A cinematic, high-contrast promotional poster for a sci-fi documentary titled 'Planet After Dark'. The image features a glowing, bioluminescent alien landscape illuminated by a massive, vibrant purple nebula in the starry night sky. The scene is rendered in a polished, premium aesthetic blending neon magenta and deep navy tones. Intricate, glowing flora pop against the dark, moody terrain, conveying a sense of cinematic wonder and high-end visual fidelity.">
+</div>
+</div>
+<div class="flex-1 z-10">
+<h3 class="font-headline-md text-[18px] leading-[24px] font-bold text-on-surface mb-1">Planet After Dark</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">download_done</span>
+                        1.8 GB • EP 4 downloaded
+                    </p>
+<div class="flex gap-3">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-body-md text-[14px] font-bold py-2 px-4 rounded-full flex items-center gap-1 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined icon-fill text-[18px]">play_arrow</span> Play
+                        </button>
+<button class="bg-surface-container border border-outline-variant/30 text-on-surface p-2 rounded-full hover:bg-surface-container-high transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Subscription Card -->
+<section class="mb-10">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Your Plan</h2>
+<div class="relative rounded-xl p-6 overflow-hidden border border-primary/30 shadow-[0_0_30px_rgba(124,58,237,0.15)] bg-gradient-to-br from-surface-container-high to-surface">
+<!-- Decorative background elements for premium feel -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-[40px] -mr-10 -mt-10"></div>
+<div class="absolute bottom-0 left-0 w-24 h-24 bg-secondary/10 rounded-full blur-[30px] -ml-5 -mb-5"></div>
+<div class="relative z-10 flex justify-between items-start mb-6">
+<div>
+<div class="inline-block px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/20 text-primary border border-primary/30 mb-2">Current</div>
+<h3 class="font-headline-md text-[20px] font-bold text-on-surface">Premium 4K Family</h3>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-[24px] font-bold text-on-surface">₹899</span>
+<span class="font-body-md text-[14px] text-on-surface-variant">/mo</span>
+</div>
+</div>
+<div class="relative z-10 flex gap-4 text-on-surface-variant font-body-md text-[14px] mb-6">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary text-[16px]">4k</span> UHD</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary text-[16px]">devices</span> 4 Devices</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary text-[16px]">download</span> Offline</span>
+</div>
+<div class="relative z-10 border-t border-outline-variant/20 pt-4 flex justify-between items-center">
+<span class="font-body-md text-[14px] text-on-surface-variant">Renews on Oct 15</span>
+<button class="text-primary font-body-md text-[14px] font-medium hover:underline">Manage</button>
+</div>
+</div>
+</section>
+<!-- Profile Manager Area -->
+<section class="mb-12">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Profiles</h2>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4">
+<!-- Profile 1 (Active/Current) -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary relative shadow-[0_0_15px_rgba(124,58,237,0.3)]">
+<div class="w-full h-full bg-gradient-to-br from-[#FFD0DC] to-[#BE0062]"></div>
+</div>
+<span class="font-body-md text-[14px] text-on-surface font-medium">Aarav</span>
+</div>
+<!-- Profile 2 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-transparent group-hover:border-outline-variant transition-colors">
+<div class="w-full h-full bg-gradient-to-br from-[#DBE1FF] to-[#185CE4]"></div>
+</div>
+<span class="font-body-md text-[14px] text-on-surface-variant group-hover:text-on-surface transition-colors">Meera</span>
+</div>
+<!-- Profile 3 (Kids) -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-transparent group-hover:border-outline-variant transition-colors">
+<div class="w-full h-full bg-gradient-to-br from-[#FFE082] to-[#FF8F00] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#3E2723] text-[24px]">child_care</span>
+</div>
+</div>
+<span class="font-body-md text-[14px] text-on-surface-variant group-hover:text-on-surface transition-colors">Kids</span>
+</div>
+<!-- Add Profile -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer opacity-60 hover:opacity-100 transition-opacity ml-2">
+<div class="w-16 h-16 rounded-full overflow-hidden border border-dashed border-outline-variant bg-surface-container flex items-center justify-center group-hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">add</span>
+</div>
+<span class="font-body-md text-[14px] text-on-surface-variant">Add</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface-container/10 dark:bg-surface-container/10 backdrop-blur-2xl rounded-t-lg border-t border-outline-variant/10 shadow-[0_-8px_32px_rgba(0,0,0,0.5)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150 cursor-pointer">
+<span class="material-symbols-outlined mb-1 text-[24px]">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</div>
+<!-- Active Nav Item -->
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim scale-110 transition-all hover:text-primary/80 active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined icon-fill mb-1 text-[24px] relative">
+                search
+                <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary shadow-[0_0_8px_rgba(210,187,255,1)]"></span>
+</span>
+<span class="font-label-caps text-label-caps font-bold">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150 cursor-pointer relative">
+<span class="material-symbols-outlined mb-1 text-[24px]">live_tv</span>
+<span class="font-label-caps text-label-caps">Live</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150 cursor-pointer">
+<span class="material-symbols-outlined mb-1 text-[24px]">bookmark</span>
+<span class="font-label-caps text-label-caps">My List</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150 cursor-pointer">
+<span class="material-symbols-outlined mb-1 text-[24px]">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</div>
+</nav>
+<!-- Support for safe area bottom spacing on modern mobile devices -->
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

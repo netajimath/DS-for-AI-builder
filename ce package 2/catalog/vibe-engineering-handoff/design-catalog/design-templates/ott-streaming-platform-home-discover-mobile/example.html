@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OTT Home / Discover</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#272a34",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-container-lowest": "#0b0e17",
+                        "surface-bright": "#363943",
+                        "on-tertiary": "#002a78",
+                        "surface-tint": "#d2bbff",
+                        "surface": "#10131c",
+                        "on-surface": "#e0e2ef",
+                        "tertiary-container": "#185ce4",
+                        "surface-dim": "#10131c",
+                        "surface-container-highest": "#31343f",
+                        "on-secondary-container": "#ffd0dc",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#4a4455",
+                        "primary-fixed-dim": "#d2bbff",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "inverse-on-surface": "#2d303a",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "on-background": "#e0e2ef",
+                        "on-primary": "#3f008e",
+                        "surface-container": "#1c1f29",
+                        "tertiary": "#b4c5ff",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "error-container": "#93000a",
+                        "inverse-surface": "#e0e2ef",
+                        "on-secondary-fixed": "#3f001c",
+                        "on-secondary": "#650031",
+                        "on-surface-variant": "#ccc3d8",
+                        "surface-container-low": "#181b25",
+                        "on-primary-fixed": "#25005a",
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "surface-variant": "#31343f",
+                        "primary": "#d2bbff",
+                        "on-primary-container": "#ede0ff",
+                        "secondary-fixed": "#ffd9e2",
+                        "background": "#10131c",
+                        "primary-fixed": "#eaddff",
+                        "secondary": "#ffb1c7",
+                        "primary-container": "#7c3aed",
+                        "outline": "#958da1",
+                        "on-tertiary-container": "#e0e5ff",
+                        "secondary-container": "#be0062",
+                        "inverse-primary": "#732ee4",
+                        "on-tertiary-fixed": "#00174b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "hero-gap": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "display-hero": ["Plus Jakarta Sans"],
+                        "tabular-nums": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-hero-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-hero": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "tabular-nums": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "38px", "fontWeight": "700" }],
+                        "display-hero-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Utilities for Glassmorphism & Cinematic Effects */
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-left: 1px solid rgba(255,255,255,0.05);
+        }
+        .neon-glow:active, .neon-glow:focus {
+            box-shadow: 0 0 20px rgba(210, 187, 255, 0.4);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(16, 19, 28, 0) 0%, rgba(16, 19, 28, 0.5) 50%, rgba(16, 19, 28, 1) 100%);
+        }
+        .live-pulse {
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 180, 171, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(255, 180, 171, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 180, 171, 0); }
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar (Web & Mobile, fixed) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile py-unit h-16 bg-surface/10 dark:bg-surface/10 backdrop-blur-xl border-b border-outline-variant/20 shadow-none text-primary dark:text-primary-fixed md:px-margin-desktop transition-all duration-300" id="top-nav">
+<!-- Leading: Avatar Switcher -->
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30 hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200 cursor-pointer">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhf-YJfPRWzTIb2g259jAEpsEg26KO-jAtbojmfYjwTzPWlEoEE978AFG82ANfHWn7I8pNAp9g-pS_d_SLQj-1RTs1r88UhHg_ARt-VWrypUi8bjumpK4XNgKvWxEc3hzfRkB3FgAJkm3ClBvXUSg_dQrUKjbyjB4VFrNWF9vNJFZlJeYMFFiyT5srxmquiP74-sTB5MD8kpOlirjQ-GYEgVYgkMShYNrxZztJS-5aAkFNq2qkJm5fHdqKJMWJkCpnO-1q4uzBcxM"/>
+</div>
+</div>
+<!-- Headline/Brand -->
+<div class="font-display-hero-mobile text-display-hero-mobile bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tighter">
+            OTT
+        </div>
+<!-- Trailing: Icon -->
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container/30 hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200 text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="pb-32 w-full">
+<!-- Cinematic Hero: Shadow Protocol -->
+<section class="relative w-full h-[751px] md:h-[795px] overflow-hidden flex flex-col justify-end">
+<!-- Background Image -->
+<div class="absolute inset-0 w-full h-full z-0" data-alt="A highly atmospheric, cinematic shot of a sleek, shadowy figure standing on a rain-slicked city rooftop at midnight. The scene is drenched in a high-contrast dark aesthetic with vibrant neon cyan and deep navy tones. Fog rolls through the urban canyons below, illuminated by distant streetlights. The overall mood is tense, modern, and perfectly suited for a premium spy thriller interface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4G3zEQr_YsLAk6wcVvQTV8fNoTN6RMaiHx8E-J-9WaQIMdryD-obbQ_fFEW3nqpgc7jN0YmA_fO6bjJGaRi6OX6e_RsEacv_hVNe50oztzB1T4aeGTzAQQLHcDVoAf_CKSSTUuAfvWTRrs4nwkzjscZxlI_GacP-i8fwxHRT924pq_frCzN_0RHaAY9h4p_RR9kNkZ6dKuToJxlP7In0pSymdtaSQGSoQqLioz-ShcoazJXZVblvDdlq5C4SIqFQeFzDlgIKEPl0'); background-size: cover; background-position: center;">
+</div>
+<!-- Atmospheric Glow & Fades -->
+<div class="absolute inset-0 bg-surface/20 z-0"></div>
+<div class="absolute bottom-0 left-0 w-full h-3/4 hero-gradient z-10"></div>
+<!-- Content Container -->
+<div class="relative z-20 px-margin-mobile md:px-margin-desktop pb-12 pt-hero-gap flex flex-col gap-6">
+<!-- Meta Badges -->
+<div class="flex items-center gap-3 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface-container/50 glass-panel font-label-caps text-label-caps text-primary tracking-wider">ORIGINAL</span>
+<span class="font-tabular-nums text-tabular-nums text-on-surface-variant">Spy Thriller</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-tabular-nums text-tabular-nums text-on-surface-variant border border-outline-variant/50 px-1.5 rounded-sm">U/A 16+</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant hidden sm:block"></span>
+<span class="font-tabular-nums text-tabular-nums text-on-surface-variant border border-outline-variant/50 px-1.5 rounded-sm hidden sm:block">4K</span>
+</div>
+<!-- Title -->
+<h1 class="font-display-hero-mobile text-display-hero-mobile md:font-display-hero md:text-display-hero text-on-surface drop-shadow-lg max-w-2xl leading-tight">
+                    Shadow Protocol
+                </h1>
+<!-- Progress & CTA Area -->
+<div class="flex flex-col gap-4 w-full md:w-96">
+<!-- Progress Bar -->
+<div class="w-full">
+<div class="flex justify-between font-tabular-nums text-tabular-nums text-on-surface-variant mb-2">
+<span>S1: E4 "The Drop"</span>
+<span>36m remaining</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 64%;"></div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3 mt-2">
+<button class="flex-1 py-3 px-6 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-headline-md text-[16px] leading-[24px] font-semibold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-[0_4px_14px_0_rgba(124,58,237,0.39)] neon-glow">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            Resume Episode
+                        </button>
+<button class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Rails -->
+<div class="flex flex-col gap-10 mt-8">
+<!-- Rail: Continue Watching -->
+<section class="pl-margin-mobile md:pl-margin-desktop">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Continue Watching</h2>
+<div class="flex gap-gutter overflow-x-auto hide-scrollbar pr-margin-mobile md:pr-margin-desktop pb-4 snap-x">
+<!-- Card 1 -->
+<div class="relative w-[280px] md:w-[320px] aspect-[16/9] flex-shrink-0 rounded-DEFAULT overflow-hidden group cursor-pointer snap-start border border-outline-variant/10">
+<img alt="Sci-fi movie scene" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A cinematic, high-contrast wide shot of a futuristic dystopian cityscape at dusk. Neon pink and cyan lights reflect off wet streets. The aesthetic is heavily styled in a dark glassmorphic UI theme, featuring deep shadows, soft glowing atmospheric effects, and a premium digital art feel. Perfect for a sci-fi entertainment platform background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdo1eGX0O2FI1Kowi_REgtXQfUJg1K__dCfev2RcxozAmVTq8kpSjP83yyol397aiedbyCjQLD4I7byOiOW1G51c6ZhSvA6SzXlSXF0HyAedOq_Mk7sVFbJvtW618LfjSguidOKiDoQZ20EoAnEf-wAd80mMxLAtzLmjpLyWOYnnPKCpQtstz3v0VbeIsIHj719Me5rlOfy_qczwacXdHHj2LJATg1-x-6alK7mkuDaE0A_OKm5EUVW3ARdVTC7aO0RFmRVbi696k"/>
+<!-- Play Overlay -->
+<div class="absolute inset-0 bg-surface/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-surface/30 glass-panel flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<!-- Progress Bottom -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-container-high">
+<div class="h-full bg-primary" style="width: 85%;"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="relative w-[280px] md:w-[320px] aspect-[16/9] flex-shrink-0 rounded-DEFAULT overflow-hidden group cursor-pointer snap-start border border-outline-variant/10">
+<img alt="Drama series" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A dramatic close-up shot of two characters in a dimly lit, luxurious modern living room. The lighting is moody, relying on deep navy shadows and subtle, warm amber practical lights. The visual style matches a high-end, premium streaming service aesthetic with strong cinematic depth of field and a sleek, polished dark mode vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjmgQqADzoyjeEq2xdQVtIchLQ43kKAVFdIbvOoxMMPcAHHXF9nd5-YrhHhTP2RwDI2A0OUl5UZGQBOF2Up7RntLgIoqMwy2zDLCQ2BuPPFNf1iMrSx_0XybBej0df7SBCbr3vxPRP1rl9XLf2UT7EzFazI_IXqZAB2U4116aF3_B3y8mwwP_QSjNNSaNi0pwFTbi1Cgh3yB3xJw2m1rdIhS_knerQk_nUMOmGmkBahGLE_lH5RjuhuWoKMnjWwSeIYE5kzWA2be0"/>
+<!-- Play Overlay -->
+<div class="absolute inset-0 bg-surface/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-surface/30 glass-panel flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<!-- Progress Bottom -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-container-high">
+<div class="h-full bg-primary" style="width: 22%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Rail: Live Now -->
+<section class="pl-margin-mobile md:pl-margin-desktop">
+<div class="flex items-center gap-3 mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Live Now</h2>
+<span class="px-2 py-0.5 rounded-full bg-error/20 text-error font-label-caps text-label-caps flex items-center gap-1 border border-error/30 live-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> LIVE
+                    </span>
+</div>
+<div class="flex gap-gutter overflow-x-auto hide-scrollbar pr-margin-mobile md:pr-margin-desktop pb-4 snap-x">
+<!-- Live Sports Card -->
+<div class="relative w-[320px] md:w-[400px] aspect-[16/9] flex-shrink-0 rounded-DEFAULT overflow-hidden group cursor-pointer snap-start border border-outline-variant/20">
+<div class="absolute inset-0 z-0">
+<img alt="Cricket Match" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sweeping wide-angle view of a massive cricket stadium at night, illuminated by brilliant floodlights. The field is vibrant green, contrasting sharply with the deep, dark night sky and the shadowy silhouettes of the massive crowd. The aesthetic is polished, energetic, and perfectly fits a high-contrast dark mode streaming platform for premium live sports viewing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyyixDXa9pFNgd0MJd12YYlTV4uJfb2DfKhR7fpQXBQBFx5ZNZp2eoFPcAxfkEuVNYU31S1DRmYR-_tTY0BNF94ZkgX5f0ZG9tsfexS3verFVXzSFrAUDpOL9nrcpVnPxo8Vu7qo-RaO1QwL7DlOGtdc6Ekbn2rllSOtmbmDZhg8CDfkUy_C46kaV7JxDd_vTfbOsw2k9KTSVFOcwEu99pOpzdsFba_g0aa51gec45Qi9LMq1c0BdKRkg3CPcfeHMZU4O1Ly4z9pM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+</div>
+<div class="absolute inset-0 z-10 p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="glass-panel px-2 py-1 rounded bg-surface/40 font-tabular-nums text-tabular-nums text-on-surface text-xs">Test Series • Day 3</span>
+</div>
+<!-- Scoreboard -->
+<div class="glass-panel bg-surface-container-lowest/60 rounded-lg p-3 w-full">
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-xs font-bold">IN</div>
+<span class="font-body-md text-on-surface font-semibold">India</span>
+</div>
+<span class="font-tabular-nums text-tabular-nums text-on-surface font-bold text-lg">342/6</span>
+</div>
+<div class="flex justify-between items-center opacity-70">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-yellow-500 flex items-center justify-center text-xs font-bold text-black">AU</div>
+<span class="font-body-md text-on-surface font-semibold">Australia</span>
+</div>
+<span class="font-tabular-nums text-tabular-nums text-on-surface">288</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface-container/10 dark:bg-surface-container/10 backdrop-blur-2xl rounded-t-lg border-t border-outline-variant/10 shadow-[0_-8px_32px_rgba(0,0,0,0.5)]">
+<!-- Home (Active) -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim scale-110 transition-all hover:text-primary/80 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</button>
+<!-- Search (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+<span class="font-label-caps text-label-caps mt-1">Search</span>
+</button>
+<!-- Live (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150 relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">live_tv</span>
+<span class="font-label-caps text-label-caps mt-1">Live</span>
+</button>
+<!-- My List (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bookmark</span>
+<span class="font-label-caps text-label-caps mt-1">My List</span>
+</button>
+<!-- Profile (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-on-surface-variant/70 hover:text-primary/80 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</button>
+</nav>
+<!-- Safe area padding for mobile nav -->
+<div class="h-20 md:hidden w-full bg-background"></div>
+<script>
+        // Simple scroll effect for TopAppBar
+        window.addEventListener('scroll', () => {
+            const topNav = document.getElementById('top-nav');
+            if (window.scrollY > 50) {
+                topNav.classList.add('bg-surface/80');
+                topNav.classList.remove('bg-surface/10');
+            } else {
+                topNav.classList.add('bg-surface/10');
+                topNav.classList.remove('bg-surface/80');
+            }
+        });
+    </script>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

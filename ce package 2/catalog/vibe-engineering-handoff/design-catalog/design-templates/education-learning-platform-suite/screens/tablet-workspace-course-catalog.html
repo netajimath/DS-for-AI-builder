@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tablet Workspace - Academix Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2d3133",
+                        "primary-container": "#4f46e5",
+                        "surface-tint": "#4d44e3",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "outline": "#777587",
+                        "on-primary-fixed": "#0f0069",
+                        "on-surface-variant": "#464555",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#78f591",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#002109",
+                        "secondary-container": "#316bf3",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface": "#f7f9fb",
+                        "primary-fixed": "#e2dfff",
+                        "tertiary-fixed-dim": "#62df7d",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-fixed-variant": "#005320",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-background": "#191c1e",
+                        "on-primary-container": "#dad7ff",
+                        "secondary": "#0051d5",
+                        "error": "#ba1a1a",
+                        "background": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#00702f",
+                        "tertiary-fixed": "#7ffc97",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#3525cd",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed": "#00174b",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary": "#005522"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "xl": "32px",
+                        "xxl": "48px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "hero-title-mobile": ["Inter"],
+                        "hero-title": ["Inter"],
+                        "body-compact": ["Inter"],
+                        "section-title": ["Inter"],
+                        "page-title": ["Inter"],
+                        "panel-title": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "hero-title-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "body-compact": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "section-title": ["22px", { "lineHeight": "30px", "fontWeight": "650" }],
+                        "page-title": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "panel-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .drawer-open { transform: translateX(0); }
+        .drawer-closed { transform: translateX(100%); }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md min-h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- TopAppBar (Mobile/Tablet Portrait via CSS, acting as fallback or compact header) -->
+<header class="flex justify-between items-center w-full px-lg py-sm h-16 sticky top-0 z-50 bg-surface border-b border-outline-variant md:hidden">
+<div class="flex items-center gap-sm">
+<button class="p-2 cursor-pointer active:scale-95 transition-transform" id="mobile-menu-btn">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="menu">menu</span>
+</button>
+<div class="text-section-title font-section-title text-primary tracking-tight">EduSphere</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="search">search</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer" data-alt="A small circular portrait of a professional individual with a modern, corporate aesthetic against a neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRIxLQmQ7Xs_4S9TRtaLbdWOyiQaMZxqCC-Nei8VC9NgUFPScsg-TplwIP22CAhlwQj2xoXRM9BlYRNqV65M689FVVqFZxGlzuRdpLmFtWUJdYeBUuEESuFxMcO1egEVrvbqkaU3X_2gkXSi5U_wAR_sljXjnqeNqSdbfasH6YhBSXF0Jd6JziXlvWcKDF4bKFJ-mnHRQnaUVgVDVkw5d0RMVndY3ziXkxHUVTnffFlZBWYMMnFst-OAAt0nY3148pkJU82L6H8A"/>
+</div>
+</header>
+<!-- SideNavBar (Collapsible on Tablet, fixed on Desktop) -->
+<nav class="h-screen w-64 hidden md:flex flex-col border-r border-outline-variant bg-surface-container-lowest p-md gap-sm shrink-0 z-40 shadow-sm relative transition-all duration-300" id="side-nav">
+<div class="flex items-center gap-sm mb-lg px-2">
+<img alt="Institution Logo" class="w-10 h-10 rounded-md" data-alt="A modern, abstract educational institution logo featuring geometric shapes in shades of indigo and blue on a white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3yjJZQA69e9K_0Et-1TH3yYEoiURPYLzXj0i-e7XSuxXajV66ud7N6CrtdraKTdZo6Pz8Goimx1cCW8E3cBQnrsIQ7kIaBIJP3msSOBiiGrzE56IvSPxcLtREAFEF7tKdxTMfF8ZXKrUjdiAFtQLSajiALHvrqNfbzRkrejvj0LJDTuDkIodURsnaTUfbG0RjGk5_oiNfU4zrMGntP4n4YV_vDDqKJ9g37BxZhBsmS-QRySKYkL6R61a6E2nHAJ8CjmVJRu_6vA"/>
+<div>
+<div class="font-panel-title text-panel-title text-on-surface leading-tight">Academix Pro</div>
+<div class="font-body-compact text-body-compact text-on-surface-variant text-xs">Learning Portal</div>
+</div>
+<button class="ml-auto p-1 text-on-surface-variant hover:bg-surface-container-low rounded-md lg:hidden" id="collapse-nav-btn">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+</div>
+<button class="w-full bg-gradient-to-r from-primary-container to-secondary text-on-primary font-panel-title text-panel-title py-sm px-md rounded-lg mb-md hover:opacity-90 transition-opacity flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span> Start New Course
+        </button>
+<div class="flex flex-col gap-1 flex-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-sm py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out font-body-compact text-body-compact cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-sm py-2 rounded-md relative text-primary bg-primary-container/10 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-primary before:rounded-r-full font-body-compact text-body-compact cursor-pointer font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="explore" data-weight="fill" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span>Catalog</span>
+</a>
+<a class="flex items-center gap-3 px-sm py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out font-body-compact text-body-compact cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span>My Learning</span>
+</a>
+<a class="flex items-center gap-3 px-sm py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out font-body-compact text-body-compact cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Cohorts</span>
+</a>
+<a class="flex items-center gap-3 px-sm py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out font-body-compact text-body-compact cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span>Assessments</span>
+</a>
+<a class="flex items-center gap-3 px-sm py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out font-body-compact text-body-compact cursor-pointer mt-4" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>Admin</span>
+</a>
+</div>
+<div class="flex flex-col gap-1 mt-auto pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-sm py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out font-body-compact text-body-compact cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-sm py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out font-body-compact text-body-compact cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col overflow-hidden relative w-full">
+<!-- Desktop/Tablet Top Header area (Search & Profile) -->
+<div class="hidden md:flex justify-between items-center px-lg py-md border-b border-outline-variant bg-surface shrink-0 h-16">
+<div class="flex items-center bg-surface-container-low rounded-lg px-3 py-1.5 border border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary-fixed w-96 transition-all">
+<span class="material-symbols-outlined text-outline mr-2 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none text-body-md w-full text-on-surface placeholder-on-surface-variant focus:ring-0 p-0" placeholder="Search courses, skills, or instructors..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="relative p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant cursor-pointer">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container-low p-1 pr-3 rounded-full border border-transparent hover:border-outline-variant transition-colors">
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A small circular portrait of a professional individual with a modern, corporate aesthetic against a neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX4hwrE2DQGJ7_ojrh556nrPmXiA4oqogS-JuzZYYGtx7WEjoAjIJDVaLcetng4S64AdJnU62uJZI7S2x-qdJ7IsIgdCmWnSqAXsXDRy18kxQGmHSU4pn5UPJitZ_F4seRBl3RoQEsm6bRFutM9wJOlmB0uXMaZNMxcGhspZJ89joX7QumYgXjMPP0mVTTp3mWvHXTVAD_duPmED2mWIX_2dhQGw-m6cwE-DFw7g-k-KGiLO0WK0bRhtX-7ucXJKmBtwV-4lsjdg"/>
+<span class="font-panel-title text-panel-title text-on-surface text-sm hidden lg:block">Alex Chen</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm hidden lg:block" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+</div>
+<!-- Scrollable Workspace -->
+<div class="flex-1 overflow-y-auto bg-background p-lg relative" id="main-scroll-area">
+<div class="max-w-[1280px] mx-auto w-full flex flex-col gap-lg pb-xxl">
+<!-- Page Header & Filters -->
+<div class="flex flex-col gap-md">
+<h1 class="font-page-title text-page-title text-on-background">Course Catalog</h1>
+<div class="flex flex-wrap items-center gap-sm">
+<div class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 border border-outline-variant text-body-compact font-body-compact text-on-surface-variant cursor-pointer hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="tune">tune</span> Filters
+                        </div>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<!-- Filter Chips -->
+<div class="flex items-center gap-1.5 bg-surface rounded-full px-3 py-1.5 border border-outline-variant text-body-compact font-body-compact text-on-surface hover:border-primary transition-colors cursor-pointer">
+                            Category <span class="material-symbols-outlined text-xs text-outline" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface rounded-full px-3 py-1.5 border border-outline-variant text-body-compact font-body-compact text-on-surface hover:border-primary transition-colors cursor-pointer">
+                            Level <span class="material-symbols-outlined text-xs text-outline" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 bg-primary-container/10 rounded-full px-3 py-1.5 border border-primary text-body-compact font-body-compact text-primary cursor-pointer">
+                            Price: Free <span class="material-symbols-outlined text-xs" data-icon="close">close</span>
+</div>
+</div>
+</div>
+<!-- Course Grid (2-column on tablet/desktop, 1 on mobile) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Course Card 1 (Interactive) -->
+<div class="bg-surface rounded-2xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0px_4px_20px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group course-card" onclick="openDrawer()">
+<div class="h-40 w-full relative overflow-hidden bg-surface-container">
+<img alt="Code on screen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up shot of lines of code glowing on a dark computer monitor, representing modern software development in a professional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNfmKh9yVN_C6Oe65h1cRLeBXtomslAxk3ERD_KvCyiCIWfHbdGjbmSMe7KuAFXkC6Mt_qYwpKKtCi5wlddGzhNRrlPPk3W59GaRwyRveIXFwW7ttHrIJjQGZBBh-AMHVxOz0ebrkWPWS-g85ufTUO-Iah1hfz52yoUkfLqxg3_uskVDmT_-gElB-S8y5tx8DMsXLyLPyAoga-h6xGum-8n1fiEDStPY5_lRDjVTNVKfjkkphETlfemlSrjMv0DZkIjRr4v466_g"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-2 py-1 rounded-md font-label-caps text-label-caps text-on-surface flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span> 4.8
+                            </div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary-container/10 text-primary px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">Technology</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">Intermediate</span>
+</div>
+<h3 class="font-section-title text-section-title text-on-surface mb-2 leading-tight group-hover:text-primary transition-colors">Advanced React Patterns &amp; Architecture</h3>
+<p class="font-body-compact text-body-compact text-on-surface-variant line-clamp-2 mb-4 flex-1">Master modern UI development by exploring advanced component patterns, performance optimization, and scalable state management.</p>
+<div class="flex items-center gap-3 pt-3 border-t border-outline-variant mt-auto">
+<img alt="Instructor" class="w-6 h-6 rounded-full" data-alt="A small circular headshot of a smiling female professional instructor with a modern corporate look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCy-ftIGc2pLxXBvPRfhNXTvKhnjHjBvWuWG_fnq1oF9CDr2iqQ1pEnMGAiU7qXrOQfWPkyaqN6BOPDui8WC06ufZRMeBU-eXN58Wvm99Uc_JfxxtecuF4RAXuLofMJW83LKdf_VsdBlbeLBWsR-bfUd-s5s5AU0mUAG90Yw80jzu6h3Lcx27-ph_ljwg1qO00xpS5YIbZl3JVLb88nxE03s5ijPQZa39sUyp9D42Ag67sdJnRu7PcNqjAmtFbliOMPZr4yz2ezg"/>
+<span class="font-body-compact text-body-compact text-on-surface text-xs">Sarah Jenkins</span>
+<div class="ml-auto flex items-center gap-1 text-on-surface-variant text-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> 12h 30m
+                                </div>
+</div>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="bg-surface rounded-2xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0px_4px_20px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+<div class="h-40 w-full relative overflow-hidden bg-surface-container">
+<img alt="Data charts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A screen displaying colorful financial or data analytics charts and graphs in a modern, clean corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1ZcdyJmJ8kI7xDrMDEGx8rkjiWM512G19SsqMn5zwWSDo-RrCC9wIwh_3nR5Dp2PsUNFBM_qvPmiwGAnC3LihykHrw1chAioMrnpCAqZzAv1ihEYYNI5mhOPNRoQh6ILQ6mOIThouuTEvEEmM4BLfZkyvOcVSamiubgPp5X4kYsSXL_E5DfAqvjflOKZDZJna2yystUdJIvqHEut-shUmQ_qr4zbaoahUJc91oVmLEUrvfJWYyLjQji6KbnPgqaKQA3re-yPs8g"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-2 py-1 rounded-md font-label-caps text-label-caps text-on-surface flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span> 4.9
+                            </div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-secondary-container/10 text-secondary px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">Data Science</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">Beginner</span>
+</div>
+<h3 class="font-section-title text-section-title text-on-surface mb-2 leading-tight group-hover:text-primary transition-colors">Data Visualization Fundamentals</h3>
+<p class="font-body-compact text-body-compact text-on-surface-variant line-clamp-2 mb-4 flex-1">Learn to tell compelling stories with data using industry-standard tools and design principles.</p>
+<div class="flex items-center gap-3 pt-3 border-t border-outline-variant mt-auto">
+<img alt="Instructor" class="w-6 h-6 rounded-full" data-alt="A small circular headshot of a male professional instructor looking confident in a neutral setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8Z8clJx5o2WRHXtfg2uCG3lBzAi0bAT2sOSzyk-0m-qNWBhehoGRPHzkPPQ7FxXCdEAgHxbjcs8YEcCwj84w8fVqm9FlKUYXd7oeYb8OCEyHJRzkezKyIjBny7aFIMQr-WewhIjCyOPGBL3nBJXjX99R-erAHxFLcs0YPnL--85DBDVGD6abMMnq23eC6GRR26f5AQ5Y02refpUiZWIcNrEP6UiGfJkT8_fU0MhNd4D_qd3abT96fss7DneH93lvQSRZ4YOHTXg"/>
+<span class="font-body-compact text-body-compact text-on-surface text-xs">Marcus Reid</span>
+<div class="ml-auto flex items-center gap-1 text-on-surface-variant text-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> 8h 15m
+                                </div>
+</div>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="bg-surface rounded-2xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0px_4px_20px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+<div class="h-40 w-full relative overflow-hidden bg-surface-container flex items-center justify-center bg-gradient-to-br from-surface-container-high to-surface-variant">
+<span class="material-symbols-outlined text-6xl text-outline-variant" data-icon="architecture">architecture</span>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-tertiary-container/10 text-tertiary-container px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">Design</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">Advanced</span>
+</div>
+<h3 class="font-section-title text-section-title text-on-surface mb-2 leading-tight group-hover:text-primary transition-colors">Enterprise UX Strategy</h3>
+<p class="font-body-compact text-body-compact text-on-surface-variant line-clamp-2 mb-4 flex-1">Navigate complex organizational structures to deliver cohesive, user-centered enterprise applications.</p>
+<div class="flex items-center gap-3 pt-3 border-t border-outline-variant mt-auto">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px] font-bold">EL</div>
+<span class="font-body-compact text-body-compact text-on-surface text-xs">Elena Larson</span>
+<div class="ml-auto flex items-center gap-1 text-on-surface-variant text-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> 15h 00m
+                                </div>
+</div>
+</div>
+</div>
+<!-- Course Card 4 -->
+<div class="bg-surface rounded-2xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0px_4px_20px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+<div class="h-40 w-full relative overflow-hidden bg-surface-container">
+<img alt="Team meeting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A group of diverse professionals actively collaborating around a table in a bright, modern office space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzxVfuaUEtCt_nTeefMrd6RGtyBQ1QgIWoMwih6G-2Sy-rNexOUUkNOfaWsq_0wtlOrLJkKm8YqbVqeK7w2X8_lp8cYlsLZ2OAXgkvU5o0OJteR9DMnKeFpIGFyqyuXBN58W-TaJD9jTyzeIVze2WVPAPU5dv57JS3q7ApeQTtcV2U-R6-JipGWFL9bSS_pXbJtj-D1Za3jYuZic0ghA7QnkD-P_hHK4tSM2JyzkGiYGDbFU_Iacy09_dnZXu1tWZy47dV_mL40Q"/>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-on-surface-variant/10 text-on-surface-variant px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">Leadership</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">All Levels</span>
+</div>
+<h3 class="font-section-title text-section-title text-on-surface mb-2 leading-tight group-hover:text-primary transition-colors">Agile Team Management</h3>
+<p class="font-body-compact text-body-compact text-on-surface-variant line-clamp-2 mb-4 flex-1">Practical techniques for leading cross-functional teams using Agile and Scrum methodologies effectively.</p>
+<div class="flex items-center gap-3 pt-3 border-t border-outline-variant mt-auto">
+<img alt="Instructor" class="w-6 h-6 rounded-full" data-alt="A small circular headshot of a male professional instructor with glasses, outdoors in soft light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRpPEA0kQO8y7Hx_4s1GeB8Ebx9kqs_jzIVvEcLp7-e8tb85s5PGNg4wEec8LRNeAbdV7QijtVnpcJR03pC7kBCfIPvmSkrm7G0umHpGdG62JkeqPdNEF89ce7PRG4R6jvL_PDnniYytTlUu2_HXzxeH6Zi7RI3wq5aSWPtFLtRG5QH_wqBsVpUOSsycEIh0N0jqHRb6xXfMRO1bmTvD_nqATEa6uN_VdNpwdkdFa83IPMfJkmfeqKM9BsmNgE-4TOMBsIAaRxpA"/>
+<span class="font-body-compact text-body-compact text-on-surface text-xs">David Chen</span>
+<div class="ml-auto flex items-center gap-1 text-on-surface-variant text-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> 6h 45m
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide-over Detail Drawer -->
+<div class="absolute top-0 right-0 h-full w-full md:w-[450px] bg-surface shadow-[-10px_0_30px_rgba(0,0,0,0.1)] z-50 transition-transform duration-300 ease-in-out drawer-closed flex flex-col border-l border-outline-variant" id="course-drawer">
+<!-- Drawer Header (Sticky) -->
+<div class="flex items-center justify-between p-md border-b border-outline-variant bg-surface shrink-0 sticky top-0 z-10">
+<div class="flex items-center gap-2">
+<button class="p-2 -ml-2 rounded-full hover:bg-surface-container-low text-on-surface-variant transition-colors cursor-pointer" onclick="closeDrawer()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<span class="font-panel-title text-panel-title text-on-surface">Course Details</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-low text-on-surface-variant transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="bookmark_border">bookmark_border</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low text-on-surface-variant transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+</div>
+</div>
+<!-- Drawer Content (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-md flex flex-col gap-xl">
+<!-- Hero Section inside Drawer -->
+<div>
+<div class="h-48 w-full rounded-xl overflow-hidden mb-md relative">
+<img alt="Code on screen" class="w-full h-full object-cover" data-alt="A close-up shot of lines of code glowing on a dark computer monitor, representing modern software development in a professional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVmhIxMn_4XwoTVCjOTLxiAqD-HhlndD-e3_9Svrque4M-qVAtdEvq-9LYQDjtjkLj4uohAaZC7LMq45JPcOoufllaaJlKO7WLpxsjraFheZYjgxEPJmtyW7IFXzZPZb3RoETtCbklRkCxF-yV4Y5qJbQwqRsGD2S01jCa-bQwnS5jVZsc8NE1PCTarVmDnUAAZTLp70mWRh-34fE5JLwv-aUCenSEXREc6TOi044PRr1RgyDMtWLti7zqhpH38rWqZFzijJe8Dg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+<div class="flex gap-2">
+<span class="bg-white/20 backdrop-blur-md text-white px-2 py-1 rounded text-xs font-bold uppercase tracking-wider border border-white/30">Technology</span>
+</div>
+</div>
+</div>
+<h2 class="font-page-title text-page-title text-on-surface mb-2 leading-tight">Advanced React Patterns &amp; Architecture</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Master modern UI development by exploring advanced component patterns, performance optimization, and scalable state management for enterprise applications.</p>
+<div class="flex items-center gap-6 text-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary-container" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface">4.8</span> (1,284 reviews)
+                        </div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+                            12h 30m
+                        </div>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant"></div>
+<!-- Instructor -->
+<div>
+<h3 class="font-panel-title text-panel-title text-on-surface mb-4">Instructor</h3>
+<div class="flex items-start gap-4">
+<img alt="Instructor" class="w-12 h-12 rounded-full border border-outline-variant" data-alt="A small circular headshot of a smiling female professional instructor with a modern corporate look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnAaJr89N4AMIch8qYk_Qnyx_Dy96YqHUv04-zElYwzF4WoMtJgMTs37ujTosIa0CZtrni6TiHnBG0ofrB8F3iFEVXNl-O5z_n0REOPTg-ll4lolv1kSGmrrQQ1IfCYvy6nD3b55EYM5swPZGeWTTEczcw4dtPwMdopg8K7GyW0yF-AJret8K0dFhL_U59s_330lfo0FL0U6VD_9nWQNVjORhsMoNtYc4f3mXPOyqOXvdtacBiDLL0XGDHBmYl0GybLl9f7WaZJQ"/>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">Sarah Jenkins</div>
+<div class="font-body-compact text-body-compact text-on-surface-variant mb-2">Senior Frontend Staff Engineer</div>
+<p class="text-sm text-on-surface-variant line-clamp-3">Sarah has over 10 years of experience building scalable web applications. She specializes in React, performance optimization, and design systems for enterprise teams.</p>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant"></div>
+<!-- Syllabus (Accordion style) -->
+<div>
+<h3 class="font-panel-title text-panel-title text-on-surface mb-4 flex justify-between items-center">
+                         Syllabus <span class="text-xs font-normal text-on-surface-variant">8 Modules</span>
+</h3>
+<div class="flex flex-col gap-2">
+<div class="border border-outline-variant rounded-lg p-3 bg-surface-container-lowest">
+<div class="flex justify-between items-center font-body-compact font-semibold text-on-surface cursor-pointer">
+<span>1. Core React Concepts Refresh</span>
+<span class="material-symbols-outlined text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="border border-outline-variant rounded-lg p-3 bg-surface-container-low border-l-4 border-l-primary">
+<div class="flex justify-between items-center font-body-compact font-semibold text-on-surface cursor-pointer mb-2">
+<span>2. Compound Components</span>
+<span class="material-symbols-outlined text-outline" data-icon="expand_less">expand_less</span>
+</div>
+<div class="pl-4 flex flex-col gap-2 text-sm text-on-surface-variant border-l border-outline-variant ml-2 py-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="play_circle">play_circle</span> What are Compound Components? (12:00)
+                                 </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="play_circle">play_circle</span> Implementing context (18:30)
+                                 </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="description">description</span> Assignment: Build a Tabs component
+                                 </div>
+</div>
+</div>
+<div class="border border-outline-variant rounded-lg p-3 bg-surface-container-lowest">
+<div class="flex justify-between items-center font-body-compact font-semibold text-on-surface cursor-pointer">
+<span>3. Render Props &amp; HOCs</span>
+<span class="material-symbols-outlined text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="border border-outline-variant rounded-lg p-3 bg-surface-container-lowest">
+<div class="flex justify-between items-center font-body-compact font-semibold text-on-surface cursor-pointer">
+<span>4. Custom Hooks Architecture</span>
+<span class="material-symbols-outlined text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer (Sticky CTA) -->
+<div class="p-md border-t border-outline-variant bg-surface shrink-0">
+<button class="w-full bg-gradient-to-r from-primary-container to-secondary text-on-primary font-panel-title text-panel-title py-3 px-md rounded-lg shadow-md hover:shadow-lg transition-all active:scale-[0.98]">
+                    Enroll Now - Free
+                </button>
+</div>
+</div>
+<!-- Drawer Overlay -->
+<div class="absolute inset-0 bg-black/20 backdrop-blur-[2px] z-40 hidden transition-opacity" id="drawer-overlay" onclick="closeDrawer()"></div>
+</main>
+<script>
+        function openDrawer() {
+            const drawer = document.getElementById('course-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const scrollArea = document.getElementById('main-scroll-area');
+            
+            drawer.classList.remove('drawer-closed');
+            drawer.classList.add('drawer-open');
+            
+            overlay.classList.remove('hidden');
+            // Brief timeout to allow display:block to register before changing opacity for transition
+            setTimeout(() => {
+                overlay.style.opacity = '1';
+            }, 10);
+            
+            scrollArea.style.overflowY = 'hidden';
+        }
+
+        function closeDrawer() {
+            const drawer = document.getElementById('course-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const scrollArea = document.getElementById('main-scroll-area');
+            
+            drawer.classList.remove('drawer-open');
+            drawer.classList.add('drawer-closed');
+            
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 300); // match duration
+
+            scrollArea.style.overflowY = 'auto';
+        }
+        
+        // Simple sidebar collapse logic for testing tablet behavior if resized
+        document.getElementById('collapse-nav-btn')?.addEventListener('click', () => {
+            const nav = document.getElementById('side-nav');
+            // In a real app, this would toggle a narrow state. For this demo, we might just hide it or add a specific class.
+             if(nav.classList.contains('w-64')) {
+                 nav.classList.remove('w-64');
+                 nav.classList.add('w-20');
+                 // hide text spans inside nav links
+                 nav.querySelectorAll('a span:not(.material-symbols-outlined)').forEach(el => el.classList.add('hidden'));
+                 nav.querySelector('.font-panel-title').classList.add('hidden');
+                 nav.querySelector('.font-body-compact.text-xs').classList.add('hidden');
+                 nav.querySelector('button.w-full span:not(.material-symbols-outlined)').classList.add('hidden');
+             } else {
+                 nav.classList.add('w-64');
+                 nav.classList.remove('w-20');
+                 nav.querySelectorAll('a span:not(.material-symbols-outlined)').forEach(el => el.classList.remove('hidden'));
+                 nav.querySelector('.font-panel-title').classList.remove('hidden');
+                 nav.querySelector('.font-body-compact.text-xs').classList.remove('hidden');
+                 nav.querySelector('button.w-full span:not(.material-symbols-outlined)').classList.remove('hidden');
+             }
+        });
+    </script>
+</body></html>

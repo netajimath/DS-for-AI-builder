@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Order Tracking - Delivora</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#eeefff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-surface-variant": "#434655",
+                    "secondary-fixed": "#eaddff",
+                    "on-primary-fixed": "#00174b",
+                    "inverse-surface": "#283044",
+                    "tertiary": "#943700",
+                    "inverse-primary": "#b4c5ff",
+                    "error": "#ba1a1a",
+                    "surface-container": "#eaedff",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "on-secondary-container": "#fffbff",
+                    "primary-container": "#2563eb",
+                    "surface-tint": "#0053db",
+                    "surface-dim": "#d2d9f4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-background": "#131b2e",
+                    "on-tertiary-container": "#ffede6",
+                    "surface-bright": "#faf8ff",
+                    "on-surface": "#131b2e",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e2e7ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "outline-variant": "#c3c6d7",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-container-highest": "#dae2fd",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-primary": "#ffffff",
+                    "primary": "#004ac6",
+                    "secondary-container": "#8a4cfc",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary": "#712ae2",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface": "#faf8ff",
+                    "outline": "#737686",
+                    "on-secondary-fixed": "#25005a",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#dae2fd",
+                    "tertiary-container": "#bc4800",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "background": "#faf8ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "24px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "column-mobile": "4",
+                    "base-unit": "4px",
+                    "margin-mobile": "16px",
+                    "gutter-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "section-title": ["Inter"],
+                    "hero-mobile": ["Inter"],
+                    "hero": ["Inter"],
+                    "page-title": ["Inter"],
+                    "body": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                    "section-title": ["22px", { "lineHeight": "28px", "fontWeight": "650" }],
+                    "hero-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                    "hero": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                    "page-title": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                    "body": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        .driver-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(37, 99, 235, 0); }
+            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+
+        .map-bg {
+            background-color: #e5e5e5;
+            background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body text-body antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col py-6 gap-2 bg-surface-container-low border-r border-outline-variant/30 h-screen w-64 fixed left-0 top-0 z-40 transition-all duration-200 ease-in-out">
+<div class="px-6 mb-8">
+<h1 class="text-section-title font-section-title text-primary">Delivora</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Premium Delivery</p>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 ease-in-out mx-2 rounded-lg cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 ease-in-out mx-2 rounded-lg cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-sm text-label-sm">Browse</span>
+</a>
+<!-- Active State: Orders -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold mx-2 cursor-pointer active:scale-95 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 ease-in-out mx-2 rounded-lg cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-sm text-label-sm">Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 ease-in-out mx-2 rounded-lg cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 px-4 rounded-lg bg-surface-variant text-primary font-label-sm text-label-sm hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+                Upgrade to Plus
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-64 relative h-screen">
+<!-- TopNavBar (Web) -->
+<header class="hidden md:flex justify-between items-center h-16 px-6 w-full max-w-[1440px] mx-auto sticky top-0 z-50 bg-surface shadow-sm w-full sticky top-0 z-50 bg-surface shadow-sm">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-body font-body w-64 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors cursor-pointer active:scale-95 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/50 cursor-pointer">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8O8gTxu2knK57l_ErDJ4hky3k9GjCkKbQz8lu5aLvZo4vCX-PjmTyXRfRzyt7BBZo6iCpOLO2hWSeFJaa0U9wJt8Ir7Ox5hDZMlzV2hEUCLWBjGaOjFz8qEF_F596Xq2zp0mvC-_iasmwoCMYM611EXxKoVQlJhJ9DIOlrRgCPyW4lIjhnllvpXOy7S3BYetINjtUAm-uplNzW7Q8y6VOfvAO2vnTUlhuEwJJke5VI_Wjw35Iq1NX8C234S2yl6XvyumOEGfprVm7"/>
+</div>
+</div>
+</header>
+<!-- Tracking Workspace -->
+<div class="flex-1 flex flex-col lg:flex-row relative overflow-hidden bg-surface-container-lowest">
+<!-- Map Area -->
+<div class="flex-1 relative map-bg">
+<!-- Abstract Map Image (Simulated Map) -->
+<img alt="Aerial view of a city street network" class="w-full h-full object-cover opacity-60" data-alt="A top-down aerial view of a modern city street grid, rendered with a clean, high-contrast, light-mode aesthetic. The roads appear as crisp, geometric lines intersecting over subtle, cool-toned urban blocks. The lighting is soft and even, mimicking a professional mapping interface. Occasional vibrant hints of blue and orange suggest dynamic urban activity. The overall mood is precise, efficient, and data-driven." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdUz4R803ICz0LQprXHdBHQ5Zz2u1HmsZJaRCt2SfVQF2Hnz37Rh5J1MRJQeDPN92tWfmtdob31SdEeFXuCa-7ZvSVt3APOHFeMnuxSG0Fuq32glosCJPoiepZaFYRx37pulQ419CTAXV7TqDoVHwRrGskx7sy84sgStmPmgJI1V6jweFKUYwR_DpjiISNh7R9KRJFgT_GVlMuYIuCclTEH5k7rdlZLKfAWtAxtRneThS9HRliHppVCjTtwJX46YPN72qIg-jtIooi"/>
+<!-- Map Overlay Elements -->
+<div class="absolute inset-0 p-8 pointer-events-none">
+<!-- Route Line SVG (Decorative) -->
+<svg class="absolute top-1/4 left-1/4 w-1/2 h-1/2 overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="opacity-70 animate-[dash_2s_linear_infinite]" d="M 10 90 Q 30 90, 40 60 T 90 10" fill="none" stroke="#004ac6" stroke-dasharray="8 8" stroke-linecap="round" stroke-width="4" style="animation: dash 20s linear infinite;"></path>
+<style>
+                            @keyframes dash { to { stroke-dashoffset: -100; } }
+                        ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</svg>
+<!-- Destination Pin -->
+<div class="absolute top-[20%] left-[80%] -translate-x-1/2 -translate-y-full pointer-events-auto">
+<div class="bg-surface text-primary p-2 rounded-full shadow-[0_8px_24px_rgba(15,23,42,0.15)] flex items-center justify-center relative">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-surface rotate-45"></div>
+</div>
+</div>
+<!-- Driver Pin -->
+<div class="absolute top-[60%] left-[45%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto driver-pulse">
+<div class="bg-primary text-on-primary p-3 rounded-full shadow-[0_8px_24px_rgba(37,99,235,0.4)] flex items-center justify-center relative z-10 border-2 border-surface">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+</div>
+<div class="absolute top-0 left-0 w-full h-full bg-primary/20 rounded-full animate-ping"></div>
+</div>
+<!-- Floating Status Pill -->
+<div class="absolute top-6 left-1/2 -translate-x-1/2 bg-surface/90 backdrop-blur-md px-6 py-3 rounded-full shadow-[0_8px_24px_rgba(15,23,42,0.10)] border border-surface-variant flex items-center gap-3 pointer-events-auto">
+<div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-on-surface">Arriving in approx. 12 mins</span>
+</div>
+</div>
+</div>
+<!-- Right Info Panel -->
+<div class="w-full lg:w-[400px] h-full bg-surface shadow-[-4px_0_24px_rgba(15,23,42,0.05)] border-l border-outline-variant/30 flex flex-col z-20 overflow-y-auto">
+<!-- Status Header -->
+<div class="p-6 border-b border-surface-variant">
+<h2 class="font-page-title text-page-title text-on-surface mb-2">Order Tracking</h2>
+<p class="font-body text-body text-on-surface-variant">Order #DLV-8924</p>
+<div class="mt-6 flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Estimated Arrival</p>
+<p class="font-hero-mobile text-hero-mobile text-primary">12:45 <span class="text-section-title font-section-title">PM</span></p>
+</div>
+<div class="h-12 w-12 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">schedule</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="mt-6 relative pt-2">
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary-container w-[75%] rounded-full relative">
+<div class="absolute right-0 top-0 bottom-0 w-8 bg-white/30 skew-x-[-20deg] animate-[shimmer_2s_infinite]"></div>
+<style>
+                                    @keyframes shimmer { 0% { transform: translateX(-100%) skewX(-20deg); } 100% { transform: translateX(400%) skewX(-20deg); } }
+                                ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</div>
+</div>
+<div class="flex justify-between mt-2 px-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Preparing</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">On the way</span>
+<span class="font-label-sm text-label-sm text-primary">Delivered</span>
+</div>
+</div>
+</div>
+<!-- Driver Info -->
+<div class="p-6 border-b border-surface-variant bg-surface-bright">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Driver Profile" class="w-14 h-14 rounded-full object-cover border-2 border-surface shadow-sm" data-alt="A professional headshot of a friendly delivery driver wearing a branded cap. The lighting is bright and studio-quality, emphasizing trust and reliability. The background is a clean, neutral white, aligning with a modern, high-end corporate aesthetic. The driver's expression is approachable and efficient." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQTidRHaQvcES3x6-i6bFWjR-3vkdfJ0BsanLaDgwLEoQf5i_zcFwQW7A58j1W8sOd8c5xPqGajm61qaHbedX820GCuZ-6geArMkF7ws90wDXgIzUaBQYcNzuyWlaenK5Nir0g2nQ5FizPcUuM431fmgAG_g1A-xdPvrGP1GKQ7bzhvtrfbqyjMM7Z4CkhPxZM9y0YXnQoLTH2L1zTtlEmIzluFRsSE4dp84N2MDLTBA4OUoufqzvanhNdLKf1Hg7mxEMHxD5rS9Fg"/>
+<div class="absolute -bottom-1 -right-1 bg-surface text-primary p-0.5 rounded-full border border-surface-variant flex items-center justify-center w-6 h-6 shadow-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="flex-1">
+<h3 class="font-section-title text-section-title text-on-surface text-[18px]">Michael T.</h3>
+<p class="font-body text-body text-on-surface-variant">Silver Honda Civic • 4.9 ★</p>
+</div>
+</div>
+<div class="mt-6 flex gap-3">
+<button class="flex-1 py-3 px-4 rounded-xl bg-primary-container text-on-primary-container font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">call</span>
+                            Contact
+                        </button>
+<button class="flex-1 py-3 px-4 rounded-xl bg-surface border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                            Message
+                        </button>
+</div>
+</div>
+<!-- Order Summary (Collapsible Style) -->
+<div class="p-6 flex-1">
+<div class="flex items-center justify-between mb-4 cursor-pointer group">
+<h3 class="font-section-title text-section-title text-on-surface text-[18px]">Order Summary</h3>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">expand_more</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/30">
+<div class="flex items-center gap-3 mb-4 pb-4 border-b border-outline-variant/20">
+<div class="w-12 h-12 rounded-lg bg-surface flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-[24px]">restaurant</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">The Artisan Kitchen</p>
+<p class="font-body text-body text-on-surface-variant text-[12px]">3 Items • $42.50</p>
+</div>
+</div>
+<ul class="space-y-3">
+<li class="flex justify-between items-center">
+<span class="font-body text-body text-on-surface flex items-center gap-2">
+<span class="text-outline-variant text-[12px]">1x</span> Truffle Burger
+                                </span>
+</li>
+<li class="flex justify-between items-center">
+<span class="font-body text-body text-on-surface flex items-center gap-2">
+<span class="text-outline-variant text-[12px]">1x</span> Sweet Potato Fries
+                                </span>
+</li>
+<li class="flex justify-between items-center">
+<span class="font-body text-body text-on-surface flex items-center gap-2">
+<span class="text-outline-variant text-[12px]">1x</span> Craft Cola
+                                </span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Action -->
+<div class="p-6 border-t border-surface-variant mt-auto">
+<button class="w-full py-3 text-primary font-label-sm text-label-sm hover:underline flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                        Need help with this order?
+                    </button>
+</div>
+</div>
+</div>
+<!-- TopNavBar Structure Bottom Nav Bar for Mobile -->
+<nav class="md:hidden w-full bg-surface shadow-[0_-4px_12px_rgba(15,23,42,0.05)] border-t border-outline-variant/30 flex justify-between items-center px-6 py-3 pb-safe z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-label-sm">Home</span>
+</a>
+<!-- Active State: Orders -->
+<a class="flex flex-col items-center gap-1 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="text-[10px] font-label-sm font-bold">Orders</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-sm">Profile</span>
+</a>
+</nav>
+</main>
+</body></html>

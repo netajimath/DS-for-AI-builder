@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OpsControl Terminal - Production Lines</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "background": "#f7f9fb",
+                      "secondary": "#1d4ed8",
+                      "on-primary-container": "#7c839b",
+                      "on-background": "#191c1e",
+                      "surface-container-low": "#f2f4f6",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#bec6e0",
+                      "surface-bright": "#f7f9fb",
+                      "surface-variant": "#e0e3e5",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#e6e8ea",
+                      "tertiary": "#000000",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-container": "#eceef0",
+                      "secondary-fixed-dim": "#b7c4ff",
+                      "on-secondary-fixed": "#001551",
+                      "primary": "#000000",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#0039b5",
+                      "tertiary-fixed": "#9cf2e8",
+                      "tertiary-container": "#00201d",
+                      "surface-dim": "#d8dadc",
+                      "on-surface": "#191c1e",
+                      "surface-tint": "#565e74",
+                      "primary-container": "#131b2e",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#2d3133",
+                      "on-tertiary-container": "#389189",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#45464d",
+                      "on-primary-fixed": "#131b2e",
+                      "outline": "#76777d",
+                      "surface": "#f7f9fb",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "secondary-container": "#4069f2",
+                      "secondary-fixed": "#dce1ff",
+                      "on-tertiary-fixed": "#00201d",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "inverse-primary": "#bec6e0",
+                      "tertiary-fixed-dim": "#80d5cb",
+                      "outline-variant": "#c6c6cd",
+                      "primary-fixed": "#dae2fd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "rhythm": "8px",
+                      "margin-mobile": "16px",
+                      "base": "4px",
+                      "margin-desktop": "32px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "section-title": [
+                              "Inter"
+                      ],
+                      "page-title": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "panel-header": [
+                              "Inter"
+                      ],
+                      "data-mono": [
+                              "IBM Plex Mono"
+                      ],
+                      "hero": [
+                              "Inter"
+                      ],
+                      "hero-mobile": [
+                              "Inter"
+                      ],
+                      "compact": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "section-title": [
+                              "22px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "650"
+                              }
+                      ],
+                      "page-title": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "panel-header": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "450"
+                              }
+                      ],
+                      "hero": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "750"
+                              }
+                      ],
+                      "hero-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "750"
+                              }
+                      ],
+                      "compact": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body text-body antialiased selection:bg-secondary/20 h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-lowest border-r border-outline-variant/20 shadow-md h-screen w-64 fixed left-0 top-0 flex flex-col py-rhythm z-50">
+<!-- Header -->
+<div class="px-gutter py-margin-desktop border-b border-outline-variant/20 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined fill-icon text-primary text-[24px]">factory</span>
+</div>
+<div class="flex flex-col">
+<h1 class="font-panel-header text-panel-header text-on-surface">Plant 04</h1>
+<span class="font-compact text-compact text-on-surface-variant">Active Shift: B</span>
+</div>
+</div>
+<!-- Main Nav -->
+<nav class="flex-1 overflow-y-auto py-4 flex flex-col gap-1 px-2">
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-container-low duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-label text-label uppercase tracking-wider">Overview</span>
+</a>
+<!-- Active -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-secondary border-r-4 border-secondary bg-secondary-container/10 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined fill-icon text-[20px]">factory</span>
+<span class="font-label text-label uppercase tracking-wider font-bold">Lines</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-container-low duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">precision_manufacturing</span>
+<span class="font-label text-label uppercase tracking-wider">Machines</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-container-low duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">error</span>
+<span class="font-label text-label uppercase tracking-wider">Downtime</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-container-low duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">speed</span>
+<span class="font-label text-label uppercase tracking-wider">Throughput</span>
+</a>
+</nav>
+<!-- Footer Actions -->
+<div class="px-4 py-4 mt-auto border-t border-outline-variant/20 flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary font-label text-label uppercase tracking-wider py-2.5 px-4 rounded-DEFAULT flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">report</span>
+                Report Incident
+            </button>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-2 py-1.5 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-container-low duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+<span class="font-label text-label uppercase tracking-wider">Support</span>
+</a>
+<a class="flex items-center gap-3 px-2 py-1.5 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-container-low duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="font-label text-label uppercase tracking-wider">Logs</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 ml-64 overflow-y-auto bg-surface-bright flex flex-col">
+<!-- Workspace Header -->
+<header class="px-margin-desktop py-gutter bg-surface-container-lowest border-b border-outline-variant/30 sticky top-0 z-40 backdrop-blur-md/80">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-page-title text-page-title text-on-background tracking-tight">Production Lines</h2>
+<p class="font-body text-body text-on-surface-variant mt-1">Monitor real-time status and throughput of all active lines.</p>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search Bar -->
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-DEFAULT font-body text-body text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all" placeholder="Search lines or operators..." type="text"/>
+</div>
+<!-- Export Action -->
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label tracking-wider uppercase px-4 py-2 rounded-DEFAULT flex items-center gap-2 hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export Data
+                    </button>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="mt-6 flex items-center gap-2">
+<button class="px-4 py-1.5 rounded-full bg-secondary text-on-primary font-label text-label uppercase tracking-wider shadow-sm transition-colors">All</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container text-on-surface font-label text-label uppercase tracking-wider border border-outline-variant/30 hover:bg-surface-container-high transition-colors">Active</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container text-on-surface font-label text-label uppercase tracking-wider border border-outline-variant/30 hover:bg-surface-container-high transition-colors">Down</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container text-on-surface font-label text-label uppercase tracking-wider border border-outline-variant/30 hover:bg-surface-container-high transition-colors">Scheduled</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-margin-desktop">
+<!-- Data Table Card (Level 1 Elevation) -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] overflow-hidden">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 bg-surface-container-low/50 border-b border-outline-variant/50 font-label text-label text-on-surface-variant uppercase tracking-wider">
+<div class="col-span-3">Line Identifier</div>
+<div class="col-span-2">Status</div>
+<div class="col-span-3">Throughput (Actual / Target)</div>
+<div class="col-span-2">Machine Speed</div>
+<div class="col-span-2">Lead Operator</div>
+</div>
+<!-- Table Body -->
+<div class="divide-y divide-outline-variant/30">
+<!-- Row: Line 04 (Active) -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-surface-container-low/50 transition-colors group">
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center border border-outline-variant/30">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">precision_manufacturing</span>
+</div>
+<span class="font-panel-header text-panel-header text-on-surface">Line 04</span>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-tertiary-fixed/20 border border-tertiary-fixed-dim/30">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+<span class="font-label text-label text-on-tertiary-container uppercase">Active</span>
+</span>
+</div>
+<div class="col-span-3 flex items-center gap-2 font-data-mono text-data-mono text-on-surface">
+<span class="text-on-tertiary-container font-medium">845</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface-variant">850 u/h</span>
+</div>
+<div class="col-span-2 font-data-mono text-data-mono text-on-surface">
+                            125 rpm
+                        </div>
+<div class="col-span-2 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label text-[10px] uppercase">JS</div>
+<span class="font-body text-body text-on-surface">J. Smith</span>
+</div>
+</div>
+<!-- Row: Line 07 (At Risk) -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-surface-container-low/50 transition-colors group">
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center border border-outline-variant/30">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">precision_manufacturing</span>
+</div>
+<span class="font-panel-header text-panel-header text-on-surface">Line 07</span>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-secondary-fixed/30 border border-secondary-fixed-dim/30">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label text-label text-secondary uppercase">At Risk</span>
+</span>
+</div>
+<div class="col-span-3 flex items-center gap-2 font-data-mono text-data-mono text-on-surface">
+<span class="text-secondary font-medium">610</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface-variant">800 u/h</span>
+</div>
+<div class="col-span-2 font-data-mono text-data-mono text-on-surface">
+                            90 rpm
+                        </div>
+<div class="col-span-2 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label text-[10px] uppercase">MR</div>
+<span class="font-body text-body text-on-surface">M. Rivera</span>
+</div>
+</div>
+<!-- Row: Line 02 (Down) -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-surface-container-low/50 transition-colors group bg-error-container/5">
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-error-container/30 flex items-center justify-center border border-error/20">
+<span class="material-symbols-outlined text-[16px] text-error">warning</span>
+</div>
+<span class="font-panel-header text-panel-header text-on-surface">Line 02</span>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-error-container border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="font-label text-label text-error uppercase">Down</span>
+</span>
+</div>
+<div class="col-span-3 flex items-center gap-2 font-data-mono text-data-mono text-on-surface">
+<span class="text-error font-medium">0</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface-variant">900 u/h</span>
+</div>
+<div class="col-span-2 font-data-mono text-data-mono text-on-surface text-on-surface-variant">
+                            0 rpm
+                        </div>
+<div class="col-span-2 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label text-[10px] uppercase">TK</div>
+<span class="font-body text-body text-on-surface">T. Kovacs</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

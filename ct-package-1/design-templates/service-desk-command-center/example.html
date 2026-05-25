@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Service Desk Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "primary-fixed": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary-container": "#fefcff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary-fixed": "#001f28",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#316bf3",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "surface": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#028fb0",
+                        "secondary": "#0051d5",
+                        "primary-container": "#131b2e",
+                        "on-primary-container": "#7c839b",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-tint": "#565e74",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#76777d",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#00174b",
+                        "on-background": "#0b1c30",
+                        "primary": "#000000",
+                        "inverse-surface": "#213145",
+                        "tertiary-fixed": "#b7eaff",
+                        "on-surface": "#0b1c30",
+                        "tertiary-container": "#001f28",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-low": "#eff4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "gutter": "16px",
+                        "xl": "48px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "id-label": ["IBM Plex Mono"],
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "technical-data": ["IBM Plex Mono"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "id-label": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "technical-data": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md antialiased pb-24 min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-primary-container text-primary dark:text-primary-fixed fixed top-0 w-full flex items-center justify-between px-margin-mobile h-16 z-50 transition-colors duration-200">
+<div class="flex items-center gap-sm">
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of an Indian woman, Ananya Rao, wearing a subtle navy blazer against a plain light grey background. Soft, even studio lighting emphasizes a competent and approachable demeanor, fitting for a Service Desk Manager in an enterprise environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCASdZvXOccitVa3KNA1KKcaE8fZHT3ciEEMDtT3XECmvCtjfXjA3eqneEUH12JWsmLXjRpDNvF0si0Bz0Y3zlEOBtO-kyw5DyDxEaqp-EG8_t5w3ljAKM0W4fe7bghsrKtll6hHzxelfwML1ycdwyxMDtyZfrXrV6yrNP7DN00s-NvX5IyfNestGo3d4xVl4N9vCFdrQ5biPRpYEqls_xbp8b7CY1QwXhtNP2Zkoq2bgO9d2g4qb1hqXT1_H0g_LuZGQncxQa-fqQ"/>
+<h1 class="font-headline-md text-headline-md font-bold text-secondary dark:text-secondary-fixed">Apex FinServ</h1>
+</div>
+<div>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-primary-container bg-surface-container-high px-2 py-1 rounded">Production</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-20 px-margin-mobile flex flex-col gap-gutter max-w-md mx-auto">
+<!-- Global KPI Band -->
+<section class="grid grid-cols-2 gap-sm">
+<div class="bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wider">Open Tickets</span>
+<div class="flex items-end gap-xs mt-1">
+<span class="font-display-lg text-display-lg text-primary">1,248</span>
+<span class="font-technical-data text-technical-data text-on-surface-variant mb-1">(+184)</span>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="bg-error-container/20 p-sm rounded-lg shadow-sm border border-error-container flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-error uppercase tracking-wider">SLA At Risk</span>
+<span class="font-headline-sm text-headline-sm text-error font-bold">96</span>
+</div>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="bg-surface-container p-sm rounded-lg shadow-sm border border-outline-variant/30 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wider">Major Incidents</span>
+<span class="font-headline-sm text-headline-sm text-on-background font-bold">3</span>
+</div>
+<span class="material-symbols-outlined text-secondary">campaign</span>
+</div>
+</div>
+</section>
+<!-- AI Recommendation Card -->
+<section>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border-2 border-transparent bg-clip-padding relative overflow-hidden">
+<div class="absolute inset-0 rounded-xl bg-gradient-to-r from-secondary-container to-tertiary-container opacity-10 pointer-events-none"></div>
+<div class="p-md relative z-10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="font-headline-sm text-headline-sm text-on-background">AI Insights</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">
+                        Pattern detected: 14 recent tickets indicate potential latency in APAC trading cluster.
+                    </p>
+<div class="flex gap-sm">
+<button class="bg-secondary text-on-secondary font-body-sm text-body-sm px-3 py-1.5 rounded-lg font-medium shadow-sm active:scale-95 transition-transform">
+                            Investigate Links
+                        </button>
+<button class="bg-surface-container-high text-on-background font-body-sm text-body-sm px-3 py-1.5 rounded-lg border border-outline-variant active:scale-95 transition-transform">
+                            Prioritize SLAs
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Major Incidents -->
+<section>
+<h2 class="font-headline-sm text-headline-sm text-on-background mb-sm">Active Major Incidents</h2>
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-outline-variant/30">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="bg-error text-on-error font-id-label text-id-label px-2 py-0.5 rounded">MI-2026-007</span>
+<span class="font-technical-data text-technical-data text-error font-semibold">VPN Outage</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">09:42z</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-3">Global VPN connectivity drops affecting US-East remote workforce.</p>
+<div class="flex justify-between items-center border-t border-outline-variant/20 pt-3">
+<div class="flex -space-x-2">
+<img alt="Engineer" class="w-6 h-6 rounded-full border border-surface-container-lowest" data-alt="Small circular headshot of a male IT engineer with glasses, looking focused, set against a dark tech background. High contrast, professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGCePU8cj0F6Q-lx5rBY3qfSpXCoW3hFUj9QSxPYUg0FSSXwgy0pvPbKp2sw09zuS2a_8LLxyRZFUmGcpSkBNnZVCtPmk-MfHh6Atf0nI29lBo-D5LExKF_mh0q0Miwur5sfVmIaDC74I-6p0uhwRh6pqT8o51Eiizpl6N-HJfPJ8HkRcHeyAFBnNWgtP1pnPO7Z50Qlf7y2iuR-vRli5z9YIVKF6l7-mRPbaKuueXNRjQuQLhwI7gKSIfcXWt3GecX7PvWOcPQXc"/>
+<img alt="Engineer" class="w-6 h-6 rounded-full border border-surface-container-lowest" data-alt="Small circular headshot of a female IT engineer with dark hair, soft lighting, professional office environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADi76vAIPrAsIYaE_DfaM9xeUKUkJyAUGweiHoieLWBn8wgtfNwvePn0t0ZxfZd0JZx0rZ4lU2Peji3RtnUkQioc4CaCD6j4Q-PWkSWvx5l073NMfRwRFvQRJdn6n1ttK5uPxk9ioiltoRc4QyEt7IowLQjLY5e5PIbYMlQeLEUtDaNQQ7BWJorU7InwJj9J69utrKqlpnUKe_uocad8IPto3xXvQdnSmO3Vy-BiSk_qhUNJ30BA0lEB0q8ttnCAdGGrnteWhM9P8"/>
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center border border-surface-container-lowest font-id-label text-id-label text-on-surface-variant">+2</div>
+</div>
+<button class="text-secondary font-body-sm text-body-sm font-medium flex items-center gap-1">
+                        View War Room <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Service Health -->
+<section>
+<h2 class="font-headline-sm text-headline-sm text-on-background mb-sm">Critical Services</h2>
+<div class="grid grid-cols-1 gap-sm">
+<!-- Auth Service -->
+<div class="bg-surface-container-lowest p-md rounded-lg shadow-sm border-l-4 border-l-error border border-outline-variant/30 flex justify-between items-center">
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-background">Auth Service</div>
+<div class="font-technical-data text-technical-data text-on-surface-variant">Uptime: 98.2% | Latency: 450ms</div>
+</div>
+<div class="bg-error-container text-error px-2 py-1 rounded font-id-label text-id-label">DEGRADED</div>
+</div>
+<!-- API Gateway -->
+<div class="bg-surface-container-lowest p-md rounded-lg shadow-sm border-l-4 border-l-secondary border border-outline-variant/30 flex justify-between items-center">
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-background">API Gateway</div>
+<div class="font-technical-data text-technical-data text-on-surface-variant">Uptime: 99.9% | Latency: 42ms</div>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded font-id-label text-id-label">STABLE</div>
+</div>
+</div>
+</section>
+<!-- Bottom Spacer -->
+<div class="h-8"></div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-primary-container dark:bg-surface-container-lowest text-on-primary-container dark:text-primary fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 shadow-sm md:hidden pb-safe">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-sm text-body-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-primary-container/70 dark:text-on-surface-variant hover:bg-primary-fixed-variant dark:hover:bg-surface-container-high rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-body-sm text-body-sm mt-1">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-primary-container/70 dark:text-on-surface-variant hover:bg-primary-fixed-variant dark:hover:bg-surface-container-high rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-body-sm text-body-sm mt-1">Approvals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-primary-container/70 dark:text-on-surface-variant hover:bg-primary-fixed-variant dark:hover:bg-surface-container-high rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-body-sm text-body-sm mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-primary-container/70 dark:text-on-surface-variant hover:bg-primary-fixed-variant dark:hover:bg-surface-container-high rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-body-sm text-body-sm mt-1">More</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>FAI | Audit Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@450&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#cbdbf5",
+                    "tertiary-container": "#00201d",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#bec6e0",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#e5eeff",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "on-tertiary-fixed": "#00201d",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary-fixed": "#00174b",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-tint": "#565e74",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-tertiary-container": "#389189",
+                    "tertiary": "#000000",
+                    "primary-fixed": "#dae2fd",
+                    "on-primary-container": "#7c839b",
+                    "inverse-surface": "#213145",
+                    "on-background": "#0b1c30",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-secondary-container": "#fefcff",
+                    "primary": "#000000",
+                    "outline-variant": "#c6c6cd",
+                    "on-error-container": "#93000a",
+                    "outline": "#76777d",
+                    "secondary": "#0051d5",
+                    "surface-variant": "#d3e4fe",
+                    "primary-container": "#131b2e",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#316bf3",
+                    "inverse-on-surface": "#eaf1ff",
+                    "tertiary-fixed-dim": "#80d5cb",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "surface": "#f8f9ff",
+                    "on-surface-variant": "#45464d",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "tertiary-fixed": "#9cf2e8",
+                    "on-surface": "#0b1c30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "24px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "rhythm": "8px",
+                    "desktop-max-width": "1440px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "mono-data": ["IBM Plex Mono"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-sm-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "450"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-md-mobile": ["10px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+        .audit-scroll-hide::-webkit-scrollbar { display: none; }
+        .glass-sheet {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .ai-gradient-border {
+            position: relative;
+            background: #ffffff;
+            background-clip: padding-box;
+            border: 1px solid transparent;
+        }
+        .ai-gradient-border::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, #2563EB, #A855F7);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-40 bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Ananya Rao" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHvttf8j2Us0XgMj1H99ynsaqdxSbKzSULzsKIbISsKH9MBijyKTWs4xoXRgiQRsmd25SckvGjh-Vwt_tJbb-tzm7voFoxuQF7qnyZ3xzJphgBvP2ncYr-V3OynCOWDGetgsITTSB0flEcRBjo_1CqnYlHWkW6hfma3gfL-1LEvQvDQArtoRc6OCiYZr7DwjigbU5PZxATDtAAlcV4lANZ9Jg14hfaQ24JFbHRcN0-HxbWKx5G7cp1XKKdaGTd1nsAGG01Qsw_zoE"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">FAI</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+</header>
+<main class="pt-20 pb-24 px-4 max-w-md mx-auto">
+<!-- Header Info -->
+<div class="mb-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Intake Queue</h2>
+<p class="font-body-sm text-on-surface-variant">2 High-priority exceptions pending review</p>
+</div>
+<!-- Queue Cards -->
+<div class="space-y-4">
+<!-- Card 1: Exception -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm active:scale-[0.98] transition-all cursor-pointer" onclick="openBottomSheet()">
+<div class="flex justify-between items-start mb-2">
+<span class="font-mono-data text-mono-data text-on-surface-variant">INV-FRT-2026-88421</span>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-label-md text-[10px] uppercase tracking-wider">Exception</span>
+</div>
+<h3 class="font-headline-sm-mobile text-headline-sm-mobile text-on-surface mb-1">OceanBridge</h3>
+<div class="grid grid-cols-2 gap-4 mt-4">
+<div>
+<p class="font-label-md text-on-surface-variant uppercase text-[10px]">Amount</p>
+<p class="font-mono-data text-headline-sm-mobile text-on-surface">₹12,84,600</p>
+</div>
+<div>
+<p class="font-label-md text-error uppercase text-[10px]">Variance</p>
+<p class="font-mono-data text-headline-sm-mobile text-error">₹88,200</p>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant flex items-center gap-2 text-on-tertiary-container">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="font-body-sm">AI detected 2 audit mismatches</span>
+</div>
+</div>
+<!-- Card 2: Matched -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm opacity-80">
+<div class="flex justify-between items-start mb-2">
+<span class="font-mono-data text-mono-data text-on-surface-variant">INV-FRT-2026-88444</span>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full font-label-md text-[10px] uppercase tracking-wider">Matched</span>
+</div>
+<h3 class="font-headline-sm-mobile text-headline-sm-mobile text-on-surface mb-1">FastLane</h3>
+<div class="grid grid-cols-2 gap-4 mt-4">
+<div>
+<p class="font-label-md text-on-surface-variant uppercase text-[10px]">Amount</p>
+<p class="font-mono-data text-headline-sm-mobile text-on-surface">₹4,28,400</p>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant uppercase text-[10px]">Variance</p>
+<p class="font-mono-data text-headline-sm-mobile text-on-surface-variant">₹0</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface border-t border-outline-variant shadow-lg flex justify-around items-center px-gutter py-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md-mobile">Command</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-3 py-1" href="#">
+<span class="material-symbols-outlined">receipt</span>
+<span class="font-label-md text-label-md-mobile">Intake</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-label-md text-label-md-mobile">Exceptions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md-mobile">Payments</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-label-md-mobile">More</span>
+</a>
+</nav>
+<!-- Bottom Sheet Mockup (Detail View) -->
+<div class="fixed inset-0 z-[60] pointer-events-none overflow-hidden translate-y-full transition-transform duration-500 ease-out" id="bottomSheet">
+<div class="absolute inset-0 bg-black/40 pointer-events-auto" onclick="closeBottomSheet()"></div>
+<div class="absolute bottom-0 left-0 w-full h-[90%] glass-sheet rounded-t-3xl pointer-events-auto flex flex-col shadow-2xl">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center py-4">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full"></div>
+</div>
+<div class="px-margin overflow-y-auto audit-scroll-hide flex-1 pb-32">
+<header class="mb-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-error text-on-error px-2 py-0.5 rounded-lg font-label-md text-[10px]">ACTION REQUIRED</span>
+<span class="font-mono-data text-body-sm text-on-surface-variant">INV-FRT-2026-88421</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface">OceanBridge</h2>
+<p class="font-body-md text-on-surface-variant">International Maritime Logistics • Mumbai - Rotterdam</p>
+</header>
+<!-- Audit Items Grid -->
+<div class="space-y-4 mb-8">
+<h3 class="font-label-md text-on-surface-variant uppercase border-b border-outline-variant pb-2">Line Item Audit</h3>
+<!-- Item 1 -->
+<div class="flex justify-between items-center py-2">
+<div>
+<p class="font-body-md font-semibold text-on-surface">Base Freight</p>
+<p class="font-body-sm text-tertiary-fixed-dim">Contract Rate: ₹11,00,000</p>
+</div>
+<div class="flex items-center gap-2 text-on-tertiary-container">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="font-mono-data">Matched</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex justify-between items-center py-2 border-y border-outline-variant/30">
+<div>
+<p class="font-body-md font-semibold text-on-surface">Fuel Surcharge</p>
+<p class="font-body-sm text-on-surface-variant">Invoiced: ₹92,400</p>
+</div>
+<div class="text-right">
+<p class="font-mono-data text-error">+ ₹23.2k</p>
+<p class="font-label-md text-error-container bg-error/10 px-1 rounded">MISMATCH</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex justify-between items-center py-2">
+<div>
+<p class="font-body-md font-semibold text-on-surface">Detention</p>
+<p class="font-body-sm text-on-surface-variant">Unscheduled Hold</p>
+</div>
+<div class="text-right">
+<p class="font-mono-data text-error">+ ₹42,000</p>
+<p class="font-label-md text-on-surface-variant bg-surface-container-high px-1 rounded uppercase">UNAPPROVED</p>
+</div>
+</div>
+</div>
+<!-- Validation Checklist -->
+<div class="bg-surface-container rounded-2xl p-4 mb-8">
+<h3 class="font-label-md text-on-surface-variant uppercase mb-4">Validation Status</h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Bill of Lading (BOL) Matched</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Contract Agreement Active</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">pending</span>
+<span class="font-body-md text-on-surface-variant">Proof of Delivery (POD) Verified</span>
+</li>
+</ul>
+</div>
+<!-- AI Insight Panel -->
+<div class="ai-gradient-border p-4 rounded-xl mb-8">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary">auto_awesome</span>
+<p class="font-semibold text-secondary">AI Recommendation</p>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                        The "Detention" charge is missing a signed confirmation from the yard supervisor. History shows OceanBridge has waived these fees 14% of the time upon dispute.
+                    </p>
+</div>
+</div>
+<!-- Sticky Actions -->
+<div class="absolute bottom-0 left-0 w-full p-gutter bg-surface/80 backdrop-blur-md flex gap-3 border-t border-outline-variant safe-bottom">
+<button class="flex-1 bg-surface-container-highest text-on-surface-variant font-semibold py-3 rounded-xl active:scale-95 transition-transform">
+                    Request Evidence
+                </button>
+<button class="flex-1 bg-secondary text-on-secondary font-semibold py-3 rounded-xl shadow-lg shadow-secondary/20 active:scale-95 transition-transform">
+                    Recommend Short-Pay
+                </button>
+</div>
+</div>
+</div>
+<!-- UI Interaction Script -->
+<script>
+        function openBottomSheet() {
+            const sheet = document.getElementById('bottomSheet');
+            sheet.classList.remove('translate-y-full');
+            sheet.classList.add('translate-y-0', 'pointer-events-auto');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBottomSheet() {
+            const sheet = document.getElementById('bottomSheet');
+            sheet.classList.add('translate-y-full');
+            sheet.classList.remove('translate-y-0');
+            setTimeout(() => {
+                sheet.classList.remove('pointer-events-auto');
+            }, 500);
+            document.body.style.overflow = '';
+        }
+
+        // Atmospheric Micro-interactions
+        document.querySelectorAll('button, [onclick]').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('opacity-80');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('opacity-80');
+            });
+        });
+    </script>
+</body></html>

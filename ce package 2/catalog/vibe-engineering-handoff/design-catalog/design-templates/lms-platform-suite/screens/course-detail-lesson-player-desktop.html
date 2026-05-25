@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Turning interview notes into insight clusters - Learning Canvas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#4f46e5",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#316bf3",
+                    "on-primary-fixed": "#0f0069",
+                    "tertiary-container": "#00702f",
+                    "on-surface-variant": "#464555",
+                    "surface-dim": "#d8dadc",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e0e3e5",
+                    "secondary": "#0051d5",
+                    "background": "#f7f9fb",
+                    "tertiary-fixed-dim": "#62df7d",
+                    "tertiary": "#005522",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary-fixed": "#7ffc97",
+                    "primary": "#3525cd",
+                    "secondary-fixed": "#dbe1ff",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#c3c0ff",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c7c4d8",
+                    "on-tertiary-container": "#78f591",
+                    "on-tertiary-fixed-variant": "#005320",
+                    "on-secondary-fixed": "#00174b",
+                    "surface-container-low": "#f2f4f6",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-tertiary-fixed": "#002109",
+                    "surface-container-high": "#e6e8ea",
+                    "on-background": "#191c1e",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface": "#f7f9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container": "#eceef0",
+                    "on-primary-container": "#dad7ff",
+                    "on-surface": "#191c1e",
+                    "inverse-surface": "#2d3133",
+                    "outline": "#777587",
+                    "surface-tint": "#4d44e3",
+                    "primary-fixed": "#e2dfff",
+                    "on-secondary-container": "#fefcff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "1rem",
+                    "lg": "2.5rem",
+                    "base": "4px",
+                    "md": "1.5rem",
+                    "xs": "0.5rem",
+                    "margin-desktop": "48px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "max-width": "1280px",
+                    "xl": "4rem"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-xl-mobile": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            background-color: #0b1120; /* Deep Study Navy equivalent */
+        }
+        .video-container iframe, .video-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Hide scrollbar for clean look in outline */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar (Suppressed for deep study mode / lesson player, but structural shell kept minimal if needed. Let's provide a collapsed minimal nav for focus) -->
+<nav class="hidden md:flex flex-col h-full py-md overflow-y-auto bg-surface-container-low shadow-sm w-[72px] shrink-0 border-r border-outline-variant items-center gap-6 z-20">
+<div class="flex flex-col items-center gap-1">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-md font-bold">L</div>
+</div>
+<div class="flex flex-col gap-4 mt-4 w-full">
+<a aria-label="Home" class="flex flex-col items-center gap-1 p-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+</a>
+<a aria-label="My Learning" class="flex flex-col items-center gap-1 p-2 text-primary font-bold bg-surface-container-high rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</a>
+<a aria-label="Catalog" class="flex flex-col items-center gap-1 p-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">library_books</span>
+</a>
+</div>
+<div class="mt-auto mb-4 w-full">
+<a aria-label="Settings" class="flex flex-col items-center gap-1 p-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-full overflow-hidden relative z-10">
+<!-- TopAppBar (Minimal for focus mode) -->
+<header class="flex justify-between items-center w-full px-lg h-20 border-b border-outline-variant bg-surface shrink-0 z-10">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2 font-label-md">
+<span class="material-symbols-outlined">arrow_back</span>
+                    Back to Course
+                </button>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<h1 class="font-headline-md text-primary truncate max-w-xl">Turning interview notes into insight clusters</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="Enrolled Learner Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a student in a modern learning environment. Soft, natural lighting. Modern Corporate aesthetic with clean lines and subtle neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA8veWh4tMK0-ve6lBb-ErKZw6iiJ12h9T5oB_K2VwIzCY0c5as7jSzL1_J0id-0p9y8PawlPF1K-OuOHaqvfq4fZjzpPVrMA3fR1j-ORyy_MGORytf1aiOyKLHB67mI4mWRb4ZYGKnhnWhq5EvK8P9K--LeoxwylNGB92gbdImhgPPY8H_hALbJQ-DHge7lauhGP9VlV2QoKWPqDdLbQGr7QuzDJKJs7t2o8_A75uq62-8gDnWoQG8EWkmUjQwuuuGOY8uOOSOuQ"/>
+</div>
+</div>
+</header>
+<!-- Player & Sidebar Layout -->
+<div class="flex flex-1 overflow-hidden flex-col lg:flex-row">
+<!-- Left: Player & Content -->
+<div class="flex-1 flex flex-col overflow-y-auto bg-surface-lowest">
+<!-- Video Player Area -->
+<div class="w-full bg-[#0b1120] relative shrink-0">
+<div class="max-w-screen-xl mx-auto video-container shadow-sm border-b border-[#1a2333]">
+<!-- Video Placeholder Image -->
+<img alt="Video presentation" class="opacity-80" data-alt="A modern, stadium-like learning environment or auditorium viewed from the perspective of an audience member. The stage is dimly lit with cool, technical blue and indigo spotlights, focusing on a large presentation screen. The aesthetic is high-tech, professional, and academic, representing a premium digital education experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzlrr_HXSv1tksDO8aX415WqS0AbOz8-8hrgh2xv9tPUQP3E6VkhuX1iaU9NoqZo4mIwwgCPyWlFoYhY8rzkVxDnw_U773b5XeFd6QL01R5jyY13TrUB1OOm-aFFcV6aha4l25AY89E7n3ROVs77QNmrpglPR59RKwaJQKX_jVBWC6S0_Gjik25DeDmJapgL117tE6IfEaFjPhOZnzpUFoQSDi5nIaKfYMg_YNI4jYkItD6y1aCKwX7MGMthkzHRqKRqDkLN6zeWE"/>
+<!-- Overlay Controls -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6 opacity-0 hover:opacity-100 transition-opacity duration-300">
+<!-- Progress Bar -->
+<div class="w-full h-1 bg-white/30 rounded-full mb-4 cursor-pointer relative group">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full w-1/3"></div>
+<div class="absolute top-1/2 left-1/3 w-3 h-3 bg-white rounded-full -translate-x-1/2 -translate-y-1/2 shadow opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Controls -->
+<div class="flex justify-between items-center text-white">
+<div class="flex items-center gap-4">
+<button class="hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+<span class="font-label-sm">12:04 / 35:20</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:text-primary-fixed-dim transition-colors font-label-sm px-2 py-1 border border-white/30 rounded">1x</button>
+<button class="hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">subtitles</span>
+</button>
+<button class="hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">fullscreen</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Area Below Player -->
+<div class="max-w-screen-xl mx-auto w-full px-lg py-8 flex-1">
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant mb-6 overflow-x-auto no-scrollbar">
+<button class="px-6 py-3 font-label-md text-primary border-b-2 border-primary whitespace-nowrap">Overview</button>
+<button class="px-6 py-3 font-label-md text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">Transcript</button>
+<button class="px-6 py-3 font-label-md text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">Resources</button>
+<button class="px-6 py-3 font-label-md text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">Notes</button>
+<button class="px-6 py-3 font-label-md text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">Discussion</button>
+</div>
+<!-- Tab Content: Overview -->
+<div class="prose max-w-none">
+<h2 class="font-headline-md text-on-surface mb-4">About this lesson</h2>
+<p class="font-body-md text-on-surface-variant mb-6 leading-relaxed">
+                            Once you've conducted your user interviews, you're left with a mountain of qualitative data. In this lesson, we'll explore techniques to systematically synthesize this raw information into actionable insight clusters. You will learn how to apply affinity mapping, thematic analysis, and create a structured framework that brings clarity to chaotic interview notes.
+                        </p>
+<div class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/50">
+<h3 class="font-label-md text-primary mb-3 uppercase tracking-wider">Key Takeaways</h3>
+<ul class="space-y-3 font-body-md text-on-surface-variant">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Understand the difference between observations and insights.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Learn to build an affinity diagram from raw quotes.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Develop a consistent coding system for qualitative data.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Module Outline Sidebar -->
+<div class="w-full lg:w-80 lg:shrink-0 bg-surface border-l border-outline-variant flex flex-col h-full">
+<div class="p-6 border-b border-outline-variant bg-surface-container-lowest shrink-0">
+<span class="font-label-sm text-secondary uppercase tracking-wider mb-1 block">Module 3</span>
+<h2 class="font-headline-md text-on-surface">Data Synthesis</h2>
+<div class="mt-4 flex items-center gap-3">
+<div class="flex-1 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[40%] rounded-full relative overflow-hidden">
+<div class="absolute inset-0 bg-white/20 w-full h-full animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+<span class="font-label-sm text-on-surface-variant">40%</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-2 no-scrollbar bg-surface-container-lowest">
+<!-- Lesson 1: Completed -->
+<a class="block p-4 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent" href="#">
+<div class="flex items-start gap-3">
+<div class="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h3 class="font-label-md text-on-surface mb-1">1. Organizing your raw data</h3>
+<div class="flex items-center gap-2 font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+<span>15:30</span>
+</div>
+</div>
+</div>
+</a>
+<!-- Lesson 2: Completed -->
+<a class="block p-4 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent" href="#">
+<div class="flex items-start gap-3">
+<div class="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h3 class="font-label-md text-on-surface mb-1">2. Thematic coding basics</h3>
+<div class="flex items-center gap-2 font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+<span>22:15</span>
+</div>
+</div>
+</div>
+</a>
+<!-- Lesson 3: Now Playing (Active) -->
+<div class="block p-4 rounded-xl bg-primary-container/10 border border-primary-container/20 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex items-start gap-3">
+<div class="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div>
+<h3 class="font-label-md text-primary font-bold mb-1">3. Turning notes into insight clusters</h3>
+<div class="flex items-center gap-2 font-label-sm text-primary">
+<span class="flex gap-0.5 items-end h-3">
+<span class="w-0.5 bg-primary h-full animate-[pulse_1s_ease-in-out_infinite]"></span>
+<span class="w-0.5 bg-primary h-2/3 animate-[pulse_1.2s_ease-in-out_infinite_0.2s]"></span>
+<span class="w-0.5 bg-primary h-4/5 animate-[pulse_0.9s_ease-in-out_infinite_0.4s]"></span>
+</span>
+<span>Now Playing</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Lesson 4: Locked -->
+<div class="block p-4 rounded-xl opacity-60 grayscale-[50%] pointer-events-none">
+<div class="flex items-start gap-3">
+<div class="mt-0.5 shrink-0 w-6 h-6 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<div>
+<h3 class="font-label-md text-on-surface mb-1">4. Validating insights with stakeholders</h3>
+<div class="flex items-center gap-2 font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+<span>18:45</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Lesson 5: Locked -->
+<div class="block p-4 rounded-xl opacity-60 grayscale-[50%] pointer-events-none">
+<div class="flex items-start gap-3">
+<div class="mt-0.5 shrink-0 w-6 h-6 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<div>
+<h3 class="font-label-md text-on-surface mb-1">5. Module Assessment</h3>
+<div class="flex items-center gap-2 font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">assignment</span>
+<span>10 Questions</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Persistent Footer Bar -->
+<div class="h-20 bg-surface border-t border-outline-variant shrink-0 flex items-center justify-between px-lg z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<div class="hidden sm:block">
+<p class="font-label-md text-on-surface">Module 3: Data Synthesis</p>
+<p class="font-label-sm text-on-surface-variant">Lesson 3 of 5</p>
+</div>
+<div class="flex items-center gap-4 w-full sm:w-auto justify-end">
+<button class="h-12 px-6 rounded-lg font-label-md text-on-surface bg-surface-container-high hover:bg-surface-variant border border-outline-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+                    Discuss
+                </button>
+<button class="h-12 px-8 rounded-lg font-label-md text-white bg-primary hover:bg-secondary transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+                    Mark Lesson Complete
+                </button>
+<button aria-disabled="true" class="h-12 px-4 rounded-lg font-label-md text-primary bg-primary-fixed hover:bg-inverse-primary transition-colors flex items-center gap-2" disabled="" style="opacity: 0.5; cursor: not-allowed;">
+                    Next Lesson
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

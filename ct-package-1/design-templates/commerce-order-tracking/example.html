@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Tracking - Commerce Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#eaddff",
+                      "on-secondary-container": "#fffbff",
+                      "on-tertiary-container": "#ffece5",
+                      "on-secondary-fixed": "#25005a",
+                      "outline-variant": "#c3c6d7",
+                      "tertiary-fixed": "#ffdbca",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#8a4cfc",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#b54e00",
+                      "surface-container-high": "#e2e7ff",
+                      "on-tertiary-fixed-variant": "#783200",
+                      "surface-bright": "#faf8ff",
+                      "surface-container-highest": "#dae2fd",
+                      "on-surface-variant": "#434655",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#0053db",
+                      "primary-container": "#2563eb",
+                      "on-primary-fixed": "#00174b",
+                      "surface-variant": "#dae2fd",
+                      "on-background": "#131b2e",
+                      "surface-dim": "#d2d9f4",
+                      "background": "#faf8ff",
+                      "tertiary-fixed-dim": "#ffb690",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#eef0ff",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#dbe1ff",
+                      "on-tertiary-fixed": "#341100",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "primary": "#004ac6",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-low": "#f2f3ff",
+                      "surface": "#faf8ff",
+                      "secondary": "#712ae2",
+                      "inverse-primary": "#b4c5ff",
+                      "surface-container": "#eaedff",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "on-primary-container": "#eeefff",
+                      "on-surface": "#131b2e",
+                      "tertiary": "#8e3c00",
+                      "inverse-surface": "#283044",
+                      "outline": "#737686",
+                      "trust-teal": "#0d9488", // Added for prompt requirements
+                      "commerce-orange": "#f97316" // Added for prompt requirements
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter-tablet": "20px",
+                      "stack-sm": "8px",
+                      "stack-xl": "40px",
+                      "stack-xs": "4px",
+                      "stack-lg": "24px",
+                      "margin-mobile": "16px",
+                      "gutter-desktop": "24px",
+                      "grid-max-width": "1440px",
+                      "stack-md": "16px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "product-title": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "page-title": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "hero-title": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "hero-title-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "section-title": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "code-sm": [
+                              "IBM Plex Mono"
+                      ]
+              },
+              "fontSize": {
+                      "product-title": [
+                              "15px",
+                              {
+                                      "lineHeight": "22px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "page-title": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "hero-title": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "750"
+                              }
+                      ],
+                      "hero-title-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "38px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "750"
+                              }
+                      ],
+                      "section-title": [
+                              "22px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "650"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .material-symbols-outlined.filled {
+          font-variation-settings: 'FILL' 1;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            right: 24px;
+            height: 4px;
+            background-color: #c3c6d7; /* outline-variant */
+            z-index: 0;
+            border-radius: 2px;
+        }
+        .timeline-progress {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            height: 4px;
+            background-color: #0d9488; /* trust-teal */
+            z-index: 1;
+            border-radius: 2px;
+            width: 60%; /* Represents progress */
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body data-show-widget="true" class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar (Shared Component) -->
+<!-- Suppressed active state highlighting as this is a specific order tracking page, not a top-level nav destination -->
+<header class="bg-surface border-b border-outline-variant shadow-sm w-full sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-gutter-desktop max-w-grid-max-width mx-auto h-[64px]">
+<div class="flex items-center gap-stack-lg">
+<a class="text-page-title font-page-title font-extrabold text-primary" href="#">Commerce Marketplace</a>
+<nav class="hidden md:flex gap-stack-lg ml-stack-xl">
+<a class="text-on-surface-variant hover:text-primary text-label-caps font-label-caps" href="#">Categories</a>
+<a class="text-on-surface-variant hover:text-primary text-label-caps font-label-caps" href="#">Deals</a>
+<a class="text-on-surface-variant hover:text-primary text-label-caps font-label-caps" href="#">What's New</a>
+<a class="text-on-surface-variant hover:text-primary text-label-caps font-label-caps" href="#">Sell</a>
+</nav>
+</div>
+<div class="flex items-center gap-stack-md">
+<button aria-label="Location" class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">location_on</span>
+</button>
+<button aria-label="Cart" class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-label-caps font-label-caps hidden lg:inline">Cart</span>
+</button>
+<button aria-label="Seller Hub" class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">storefront</span>
+<span class="text-label-caps font-label-caps hidden lg:inline">Seller Hub</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container overflow-hidden border border-outline-variant ml-2 cursor-pointer hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined w-full h-full flex items-center justify-center text-on-surface-variant">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow w-full max-w-grid-max-width mx-auto px-margin-mobile md:px-gutter-desktop py-stack-xl">
+<!-- Page Header -->
+<div class="mb-stack-xl flex flex-col md:flex-row md:items-end justify-between gap-stack-md">
+<div>
+<nav aria-label="Breadcrumb" class="flex text-body-sm font-body-sm text-on-surface-variant mb-stack-sm">
+<ol class="inline-flex items-center space-x-1 md:space-x-2">
+<li class="inline-flex items-center">
+<a class="hover:text-primary" href="#">Home</a>
+</li>
+<li>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[16px] mx-1">chevron_right</span>
+<a class="hover:text-primary" href="#">Orders</a>
+</div>
+</li>
+<li aria-current="page">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[16px] mx-1">chevron_right</span>
+<span class="text-on-surface">Order #ORD-2024-8842</span>
+</div>
+</li>
+</ol>
+</nav>
+<h1 class="text-page-title font-page-title text-on-surface">Track Your Order</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-stack-xs">Estimated Delivery: <span class="font-semibold text-on-surface">Thursday, Oct 24</span></p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="h-[40px] px-4 rounded border border-outline-variant text-on-surface font-label-caps text-label-caps hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+                    Invoice
+                </button>
+<button class="h-[40px] px-4 rounded bg-primary text-on-primary font-label-caps text-label-caps hover:bg-primary-fixed-variant hover:text-on-primary-fixed transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+                    Need Help?
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+<!-- Left Column: Tracking & Status -->
+<div class="lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Hero Status Card -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm p-stack-lg relative overflow-hidden">
+<!-- Decorative Gradient -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-surface-tint opacity-5 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none"></div>
+<div class="flex items-start justify-between relative z-10">
+<div>
+<div class="flex items-center gap-2 mb-stack-sm">
+<span class="material-symbols-outlined filled text-trust-teal">local_shipping</span>
+<span class="text-label-caps font-label-caps text-trust-teal tracking-wider uppercase">In Transit</span>
+</div>
+<h2 class="text-section-title font-section-title text-on-surface">Shipped - On its way to your city</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-stack-xs">Carrier: FastFreight Express • Tracking ID: FX993822100US</p>
+</div>
+<button class="h-[32px] px-3 rounded-full border border-primary text-primary font-label-caps text-label-caps hover:bg-surface-container-low transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+                            Copy
+                        </button>
+</div>
+<!-- Visual Timeline (Desktop Horizontal) -->
+<div class="mt-stack-xl relative hidden md:block px-stack-lg pb-stack-md">
+<div class="timeline-line"></div>
+<div class="timeline-progress"></div>
+<div class="relative z-10 flex justify-between">
+<!-- Step 1: Placed -->
+<div class="flex flex-col items-center w-24 -ml-12">
+<div class="w-12 h-12 rounded-full bg-trust-teal text-white flex items-center justify-center mb-stack-sm shadow-sm ring-4 ring-surface">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<span class="text-label-caps font-label-caps text-on-surface text-center">Order Placed</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant text-center mt-1">Oct 20, 09:41 AM</span>
+</div>
+<!-- Step 2: Confirmed -->
+<div class="flex flex-col items-center w-24 -ml-6">
+<div class="w-12 h-12 rounded-full bg-trust-teal text-white flex items-center justify-center mb-stack-sm shadow-sm ring-4 ring-surface">
+<span class="material-symbols-outlined">inventory</span>
+</div>
+<span class="text-label-caps font-label-caps text-on-surface text-center">Seller Confirmed</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant text-center mt-1">Oct 21, 14:20 PM</span>
+</div>
+<!-- Step 3: Shipped (Current) -->
+<div class="flex flex-col items-center w-24">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center mb-stack-sm shadow-lg ring-4 ring-primary-fixed animate-pulse">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<span class="text-label-caps font-label-caps text-primary text-center font-bold">Shipped</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant text-center mt-1">Oct 22, 08:15 AM</span>
+</div>
+<!-- Step 4: Out for Delivery -->
+<div class="flex flex-col items-center w-24 -mr-6 opacity-50">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest border-2 border-outline-variant text-on-surface-variant flex items-center justify-center mb-stack-sm ring-4 ring-surface">
+<span class="material-symbols-outlined">airport_shuttle</span>
+</div>
+<span class="text-label-caps font-label-caps text-on-surface-variant text-center">Out for Delivery</span>
+</div>
+<!-- Step 5: Delivered -->
+<div class="flex flex-col items-center w-24 -mr-12 opacity-50">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest border-2 border-outline-variant text-on-surface-variant flex items-center justify-center mb-stack-sm ring-4 ring-surface">
+<span class="material-symbols-outlined">home</span>
+</div>
+<span class="text-label-caps font-label-caps text-on-surface-variant text-center">Delivered</span>
+</div>
+</div>
+</div>
+<!-- Visual Timeline (Mobile Vertical) -->
+<div class="mt-stack-lg relative md:hidden">
+<div class="absolute left-6 top-0 bottom-0 w-1 bg-outline-variant rounded"></div>
+<div class="absolute left-6 top-0 h-[60%] w-1 bg-trust-teal rounded"></div>
+<div class="flex flex-col gap-stack-lg">
+<div class="flex gap-stack-md items-start relative z-10">
+<div class="w-12 h-12 rounded-full bg-trust-teal text-white flex items-center justify-center shrink-0 ring-4 ring-surface">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div class="pt-2">
+<h4 class="text-product-title font-product-title text-on-surface">Order Placed</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Oct 20, 09:41 AM</p>
+</div>
+</div>
+<div class="flex gap-stack-md items-start relative z-10">
+<div class="w-12 h-12 rounded-full bg-trust-teal text-white flex items-center justify-center shrink-0 ring-4 ring-surface">
+<span class="material-symbols-outlined">inventory</span>
+</div>
+<div class="pt-2">
+<h4 class="text-product-title font-product-title text-on-surface">Seller Confirmed</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Oct 21, 14:20 PM</p>
+</div>
+</div>
+<div class="flex gap-stack-md items-start relative z-10">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 ring-4 ring-primary-fixed">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div class="pt-2">
+<h4 class="text-product-title font-product-title text-primary font-bold">Shipped</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Oct 22, 08:15 AM</p>
+<p class="text-body-sm font-body-sm text-on-surface mt-1 bg-surface-container-low p-2 rounded">Package has left the regional facility in Denver, CO.</p>
+</div>
+</div>
+<div class="flex gap-stack-md items-start relative z-10 opacity-50">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest border-2 border-outline-variant text-on-surface-variant flex items-center justify-center shrink-0 ring-4 ring-surface">
+<span class="material-symbols-outlined">airport_shuttle</span>
+</div>
+<div class="pt-2">
+<h4 class="text-product-title font-product-title text-on-surface-variant">Out for Delivery</h4>
+</div>
+</div>
+<div class="flex gap-stack-md items-start relative z-10 opacity-50">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest border-2 border-outline-variant text-on-surface-variant flex items-center justify-center shrink-0 ring-4 ring-surface">
+<span class="material-symbols-outlined">home</span>
+</div>
+<div class="pt-2">
+<h4 class="text-product-title font-product-title text-on-surface-variant">Delivered</h4>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Carrier Updates List -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm p-stack-lg">
+<h3 class="text-section-title font-section-title text-on-surface mb-stack-md">Detailed Updates</h3>
+<div class="space-y-stack-md border-l-2 border-surface-container-highest ml-3 pl-stack-md">
+<div class="relative">
+<div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-primary outline outline-4 outline-surface"></div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-1">Oct 22 • 08:15 AM</p>
+<p class="text-product-title font-product-title text-on-surface">Departed Regional Facility</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Denver, CO</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-outline-variant outline outline-4 outline-surface"></div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-1">Oct 21 • 11:30 PM</p>
+<p class="text-product-title font-product-title text-on-surface">Arrived at Regional Facility</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Denver, CO</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-outline-variant outline outline-4 outline-surface"></div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-1">Oct 21 • 03:45 PM</p>
+<p class="text-product-title font-product-title text-on-surface">Package Accepted by Carrier</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Seattle, WA</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-outline-variant outline outline-4 outline-surface"></div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-1">Oct 20 • 09:41 AM</p>
+<p class="text-product-title font-product-title text-on-surface">Order Information Received</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Seattle, WA</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary & Map -->
+<div class="lg:col-span-4 flex flex-col gap-stack-lg">
+<!-- Map Card -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden h-[240px] relative">
+<!-- Faux Map Background via Image -->
+<img alt="Map showing current package location in Denver, Colorado." class="w-full h-full object-cover opacity-80" data-alt="A stylized, modern digital map interface displayed on a screen in a light-mode color palette. The map shows a high-level view of a city grid with clean, minimalist lines in shades of pale gray and white, accented by a primary blue color. A sleek, animated marker or vehicle icon sits confidently on a route line, indicating live tracking. The overall aesthetic is corporate, precise, and tech-forward, avoiding any cluttered street details in favor of a clean, high-end dashboard look." data-location="Denver, CO" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkxSH7fRNYbhI1diwl7C8_xvhBb_SQql7x9-DEGZT5gjoUmgFiMP2Xm-LNsvOm8rMfi0xWZInm8C_37BJLO7nX0npIanlNShXBQqDkt2nDaijWiBFD_u7kVlmwtJtwP4O6Dg81Y23Jh5u1wlPDSJAXNsfsuTsnSkkjlc92w4JoKD_HltI56LufcFmO83BasV7ApuRrCU-5JY6WO1OpcN7m4Djq0u1xPzf07NJ68HZdMz-wDdhyhh7_KQ7xFxjCONSk2RRzNu6GIQ"/>
+<!-- Gradient overlay to make text readable if needed, though mostly decorative here -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent"></div>
+<!-- Floating Map Badge -->
+<div class="absolute bottom-stack-md left-stack-md right-stack-md bg-surface/90 backdrop-blur-md rounded-lg border border-outline-variant shadow-lg p-stack-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</div>
+<div>
+<p class="text-label-caps font-label-caps text-on-surface">Current Location</p>
+<p class="text-product-title font-product-title text-on-surface font-semibold">Denver, CO</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Summary Card -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm p-stack-lg">
+<h3 class="text-section-title font-section-title text-on-surface mb-stack-md">Order Summary</h3>
+<!-- Item List -->
+<div class="space-y-stack-md mb-stack-lg">
+<!-- Item 1 -->
+<div class="flex gap-stack-md items-start">
+<div class="w-16 h-16 rounded-lg border border-outline-variant overflow-hidden shrink-0 bg-surface-container-low">
+<img alt="Wireless Noise-Cancelling Headphones" class="w-full h-full object-cover" data-alt="A product shot of premium wireless noise-cancelling headphones resting on a pristine white surface. The headphones are sleek, modern, and matte black, featuring smooth curves and high-quality earpads. The lighting is soft and studio-like, casting gentle shadows that emphasize the product's high-end build quality. The setting is minimal and clean, perfectly aligning with a corporate modern e-commerce aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjEIWWiWdJb-9UuAxyexihsPxMtaiHOi-DWoQm4_XYlnVhyCNgbNVEzGPvAqfPj13XZ4tmE9WIDecrCKJW0mL6avuTSnqBT9O2fPENreZEdITVFa5rEAPw4Ujd5JJGOemufRuPwqdnqIRT_pNnt2vMjqlmpjQOdJ-A3K9myxvA_o0hVQKcWiyPm0h2RwnZR3ynbMtxY0HgHQmfQ_5MJdWt09TDPrMFK9VY5jRKTXxzZpYp1CEzXyQADMbsQQanWRsXXMUna6xjjA"/>
+</div>
+<div class="flex-grow">
+<h4 class="text-product-title font-product-title text-on-surface line-clamp-2">Sony WH-1000XM5 Wireless Noise-Cancelling Headphones</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Qty: 1 • Midnight Blue</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-product-title font-product-title text-on-surface font-semibold">$348.00</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-stack-md items-start">
+<div class="w-16 h-16 rounded-lg border border-outline-variant overflow-hidden shrink-0 bg-surface-container-low">
+<img alt="Premium Headphone Stand" class="w-full h-full object-cover" data-alt="A minimalist aluminum headphone stand sitting on a clean, light-colored desk. The stand has a sleek, industrial design with an elegant arched top. The studio lighting highlights the brushed metal texture of the stand, creating a premium, modern feel. The background is a soft, out-of-focus white wall, ensuring the product is the absolute focal point in a high-density e-commerce layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG5xa4P48li3PKH4WtoLc7IIcSHGS-fTdU62m0GXlurbI_67NwqPA5qKoWAoxybHC_QtqSsuU5j6i1iFnT2WzK7R0ISgComnsMnkKmMi0fjQOUdHjqZ3KQnECvs-BtiNiDVO2Fzgrhg-Zew7Ho0UlCt7K59FR7gvnS-k27SIxbDpWjCnUoLpYrqDnb0OiQl47vb4r1alZpt-_7SZr5cHDReyRJSGTLNkcwbMKPz712B9LGojBbG2U097II8Anb_MLNA-kv-aUGhQ"/>
+</div>
+<div class="flex-grow">
+<h4 class="text-product-title font-product-title text-on-surface line-clamp-2">Aluminum Headphone Stand with Cable Management</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Qty: 1 • Space Gray</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-product-title font-product-title text-on-surface font-semibold">$45.00</p>
+</div>
+</div>
+</div>
+<hr class="border-outline-variant mb-stack-md"/>
+<!-- Totals -->
+<div class="space-y-2 mb-stack-lg">
+<div class="flex justify-between text-body-md font-body-md text-on-surface-variant">
+<span>Subtotal (2 items)</span>
+<span>$393.00</span>
+</div>
+<div class="flex justify-between text-body-md font-body-md text-on-surface-variant">
+<span>Shipping</span>
+<span>Free</span>
+</div>
+<div class="flex justify-between text-body-md font-body-md text-on-surface-variant">
+<span>Tax</span>
+<span>$31.44</span>
+</div>
+<div class="flex justify-between text-section-title font-section-title text-on-surface pt-2">
+<span>Total</span>
+<span>$424.44</span>
+</div>
+</div>
+<!-- Trust Indicator & Actions -->
+<div class="bg-surface-container-low rounded-lg p-stack-md flex items-center gap-3 mb-stack-md">
+<span class="material-symbols-outlined text-trust-teal">verified_user</span>
+<div>
+<p class="text-product-title font-product-title text-on-surface">Sold by TechHaven Official</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Verified Marketplace Seller</p>
+</div>
+</div>
+<button class="w-full h-[40px] rounded border border-primary text-primary font-label-caps text-label-caps hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+                        Contact Seller
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-highest border-t border-outline-variant w-full mt-auto">
+<div class="w-full py-stack-xl px-gutter-desktop grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-stack-lg max-w-grid-max-width mx-auto">
+<div class="col-span-2 lg:col-span-1">
+<p class="text-product-title font-product-title font-bold text-on-surface mb-stack-sm">Commerce Marketplace</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">© 2024 Commerce Marketplace. Secure &amp; Trusted Shopping.</p>
+</div>
+<div class="flex flex-col gap-2">
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary outline-none" href="#">About Us</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary outline-none" href="#">Seller Registration</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary outline-none" href="#">Buyer Protection</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary outline-none" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary outline-none" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>News — Breaking News Feed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+              "background": "#f8fafc",
+              "surface": "#ffffff",
+              "surface-dim": "#dde3ea",
+              "surface-bright": "#ffffff",
+              "surface-container": "#eceef0",
+              "surface-container-low": "#f2f4f6",
+              "surface-container-high": "#e6e8ea",
+              "surface-container-highest": "#e0e3e5",
+              "surface-container-lowest": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "surface-tint": "#4d5f7d",
+              "outline": "#75777e",
+              "outline-variant": "#c4c6ce",
+              "on-background": "#191c1e",
+              "on-surface": "#191c1e",
+              "on-surface-variant": "#44474d",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-error": "#ffffff",
+              "on-primary-container": "#7587a7",
+              "on-secondary-container": "#fffbff",
+              "on-tertiary-container": "#0c92b3",
+              "on-primary-fixed": "#071c36",
+              "on-secondary-fixed": "#001551",
+              "on-tertiary-fixed": "#001f28",
+              "on-primary-fixed-variant": "#364764",
+              "on-secondary-fixed-variant": "#0039b5",
+              "on-tertiary-fixed-variant": "#004e61",
+              "on-error-container": "#93000a",
+              "inverse-primary": "#b5c7ea",
+              "inverse-surface": "#2d3133",
+              "inverse-on-surface": "#eff1f3",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "secondary": "#1d4ed8",
+              "secondary-fixed": "#dce1ff",
+              "secondary-fixed-dim": "#b7c4ff",
+              "secondary-container": "#4069f2",
+              "tertiary": "#00070a",
+              "tertiary-container": "#00222c",
+              "tertiary-fixed": "#b7eaff",
+              "tertiary-fixed-dim": "#6cd3f7",
+              "primary": "#b91c1c",
+              "primary-container": "#991b1b",
+              "primary-fixed": "#b91c1c",
+              "primary-fixed-dim": "#b91c1c"
+
+      },
+      spacing: {
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "32px",
+              "gutter": "24px",
+              "base": "4px",
+              "margin-desktop": "32px",
+              "margin-mobile": "16px"
+
+      },
+      borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+
+      },
+      fontFamily: {
+              "body-lg": [
+                            "Inter"
+              ],
+              "body-md": [
+                            "Inter"
+              ],
+              "body-sm": [
+                            "Inter"
+              ],
+              "headline-lg": [
+                            "Inter"
+              ],
+              "headline-md": [
+                            "Inter"
+              ],
+              "headline-sm": [
+                            "Inter"
+              ],
+              "display-lg": [
+                            "Inter"
+              ],
+              "label-md": [
+                            "JetBrains Mono"
+              ],
+              "label-sm": [
+                            "JetBrains Mono"
+              ]
+
+      },
+      fontSize: {
+              "display-lg": [
+                            "40px",
+                            {
+                                          "lineHeight": "48px",
+                                          "letterSpacing": "-0.02em",
+                                          "fontWeight": "700"
+                            }
+              ],
+              "headline-lg": [
+                            "28px",
+                            {
+                                          "lineHeight": "36px",
+                                          "letterSpacing": "-0.01em",
+                                          "fontWeight": "700"
+                            }
+              ],
+              "headline-md": [
+                            "22px",
+                            {
+                                          "lineHeight": "28px",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "headline-sm": [
+                            "18px",
+                            {
+                                          "lineHeight": "24px",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "body-lg": [
+                            "16px",
+                            {
+                                          "lineHeight": "24px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "body-md": [
+                            "14px",
+                            {
+                                          "lineHeight": "20px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "body-sm": [
+                            "13px",
+                            {
+                                          "lineHeight": "18px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "label-md": [
+                            "12px",
+                            {
+                                          "lineHeight": "16px",
+                                          "letterSpacing": "0.05em",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "label-sm": [
+                            "11px",
+                            {
+                                          "lineHeight": "16px",
+                                          "letterSpacing": "0.06em",
+                                          "fontWeight": "600"
+                            }
+              ]
+
+      }
+    }
+  }
+}
+</script>
+<style>
+body { font-family: 'Inter', sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head><div class="min-h-screen bg-background text-on-background antialiased"><div class="bg-primary text-on-primary px-gutter py-sm flex items-center gap-md sticky top-0 z-50"><span class="text-label-sm font-bold uppercase tracking-wider">🔴 LIVE</span><span class="text-headline-sm font-semibold ml-sm">Fed decision — live coverage</span><span class="font-label-md text-label-md text-on-primary/70 ml-auto">Updated 14:47</span></div><div class="max-w-3xl mx-auto px-gutter py-lg"><div class="flex gap-md py-md border-b border-outline-variant"><div class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap pt-xs min-w-12">14:47</div><div><span class="inline-block bg-primary text-on-primary text-label-sm font-bold px-sm py-xs rounded-sm mb-xs">LATEST</span><br/><div class="text-headline-sm font-bold mb-xs">Powell press conference ends — dollar strengthens</div><div class="text-body-sm text-on-surface-variant leading-relaxed">The Fed chair closed the press conference without offering new forward guidance. Dollar index up 0.4%.</div></div></div><div class="flex gap-md py-md border-b border-outline-variant"><div class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap pt-xs min-w-12">14:32</div><div><div class="text-headline-sm font-bold mb-xs">Fed holds rates at 5.25–5.5% — fifth consecutive hold</div><div class="text-body-sm text-on-surface-variant leading-relaxed">The FOMC voted unanimously to maintain the target range, citing persistent core inflation above 2%.</div></div></div><div class="flex gap-md py-md border-b border-outline-variant"><div class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap pt-xs min-w-12">14:15</div><div><div class="text-headline-sm font-bold mb-xs">Markets pricing first cut no earlier than Q4 2026</div><div class="text-body-sm text-on-surface-variant leading-relaxed">Futures markets repriced sharply — only 18% probability of a June cut remaining.</div></div></div><div class="flex gap-md py-md border-b border-outline-variant"><div class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap pt-xs min-w-12">13:58</div><div><div class="text-headline-sm font-bold mb-xs">Statement released — more hawkish than expected</div><div class="text-body-sm text-on-surface-variant leading-relaxed">Language around sufficient further progress on inflation has been significantly strengthened.</div></div></div></div></div></body></html>

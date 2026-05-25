@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Delivora - Your Basket</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#25005a",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "surface-dim": "#d2d9f4",
+                        "primary-container": "#2563eb",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-tint": "#0053db",
+                        "on-primary-container": "#eeefff",
+                        "tertiary": "#943700",
+                        "on-surface": "#131b2e",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-highest": "#dae2fd",
+                        "on-background": "#131b2e",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-error": "#ffffff",
+                        "surface": "#faf8ff",
+                        "secondary": "#712ae2",
+                        "surface-container-high": "#e2e7ff",
+                        "inverse-surface": "#283044",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "secondary-container": "#8a4cfc",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#eaedff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#bc4800",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "outline": "#737686",
+                        "outline-variant": "#c3c6d7",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-surface-variant": "#434655",
+                        "primary": "#004ac6",
+                        "on-tertiary-fixed": "#360f00",
+                        "background": "#faf8ff",
+                        "on-tertiary-container": "#ffede6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-mobile": "16px",
+                        "stack-md": "16px",
+                        "column-mobile": "4",
+                        "stack-lg": "24px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "base-unit": "4px"
+                    },
+                    "fontFamily": {
+                        "section-title": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body": ["Inter"],
+                        "page-title": ["Inter"],
+                        "hero": ["Inter"],
+                        "hero-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "section-title": ["22px", { "lineHeight": "28px", "fontWeight": "650" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "page-title": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "hero": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "hero-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "750" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background font-body min-h-screen flex flex-col md:hidden pb-32">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-4 h-16 w-full sticky top-0 z-50 bg-surface dark:bg-surface-container-highest shadow-sm">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant active:scale-95 duration-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="font-page-title text-page-title-mobile tracking-tight text-primary">Your Basket</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Burger Joint Downtown</p>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors text-primary active:scale-95 duration-200">
+<span class="material-symbols-outlined">delete_outline</span>
+</button>
+</header>
+<main class="flex-1 px-margin-mobile pt-stack-md flex flex-col gap-stack-lg">
+<!-- Basket Items List -->
+<section class="flex flex-col gap-stack-sm">
+<!-- Item 1 -->
+<div class="bg-surface rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.05)] flex gap-4 items-start">
+<img alt="Double Cheeseburger" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="A close-up of a juicy double cheeseburger on a rustic wooden board, shot with professional studio lighting. The burger features melted cheddar, crisp lettuce, and a glossy brioche bun. The lighting highlights the textures of the fresh ingredients, creating an appetizing and high-end culinary presentation. The background is slightly blurred to emphasize the main subject." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYSWa_ruN3bcJyHXLS8bjSEBnwGhC-v1kBMAfczWXNoJ7y6FPEM-X2TIdX9LeK3CS27Ju6d2ssPcAiWAndFrYkd3kke_0E1o3PwP1g2rArAI7rrgX4d0KgP-EY6FoGSGxPEdjdqhe-u6RZDUOLt85o5Tyz5TxL2CrllGjnmIYvW5wGOHmBVW9hfqTHOu-YN-Hcz_Xyd_VhCLrF5uh8oxKPSUpQ3xHzAYHo4knxABGCTlaXIGU3X00XdyPIFqFaY7rCnwnDDrdv5UQJ"/>
+<div class="flex-1 flex flex-col gap-1">
+<h3 class="font-section-title text-body font-semibold">Double Smash Burger</h3>
+<p class="text-on-surface-variant text-label-sm line-clamp-2">Extra pickles, no onions, brioche bun.</p>
+<div class="font-semibold text-primary mt-1">$14.50</div>
+</div>
+<div class="flex flex-col items-center gap-2 bg-surface-container-low rounded-full py-1 px-1">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+</button>
+<span class="font-label-sm font-bold w-6 text-center">1</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 18px;">remove</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.05)] flex gap-4 items-start">
+<img alt="Truffle Fries" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="A basket of golden, crispy truffle fries sprinkled with parmesan cheese and fresh parsley. The fries are perfectly lit to show their crunchy exterior, resting on a white parchment paper inside a modern wire basket. A small ramekin of garlic aioli sits next to it. The scene conveys a premium, mouth-watering dining experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4oOo-3fSX44u5l1GxzHlIhRqACuVbRCGzuq6m-aFV6i6vLMnpsFWRddgBkiRIXjA5htxmH7FUsAH3YtDJ-UK9-30zBlDjJqVPAvULgkx8eeU_KqvquyWi0lh_HmUAoVVhPLEEfm6j1WoAaym5QzYE1oaP7dRXelxKQmQawzngyS0biaSyll7FZVh9KH3m6fPD7YGWH0uPw7tdDxYlwDhMVu8V1SuXrK-yG7RBqHYfqNeGNplf9RBYHx27gn7FQpD1VRoPtR4JIoM5"/>
+<div class="flex-1 flex flex-col gap-1">
+<h3 class="font-section-title text-body font-semibold">Truffle Parmesan Fries</h3>
+<p class="text-on-surface-variant text-label-sm line-clamp-2">Side of garlic aioli.</p>
+<div class="font-semibold text-primary mt-1">$6.50</div>
+</div>
+<div class="flex flex-col items-center gap-2 bg-surface-container-low rounded-full py-1 px-1">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+</button>
+<span class="font-label-sm font-bold w-6 text-center">2</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 18px;">remove</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Frequently Added Together -->
+<section class="flex flex-col gap-stack-sm">
+<h2 class="font-section-title text-section-title">Frequently added together</h2>
+<div class="flex overflow-x-auto gap-4 pb-4 hide-scrollbar -mx-margin-mobile px-margin-mobile">
+<!-- Add-on 1 -->
+<div class="min-w-[140px] bg-surface rounded-xl p-3 shadow-[0_4px_12px_rgba(15,23,42,0.05)] flex flex-col gap-2 relative border border-surface-container-high">
+<img alt="Cola" class="w-full h-24 object-cover rounded-lg" data-alt="A cold, refreshing glass of cola filled to the brim with ice cubes, with condensation forming on the outside of the glass. The background is a clean, bright white to isolate the subject, highlighting the deep amber color of the beverage and the sparkling highlights on the ice. The image feels crisp, modern, and instantly thirst-quenching." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjQI2P8OkwtBb74uxGz3y_VhmCQNdzcSyIowTJMzUXgDdzNF-sP743tcQSZZGLyQVhPvaaoK3-sxnQl4xTvaYsz30aOvR7iExzbZ0wo0sjJgkOppV-a1UjsGCRQVE_8SDHyDCYI0msYNtS5Ek8s0Mo0O3QYI_wfebSEFFBfIgrsJmnhYsbLNTJH7Y8MPVo4qB3dffT9tKSB8rHFKRL94JHLZ8R-hcM9odPx7qz3Ws6zzB6z6ZhVZ-8opGmRQsB7wXAHzHGbDfEROaZ"/>
+<button class="absolute top-2 right-2 bg-primary text-on-primary w-8 h-8 rounded-full flex items-center justify-center shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+</button>
+<div>
+<h4 class="font-label-sm text-body font-semibold line-clamp-1">Classic Cola</h4>
+<p class="font-semibold text-primary text-label-sm mt-1">$2.50</p>
+</div>
+</div>
+<!-- Add-on 2 -->
+<div class="min-w-[140px] bg-surface rounded-xl p-3 shadow-[0_4px_12px_rgba(15,23,42,0.05)] flex flex-col gap-2 relative border border-surface-container-high">
+<img alt="Milkshake" class="w-full h-24 object-cover rounded-lg" data-alt="A decadent chocolate milkshake topped with a generous swirl of whipped cream and chocolate drizzle, served in a tall classic diner glass. The lighting is bright and inviting, emphasizing the rich, creamy texture of the shake against a soft, light-toned background. The presentation is premium, playful, and highly appetizing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7HbySwknMbhY-HAzVcV0zlJeTfmmtVvLtMXBlLbMGfGnzRRU3GFu_mcI_avCcOI8WhrFMuC1sMY0EdHOiODaNeTFANbAwf9lz4H6sojJkohNaT5HdVoLu3VJ9qdVy6iL7oui-oHiSKCcZC7hFyBe5PxUoEBZxSk5U1d6De6FV9dmL3ppGFMcxMj2ASc0c2wbB0neo2oDmF6cEAxLE4sOlOAwSgaq7UTJ3xS_5VDHQ2vTv-iXDSfufKU5NWu9HynigKEk65Uq2c26h"/>
+<button class="absolute top-2 right-2 bg-primary text-on-primary w-8 h-8 rounded-full flex items-center justify-center shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+</button>
+<div>
+<h4 class="font-label-sm text-body font-semibold line-clamp-1">Choco Shake</h4>
+<p class="font-semibold text-primary text-label-sm mt-1">$5.00</p>
+</div>
+</div>
+</div>
+</section>
+<hr class="border-surface-container-high"/>
+<!-- Delivery & Payment Summary -->
+<section class="flex flex-col gap-stack-md bg-surface rounded-xl p-5 shadow-[0_4px_12px_rgba(15,23,42,0.05)]">
+<!-- Address -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider">Delivery to</p>
+<p class="font-body font-semibold">123 Main St, Apt 4B</p>
+</div>
+</div>
+<button class="text-primary font-label-sm font-bold uppercase hover:underline active:opacity-70">Edit</button>
+</div>
+<hr class="border-surface-container-high"/>
+<!-- Payment -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">credit_card</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider">Payment</p>
+<p class="font-body font-semibold flex items-center gap-2">
+                            •••• 4242 
+                        </p>
+</div>
+</div>
+<button class="text-primary font-label-sm font-bold uppercase hover:underline active:opacity-70">Change</button>
+</div>
+</section>
+<!-- Order Summary -->
+<section class="bg-surface rounded-xl p-5 shadow-[0_4px_12px_rgba(15,23,42,0.05)] flex flex-col gap-3">
+<h2 class="font-section-title text-section-title mb-2">Order Summary</h2>
+<div class="flex justify-between font-body text-on-surface-variant">
+<span>Subtotal</span>
+<span>$27.50</span>
+</div>
+<div class="flex justify-between font-body text-on-surface-variant">
+<span>Delivery Fee</span>
+<span>$2.99</span>
+</div>
+<div class="flex justify-between font-body text-on-surface-variant">
+<span>Service Fee <span class="material-symbols-outlined text-[14px] align-middle ml-1">info</span></span>
+<span>$1.50</span>
+</div>
+<hr class="border-surface-container-high my-2"/>
+<div class="flex justify-between font-section-title text-[20px] font-bold text-on-background">
+<span>Total</span>
+<span>$31.99</span>
+</div>
+</section>
+</main>
+<!-- Sticky Checkout Button -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-surface shadow-[0_-8px_24px_rgba(15,23,42,0.10)] p-4 pb-safe border-t border-outline-variant/30">
+<button class="w-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-on-primary font-page-title text-[18px] py-4 rounded-xl shadow-lg active:scale-[0.98] transition-transform flex items-center justify-between px-6">
+<span>Place Order</span>
+<span class="font-bold bg-white/20 px-3 py-1 rounded-lg backdrop-blur-sm">$31.99</span>
+</button>
+</div>
+</body></html>

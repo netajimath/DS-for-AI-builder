@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creator Channel - Design Systems Lab</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#0f1321",
+                        "primary-container": "#7c3aed",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "surface-container-lowest": "#0a0d1c",
+                        "on-secondary": "#650031",
+                        "on-tertiary": "#002a78",
+                        "on-secondary-container": "#ffd0dc",
+                        "surface-variant": "#303444",
+                        "on-primary-fixed": "#25005a",
+                        "on-primary-container": "#ede0ff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-tint": "#d2bbff",
+                        "on-tertiary-fixed": "#00174b",
+                        "background": "#0f1321",
+                        "surface-container-high": "#262939",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#2c303f",
+                        "tertiary-container": "#185ce4",
+                        "secondary-fixed": "#ffd9e2",
+                        "on-primary": "#3f008e",
+                        "surface-container": "#1b1f2e",
+                        "secondary-container": "#be0062",
+                        "tertiary-fixed": "#dbe1ff",
+                        "primary": "#d2bbff",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "surface-bright": "#353849",
+                        "surface-container-low": "#171b2a",
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "inverse-surface": "#dfe1f6",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "on-surface-variant": "#ccc3d8",
+                        "inverse-primary": "#732ee4",
+                        "tertiary": "#b4c5ff",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#d2bbff",
+                        "outline-variant": "#4a4455",
+                        "surface-container-highest": "#303444",
+                        "primary-fixed": "#eaddff",
+                        "outline": "#958da1",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#0f1321",
+                        "secondary": "#ffb1c7",
+                        "on-surface": "#dfe1f6",
+                        "on-secondary-fixed": "#3f001c",
+                        "on-tertiary-container": "#e0e5ff",
+                        "on-background": "#dfe1f6"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-mobile": "16px",
+                        "gutter-mobile": "16px",
+                        "unit": "4px",
+                        "rail-gap": "20px",
+                        "margin-desktop": "48px",
+                        "gutter-desktop": "24px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "display-hero": ["Sora"],
+                        "label-mono": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Sora"],
+                        "table-data": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "headline-md": ["20px", { lineHeight: "1.3", fontWeight: "600" }],
+                        "display-hero": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-mono": ["13px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "table-data": ["13px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "body-sm": ["14px", { lineHeight: "1.4", fontWeight: "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background-color: rgba(48, 52, 68, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 backdrop-blur-xl bg-surface/80 border-b border-outline-variant/20 shadow-sm">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-variant/50 transition-colors rounded-full p-2 active:scale-95 duration-150 md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary">StreamFlow</div>
+</div>
+<div class="hidden md:flex flex-1 max-w-2xl mx-8 relative items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-high border-outline-variant/30 border text-on-surface rounded-full py-2 pl-12 pr-4 focus:outline-none focus:border-primary transition-colors font-body-md text-body-md placeholder-on-surface-variant" placeholder="Search" type="text"/>
+<button class="absolute right-2 bg-surface-variant hover:bg-surface-variant/80 rounded-full p-1.5 transition-colors">
+<span class="material-symbols-outlined text-on-surface">mic</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center gap-2 bg-surface-variant/50 hover:bg-surface-variant transition-colors rounded-full px-4 py-2 text-on-surface font-body-sm active:scale-95 duration-150 border border-outline-variant/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                Create
+            </button>
+<button class="text-on-surface-variant hover:bg-surface-variant/50 transition-colors rounded-full p-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-variant/50 transition-colors rounded-full p-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Sidebar & Content Layout -->
+<div class="flex flex-1 pt-16">
+<!-- SideNav (Desktop) -->
+<nav class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] z-40 flex-col py-4 w-60 bg-surface-container border-r border-outline-variant/10">
+<div class="px-6 mb-4">
+<div class="flex items-center gap-3 mb-1">
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant/20" data-alt="A portrait of a young professional woman with a confident expression, set against a sleek, modern architectural background. The lighting is soft and natural, emphasizing high-end corporate modern aesthetics with subtle cool tones and a clean, minimalist environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp66SI0CLQ4kR-21lmxilzRyLSGfmo1wdDpO6byXnY9SYd8TERpudDorz779ZmVtDUdF9s0Myn-jC2eSEHC4xWewo5HtYKj3SMA5pYyE6CrQryLtDNT4rawNRj8uOgxgEVtGpfWi0Y0wQVBqmE9k8-nZSz9ESiH575aUYyTrtXgKclysoZLuUTvdinCJZLinPIj90La1jlPw306kE4eqRROtojrWPbczc6nAO6tBewWzwZZnxjyXYdlyoZPs_UvhBOc7zRhrIHX9I"/>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary text-sm">Creator Studio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-xs">Managing Channel</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant/30 rounded-xl px-4 py-3 mx-2 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-body-md text-body-md">Home</span>
+</a>
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 mx-2 transition-all active:translate-x-1 duration-200 font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-body-md text-body-md">Discovery</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant/30 rounded-xl px-4 py-3 mx-2 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">subscriptions</span>
+<span class="font-body-md text-body-md">Subscriptions</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant/30 rounded-xl px-4 py-3 mx-2 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">video_library</span>
+<span class="font-body-md text-body-md">Library</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant/30 rounded-xl px-4 py-3 mx-2 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md text-body-md">History</span>
+</a>
+</div>
+<div class="px-4 py-4 mt-auto space-y-2 border-t border-outline-variant/10">
+<button class="w-full bg-primary-container hover:bg-primary-container/80 text-on-primary-container rounded-full py-2 font-body-sm flex justify-center items-center gap-2 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sensors</span>
+                    Go Live
+                </button>
+</div>
+<div class="space-y-1 pb-4">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant/30 rounded-xl px-4 py-2 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant/30 rounded-xl px-4 py-2 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-sm text-body-sm">Feedback</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-60 w-full overflow-x-hidden">
+<!-- Channel Banner -->
+<div class="w-full h-48 md:h-64 lg:h-80 relative overflow-hidden bg-surface-container-high">
+<img alt="Channel Banner" class="w-full h-full object-cover" data-alt="A wide panoramic shot of a sleek, dark-themed technology workspace. Multiple high-resolution monitors display complex UI designs and design system grids. The room is illuminated by ambient purple and blue LED bias lighting, creating a cinematic, modern, and highly focused atmosphere suitable for a top-tier digital creator." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDINUwDTl70DSsGKFLU7xuJlCgU7KBIp95IbEGNqeQK-FWNM4MDNmFSp9gll_v5v8qfW0v-_DlOyMW846e32BSdVjB8E7MvB-KxaVZvWmoe-GqLOzNaqQrE2DTcWxdIGcCMrX9fNINnTgpiW2aCExHwj6gdGeS5y3HF2E-iZ7Q6o6o82LnllQbYqYyDjgrtuEwXjSi1dDBu-dmJSaUhazFgoGJ20JEByTQtaWah54CNvYMA_c0h5zWUcrC67UGocfmjmB3vOjNVbag"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+</div>
+<!-- Channel Header & Actions -->
+<div class="px-margin-mobile md:px-margin-desktop -mt-16 md:-mt-24 relative z-10 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row items-start md:items-end gap-6 md:gap-8">
+<div class="relative group">
+<img alt="Maya Rao Profile" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-4 border-background shadow-lg" data-alt="A close-up portrait of Maya Rao, a professional UI/UX designer. She is looking directly at the camera with a confident, welcoming smile. The background is slightly blurred, featuring a subtle dark, high-end studio setting with hints of violet light reflecting off modern surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2qiOzX09nw5lTRS2tglN26dCEhEryZA5R3otK2hdIQT5YmvYrbleoRaQhJFkuRZW8oYpKNT7brBPKAvaqw1QzLXOxxiOToCAQdirkwU9ywRmmWPXiYeYwf8QsWdhCNgzJZ4WjcMaRBUtLkUe-tlannj_hNFdq2WTQnWflQ4SDS7Qxf_avE-QrMaigQ9EkMzvmwT1ribIExDWFzlNyZsLdyjLM_uhxb66_lPtB7kIwXdJZg7CHy-dBDIPnktkzrYlkgOPlwmNXVME"/>
+<button class="absolute bottom-2 right-2 bg-surface-variant hover:bg-surface-container-highest p-2 rounded-full border border-outline-variant/30 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div class="flex-1 pb-2">
+<div class="flex items-center gap-2 mb-1">
+<h1 class="font-display-hero text-headline-lg-mobile md:text-headline-lg text-on-surface">Design Systems Lab</h1>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;" title="Verified">check_circle</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-on-surface-variant font-body-sm text-body-sm mb-3">
+<span>@DesignSystemsLab</span>
+<span class="hidden md:inline">•</span>
+<span>1.2M subscribers</span>
+<span class="hidden md:inline">•</span>
+<span>428 videos</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-2 max-w-2xl">
+                            Exploring the intersection of brutalist design, glassmorphism, and structural engineering in modern UI. New deep dives every Tuesday &amp; Friday. Join the lab.
+                        </p>
+</div>
+<div class="flex flex-col gap-3 pb-2 w-full md:w-auto">
+<button class="w-full md:w-auto px-6 py-2.5 bg-on-surface text-surface rounded-full font-body-md font-semibold hover:bg-on-surface/90 transition-colors active:scale-95 duration-150">
+                            Subscribe
+                        </button>
+<button class="w-full md:w-auto px-6 py-2.5 glass-panel text-on-surface rounded-full font-body-md font-semibold hover:bg-surface-variant/60 transition-colors active:scale-95 duration-150 flex items-center justify-center gap-2">
+                            Join
+                        </button>
+</div>
+</div>
+</div>
+<!-- Channel Navigation Tabs -->
+<div class="mt-8 border-b border-outline-variant/20 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-8 min-w-max">
+<a class="font-headline-md text-body-md font-bold text-on-surface border-b-2 border-on-surface pb-3 px-1" href="#">Home</a>
+<a class="font-headline-md text-body-md font-medium text-on-surface-variant hover:text-on-surface transition-colors pb-3 px-1" href="#">Videos</a>
+<a class="font-headline-md text-body-md font-medium text-on-surface-variant hover:text-on-surface transition-colors pb-3 px-1" href="#">Shorts</a>
+<a class="font-headline-md text-body-md font-medium text-on-surface-variant hover:text-on-surface transition-colors pb-3 px-1" href="#">Playlists</a>
+<a class="font-headline-md text-body-md font-medium text-on-surface-variant hover:text-on-surface transition-colors pb-3 px-1" href="#">Community</a>
+<a class="font-headline-md text-body-md font-medium text-on-surface-variant hover:text-on-surface transition-colors pb-3 px-1" href="#">About</a>
+</div>
+</div>
+<div class="p-margin-mobile md:p-margin-desktop max-w-7xl mx-auto space-y-12">
+<!-- Featured Video Section (Glassmorphic) -->
+<section class="glass-panel rounded-2xl p-4 md:p-6 flex flex-col lg:flex-row gap-6 relative overflow-hidden group">
+<div class="lg:w-2/3 relative rounded-xl overflow-hidden aspect-video bg-surface-container-high">
+<img alt="Featured Video Thumbnail" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A cinematic, high-contrast shot of a sleek, dark-themed user interface displayed on a large, frameless monitor. The UI features complex design system components, glowing purple accents, and crisp typography. The lighting is moody, with subtle reflections off the glass screen, creating a premium, tech-focused environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD56YQjQxM3TS9uqz74o-g8oYfcsIZtsJH_NSGwl96Y-YJyoL2LcnCoyLqUGKsZnEXSZfl854_F1GmXgVKlMqOvdmONZyw_L3fnZNEXcwzRtz-_DRi08GrwSVR2MHqdROIXjzBg4D34ayIQE7f_FK7EsuLQ8MTmQu7ixw1s5lmqoPfgVMQbhuxClNEXD726fSsBGWnOIY6FpjK7rL9OZzO7MG_emQioIV6myX5fquC-l4m72fU0wyZ2MCOsYEAEzDMGB0keWx1W3ow"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 right-4 bg-surface/80 backdrop-blur-md px-2 py-1 rounded text-on-surface font-label-mono text-label-mono">18:42</div>
+<button class="absolute inset-0 m-auto w-16 h-16 bg-primary-container/90 backdrop-blur text-on-primary-container rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:scale-110 shadow-lg shadow-surface/50">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="lg:w-1/3 flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-3">
+<span class="bg-primary-container/20 text-primary px-2 py-0.5 rounded text-xs font-label-mono font-medium border border-primary/20">NEW RELEASE</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2 leading-snug">Building a Fluid Design System: Grid Architecture Deep Dive</h2>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mb-4">
+<span>124K views</span>
+<span>•</span>
+<span>2 days ago</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-3 mb-6">
+                            In this masterclass, we break down the complex grid architecture used in modern enterprise applications. Learn how to construct fluid, responsive content rails that scale elegantly from mobile to 4k displays without breaking your typographic baseline.
+                        </p>
+<div class="mt-auto">
+<button class="flex items-center gap-2 text-primary hover:text-primary-container transition-colors font-body-sm font-semibold">
+<span class="material-symbols-outlined">playlist_play</span>
+                                Play All
+                            </button>
+</div>
+</div>
+</section>
+<hr class="border-outline-variant/10"/>
+<!-- Recent Uploads Grid -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Uploads</h3>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors font-body-sm">
+<span class="material-symbols-outlined">sort</span> Sort
+                        </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-8">
+<!-- Video Card 1 -->
+<div class="flex flex-col group cursor-pointer">
+<div class="relative w-full aspect-video rounded-xl overflow-hidden mb-3 bg-surface-container-high border border-outline-variant/10">
+<img alt="Video Thumbnail" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="A minimalist workspace featuring a high-end mechanical keyboard with custom dark keycaps and a subtle underglow. Next to it is a premium, matte-black tablet displaying lines of code. The desk surface is a textured, dark gray slate, illuminated by a focused, warm desk lamp, creating an atmosphere of deep work and technical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj8RJK4d2h_wSDTFvcTBlJTPMeFTmA50jUXj7sk0zyyixYGEUS36L8cDh9GNmQZ3WOF2iELuPhwvtPMVlKQENFMeUZwrdAFCfKLOzs-ZJPZEIZHxjtorvhKQBszlOuExjgDNDgiCAkLKGogB997Se-F1qScbQWHIYXnWowbKYxepDf08aomzqZIg6qmR2RKMlrKZgLU2CegXoslHanku8Hh_HAkM-jsyrSRjPfoLwZybAur6voZ8yejBr3wrt7op_aru4uBw8nCpo"/>
+<div class="absolute bottom-2 right-2 bg-surface/90 px-1.5 py-0.5 rounded text-on-surface font-label-mono text-xs">12:05</div>
+<div class="absolute inset-0 bg-primary-container/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<div class="flex gap-3">
+<div class="flex-1">
+<h4 class="font-body-md text-body-md text-on-surface font-medium line-clamp-2 mb-1 group-hover:text-primary transition-colors">The Anatomy of a Perfect Button Component</h4>
+<div class="text-on-surface-variant font-body-sm text-body-sm flex flex-col">
+<span>85K views • 1 week ago</span>
+</div>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity h-fit mt-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Video Card 2 -->
+<div class="flex flex-col group cursor-pointer">
+<div class="relative w-full aspect-video rounded-xl overflow-hidden mb-3 bg-surface-container-high border border-outline-variant/10">
+<img alt="Video Thumbnail" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="A close-up view of intricate data visualizations on a dark screen. Colorful, neon-like charts and graphs pop against the deep black background. The focus is sharp on a specific data point, blurring the edges to emphasize depth and complexity in the analytics dashboard design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7QHzyetEVfnhVDAUYV6mrmR3v5YiAwqrR6uT-XGQgq3M6hyABbjbeL7908LDqXksMmcl-tD9Ho6Jjy6FdwkAt9OQie_B03zC6Mx94LFH1zq5te1tZ1NQ9r74_tcB4H9qsiHvrOripq66f3GQ1B6eD3FZNUZ3DRKmBlcxp0YGPuYPoGcs69DqWYHsu3Fwp2aXQIZu3QEQR14UB1OC1oqLNXoNY1LttKXXvyymrVPyrCNI-CEZWQAmnfcRsPOzRPMcqmDQUBW6QSOA"/>
+<div class="absolute bottom-2 right-2 bg-surface/90 px-1.5 py-0.5 rounded text-on-surface font-label-mono text-xs">24:18</div>
+</div>
+<div class="flex gap-3">
+<div class="flex-1">
+<h4 class="font-body-md text-body-md text-on-surface font-medium line-clamp-2 mb-1 group-hover:text-primary transition-colors">Data Tables: Designing High-Density UIs</h4>
+<div class="text-on-surface-variant font-body-sm text-body-sm flex flex-col">
+<span>210K views • 2 weeks ago</span>
+</div>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity h-fit mt-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Video Card 3 -->
+<div class="flex flex-col group cursor-pointer">
+<div class="relative w-full aspect-video rounded-xl overflow-hidden mb-3 bg-surface-container-high border border-outline-variant/10">
+<img alt="Video Thumbnail" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="An abstract, modern digital art composition showcasing smooth, flowing 3D gradients in shades of purple, dark blue, and soft pink. The shapes overlap and blend seamlessly, representing fluid design concepts and smooth transitions in user interface animations." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARPmCg-jTPvHImdHYwN87JgBdnWWg6xWR8IdiOF0NgKkkpbVtyj38zCtA6k5B-vvtJnoL7P2cJC6oLp1unhgHbqyLpY7odkWy61K0PcUkPz63BfCGEwmoZpwp0FS_eJQ3k1r0yU-i5FHGP6Je5da_4TEIBqHguRUOIG0jxmy_8BkZEZyuaCYpqp2JwwTHY-OD-ji--CnwIqH3SNHkEb9TD71A_INljZKGsSmGqxGZZnVMvjM0HwdxSx2tzthGeHmBE51QZZyaGXHE"/>
+<div class="absolute bottom-2 right-2 bg-surface/90 px-1.5 py-0.5 rounded text-on-surface font-label-mono text-xs">08:45</div>
+</div>
+<div class="flex gap-3">
+<div class="flex-1">
+<h4 class="font-body-md text-body-md text-on-surface font-medium line-clamp-2 mb-1 group-hover:text-primary transition-colors">Mastering CSS Grid Layouts in Tailwind</h4>
+<div class="text-on-surface-variant font-body-sm text-body-sm flex flex-col">
+<span>150K views • 3 weeks ago</span>
+</div>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity h-fit mt-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Video Card 4 -->
+<div class="flex flex-col group cursor-pointer hidden xl:flex">
+<div class="relative w-full aspect-video rounded-xl overflow-hidden mb-3 bg-surface-container-high border border-outline-variant/10">
+<img alt="Video Thumbnail" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="A macro shot of a sleek smartphone screen displaying an elegant dark-mode application. The focus is on a frosted glassmorphic overlay component that blurs the vivid, colorful imagery behind it. The lighting highlights the crisp edge of the glass effect against the dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX3ZnoWUFCpQjVQ2IeW3n6oIqiY6TD4Z3aYXHEzJmpvHhiOsyJ2Fo8p72V9a5cl3KvKVp8EXscMiuRkPjlvUCgDcR5jf9sSHk3bkcndtknCchhk2l0axApAlGUy75gkPqiUiJ0BfFQxvKGyWYEAT0YRyPkMOqeOXpoOId1mDsDbYEaRBe8X7IfaiWWtopN9fMoo6W7Wu3gWeKF-eHXGTny8WlVIax_KbxCL-BBE-tMhbFdOM9u45o9D4_hLNvH8WpiBtZOz9Kr9h4"/>
+<div class="absolute bottom-2 right-2 bg-surface/90 px-1.5 py-0.5 rounded text-on-surface font-label-mono text-xs">15:30</div>
+</div>
+<div class="flex gap-3">
+<div class="flex-1">
+<h4 class="font-body-md text-body-md text-on-surface font-medium line-clamp-2 mb-1 group-hover:text-primary transition-colors">Glassmorphism in Production Apps</h4>
+<div class="text-on-surface-variant font-body-sm text-body-sm flex flex-col">
+<span>320K views • 1 month ago</span>
+</div>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity h-fit mt-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Community Updates / Bento Layout -->
+<section class="pb-12">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">From the Community</h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Community Post Card -->
+<div class="lg:col-span-2 glass-panel rounded-2xl p-6 border border-outline-variant/20 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<img alt="Author" class="w-10 h-10 rounded-full" data-alt="Small circular avatar of Maya Rao." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiKswxFAHA9Hc9kGuZ1kf_lglPFpnFhACHWadQlkj-kZTQmk658l6VYOA0WqiFeFd6cIUPCb6Z7uAYw0Ek1JQZeb5c-ZM1F4ZWXgTIfDOmNXseDjw348xDnWF3KBM0p_tN_EaHhd34iXXdFAGs0mmxwatgtAulplPJdhWWdK6EaRYkdU-VxKXxyQV11Y1aaW4iZ6dDWGTmplJuqmQb27Q4RIIlvEMvksgfQbVFvKKFxrNmLR-YHi33vvpFK2eiXC1MrCIxH69NY-c"/>
+<div>
+<h4 class="font-body-sm font-semibold text-on-surface">Design Systems Lab</h4>
+<p class="font-body-sm text-xs text-on-surface-variant">3 hours ago</p>
+</div>
+</div>
+<p class="text-on-surface font-body-md text-body-md mb-4">
+                                We're planning the next deep dive series! What UI pattern gives you the most trouble when trying to scale it across different viewports and themes? Let me know below 👇
+                            </p>
+<!-- Poll -->
+<div class="space-y-3 mt-4">
+<div class="relative bg-surface-container rounded-lg p-3 border border-outline-variant/30 hover:border-primary-container transition-colors cursor-pointer group">
+<div class="absolute inset-y-0 left-0 bg-primary-container/20 w-[65%] rounded-l-lg group-hover:bg-primary-container/30 transition-colors"></div>
+<div class="relative flex justify-between text-on-surface font-body-sm text-sm">
+<span>Complex Data Tables</span>
+<span>65%</span>
+</div>
+</div>
+<div class="relative bg-surface-container rounded-lg p-3 border border-outline-variant/30 hover:border-primary-container transition-colors cursor-pointer group">
+<div class="absolute inset-y-0 left-0 bg-primary-container/20 w-[20%] rounded-l-lg group-hover:bg-primary-container/30 transition-colors"></div>
+<div class="relative flex justify-between text-on-surface font-body-sm text-sm">
+<span>Nested Navigation Structures</span>
+<span>20%</span>
+</div>
+</div>
+<div class="relative bg-surface-container rounded-lg p-3 border border-outline-variant/30 hover:border-primary-container transition-colors cursor-pointer group">
+<div class="absolute inset-y-0 left-0 bg-primary-container/20 w-[15%] rounded-l-lg group-hover:bg-primary-container/30 transition-colors"></div>
+<div class="relative flex justify-between text-on-surface font-body-sm text-sm">
+<span>Card Grids / Masonry Layouts</span>
+<span>15%</span>
+</div>
+</div>
+<div class="text-on-surface-variant text-xs font-body-sm mt-2">12,402 votes</div>
+</div>
+<div class="flex items-center gap-6 mt-6 pt-4 border-t border-outline-variant/10 text-on-surface-variant">
+<button class="flex items-center gap-2 hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-xl">thumb_up</span>
+<span class="text-sm">2.4K</span>
+</button>
+<button class="flex items-center gap-2 hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-xl">thumb_down</span>
+</button>
+<button class="flex items-center gap-2 hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-xl">chat_bubble</span>
+<span class="text-sm">342</span>
+</button>
+</div>
+</div>
+<!-- Stats/Promo Card -->
+<div class="bg-surface-container-high rounded-2xl p-6 border border-outline-variant/10 flex flex-col relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-primary-container/20 rounded-full blur-3xl"></div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2 relative z-10">Join the Engine Room</h4>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-6 relative z-10">Get access to exclusive Figma files, source code, and behind-the-scenes design teardowns.</p>
+<ul class="space-y-4 mb-8 flex-1 relative z-10">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">loyalty</span>
+<span class="text-on-surface font-body-sm text-sm">Custom loyalty badges</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">emoji_emotions</span>
+<span class="text-on-surface font-body-sm text-sm">Custom emoji in comments</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">code</span>
+<span class="text-on-surface font-body-sm text-sm">Source code &amp; asset downloads</span>
+</li>
+</ul>
+<button class="w-full py-3 bg-primary-container hover:bg-primary-container/90 text-on-primary-container rounded-full font-body-md font-semibold transition-colors relative z-10">
+                                Join for $4.99/mo
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

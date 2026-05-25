@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Secure Lending | Loan Approval</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#071c36",
+                    "primary": "#000615",
+                    "error-container": "#ffdad6",
+                    "secondary": "#1d4ed8",
+                    "surface-container": "#efedf0",
+                    "on-tertiary-fixed-variant": "#613f20",
+                    "outline": "#75777e",
+                    "on-primary-fixed-variant": "#364764",
+                    "surface-container-low": "#f5f3f6",
+                    "secondary-container": "#4069f2",
+                    "secondary-fixed": "#dce1ff",
+                    "tertiary-fixed": "#ffdcc1",
+                    "tertiary-container": "#321800",
+                    "on-background": "#1b1b1e",
+                    "primary-fixed-dim": "#b5c7ea",
+                    "on-tertiary-container": "#a87e59",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dbd9dc",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f2f0f3",
+                    "surface-tint": "#4d5f7d",
+                    "on-surface-variant": "#44474d",
+                    "primary-fixed": "#d6e3ff",
+                    "surface": "#fbf9fb",
+                    "on-tertiary-fixed": "#2e1500",
+                    "primary-container": "#0b1f3a",
+                    "outline-variant": "#c4c6ce",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "on-primary-container": "#7587a7",
+                    "on-primary": "#ffffff",
+                    "background": "#fbf9fb",
+                    "inverse-surface": "#303033",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "on-secondary-fixed": "#001551",
+                    "inverse-primary": "#b5c7ea",
+                    "surface-container-high": "#e9e7ea",
+                    "tertiary-fixed-dim": "#eebd94",
+                    "surface-container-highest": "#e4e2e5",
+                    "tertiary": "#0d0400",
+                    "surface-bright": "#fbf9fb",
+                    "on-surface": "#1b1b1e",
+                    "surface-variant": "#e4e2e5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max-width": "1280px",
+                    "gutter": "24px",
+                    "stack-lg": "32px",
+                    "margin-desktop": "40px",
+                    "stack-md": "16px",
+                    "base": "8px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Sora"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Sora"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "display-lg-mobile": ["Sora"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .offer-selected {
+            border-color: #1d4ed8 ! from-secondary;
+            box-shadow: 0 0 0 2px #1d4ed8;
+        }
+        .glass-effect {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.85);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-surface shadow-sm flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">security</span>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm font-bold text-primary">Secure Lending</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-label-sm">
+                JS
+            </div>
+</div>
+</header>
+<main class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-8">
+<!-- Hero Section -->
+<section class="mb-stack-lg">
+<div class="flex flex-col gap-2">
+<span class="text-secondary font-label-md tracking-wider uppercase">Approval Verified</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Congratulations, your loan is approved.</h2>
+<p class="text-on-surface-variant text-body-lg max-w-2xl">Review your personalized loan offers below and select the plan that best fits your financial goals. All terms are secured by our digital vault protocols.</p>
+</div>
+</section>
+<!-- Main Bento Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Comparison & Details (8 Columns) -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- loanOfferComparison Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Offer A Card -->
+<div class="relative cursor-pointer group bg-surface-container-lowest border border-outline-variant p-6 rounded-xl transition-all duration-300 hover:shadow-lg border-2 border-transparent offer-selected" id="offer-a" onclick="selectOffer('a')">
+<div class="absolute top-4 right-4 bg-secondary text-on-secondary text-[10px] font-bold px-2 py-1 rounded-full">RECOMMENDED</div>
+<div class="flex flex-col h-full">
+<h3 class="font-headline-sm text-primary mb-1">Offer A</h3>
+<div class="text-display-lg-mobile font-bold text-primary mb-4">₹12,00,000</div>
+<div class="space-y-3 flex-grow">
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-body-sm text-on-surface-variant">Interest Rate</span>
+<span class="font-bold text-secondary">10.75% p.a.</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-body-sm text-on-surface-variant">Tenure</span>
+<span class="font-semibold text-primary">48 Months</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-body-sm text-on-surface-variant">Monthly EMI</span>
+<span class="font-bold text-primary">₹31,240</span>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-2 text-secondary font-label-md">
+<span class="material-symbols-outlined" id="check-a" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Selected Plan
+                            </div>
+</div>
+</div>
+<!-- Offer B Card -->
+<div class="relative cursor-pointer group bg-surface-container-lowest border border-outline-variant p-6 rounded-xl transition-all duration-300 hover:shadow-lg border-2 border-transparent" id="offer-b" onclick="selectOffer('b')">
+<div class="flex flex-col h-full">
+<h3 class="font-headline-sm text-primary mb-1">Offer B</h3>
+<div class="text-display-lg-mobile font-bold text-primary mb-4">₹10,00,000</div>
+<div class="space-y-3 flex-grow">
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-body-sm text-on-surface-variant">Interest Rate</span>
+<span class="font-bold text-secondary">10.20% p.a.</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-body-sm text-on-surface-variant">Tenure</span>
+<span class="font-semibold text-primary">36 Months</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-body-sm text-on-surface-variant">Monthly EMI</span>
+<span class="font-bold text-primary">₹32,360</span>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-2 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined" id="check-b">radio_button_unchecked</span>
+                                Click to Select
+                            </div>
+</div>
+</div>
+</div>
+<!-- emiBreakdownCard -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary">analytics</span>
+<h3 class="font-headline-sm text-primary">Monthly Repayment Breakdown</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex flex-col gap-1 p-4 bg-surface-container-low rounded-lg">
+<span class="text-body-sm text-on-surface-variant">Principal Component</span>
+<span class="text-headline-sm font-bold text-primary">₹20,450</span>
+</div>
+<div class="flex flex-col gap-1 p-4 bg-surface-container-low rounded-lg">
+<span class="text-body-sm text-on-surface-variant">Interest Component</span>
+<span class="text-headline-sm font-bold text-primary">₹10,790</span>
+</div>
+<div class="flex flex-col gap-1 p-4 bg-secondary-container/10 rounded-lg border border-secondary/20">
+<span class="text-body-sm text-secondary font-semibold">Total Monthly EMI</span>
+<span class="text-headline-sm font-bold text-secondary">₹31,240</span>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-surface-container">
+<div class="h-4 w-full bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-secondary w-2/3" title="Principal"></div>
+<div class="h-full bg-primary w-1/3" title="Interest"></div>
+</div>
+<div class="flex gap-6 mt-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="text-label-sm text-on-surface-variant">Principal Amount</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-label-sm text-on-surface-variant">Interest Paid</span>
+</div>
+</div>
+</div>
+</div>
+<!-- feeDisclosurePanel -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-6 bg-surface-container-low flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">policy</span>
+<h3 class="font-label-md text-primary font-bold">Fee Disclosure &amp; Transparent Charges</h3>
+</div>
+<span class="text-label-sm text-on-surface-variant">All inclusive of GST</span>
+</div>
+<div class="divide-y divide-surface-container">
+<div class="flex justify-between items-center p-6 transition-colors hover:bg-surface-container-lowest">
+<div>
+<p class="font-semibold text-on-surface">Processing Fee</p>
+<p class="text-body-sm text-on-surface-variant">One-time deduction from loan amount</p>
+</div>
+<span class="font-bold text-primary">₹2,500</span>
+</div>
+<div class="flex justify-between items-center p-6 transition-colors hover:bg-surface-container-lowest">
+<div>
+<p class="font-semibold text-on-surface">Documentation Charges</p>
+<p class="text-body-sm text-on-surface-variant">Legal and verification expenses</p>
+</div>
+<span class="font-bold text-primary">₹750</span>
+</div>
+<div class="flex justify-between items-center p-6 transition-colors hover:bg-surface-container-lowest">
+<div>
+<p class="font-semibold text-on-surface">Prepayment Penalty</p>
+<p class="text-body-sm text-on-surface-variant">If closed within first 12 months</p>
+</div>
+<span class="font-bold text-primary">2.5%</span>
+</div>
+</div>
+<div class="p-4 bg-error-container/20 m-6 rounded-lg flex gap-3">
+<span class="material-symbols-outlined text-error">info</span>
+<p class="text-body-sm text-on-error-container">Late payment charges of ₹500 + GST will be applied per bounce of the repayment instrument.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: E-signing (4 Columns) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="bg-primary p-8 rounded-xl text-on-primary sticky top-28 shadow-xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<h3 class="font-headline-sm">Final Approval</h3>
+</div>
+<!-- esignPanel -->
+<div class="bg-primary-container p-6 rounded-lg mb-8 border border-on-primary-container/20">
+<p class="text-on-primary-container font-label-md mb-4 uppercase tracking-wider">Verification Steps</p>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-body-sm">Credit Score Verified</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-body-sm">Income Proof Validated</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-primary-container/40">circle</span>
+<span class="text-body-sm">Digital E-signing</span>
+</div>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center">
+<span class="text-on-primary-container">Total Disbursement</span>
+<span class="text-body-lg font-bold">₹11,96,750</span>
+</div>
+<p class="text-on-primary-container text-[12px] italic leading-tight">Net amount after processing fees and initial deductions.</p>
+</div>
+<button class="w-full bg-secondary-container hover:bg-secondary text-on-secondary-container font-bold py-4 rounded-lg transition-all duration-300 transform active:scale-95 flex items-center justify-center gap-2 shadow-lg shadow-secondary/20">
+                        Start E-signing
+                        <span class="material-symbols-outlined">draw</span>
+</button>
+<p class="mt-6 text-[11px] text-center text-on-primary-container opacity-60 leading-relaxed">
+                        By clicking "Start E-signing", you agree to our digital agreement terms and privacy protocols. This action is cryptographically secured.
+                    </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col items-center text-center">
+<img alt="Support agent" class="w-16 h-16 rounded-full object-cover mb-4 grayscale" data-alt="A professional financial support agent in a clean, high-key corporate office environment. The agent is wearing a modern headset and smiling confidently, representing trustworthiness and accessibility. The lighting is soft and professional, with a background of blurred glass partitions and architectural lines. The color palette is composed of muted blues, deep navies, and crisp whites to align with the secure banking brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXFZTyY17lj7krCkJLL_B0gkmwwZ--cI13FCIH1ERGn6NHNFEAsZd_MyxgSHU4Hc6DIAUHXcsTD3DOGDDDkrrU0p4woAs7CBJXxbsEkpMu5LA_xJ594GOEXoxKqXTsgTPJwWIyf-LVv3N2P1tKJmKV9l_2Y2q1VdnyTttXH4HYO3UHNkwWGXDUDzQkg-BkWIpDt69gSUpHyf1dcDE42r1XhKf0Vs5_kt8UYKYdZGdsk0idYzkXjbl6gF9vSpsy9U1SVLZlMsQc-Gw"/>
+<h4 class="font-bold text-primary">Need assistance?</h4>
+<p class="text-body-sm text-on-surface-variant mb-4">Our loan experts are available 24/7 to guide you through the signing process.</p>
+<button class="text-secondary font-label-md hover:underline">Contact Relationship Manager</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Mobile Only) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full z-50 glass-effect border-t border-outline-variant p-4 flex gap-4">
+<button class="flex-1 bg-surface border border-secondary text-secondary font-bold py-3 rounded-lg text-label-md">
+            Save Draft
+        </button>
+<button class="flex-[2] bg-secondary text-on-secondary font-bold py-3 rounded-lg text-label-md shadow-lg flex items-center justify-center gap-2">
+            Proceed to Sign
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- BottomNavBar (Shared Component Placeholder) -->
+<nav class="hidden md:flex fixed bottom-0 left-0 w-full z-40 justify-around items-center bg-surface dark:bg-inverse-surface border-t border-outline-variant pb-safe pt-2 px-2 shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1 hover:bg-surface-container transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1 hover:bg-surface-container transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1 hover:bg-surface-container transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm text-label-sm">Documents</span>
+</a>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">request_quote</span>
+<span class="font-label-sm text-label-sm">Offers</span>
+</div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1 hover:bg-surface-container transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-sm text-label-sm">Ops</span>
+</a>
+</nav>
+<script>
+        function selectOffer(offer) {
+            const cardA = document.getElementById('offer-a');
+            const cardB = document.getElementById('offer-b');
+            const checkA = document.getElementById('check-a');
+            const checkB = document.getElementById('check-b');
+
+            if (offer === 'a') {
+                cardA.classList.add('offer-selected', 'border-secondary');
+                cardB.classList.remove('offer-selected', 'border-secondary');
+                checkA.innerText = 'check_circle';
+                checkA.style.fontVariationSettings = "'FILL' 1";
+                checkB.innerText = 'radio_button_unchecked';
+                checkB.style.fontVariationSettings = "'FILL' 0";
+            } else {
+                cardB.classList.add('offer-selected', 'border-secondary');
+                cardA.classList.remove('offer-selected', 'border-secondary');
+                checkB.innerText = 'check_circle';
+                checkB.style.fontVariationSettings = "'FILL' 1";
+                checkA.innerText = 'radio_button_unchecked';
+                checkA.style.fontVariationSettings = "'FILL' 0";
+            }
+        }
+
+        // Entrance animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const mainContent = document.querySelector('main');
+            mainContent.style.opacity = '0';
+            mainContent.style.transform = 'translateY(20px)';
+            mainContent.style.transition = 'all 0.6s ease-out';
+            
+            setTimeout(() => {
+                mainContent.style.opacity = '1';
+                mainContent.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GovConnect - Service Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-background": "#001946",
+                      "inverse-on-surface": "#eef0ff",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-high": "#e2e7ff",
+                      "surface-tint": "#0053db",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-secondary-container": "#006077",
+                      "secondary-container": "#76dcff",
+                      "secondary-fixed": "#b7eaff",
+                      "on-tertiary-fixed": "#0f0069",
+                      "inverse-surface": "#142e63",
+                      "surface": "#faf8ff",
+                      "background": "#faf8ff",
+                      "on-surface": "#001946",
+                      "surface-variant": "#dae2ff",
+                      "on-tertiary-container": "#f2eeff",
+                      "inverse-primary": "#b4c5ff",
+                      "secondary": "#006780",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "tertiary-container": "#5d55f3",
+                      "on-primary-container": "#eeefff",
+                      "on-secondary-fixed-variant": "#004e61",
+                      "surface-dim": "#ced9ff",
+                      "surface-container-low": "#f2f3ff",
+                      "error": "#ba1a1a",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#eaedff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "primary-container": "#2563eb",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#6cd3f7",
+                      "surface-bright": "#faf8ff",
+                      "tertiary": "#4338d9",
+                      "outline": "#737686",
+                      "primary": "#004ac6",
+                      "primary-fixed": "#dbe1ff",
+                      "on-tertiary-fixed-variant": "#3323cc",
+                      "surface-container-highest": "#dae2ff",
+                      "tertiary-fixed": "#e2dfff",
+                      "on-secondary-fixed": "#001f28",
+                      "outline-variant": "#c3c6d7",
+                      "on-surface-variant": "#434655",
+                      "tertiary-fixed-dim": "#c3c0ff",
+                      "on-primary-fixed": "#00174b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "max-width": "1200px",
+                      "margin-desktop": "auto",
+                      "md": "24px",
+                      "xs": "8px",
+                      "base": "4px",
+                      "sm": "16px",
+                      "xl": "48px",
+                      "lg": "32px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          body {
+              background-color: #F8FAFC; /* Level 0 Canvas */
+              color: #001946;
+          }
+          
+          /* Utility classes to avoid inline styles for specific system design needs */
+          .shadow-level-1 {
+              box-shadow: 0 4px 15px rgba(0, 25, 70, 0.05);
+          }
+          .shadow-level-2 {
+              box-shadow: 0 8px 25px rgba(0, 25, 70, 0.08);
+          }
+          .glass-nav {
+              background: rgba(255, 255, 255, 0.7);
+              backdrop-filter: blur(20px);
+          }
+      ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar Shared Component -->
+<header class="glass-nav border-b border-outline-variant/30 shadow-sm sticky top-0 z-50 transition-all duration-200">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-gutter max-w-max-width mx-auto py-3">
+<div class="flex items-center gap-6">
+<!-- Brand -->
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">
+                    GovConnect
+                </div>
+<!-- Navigation Links (Web Only) -->
+<nav class="hidden md:flex gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md hover:bg-surface-container-high/50 transition-all duration-200 scale-95 duration-100 ease-in-out" href="#">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md hover:bg-surface-container-high/50 transition-all duration-200" href="#">Applications</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md hover:bg-surface-container-high/50 transition-all duration-200" href="#">News</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md hover:bg-surface-container-high/50 transition-all duration-200" href="#">Help</a>
+</nav>
+</div>
+<!-- Actions & Search -->
+<div class="flex items-center gap-4">
+<div class="hidden md:flex relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full text-label-md font-label-md border-none focus:ring-2 focus:ring-primary w-64 text-on-surface" placeholder="Search services..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high/50 rounded-full transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">language</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high/50 rounded-full transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant hover:ring-2 hover:ring-primary transition-all">
+<img alt="Citizen profile avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of a smiling citizen, reflecting a modern, approachable digital governance context. Soft, natural lighting on a clean, light background. High-key light-mode aesthetic, emphasizing trustworthiness and clear identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5MNvxiN3kW4H7Xq0akE7-EZPjjr-FFddUJsSbi3ECII2z66Nh45k14D8idt-52YeB-crrazYUYnLFMQZpYhhznvZBFWexY1iFJLtdLMpIOitr0kCsorW6be94DxiTrvSZrWguAJRjivoFdE6LLH7qlSJqkdsCeZDsXV-9Q-er03RJ2A8xBUallA11w1x1vrbfnsgc2Xby04WFnZx8qDXevyyJyEXoEe9NZPh7CvJr_uAZ88rEQZG9N-hOvuUiNgHDGAi1NHEycpo"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow w-full px-margin-mobile md:px-gutter max-w-max-width mx-auto py-lg md:py-xl flex flex-col gap-lg">
+<!-- Hero / Search Section -->
+<section class="bg-surface rounded-2xl p-lg md:p-xl shadow-level-1 flex flex-col items-center text-center gap-md">
+<h1 class="font-display-lg text-display-lg text-on-surface">How can we help you today?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Access all government services, track your applications, and manage your digital identity in one secure place.</p>
+<div class="w-full max-w-xl relative mt-4">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-[24px]" style="font-variation-settings: 'FILL' 0;">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest rounded-xl border border-outline-variant/50 focus:border-primary focus:ring-[3px] focus:ring-primary/15 shadow-sm text-body-md font-body-md text-on-surface transition-all" placeholder="e.g., Renew passport, Tax return, Health card..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-tint transition-colors">
+                    Search
+                </button>
+</div>
+<div class="flex flex-wrap justify-center gap-2 mt-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Popular:</span>
+<a class="font-label-md text-label-md text-primary hover:underline bg-surface-container px-3 py-1 rounded-full" href="#">Driver's License</a>
+<a class="font-label-md text-label-md text-primary hover:underline bg-surface-container px-3 py-1 rounded-full" href="#">Property Tax</a>
+<a class="font-label-md text-label-md text-primary hover:underline bg-surface-container px-3 py-1 rounded-full" href="#">Voter Registration</a>
+</div>
+</section>
+<!-- Service Directory Grid (8-column tablet optimized via md:grid-cols-2 lg:grid-cols-4) -->
+<section>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Service Directory</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Category Card: Identity -->
+<a class="bg-surface-container-lowest rounded-2xl p-6 shadow-level-1 hover:shadow-level-2 transition-all border border-transparent hover:border-primary/20 flex flex-col gap-4 group" href="#">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/10 flex items-center justify-center text-tertiary-container group-hover:bg-tertiary-container group-hover:text-on-tertiary transition-colors">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 0;">badge</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Identity &amp; Secure</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Passports, ID cards, citizenship, and digital verification.</p>
+</div>
+</a>
+<!-- Category Card: Health -->
+<a class="bg-surface-container-lowest rounded-2xl p-6 shadow-level-1 hover:shadow-level-2 transition-all border border-transparent hover:border-primary/20 flex flex-col gap-4 group" href="#">
+<div class="w-12 h-12 rounded-xl bg-error/10 flex items-center justify-center text-error group-hover:bg-error group-hover:text-on-error transition-colors">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 0;">health_and_safety</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Health</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Medical records, insurance, booking appointments.</p>
+</div>
+</a>
+<!-- Category Card: Education -->
+<a class="bg-surface-container-lowest rounded-2xl p-6 shadow-level-1 hover:shadow-level-2 transition-all border border-transparent hover:border-primary/20 flex flex-col gap-4 group" href="#">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/30 flex items-center justify-center text-on-secondary-container group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-colors">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 0;">school</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Education</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Enrollment, student loans, certifications, and resources.</p>
+</div>
+</a>
+<!-- Category Card: Transport -->
+<a class="bg-surface-container-lowest rounded-2xl p-6 shadow-level-1 hover:shadow-level-2 transition-all border border-transparent hover:border-primary/20 flex flex-col gap-4 group" href="#">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 0;">directions_car</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Transport</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Vehicles, transit passes, licensing, and road services.</p>
+</div>
+</a>
+<!-- Category Card: Housing -->
+<a class="bg-surface-container-lowest rounded-2xl p-6 shadow-level-1 hover:shadow-level-2 transition-all border border-transparent hover:border-primary/20 flex flex-col gap-4 group" href="#">
+<div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:bg-outline-variant group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 0;">real_estate_agent</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Housing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Property taxes, deeds, affordable housing applications.</p>
+</div>
+</a>
+<!-- Category Card: Welfare -->
+<a class="bg-surface-container-lowest rounded-2xl p-6 shadow-level-1 hover:shadow-level-2 transition-all border border-transparent hover:border-primary/20 flex flex-col gap-4 group" href="#">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed/50 flex items-center justify-center text-on-secondary-fixed group-hover:bg-secondary-fixed group-hover:text-on-secondary-fixed-variant transition-colors">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 0;">volunteer_activism</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Family &amp; Welfare</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Benefits, child support, and community assistance.</p>
+</div>
+</a>
+<!-- Category Card: Business -->
+<a class="bg-surface-container-lowest rounded-2xl p-6 shadow-level-1 hover:shadow-level-2 transition-all border border-transparent hover:border-primary/20 flex flex-col gap-4 group" href="#">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/50 flex items-center justify-center text-on-primary-fixed group-hover:bg-primary-fixed group-hover:text-on-primary-fixed-variant transition-colors">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 0;">business_center</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Business</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Registration, permits, corporate tax, and employment.</p>
+</div>
+</a>
+<!-- Category Card: Utilities -->
+<a class="bg-surface-container-lowest rounded-2xl p-6 shadow-level-1 hover:shadow-level-2 transition-all border border-transparent hover:border-primary/20 flex flex-col gap-4 group" href="#">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed/50 flex items-center justify-center text-on-tertiary-fixed group-hover:bg-tertiary-fixed group-hover:text-on-tertiary-fixed-variant transition-colors">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 0;">electric_bolt</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Utilities</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Water, waste, energy programs, and public works.</p>
+</div>
+</a>
+</div>
+</section>
+<!-- Active Applications Widget -->
+<section class="mt-8">
+<div class="flex justify-between items-end mb-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Recent Activity</h2>
+<a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1" href="#">View all <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Status Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-level-1 border border-outline-variant/30 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary mt-1 md:mt-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">description</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">ID: APP-2948X</div>
+<h4 class="font-headline-md text-headline-md text-on-surface text-[18px]">Passport Renewal</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Submitted on Oct 12, 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<div class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sync</span> In Review
+                        </div>
+<button class="ml-auto md:ml-0 text-primary hover:bg-primary-container hover:text-on-primary-container p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Status Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-level-1 border border-outline-variant/30 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary mt-1 md:mt-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">ID: TAX-8821B</div>
+<h4 class="font-headline-md text-headline-md text-on-surface text-[18px]">Property Assessment Appeal</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Submitted on Sep 28, 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<div class="bg-[#10B981]/10 text-[#059669] px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Approved
+                        </div>
+<button class="ml-auto md:ml-0 text-primary hover:bg-primary-container hover:text-on-primary-container p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Help Button -->
+<button class="fixed bottom-24 md:bottom-8 right-4 md:right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-level-2 flex items-center justify-center hover:scale-105 transition-transform z-40 focus:ring-4 focus:ring-primary/30">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">help</span>
+</button>
+<!-- BottomNavBar Shared Component (Mobile Only) -->
+<nav class="bg-surface dark:bg-inverse-surface border-t border-outline-variant/20 shadow-[0_-4px_15px_rgba(0,25,70,0.05)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden rounded-t-xl pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/30 rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm-mobile text-label-sm-mobile">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1.5 hover:bg-surface-variant/30 scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-sm-mobile text-label-sm-mobile">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/30 rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-label-sm-mobile text-label-sm-mobile">Status</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/30 rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-sm-mobile text-label-sm-mobile">Profile</span>
+</a>
+</nav>
+<!-- Footer Shared Component -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant/30 w-full mt-auto pb-24 md:pb-0">
+<div class="w-full py-xl px-margin-mobile md:px-gutter max-w-max-width mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="font-headline-md text-headline-md text-on-surface-variant">
+                GovConnect
+            </div>
+<nav class="flex flex-wrap justify-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm" href="#">Accessibility Statement</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm" href="#">Terms of Use</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm" href="#">Contact Registry</a>
+</nav>
+<div class="font-body-md text-body-md text-on-surface-variant text-center md:text-right text-sm">
+                © 2024 Digital Governance Bureau. All public services are secured and verified.
+            </div>
+</div>
+</footer>
+<style>
+        /* Padding for mobile bottom nav */
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            .pb-safe {
+                padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+            }
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</body></html>

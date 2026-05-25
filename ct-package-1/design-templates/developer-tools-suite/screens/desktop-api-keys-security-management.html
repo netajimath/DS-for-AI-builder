@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>API Keys - DevConsole</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed": "#00174b",
+                        "secondary-container": "#316bf3",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary": "#004f63",
+                        "on-background": "#0b1c30",
+                        "primary": "#3525cd",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed": "#b7eaff",
+                        "on-surface-variant": "#464555",
+                        "secondary": "#0051d5",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#006982",
+                        "outline": "#777587",
+                        "on-surface": "#0b1c30",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-primary-container": "#dad7ff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "inverse-surface": "#213145",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-container": "#a2e5ff",
+                        "surface-container": "#e5eeff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "surface-tint": "#4d44e3",
+                        "primary-container": "#4f46e5",
+                        "on-tertiary-fixed": "#001f28",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "inverse-primary": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-bright": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "container-max": "1440px",
+                        "xl": "32px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "code-sm": ["IBM Plex Mono"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "code-md": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "code-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "450" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .elevation-level-2 {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .copy-trigger:hover .copy-action {
+            opacity: 1;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-surface text-on-surface font-body-md antialiased flex">
+<!-- SideNavBar -->
+<nav class="bg-surface border-r border-outline-variant flex flex-col h-full py-md px-sm fixed left-0 top-0 z-40 w-64">
+<div class="flex items-center gap-sm px-sm mb-lg">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-bold">P</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Project Alpha</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Production v2.4.0</p>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container hover:bg-primary text-white font-label-md text-label-md py-sm px-md rounded-lg flex items-center justify-center gap-sm mb-md transition-colors mx-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Deployment
+        </button>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-unit">
+<li>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+                        API Console
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+                        Logs
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+                        Deployments
+                    </a>
+</li>
+<!-- ACTIVE NAV ITEM -->
+<li>
+<a class="flex items-center gap-md px-sm py-sm bg-secondary-container text-on-secondary-container rounded-lg font-bold text-label-md transition-colors translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">vpn_key</span>
+                        API Keys
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings_input_component</span>
+                        Environment
+                    </a>
+</li>
+</ul>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant">
+<ul class="space-y-unit">
+<li>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">rate_review</span>
+                        Feedback
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-lg w-full sticky top-0 z-30">
+<div class="flex items-center flex-1">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md rounded-md pl-xl pr-sm py-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/10 transition-all placeholder:text-on-surface-variant" placeholder="Search resources..." type="text"/>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-lg mr-lg">
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors font-body-md text-body-md px-sm py-xs rounded" href="#">Docs</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors font-body-md text-body-md px-sm py-xs rounded" href="#">Support</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors font-body-md text-body-md px-sm py-xs rounded" href="#">Community</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="p-xs rounded hover:bg-surface-container-low text-on-surface-variant transition-colors scale-95 active:scale-90 duration-200">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="p-xs rounded hover:bg-surface-container-low text-on-surface-variant transition-colors scale-95 active:scale-90 duration-200">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="p-xs rounded hover:bg-surface-container-low text-on-surface-variant transition-colors scale-95 active:scale-90 duration-200">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant ml-sm flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 p-lg bg-surface">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-lg">
+<!-- Header Actions -->
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface m-0">API Keys</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Manage authentication credentials for your environments.</p>
+</div>
+<button class="bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md px-md py-sm rounded transition-colors shadow-sm flex items-center gap-xs" onclick="document.getElementById('new-key-modal').showModal()">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Generate New Key
+                    </button>
+</div>
+<!-- Grid Layout for Functional Density -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-lg">
+<!-- Main Table Area -->
+<div class="xl:col-span-8 flex flex-col gap-md">
+<!-- Filter Bar -->
+<div class="flex items-center justify-between bg-surface-container-lowest border border-outline-variant rounded-lg p-sm">
+<div class="flex items-center gap-sm">
+<button class="bg-surface-container text-on-surface font-label-md text-label-md px-sm py-xs rounded flex items-center gap-xs">
+                                    Environment: All <span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md px-sm py-xs rounded flex items-center gap-xs">
+                                    Status: Active <span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</button>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">4 active keys</span>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface border-b border-outline-variant font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
+<tr>
+<th class="px-md py-sm font-medium">Name &amp; Token</th>
+<th class="px-md py-sm font-medium">Permissions</th>
+<th class="px-md py-sm font-medium hidden md:table-cell">Created</th>
+<th class="px-md py-sm font-medium">Last Used</th>
+<th class="px-md py-sm font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-sm">
+<div class="flex flex-col gap-xs copy-trigger">
+<span class="font-medium text-on-surface flex items-center gap-xs">
+                                                    Production Backend
+                                                    <span class="w-2 h-2 rounded-full bg-tertiary-container" title="Active"></span>
+</span>
+<div class="flex items-center gap-sm">
+<code class="font-code-md text-code-md text-on-surface-variant bg-surface px-xs py-[2px] rounded border border-outline-variant/50">sk_live_9a8b...4f2e</code>
+<button class="copy-action opacity-0 text-primary hover:bg-primary/10 rounded p-xs transition-all"><span class="material-symbols-outlined text-[14px]">content_copy</span></button>
+</div>
+</div>
+</td>
+<td class="px-md py-sm">
+<span class="inline-flex bg-primary/10 text-primary font-code-sm text-code-sm px-xs py-[2px] rounded">Full Access</span>
+</td>
+<td class="px-md py-sm text-on-surface-variant hidden md:table-cell">Oct 12, 2023</td>
+<td class="px-md py-sm text-on-surface-variant">
+<div class="flex flex-col">
+<span>2 mins ago</span>
+<span class="font-code-sm text-code-sm text-outline">192.168.1.1</span>
+</div>
+</td>
+<td class="px-md py-sm text-right">
+<button class="text-on-surface-variant hover:text-error p-xs rounded transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-sm">
+<div class="flex flex-col gap-xs copy-trigger">
+<span class="font-medium text-on-surface flex items-center gap-xs">
+                                                    Staging Web App
+                                                    <span class="w-2 h-2 rounded-full bg-tertiary-container" title="Active"></span>
+</span>
+<div class="flex items-center gap-sm">
+<code class="font-code-md text-code-md text-on-surface-variant bg-surface px-xs py-[2px] rounded border border-outline-variant/50">sk_test_1c2d...8e9f</code>
+<button class="copy-action opacity-0 text-primary hover:bg-primary/10 rounded p-xs transition-all"><span class="material-symbols-outlined text-[14px]">content_copy</span></button>
+</div>
+</div>
+</td>
+<td class="px-md py-sm">
+<div class="flex flex-wrap gap-xs">
+<span class="inline-flex bg-surface-container-high text-on-surface font-code-sm text-code-sm px-xs py-[2px] rounded">read:logs</span>
+<span class="inline-flex bg-surface-container-high text-on-surface font-code-sm text-code-sm px-xs py-[2px] rounded">read:env</span>
+</div>
+</td>
+<td class="px-md py-sm text-on-surface-variant hidden md:table-cell">Nov 05, 2023</td>
+<td class="px-md py-sm text-on-surface-variant">
+<div class="flex flex-col">
+<span>1 hour ago</span>
+<span class="font-code-sm text-code-sm text-outline">10.0.0.45</span>
+</div>
+</td>
+<td class="px-md py-sm text-right">
+<button class="text-on-surface-variant hover:text-error p-xs rounded transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+<!-- Row 3 (Revoked) -->
+<tr class="bg-surface-container-low/50">
+<td class="px-md py-sm">
+<div class="flex flex-col gap-xs">
+<span class="font-medium text-on-surface-variant line-through flex items-center gap-xs">
+                                                    Legacy Mobile API
+                                                    <span class="w-2 h-2 rounded-full bg-error" title="Revoked"></span>
+</span>
+<div class="flex items-center gap-sm">
+<code class="font-code-md text-code-md text-outline bg-surface px-xs py-[2px] rounded border border-outline-variant/30">sk_live_****...****</code>
+</div>
+</div>
+</td>
+<td class="px-md py-sm">
+<span class="inline-flex bg-surface-container-high text-outline font-code-sm text-code-sm px-xs py-[2px] rounded">Deprecated</span>
+</td>
+<td class="px-md py-sm text-outline hidden md:table-cell">Jan 10, 2023</td>
+<td class="px-md py-sm text-outline">
+                                            Never
+                                        </td>
+<td class="px-md py-sm text-right">
+<span class="font-label-md text-label-md text-error px-xs">Revoked</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Side Panel: Security & Audit -->
+<div class="xl:col-span-4 flex flex-col gap-md">
+<!-- Security Alerts Card -->
+<div class="bg-surface-container-lowest border border-error/30 rounded-lg p-md relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-error text-[20px] mt-xs">warning</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface m-0">Security Alerts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">One active key has not been rotated in over 90 days. We recommend rotating high-privilege keys regularly.</p>
+<button class="mt-sm font-label-md text-label-md text-error hover:underline bg-transparent border-none p-0 cursor-pointer">Review Policy</button>
+</div>
+</div>
+</div>
+<!-- Audit Logs Panel (Level 1 Surface) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col h-full">
+<div class="p-md border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface m-0">Recent Key Activity</h3>
+<button class="text-primary hover:bg-primary/10 p-xs rounded transition-colors"><span class="material-symbols-outlined text-[18px]">open_in_new</span></button>
+</div>
+<div class="p-0 overflow-y-auto max-h-[300px]">
+<ul class="divide-y divide-surface-container-low font-body-md text-body-md">
+<li class="p-sm flex items-start gap-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-tertiary-container text-[16px] mt-xs">key</span>
+<div class="flex-1">
+<p class="text-on-surface m-0">Authentication success</p>
+<p class="font-code-sm text-code-sm text-on-surface-variant mt-xs">sk_live_9a8b via 192.168.1.1</p>
+</div>
+<span class="font-code-sm text-code-sm text-outline">14:02</span>
+</li>
+<li class="p-sm flex items-start gap-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-error text-[16px] mt-xs">block</span>
+<div class="flex-1">
+<p class="text-on-surface m-0">Permission denied (read:env)</p>
+<p class="font-code-sm text-code-sm text-on-surface-variant mt-xs">sk_test_1c2d via 10.0.0.45</p>
+</div>
+<span class="font-code-sm text-code-sm text-outline">12:45</span>
+</li>
+<li class="p-sm flex items-start gap-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary text-[16px] mt-xs">add_circle</span>
+<div class="flex-1">
+<p class="text-on-surface m-0">New key generated</p>
+<p class="font-code-sm text-code-sm text-on-surface-variant mt-xs">Admin User (admin@alpha.io)</p>
+</div>
+<span class="font-code-sm text-code-sm text-outline">Yesterday</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Generate New Key Modal (Level 2 Elevation) -->
+<dialog class="bg-transparent p-0 m-auto backdrop:bg-on-background/30 backdrop:backdrop-blur-sm fixed inset-0 z-50" id="new-key-modal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl elevation-level-2 w-[480px] max-w-[90vw] flex flex-col font-body-md">
+<div class="flex justify-between items-center p-md border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface m-0">Generate New API Key</h2>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-xs rounded transition-colors" onclick="document.getElementById('new-key-modal').close()"><span class="material-symbols-outlined">close</span></button>
+</div>
+<form class="p-md flex flex-col gap-md" method="dialog">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="key-name">Key Name</label>
+<input class="bg-surface border border-outline-variant text-on-surface rounded-md px-sm py-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/10 transition-all font-body-md text-body-md w-full" id="key-name" placeholder="e.g. CI/CD Deployment Key" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Environment</label>
+<select class="bg-surface border border-outline-variant text-on-surface rounded-md px-sm py-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/10 transition-all font-body-md text-body-md w-full appearance-none">
+<option>Production</option>
+<option>Staging</option>
+<option>Development</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs mt-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Permissions Scope</label>
+<label class="flex items-center gap-sm p-sm rounded bg-surface border border-outline-variant cursor-pointer hover:bg-surface-container-low transition-colors">
+<input checked="" class="text-primary focus:ring-primary/20 accent-primary" name="scope" type="radio"/>
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Standard Access</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Read-only access to logs and deployments.</span>
+</div>
+</label>
+<label class="flex items-center gap-sm p-sm rounded bg-surface border border-outline-variant cursor-pointer hover:bg-surface-container-low transition-colors">
+<input class="text-primary focus:ring-primary/20 accent-primary" name="scope" type="radio"/>
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Full Access</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Can create and modify environments and keys.</span>
+</div>
+</label>
+</div>
+<div class="bg-surface-container-low p-sm rounded mt-sm border border-outline-variant/50">
+<p class="font-code-sm text-code-sm text-on-surface-variant m-0 flex items-start gap-xs">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                        The secret token will only be shown once. Ensure you are ready to copy it to a secure vault.
+                    </p>
+</div>
+<div class="flex justify-end gap-sm mt-md pt-md border-t border-outline-variant">
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label-md text-label-md px-md py-sm rounded transition-colors" onclick="document.getElementById('new-key-modal').close()" type="button">Cancel</button>
+<button class="bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md px-md py-sm rounded transition-colors" type="submit">Generate Key</button>
+</div>
+</form>
+</div>
+</dialog>
+</body></html>

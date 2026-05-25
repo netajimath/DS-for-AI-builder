@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Compliance &amp; Safety Exceptions - SkyOps Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#dce1ff",
+                    "surface": "#fcf8fa",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "surface-container-high": "#eae7e9",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#001551",
+                    "on-primary-container": "#7c839b",
+                    "primary-container": "#131b2e",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "primary": "#000000",
+                    "on-surface": "#1b1b1d",
+                    "outline": "#76777d",
+                    "secondary-container": "#4069f2",
+                    "surface-container": "#f0edef",
+                    "on-tertiary-fixed": "#271901",
+                    "background": "#fcf8fa",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "on-tertiary-container": "#98805d",
+                    "inverse-surface": "#303032",
+                    "surface-variant": "#e4e2e4",
+                    "surface-bright": "#fcf8fa",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#000000",
+                    "secondary": "#1d4ed8",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-low": "#f6f3f5",
+                    "on-surface-variant": "#45464d",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "tertiary-fixed": "#fcdeb5",
+                    "tertiary-container": "#271901",
+                    "on-background": "#1b1b1d",
+                    "primary-fixed": "#dae2fd",
+                    "surface-tint": "#565e74",
+                    "surface-dim": "#dcd9db",
+                    "inverse-primary": "#bec6e0",
+                    "inverse-on-surface": "#f3f0f2",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-secondary-fixed-variant": "#0039b5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "medium": "16px",
+                    "huge": "48px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "xlarge": "32px",
+                    "xsmall": "4px",
+                    "large": "24px",
+                    "margin": "24px",
+                    "small": "8px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "mono-md": ["IBM Plex Mono"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "mono-sm": ["IBM Plex Mono"],
+                    "headline-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "mono-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #F8FAFC; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid #e2e8f0;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="text-on-surface antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-container-high text-primary dark:text-on-surface font-headline-sm text-headline-sm font-label-md text-label-md fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-6 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">SkyOps Command</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container rounded-lg border-outline-variant focus:border-secondary focus:ring-secondary text-sm w-64" placeholder="Search..." type="text"/>
+</div>
+<button class="px-4 py-2 bg-secondary text-on-secondary rounded-lg font-label-md text-label-md hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors">Global Fleet</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden ml-2 border border-outline-variant">
+<img alt="Chief Pilot Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a mature chief pilot in a modern corporate setting. The lighting is bright and clean, typical of a high-tech corporate office. The pilot wears a dark navy uniform shirt, conveying authority and experience. The background is slightly blurred, emphasizing the subject while maintaining a professional, modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUAxG7LKPFiTdicf1K3_F4cBQ2GJyllKKLTVWcSvI0NYJtPNEQwwiPc0PieGHmLATHWE6PmiOPYemspCBH__tgoYY7sCQ6lofks5DQHZAL9KA5njeUUMyUSsR8mc0-hGX8HgMiEOhf9lwsjRZ3UZEVLPrW5VjTRJZQ7k8jBRQhrhYZjEyHr2e9J11XghraPB3rv3VeSq_ZzM1YRWGTxxI6YneJHBXw1PcpKtL1y6sy1hQ3KnYJyJbN5r_xFYKehxSwi3UYtMSaVA"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="bg-surface-container dark:bg-primary-container text-secondary dark:text-secondary-fixed font-label-md text-label-md font-mono-sm text-mono-sm fixed left-0 top-16 bottom-0 w-[280px] border-r border-outline-variant dark:border-outline flex flex-col h-[calc(100vh-64px)] p-4 space-y-2 overflow-y-auto hidden md:flex">
+<div class="mb-6 px-2 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-bold text-lg">
+                    SO
+                </div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">Fleet Command</div>
+<div class="font-mono-sm text-mono-sm text-on-surface-variant">Sector 7G - Active</div>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 bg-primary text-on-primary rounded-lg font-label-md text-label-md mb-4 flex items-center justify-center gap-2 hover:bg-surface-tint transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Mission
+            </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">flight_takeoff</span>
+<span>Missions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">map</span>
+<span>Maps</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span>Flight Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">reorder</span>
+<span>Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">timeline</span>
+<span>Timeline</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span>Compliance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg font-bold transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">report_problem</span>
+<span>Exceptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Resources</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant dark:border-outline pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-highest rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-highest rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-[280px] p-margin grid grid-cols-12 gap-gutter bg-surface-container-low min-h-[calc(100vh-64px)]">
+<!-- Header Section -->
+<div class="col-span-12 mb-small flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Compliance &amp; Safety Exceptions</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">High-density triage surface for active regulatory blocks and flight anomalies.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-outline text-on-surface rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">Export Logs</button>
+<button class="px-4 py-2 bg-[#9333EA] text-white rounded-lg font-label-md text-label-md hover:bg-opacity-90 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">shield</span>
+                        Audit Mode
+                    </button>
+</div>
+</div>
+<!-- Critical Exceptions Bento (Top Row) -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-2 gap-gutter">
+<!-- Critical Card 1 -->
+<div class="glass-panel rounded-[16px] p-medium border-l-4 border-l-[#DC2626]">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#DC2626]">warning</span>
+<span class="font-label-md text-label-md text-[#DC2626] bg-[#fef2f2] px-2 py-1 rounded-full uppercase tracking-wider">Airspace Breach</span>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">T-MINUS 02:14</span>
+</div>
+<div class="font-headline-sm text-headline-sm mb-1">Drone UX-992</div>
+<div class="font-mono-md text-mono-md text-on-surface-variant mb-4">ALT: 420ft (Limit 400ft) | SEC: 7G-N</div>
+<div class="flex gap-2 mt-auto">
+<button class="flex-1 bg-[#DC2626] text-white rounded-lg py-1.5 font-label-md text-label-md hover:bg-opacity-90">Ground Unit</button>
+<button class="flex-1 border border-outline text-on-surface rounded-lg py-1.5 font-label-md text-label-md hover:bg-surface-container">View Feed</button>
+</div>
+</div>
+<!-- Critical Card 2 -->
+<div class="glass-panel rounded-[16px] p-medium border-l-4 border-l-[#F59E0B]">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#F59E0B]">battery_alert</span>
+<span class="font-label-md text-label-md text-[#F59E0B] bg-[#fffbeb] px-2 py-1 rounded-full uppercase tracking-wider">Low Battery Critical</span>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">T-MINUS 05:30</span>
+</div>
+<div class="font-headline-sm text-headline-sm mb-1">Drone Alpha-4</div>
+<div class="font-mono-md text-mono-md text-on-surface-variant mb-4">BAT: 12% | EST RTH: 8%</div>
+<div class="flex gap-2 mt-auto">
+<button class="flex-1 bg-primary text-on-primary rounded-lg py-1.5 font-label-md text-label-md hover:bg-opacity-90">Force RTH</button>
+<button class="flex-1 border border-outline text-on-surface rounded-lg py-1.5 font-label-md text-label-md hover:bg-surface-container">Route Pad</button>
+</div>
+</div>
+</div>
+<!-- Root Cause Analysis Panel (Right Side) -->
+<div class="col-span-12 lg:col-span-4 row-span-2">
+<div class="glass-panel rounded-[16px] p-medium h-full flex flex-col">
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4 border-b border-outline-variant pb-2">Root Cause Analysis: UX-992</h2>
+<div class="flex-1 overflow-y-auto pr-2 space-y-4">
+<!-- Log entry -->
+<div class="flex gap-3">
+<div class="font-mono-sm text-mono-sm text-on-surface-variant w-16 pt-1">14:02:11</div>
+<div class="flex-1 bg-surface-container-lowest rounded-lg p-3 border border-outline-variant">
+<div class="font-label-md text-label-md text-[#DC2626] mb-1">Geofence Violation Detected</div>
+<div class="font-body-sm text-body-sm text-on-surface">Unit crossed strict hard-deck boundary at Coordinates 34.0522° N, 118.2437° W.</div>
+</div>
+</div>
+<!-- Log entry -->
+<div class="flex gap-3">
+<div class="font-mono-sm text-mono-sm text-on-surface-variant w-16 pt-1">14:02:15</div>
+<div class="flex-1 bg-[#1e293b] text-white rounded-lg p-3">
+<div class="font-label-md text-label-md text-secondary-fixed-dim mb-1">Pilot Comm (Operator J. Doe)</div>
+<div class="font-body-sm text-body-sm">"Wind shear pushed unit past marker. Attempting manual correction."</div>
+</div>
+</div>
+<!-- Log entry -->
+<div class="flex gap-3">
+<div class="font-mono-sm text-mono-sm text-on-surface-variant w-16 pt-1">14:02:22</div>
+<div class="flex-1 bg-surface-container-lowest rounded-lg p-3 border border-outline-variant">
+<div class="font-label-md text-label-md text-[#F59E0B] mb-1">System Override Initiated</div>
+<div class="font-body-sm text-body-sm text-on-surface">Auto-pilot resuming control to return to legal airspace.</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex gap-2">
+<button class="flex-1 border border-[#DC2626] text-[#DC2626] rounded-lg py-2 font-label-md text-label-md hover:bg-[#fef2f2] transition-colors">Escalate to FAA</button>
+<button class="flex-1 bg-secondary text-on-secondary rounded-lg py-2 font-label-md text-label-md hover:bg-opacity-90 transition-colors">Sign-off &amp; Resolve</button>
+</div>
+</div>
+</div>
+<!-- Compliance Audit Table (Bottom Left) -->
+<div class="col-span-12 lg:col-span-8">
+<div class="glass-panel rounded-[16px] overflow-hidden">
+<div class="px-medium py-3 border-b border-outline-variant bg-surface flex justify-between items-center">
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Compliance Audit Status</h2>
+<span class="bg-[#f3e8ff] text-[#9333EA] px-2 py-0.5 rounded text-xs font-bold">LIVE SYNC</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant">
+<th class="py-2 px-medium font-label-md text-label-md text-on-surface-variant">Sector/Region</th>
+<th class="py-2 px-medium font-label-md text-label-md text-on-surface-variant">Active Units</th>
+<th class="py-2 px-medium font-label-md text-label-md text-on-surface-variant">Regulatory Status</th>
+<th class="py-2 px-medium font-label-md text-label-md text-on-surface-variant">Last Audit</th>
+<th class="py-2 px-medium font-label-md text-label-md text-on-surface-variant">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm bg-surface-container-lowest">
+<tr class="border-b border-outline-variant hover:bg-surface-container transition-colors">
+<td class="py-3 px-medium font-mono-md text-mono-md">Sector 7G-N</td>
+<td class="py-3 px-medium">14</td>
+<td class="py-3 px-medium">
+<span class="bg-[#dcfce7] text-[#166534] px-2 py-1 rounded-full text-xs font-bold flex items-center w-max gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Cleared
+                                        </span>
+</td>
+<td class="py-3 px-medium font-mono-sm text-mono-sm text-on-surface-variant">10 mins ago</td>
+<td class="py-3 px-medium"><button class="text-secondary hover:underline font-label-md text-label-md">View Docs</button></td>
+</tr>
+<tr class="border-b border-outline-variant bg-surface hover:bg-surface-container transition-colors">
+<td class="py-3 px-medium font-mono-md text-mono-md">Metro Downtown</td>
+<td class="py-3 px-medium">8</td>
+<td class="py-3 px-medium">
+<span class="bg-[#fef2f2] text-[#DC2626] px-2 py-1 rounded-full text-xs font-bold flex items-center w-max gap-1">
+<span class="material-symbols-outlined text-[14px]">block</span> Restricted
+                                        </span>
+</td>
+<td class="py-3 px-medium font-mono-sm text-mono-sm text-on-surface-variant">2 mins ago</td>
+<td class="py-3 px-medium"><button class="text-secondary hover:underline font-label-md text-label-md">View Docs</button></td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container transition-colors">
+<td class="py-3 px-medium font-mono-md text-mono-md">Industrial Park E</td>
+<td class="py-3 px-medium">22</td>
+<td class="py-3 px-medium">
+<span class="bg-[#fffbeb] text-[#d97706] px-2 py-1 rounded-full text-xs font-bold flex items-center w-max gap-1">
+<span class="material-symbols-outlined text-[14px]">pending</span> Pending Auth
+                                        </span>
+</td>
+<td class="py-3 px-medium font-mono-sm text-mono-sm text-on-surface-variant">1 hr ago</td>
+<td class="py-3 px-medium"><button class="text-secondary hover:underline font-label-md text-label-md">View Docs</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

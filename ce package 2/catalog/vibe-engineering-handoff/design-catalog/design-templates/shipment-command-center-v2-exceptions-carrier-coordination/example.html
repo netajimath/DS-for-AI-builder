@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Command Center - Exception Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#9cf2e8",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "error": "#ba1a1a",
+                    "tertiary": "#000000",
+                    "inverse-surface": "#213145",
+                    "on-surface-variant": "#45464d",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "primary": "#000000",
+                    "on-background": "#0b1c30",
+                    "on-primary-container": "#7c839b",
+                    "surface-container-high": "#dce9ff",
+                    "secondary": "#1d4ed8",
+                    "secondary-container": "#4069f2",
+                    "on-primary-fixed": "#131b2e",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-tint": "#565e74",
+                    "surface": "#f8f9ff",
+                    "primary-fixed": "#dae2fd",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "tertiary-fixed-dim": "#80d5cb",
+                    "outline": "#76777d",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-fixed": "#dce1ff",
+                    "inverse-primary": "#bec6e0",
+                    "on-tertiary-fixed": "#00201d",
+                    "background": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c6c6cd",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed": "#001551",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container": "#e5eeff",
+                    "on-secondary-container": "#fffbff",
+                    "on-tertiary-container": "#389189",
+                    "tertiary-container": "#00201d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-surface": "#0b1c30",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "24px",
+                    "base": "4px",
+                    "x-large": "32px",
+                    "large": "24px",
+                    "medium": "16px",
+                    "x-small": "4px",
+                    "gutter": "16px",
+                    "small": "8px"
+            },
+            "fontFamily": {
+                    "data-mono": ["Inter"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-on-primary-container border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center px-container-margin h-16 w-full">
+<div class="flex items-center gap-medium">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a senior logistics operations manager in a high-tech control room environment. The lighting is soft and corporate, with a shallow depth of field focusing on his confident expression. He wears a sharp modern suit. The overall aesthetic is clean, professional, and reflects high-stakes corporate authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNYNUk_FV7cUnmfO38fKFSg6a4OKLBj2tXw4EAMi2lUV8ujhtJXSEQvSB_T5FbMbxQCZHiv9uO-AfxmH7kjPaVfBSX5K_hZlivD7E1DXZoQLwNtnaBVSBHGSQf2FsLPttKYOi3aEeHpdGfi_odvm5qSmuxCl7G96M7QlE6U5dlHy7VKQZycXVnWw_EhFmm88qkCva21Cyu7BNUVtfcB5CbVxEv9WCSrFlVeniH3Pym_1Dg548_CEr7r72P0zrRmF-CLOaJbjE1_3s"/>
+</div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">Command Center</h1>
+</div>
+<div class="flex items-center gap-small">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-150 text-on-surface">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-150 text-on-surface relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+</div>
+</header>
+<main class="pt-16 pb-24 md:pb-0 px-container-margin min-h-screen">
+<div class="max-w-[1440px] mx-auto py-large grid grid-cols-1 lg:grid-cols-12 gap-large">
+<!-- Exception Queue Column (Bento Style Sidebar) -->
+<aside class="lg:col-span-3 space-y-medium">
+<div class="bg-surface-container-lowest rounded-xl p-medium border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-medium">
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Exception Queue</h2>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded-full text-label-sm font-bold">12</span>
+</div>
+<div class="space-y-small">
+<!-- Active Item -->
+<div class="bg-primary-container text-on-primary-container p-medium rounded-lg border-l-4 border-error cursor-pointer">
+<div class="flex justify-between items-start mb-base">
+<span class="font-data-mono text-data-mono">EXC-2026-8812</span>
+<span class="material-symbols-outlined text-[18px]">priority_high</span>
+</div>
+<p class="font-label-md text-label-md mb-small">Severe Weather Delay</p>
+<div class="flex items-center gap-x-small text-on-primary-container/70">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="text-label-sm">Port of Savannah</span>
+</div>
+</div>
+<!-- Secondary Items -->
+<div class="bg-surface border border-outline-variant p-medium rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-base">
+<span class="font-data-mono text-data-mono text-on-surface">EXC-2026-8799</span>
+<span class="material-symbols-outlined text-[18px] text-outline">schedule</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Customs Hold</p>
+</div>
+<div class="bg-surface border border-outline-variant p-medium rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-base">
+<span class="font-data-mono text-data-mono text-on-surface">EXC-2026-8755</span>
+<span class="material-symbols-outlined text-[18px] text-outline">minor_crash</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Equipment Failure</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-medium border border-outline-variant">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-small">Network Status</h3>
+<div class="flex items-center gap-small text-on-surface">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="text-body-sm">East Coast Disruptions</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area (Central Details) -->
+<section class="lg:col-span-6 space-y-large">
+<!-- Header Info -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-large bg-error-container/10 border-b border-outline-variant">
+<div class="flex flex-wrap items-center justify-between gap-medium">
+<div>
+<div class="flex items-center gap-small mb-x-small">
+<span class="font-headline-md text-headline-md text-primary">EXC-2026-8812</span>
+<span class="bg-error text-on-error px-3 py-1 rounded-full text-label-sm font-bold uppercase tracking-widest">Critical</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Weather Delay: Atlantic Cyclone Alpha</h2>
+</div>
+<div class="flex gap-small">
+<button class="bg-surface border border-outline-variant text-on-surface-variant px-medium py-small rounded-lg font-label-md flex items-center gap-small hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+                                    Share
+                                </button>
+<button class="bg-secondary text-on-secondary px-large py-small rounded-lg font-label-md flex items-center gap-small hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">alt_route</span>
+                                    Approve Reroute
+                                </button>
+</div>
+</div>
+</div>
+<!-- Communication Thread -->
+<div class="p-large">
+<div class="flex items-center gap-small mb-large">
+<span class="material-symbols-outlined text-secondary">chat_bubble</span>
+<h3 class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">Carrier Coordination: OceanBridge Logistics</h3>
+</div>
+<div class="space-y-large max-h-[400px] overflow-y-auto pr-small custom-scrollbar">
+<!-- Message 1 -->
+<div class="flex gap-medium">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">directions_boat</span>
+</div>
+<div class="space-y-x-small max-w-[80%]">
+<div class="flex items-baseline gap-small">
+<span class="font-label-md text-on-surface font-bold">OceanBridge Dispatch</span>
+<span class="text-label-sm text-on-surface-variant">14:22 PM</span>
+</div>
+<div class="bg-surface-container rounded-r-xl rounded-bl-xl p-medium border border-outline-variant">
+<p class="text-body-md text-on-surface">Vessel 'Northern Star' is currently holding position 50 nautical miles outside Savannah due to 35-knot sustained winds. Expected berthing delay: 48 hours. Suggest rerouting to Port of Charleston for priority discharging.</p>
+</div>
+</div>
+</div>
+<!-- Message 2 (User) -->
+<div class="flex gap-medium flex-row-reverse">
+<div class="w-10 h-10 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center border border-outline">
+<span class="material-symbols-outlined text-on-primary-container">person</span>
+</div>
+<div class="space-y-x-small max-w-[80%] flex flex-col items-end">
+<div class="flex items-baseline gap-small">
+<span class="text-label-sm text-on-surface-variant">14:45 PM</span>
+<span class="font-label-md text-on-surface font-bold">Me (Command Center)</span>
+</div>
+<div class="bg-secondary-container text-on-secondary-container rounded-l-xl rounded-br-xl p-medium shadow-sm">
+<p class="text-body-md">Can we confirm Charleston terminal capacity for the 18 sensitive orders in this batch? Especially the medical supplies (Batch-A9).</p>
+</div>
+</div>
+</div>
+<!-- Message 3 -->
+<div class="flex gap-medium">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">directions_boat</span>
+</div>
+<div class="space-y-x-small max-w-[80%]">
+<div class="flex items-baseline gap-small">
+<span class="font-label-md text-on-surface font-bold">OceanBridge Dispatch</span>
+<span class="text-label-sm text-on-surface-variant">15:05 PM</span>
+</div>
+<div class="bg-surface-container rounded-r-xl rounded-bl-xl p-medium border border-outline-variant">
+<p class="text-body-md text-on-surface">Charleston Terminal 4 has confirmed refrigerated slotting for Batch-A9. Reroute proposal attached for your approval.</p>
+<div class="mt-small bg-surface p-small rounded border border-outline-variant flex items-center gap-small">
+<span class="material-symbols-outlined text-error">picture_as_pdf</span>
+<span class="text-label-sm font-data-mono">REROUTE_PLAN_8812.pdf</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="mt-large flex gap-medium items-center">
+<div class="flex-grow relative">
+<input class="w-full bg-surface border border-outline-variant rounded-full py-small px-large text-body-sm focus:ring-2 focus:ring-secondary focus:border-transparent" placeholder="Send a message to OceanBridge Dispatch..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-secondary">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-all">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Impact & Timeline Column -->
+<aside class="lg:col-span-3 space-y-large">
+<!-- Impact Panel -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-medium bg-on-primary-container text-on-primary border-b border-outline">
+<h3 class="font-label-md text-label-md uppercase tracking-wider">Impact Assessment</h3>
+</div>
+<div class="p-medium space-y-medium">
+<div class="flex items-end gap-small">
+<span class="font-headline-lg text-headline-lg text-error">18</span>
+<span class="font-label-md text-on-surface-variant mb-1">Orders Affected</span>
+</div>
+<div class="grid grid-cols-2 gap-small">
+<div class="p-small bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm text-on-surface-variant">Value at Risk</p>
+<p class="font-headline-sm text-headline-sm text-primary">$1.4M</p>
+</div>
+<div class="p-small bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm text-on-surface-variant">SLA Breach</p>
+<p class="font-headline-sm text-headline-sm text-error">High</p>
+</div>
+</div>
+<div class="space-y-x-small">
+<div class="flex justify-between text-label-sm text-on-surface-variant">
+<span>Health/Medical</span>
+<span>4 Orders</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-error h-full" style="width: 22%"></div>
+</div>
+<div class="flex justify-between text-label-sm text-on-surface-variant">
+<span>Electronics</span>
+<span>14 Orders</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-full" style="width: 78%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Incident Timeline -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-medium">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-large">Incident Timeline</h3>
+<div class="space-y-large relative before:absolute before:left-3 before:top-2 before:bottom-0 before:w-px before:bg-outline-variant">
+<!-- Step 1 -->
+<div class="relative pl-large">
+<span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-surface border-2 border-outline-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+</span>
+<p class="text-label-sm font-bold text-on-surface">Oct 24, 08:00 AM</p>
+<p class="text-body-sm text-on-surface-variant">Vessel departed Port of Algeciras</p>
+</div>
+<!-- Step 2 -->
+<div class="relative pl-large">
+<span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-error-container border-2 border-error flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+</span>
+<p class="text-label-sm font-bold text-on-surface">Oct 27, 02:15 PM</p>
+<p class="text-body-sm text-on-surface-variant">Cyclone Alpha detected on flight path</p>
+</div>
+<!-- Step 3 -->
+<div class="relative pl-large">
+<span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-secondary-container border-2 border-secondary flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</span>
+<p class="text-label-sm font-bold text-on-surface">Oct 27, 03:05 PM</p>
+<p class="text-body-sm text-on-surface-variant">Reroute proposal received</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar Shell (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 bg-surface-container-lowest dark:bg-primary-container shadow-[0_-4px_6px_-1px_rgba(15,23,42,0.05)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-sm text-label-sm">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-sm text-label-sm">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the Approve button
+        const approveBtn = document.querySelector('button.bg-secondary');
+        if(approveBtn) {
+            approveBtn.addEventListener('click', () => {
+                approveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span> Processing...';
+                approveBtn.classList.add('opacity-80');
+                setTimeout(() => {
+                    approveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span> Approved';
+                    approveBtn.classList.replace('bg-secondary', 'bg-tertiary-container');
+                    approveBtn.classList.replace('text-on-secondary', 'text-on-tertiary-container');
+                }, 1500);
+            });
+        }
+    </script>
+</body></html>

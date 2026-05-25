@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendor Management &amp; Compliance - Procurement OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#283044",
+                      "on-surface": "#131b2e",
+                      "surface-tint": "#4d44e3",
+                      "primary-container": "#4f46e5",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#0f0069",
+                      "outline": "#777587",
+                      "on-tertiary-container": "#a2e5ff",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#464555",
+                      "secondary-fixed": "#dbe1ff",
+                      "on-tertiary-fixed": "#001f28",
+                      "surface": "#faf8ff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "secondary-container": "#316bf3",
+                      "tertiary-fixed-dim": "#6cd3f7",
+                      "outline-variant": "#c7c4d8",
+                      "primary-fixed": "#e2dfff",
+                      "on-tertiary-fixed-variant": "#004e61",
+                      "inverse-primary": "#c3c0ff",
+                      "surface-container-low": "#f2f3ff",
+                      "on-background": "#131b2e",
+                      "error": "#ba1a1a",
+                      "background": "#faf8ff",
+                      "on-primary-container": "#dad7ff",
+                      "secondary": "#0051d5",
+                      "surface-variant": "#dae2fd",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#faf8ff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "surface-container-high": "#e2e7ff",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "surface-container-highest": "#dae2fd",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "tertiary-container": "#006982",
+                      "surface-dim": "#d2d9f4",
+                      "tertiary-fixed": "#b7eaff",
+                      "surface-container": "#eaedff",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-secondary-fixed": "#00174b",
+                      "tertiary": "#004f63",
+                      "inverse-on-surface": "#eef0ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#fefcff",
+                      "primary": "#3525cd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "base": "4px",
+                      "gutter": "24px",
+                      "grid_columns": "12"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "data-mono": [
+                              "IBM Plex Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(199, 196, 216, 0.5);
+        }
+        .ai-glass {
+             background: rgba(242, 243, 255, 0.85);
+             backdrop-filter: blur(12px);
+             -webkit-backdrop-filter: blur(12px);
+             border: 1px solid rgba(79, 70, 229, 0.2);
+        }
+        
+        /* Custom Scrollbar for side panel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7c4d8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #777587;
+        }
+      ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen overflow-hidden flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim docked full-width top-0 sticky z-50 border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center px-margin-mobile h-16 w-full max-w-full">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold text-body-sm shadow-sm">
+                AW
+            </div>
+<span class="text-body-lg font-body-lg font-bold text-on-surface dark:text-on-surface-variant tracking-tight">Apex Manufacturing</span>
+</div>
+<!-- Desktop Nav Items injected from context intent -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-3 py-2 rounded-lg text-label-caps font-label-caps" href="#">Home</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold opacity-80 scale-95 transition-all duration-150 px-3 py-2 rounded-lg text-label-caps font-label-caps flex items-center gap-1" href="#">Vendors</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-3 py-2 rounded-lg text-label-caps font-label-caps" href="#">Approvals</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-3 py-2 rounded-lg text-label-caps font-label-caps" href="#">RFQs</a>
+</nav>
+<button aria-label="Search" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<!-- Main Content Area - Split View -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Pane: Vendor Directory Grid -->
+<main class="flex-1 overflow-y-auto p-margin-desktop lg:pr-gutter bg-background">
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2 tracking-tight">Vendor Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Active directory and compliance tracking.</p>
+</div>
+<div class="flex gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-body-md">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm font-body-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all w-64 shadow-sm" placeholder="Search vendors..." type="text"/>
+</div>
+<button class="bg-surface-container-low border border-outline-variant text-on-surface px-4 py-2 rounded-lg font-body-sm text-body-sm flex items-center gap-2 hover:bg-surface-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">filter_list</span> Filter
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Directory -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter pb-8">
+<!-- Vendor Card: Active/Selected -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border-2 border-primary-container relative cursor-pointer hover:shadow-[0_8px_30px_-4px_rgba(79,70,229,0.15)] transition-all transform hover:-translate-y-1">
+<div class="absolute top-0 right-0 bg-primary-container text-on-primary font-label-caps text-label-caps px-3 py-1 rounded-bl-lg rounded-tr-xl">Preferred</div>
+<div class="flex items-start justify-between mb-4 mt-2">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[24px]">dns</span>
+</div>
+<div>
+<h3 class="font-headline-md text-[18px] leading-snug font-semibold text-on-surface">TechNova Systems</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Bangalore, India
+                                </p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-5">
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/50">
+<div class="font-label-caps text-label-caps text-outline mb-1">Performance</div>
+<div class="flex items-end gap-2">
+<span class="font-data-mono text-[20px] font-semibold text-tertiary-container">97%</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary-container mb-1">trending_up</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/50">
+<div class="font-label-caps text-label-caps text-outline mb-1">Active Contracts</div>
+<div class="font-data-mono text-[20px] font-semibold text-on-surface">4</div>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Compliant</span>
+</div>
+<span class="text-primary-container font-body-sm text-body-sm font-semibold hover:underline">View Details →</span>
+</div>
+</div>
+<!-- Generic Vendor Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] border border-outline-variant/50 cursor-pointer hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] hover:border-outline-variant transition-all">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary-container">
+<span class="material-symbols-outlined text-[24px]">factory</span>
+</div>
+<div>
+<h3 class="font-headline-md text-[18px] leading-snug font-semibold text-on-surface">Global Steel Fabricators</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Shenzhen, China
+                                </p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-5">
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/50">
+<div class="font-label-caps text-label-caps text-outline mb-1">Performance</div>
+<div class="flex items-end gap-2">
+<span class="font-data-mono text-[20px] font-semibold text-on-surface">88%</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/50">
+<div class="font-label-caps text-label-caps text-outline mb-1">Active Contracts</div>
+<div class="font-data-mono text-[20px] font-semibold text-on-surface">2</div>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Review Pending (ISO)</span>
+</div>
+</div>
+</div>
+<!-- Generic Vendor Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] border border-outline-variant/50 cursor-pointer hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] hover:border-outline-variant transition-all">
+<div class="absolute top-0 right-0 bg-error text-on-error font-label-caps text-[10px] uppercase tracking-wider px-2 py-1 rounded-bl-lg rounded-tr-xl">At Risk</div>
+<div class="flex items-start justify-between mb-4 mt-1">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+</div>
+<div>
+<h3 class="font-headline-md text-[18px] leading-snug font-semibold text-on-surface">Apex Logistics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Frankfurt, Germany
+                                </p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-5">
+<div class="bg-surface-container-low p-3 rounded-lg border border-error-container">
+<div class="font-label-caps text-label-caps text-outline mb-1">Performance</div>
+<div class="flex items-end gap-2">
+<span class="font-data-mono text-[20px] font-semibold text-error">72%</span>
+<span class="material-symbols-outlined text-[16px] text-error mb-1">trending_down</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/50">
+<div class="font-label-caps text-label-caps text-outline mb-1">Active Contracts</div>
+<div class="font-data-mono text-[20px] font-semibold text-on-surface">1</div>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-body-sm text-[13px] text-error font-medium">Compliance Expired</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Pane: Vendor Profile Details (Slide-over / Split) -->
+<aside class="hidden lg:flex w-[500px] xl:w-[600px] bg-surface-container-lowest border-l border-outline-variant shadow-[-4px_0_24px_rgba(0,0,0,0.02)] flex-col z-10 h-full overflow-hidden">
+<!-- Profile Header -->
+<div class="p-6 border-b border-outline-variant bg-surface sticky top-0 z-20">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[32px]">dns</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">TechNova Systems</h2>
+<span class="bg-tertiary-container/10 text-tertiary-container px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider border border-tertiary-container/20">Preferred</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">IT Infrastructure &amp; Cloud Services</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button aria-label="More options" class="w-8 h-8 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex gap-6 mt-6">
+<button class="font-body-sm text-body-sm font-semibold text-primary-container border-b-2 border-primary-container pb-2 px-1">Overview</button>
+<button class="font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface border-b-2 border-transparent hover:border-outline-variant pb-2 px-1 transition-colors">Contracts</button>
+<button class="font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface border-b-2 border-transparent hover:border-outline-variant pb-2 px-1 transition-colors">Risk &amp; Compliance</button>
+</div>
+</div>
+<!-- Profile Content Scrollable -->
+<div class="flex-1 overflow-y-auto p-6 space-y-8 bg-surface-bright">
+<!-- Performance Scorecard (Bento Style) -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-[16px] font-semibold text-on-surface">Performance Scorecard</h3>
+<span class="font-body-sm text-[13px] text-outline">Q3 2024</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Delivery Metric -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/60 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-16 h-full bg-gradient-to-l from-tertiary-container/5 to-transparent"></div>
+<div class="flex justify-between items-start mb-3 relative z-10">
+<span class="font-label-caps text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Delivery</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary-container">local_shipping</span>
+</div>
+<div class="flex items-end gap-2 relative z-10">
+<span class="font-data-mono text-[28px] font-semibold text-on-surface leading-none">96%</span>
+<span class="text-[12px] text-[#10b981] font-medium mb-1 flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> 2%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-variant h-1.5 rounded-full mt-4 relative z-10">
+<div class="bg-tertiary-container h-1.5 rounded-full" style="width: 96%"></div>
+</div>
+</div>
+<!-- Quality Metric -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/60 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-16 h-full bg-gradient-to-l from-primary-container/5 to-transparent"></div>
+<div class="flex justify-between items-start mb-3 relative z-10">
+<span class="font-label-caps text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Quality</span>
+<span class="material-symbols-outlined text-[18px] text-primary-container">verified</span>
+</div>
+<div class="flex items-end gap-2 relative z-10">
+<span class="font-data-mono text-[28px] font-semibold text-on-surface leading-none">98%</span>
+<span class="text-[12px] text-outline font-medium mb-1 flex items-center"><span class="material-symbols-outlined text-[14px]">horizontal_rule</span> -</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-variant h-1.5 rounded-full mt-4 relative z-10">
+<div class="bg-primary-container h-1.5 rounded-full" style="width: 98%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Insight Panel -->
+<section class="ai-glass p-5 rounded-xl shadow-[0_4px_24px_-8px_rgba(79,70,229,0.15)]">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container animate-pulse">auto_awesome</span>
+<div>
+<h4 class="font-body-sm text-[13px] font-bold text-on-surface mb-1">Procurement AI Insight</h4>
+<p class="font-body-sm text-[13px] text-on-surface-variant leading-relaxed">
+                                TechNova has maintained &gt;95% delivery compliance for 4 consecutive quarters. Recommending auto-approval for tier-3 hardware requests under contract CON-IT-2025-113 to reduce processing time.
+                            </p>
+</div>
+</div>
+</section>
+<!-- Compliance Checklist -->
+<section>
+<h3 class="font-headline-sm text-[16px] font-semibold text-on-surface mb-4">Compliance Documents</h3>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 shadow-sm overflow-hidden divide-y divide-outline-variant/40">
+<!-- GST -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-[#10b981]/10 flex items-center justify-center text-[#10b981]">
+<span class="material-symbols-outlined text-[18px] fill">check_circle</span>
+</div>
+<div>
+<p class="font-body-sm text-[14px] font-medium text-on-surface">GST Registration</p>
+<p class="font-data-mono text-[11px] text-outline">Valid until Dec 2025</p>
+</div>
+</div>
+<button class="text-primary-container text-[13px] font-medium hover:underline">View</button>
+</div>
+<!-- PAN -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-[#10b981]/10 flex items-center justify-center text-[#10b981]">
+<span class="material-symbols-outlined text-[18px] fill">check_circle</span>
+</div>
+<div>
+<p class="font-body-sm text-[14px] font-medium text-on-surface">PAN / Tax ID</p>
+<p class="font-data-mono text-[11px] text-outline">Verified</p>
+</div>
+</div>
+<button class="text-primary-container text-[13px] font-medium hover:underline">View</button>
+</div>
+<!-- ISO 27001 -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-[#10b981]/10 flex items-center justify-center text-[#10b981]">
+<span class="material-symbols-outlined text-[18px] fill">check_circle</span>
+</div>
+<div>
+<p class="font-body-sm text-[14px] font-medium text-on-surface">ISO 27001 InfoSec</p>
+<p class="font-data-mono text-[11px] text-outline">Valid until Mar 2026</p>
+</div>
+</div>
+<button class="text-primary-container text-[13px] font-medium hover:underline">View</button>
+</div>
+</div>
+</section>
+<!-- Contract Summary -->
+<section>
+<h3 class="font-headline-sm text-[16px] font-semibold text-on-surface mb-4">Primary Contract</h3>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-5 shadow-sm relative">
+<div class="absolute top-5 right-5 w-2 h-2 rounded-full bg-[#10b981] shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-[16px] text-outline">description</span>
+<span class="font-data-mono text-[14px] font-semibold text-on-surface">CON-IT-2025-113</span>
+</div>
+<h4 class="font-body-sm text-[13px] text-on-surface-variant mb-4">Enterprise Server Hardware Supply</h4>
+<div class="grid grid-cols-2 gap-y-4 gap-x-6 border-t border-outline-variant/40 pt-4 mt-2">
+<div>
+<span class="font-label-caps text-[10px] uppercase text-outline block mb-1">Value</span>
+<span class="font-data-mono text-[14px] text-on-surface font-medium">$1.2M USD</span>
+</div>
+<div>
+<span class="font-label-caps text-[10px] uppercase text-outline block mb-1">Expiration</span>
+<span class="font-data-mono text-[14px] text-on-surface font-medium">Nov 15, 2025</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-caps text-[10px] uppercase text-outline block mb-1">Utilization</span>
+<div class="flex items-center gap-3">
+<div class="flex-1 bg-surface-variant h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 45%"></div>
+</div>
+<span class="font-data-mono text-[12px] text-on-surface-variant">45%</span>
+</div>
+</div>
+</div>
+<div class="mt-5 text-right">
+<button class="bg-surface-container border border-outline-variant text-on-surface px-4 py-1.5 rounded-lg font-body-sm text-[13px] font-medium hover:bg-surface-container-high transition-colors shadow-sm">
+                                Manage Contract
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</aside>
+</div>
+<!-- BottomNavBar (Hidden on Desktop) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed-dim border-t border-outline-variant dark:border-outline bg-surface/80 backdrop-blur-md shadow-lg dark:shadow-none docked full-width bottom-0 fixed z-50 rounded-t-xl fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-16">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="text-label-caps font-label-caps text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1">rule</span>
+<span class="text-label-caps font-label-caps text-[10px]">Approvals</span>
+</a>
+<!-- Assume Vendors intent is closest to 'More' or conceptually replacing RFQs in this view context, though strictly JSON says RFQs. Highlighting More as a generic active fallback if exact match isn't there, but realistically it should be mapped to the closest logical hub. We will highlight the closest intent. -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold scale-90 transition-transform duration-200 flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1 fill">dns</span> <!-- Substitute icon conceptually representing Vendors for mobile nav active state demo, though strictly should adhere to JSON icons if strict mapping required. Since 'Vendors' isn't in JSON label_texts exactly, we adapt intent. -->
+<span class="text-label-caps font-label-caps text-[10px]">Vendors</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+<span class="text-label-caps font-label-caps text-[10px]">POs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1">menu</span>
+<span class="text-label-caps font-label-caps text-[10px]">More</span>
+</a>
+</nav>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

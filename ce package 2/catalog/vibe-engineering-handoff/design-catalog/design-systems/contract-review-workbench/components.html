@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contract Review Workbench</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
+/* contract-review-workbench -- tokens.css . vibe-design-system/v1 */
+:root {
+  --bg-page:#F5FAF7;--bg-surface:#FFFFFF;--bg-sunken:#E6F4EC;--bg-field:#FFFFFF;
+  --text-primary:#0A1E14;--text-secondary:#3A6854;--text-tertiary:#7AA898;
+  --border:#B8D8CC;--border-subtle:#CCE6DD;--border-divider:#f0f0f0;
+  --brand:#1A3E2F;
+  --brand-hover:#163629;
+  --brand-pressed:#143024;
+  --brand-subtle:#e3e7e6;
+  --text-on-brand:#ffffff;
+  --text-link:var(--brand);
+  --border-focus:var(--brand);
+  --focus-ring:0 0 0 3px #758b8288;
+  --ok-fg:#16a34a;--ok-bg:#dcfce7;--ok-bd:#16a34a;
+  --warn-fg:#d97706;--warn-bg:#fef3c7;--warn-bd:#d97706;
+  --err-fg:#dc2626;--err-bg:#fee2e2;--err-bd:#dc2626;
+  --info-fg:var(--brand);--info-bg:var(--brand-subtle);--info-bd:var(--brand);
+  --font-display:Inter,system-ui,sans-serif;
+  --font-body:Inter,system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;
+  --space-20:20px;--space-24:24px;--space-32:32px;--space-48:48px;
+  --radius-control:6px;--radius-card:10px;--radius-overlay:16px;--radius-pill:9999px;
+  --shadow-ring:0 0 0 1px var(--border);
+  --shadow-1:0 1px 4px rgba(10,30,20,.08);
+  --shadow-2:0 4px 14px rgba(10,30,20,.10);
+  --shadow-3:0 16px 40px rgba(10,30,20,.14);
+  --motion-fast:120ms;--motion-standard:200ms;--ease:cubic-bezier(.2,0,0,1);
+  --risky:#FFF3E0;--clean:#E8F5E9;--pending-sig:#EEF2FF;
+}
+[data-theme="legal"]{--brand:#1034A6;--brand-hover:#0e2d92;--brand-subtle:#e2e6f4;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #6f85c988;}
+[data-theme="corporate"]{--brand:#17372a;--brand-hover:#143024;--brand-subtle:#e3e7e5;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #73877f88;}
+[data-theme="risk"]{--brand:#7F1D1D;--brand-hover:#6f1919;--brand-subtle:#efe3e3;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #b2777788;}
+</style>
+</head><body><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--text-primary);font-size:13px;padding:22px}
+.w{max-width:980px;margin:0 auto}
+h1{font-size:18px;font-weight:700;margin-bottom:3px}
+.sub{font-size:10px;color:var(--text-tertiary);font-family:var(--font-mono);margin-bottom:22px}
+.sec{margin-bottom:26px}
+h2{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:4px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);box-shadow:var(--shadow-1);overflow:hidden}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:9999px;font-size:10px;font-weight:600;border:1px solid}
+.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.err{background:var(--err-bg);color:var(--err-fg);border-color:var(--err-bd)}
+.info{background:var(--info-bg);color:var(--info-fg);border-color:var(--info-bd)}
+.br{background:var(--brand-subtle);color:var(--brand);border-color:var(--brand)}
+.btn{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--radius-control);border:1px solid transparent;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.bp{background:var(--brand);color:var(--text-on-brand)}
+.bs{background:var(--bg-surface);color:var(--text-primary);border-color:var(--border)}
+.mono{font-family:var(--font-mono)!important}
+th{background:var(--bg-sunken);color:var(--text-tertiary);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:7px 11px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:8px 11px;border-bottom:1px solid var(--border-divider,#f0f0f0);font-size:12.5px}
+tr:last-child td{border:none}
+tr:hover td{background:var(--bg-sunken)}
+table{width:100%;border-collapse:collapse}
+.kpi{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:12px 14px;box-shadow:var(--shadow-1)}
+.kl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);margin-bottom:4px}
+.kv{font-family:var(--font-mono);font-size:20px;font-weight:700}
+</style><div class='w'><h1>Contract Review Workbench</h1><p class='sub'>Forest Navy #1A3E2F &middot; legal &middot; Review smarter. Sign with confidence.</p><div class='sec'><h2>Contract queue</h2><div class='card'><table><thead><tr><th>Contract ID</th><th>Title</th><th>Parties</th><th>Type</th><th>Risk</th><th>Status</th></tr></thead><tbody><tr><td class='mono'>CTR-2026-0481</td><td>SaaS Master Subscription</td><td>Meridian + CloudCo</td><td>MSA</td><td><span class='badge err'>High</span></td><td><span class='badge warn'>Under review</span></td></tr><tr><td class='mono'>CTR-2026-0480</td><td>Data Processing Agreement</td><td>Meridian + DataVault</td><td>DPA</td><td><span class='badge warn'>Medium</span></td><td><span class='badge ok'>Approved</span></td></tr><tr><td class='mono'>CTR-2026-0479</td><td>Vendor NDA</td><td>Meridian + TechNova</td><td>NDA</td><td><span class='badge ok'>Low</span></td><td><span class='badge ok'>Signed</span></td></tr><tr><td class='mono'>CTR-2026-0478</td><td>Employment Contract</td><td>New hire: S. Andersen</td><td>EMP</td><td><span class='badge ok'>Low</span></td><td><span class='badge br'>Pending sign</span></td></tr></tbody></table></div></div><div class='sec'><h2>Clause analysis -- CTR-2026-0481</h2><div style='display:grid;grid-template-columns:1fr 1fr;gap:10px'><div class='card' style='padding:0'><div style='padding:8px 12px;background:var(--brand-subtle);font-size:11px;font-weight:600;color:var(--brand)'>SaaS MSA v2.3 -- Clause review</div><div style='padding:8px 12px;border-bottom:1px solid var(--border-subtle);background:var(--risky);display:flex;align-items:flex-start;gap:8px'><span class='mono' style='color:var(--brand);min-width:32px;font-size:11px'>ss4.2</span><div><div style='font-weight:500;font-size:12px'>Limitation of Liability</div><div style='font-size:11px;color:var(--text-secondary);margin-top:2px'>Cap at 1x annual fees -- below market standard of 2x.</div></div><span class='badge warn'>High risk</span></div><div style='padding:8px 12px;border-bottom:1px solid var(--border-subtle);background:var(--clean);display:flex;align-items:flex-start;gap:8px'><span class='mono' style='color:var(--brand);min-width:32px;font-size:11px'>ss5.1</span><div><div style='font-weight:500;font-size:12px'>Data Processing</div><div style='font-size:11px;color:var(--text-secondary);margin-top:2px'>GDPR Article 28 compliant -- approved by legal.</div></div><span class='badge ok'>Approved</span></div><div style='padding:8px 12px;display:flex;align-items:flex-start;gap:8px'><span class='mono' style='color:var(--brand);min-width:32px;font-size:11px'>ss7.3</span><div><div style='font-weight:500;font-size:12px'>Auto-renewal</div><div style='font-size:11px;color:var(--text-secondary);margin-top:2px'>90-day notice period -- standard clause.</div></div><span class='badge ok'>OK</span></div></div><div class='card' style='padding:14px'><div style='font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px'>Signature status</div><div style='display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border-subtle)'><div style='width:28px;height:28px;border-radius:50%;background:#1A3E2F;color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none'>SA</div><div style='flex:1'><div style='font-size:12px;font-weight:500'>Sofia Andersen</div><div style='font-size:10px;color:var(--text-tertiary)'>Signatory (Meridian)</div></div><span class='badge br'>Pending</span></div><div style='display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border-subtle)'><div style='width:28px;height:28px;border-radius:50%;background:#0072BB;color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none'>MW</div><div style='flex:1'><div style='font-size:12px;font-weight:500'>Marcus Webb</div><div style='font-size:10px;color:var(--text-tertiary)'>Legal Counsel</div></div><span class='badge ok'>Signed</span></div><div style='display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border-subtle)'><div style='width:28px;height:28px;border-radius:50%;background:#374151;color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none'>CL</div><div style='flex:1'><div style='font-size:12px;font-weight:500'>CloudCo Legal</div><div style='font-size:10px;color:var(--text-tertiary)'>Signatory (CloudCo)</div></div><span class='badge br'>Pending</span></div></div></div></div><div class='sec'><h2>Actions</h2><div class='row'><button class='btn bp'>Send for signature</button><button class='btn bs'>Add annotation</button><button class='btn bs'>Export redline</button></div></div></div></body></html>

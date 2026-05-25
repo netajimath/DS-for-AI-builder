@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lexicon Support - Tickets</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#213145",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed": "#00201d",
+                        "secondary-fixed": "#dbe1ff",
+                        "secondary-container": "#316bf3",
+                        "on-secondary-container": "#fefcff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-tint": "#4d44e3",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-background": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#006c64",
+                        "on-primary-container": "#dad7ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#94eae0",
+                        "inverse-primary": "#c3c0ff",
+                        "secondary": "#0051d5",
+                        "surface-variant": "#d3e4fe",
+                        "on-surface": "#0b1c30",
+                        "background": "#f8f9ff",
+                        "primary": "#3525cd",
+                        "outline": "#777587",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#00524c",
+                        "primary-container": "#4f46e5",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#0f0069",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "on-surface-variant": "#464555",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "primary-fixed": "#e2dfff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "rhythm": "8px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for drawer */
+        .drawer-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .drawer-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .drawer-scroll::-webkit-scrollbar-thumb {
+            background-color: #c7c4d8;
+            border-radius: 20px;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md min-h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- SideNavBar (Web Only) -->
+<nav class="hidden md:flex flex-col h-full py-md gap-xs overflow-y-auto docked left-0 w-64 border-r border-outline-variant bg-surface-container-low z-40 relative flex-shrink-0">
+<div class="px-md mb-md flex items-center gap-sm">
+<img alt="Lexicon Logo" class="w-10 h-10 rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKrco0E4hfQT_HnSbW0-YEMyXCvdrcUJZdYnn5fQxedqKki8Ga-Weg1xQ0oEoDIUMBpLt4Hj5QDu3AbYD-m5Ii_OIRKvtg6V7owE9i5V0iqz-tEtPuzyMhP-YUeWSCUimSPYUwA2-tYqaGsT_OjD1SRiLA8dgqCejSk1aqGnoE0J3J-WbXZYZynjG7-R2suFmSSEDzFtuYpbKeclYldX_f7bqccmb4lUBDc7aGMnHjMiERkxlzVqqCljqqkGL8jp4nvNt1rkS_Yw"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Lexicon</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Support Engine</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<!-- Tab: Tickets (Active) -->
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-md py-sm font-label-md text-label-md font-semibold mx-sm mb-xs" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+            Tickets
+        </a>
+<!-- Tab: Conversations -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 mx-sm mb-xs" href="#">
+<span class="material-symbols-outlined">chat</span>
+            Conversations
+        </a>
+<!-- Tab: Macros -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 mx-sm mb-xs" href="#">
+<span class="material-symbols-outlined">bolt</span>
+            Macros
+        </a>
+<!-- Tab: CSAT -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 mx-sm mb-xs" href="#">
+<span class="material-symbols-outlined">sentiment_satisfied</span>
+            CSAT
+        </a>
+<!-- Tab: Dashboard -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 mx-sm mb-xs" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+            Dashboard
+        </a>
+<!-- Tab: Records -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 mx-sm mb-xs" href="#">
+<span class="material-symbols-outlined">database</span>
+            Records
+        </a>
+<!-- Tab: Workflows -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 mx-sm mb-xs" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+            Workflows
+        </a>
+<!-- Tab: Tasks -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 mx-sm mb-xs" href="#">
+<span class="material-symbols-outlined">assignment</span>
+            Tasks
+        </a>
+<!-- Tab: Approvals -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 mx-sm mb-xs" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+            Approvals
+        </a>
+<!-- Tab: Reports -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 mx-sm mt-auto" href="#">
+<span class="material-symbols-outlined">analytics</span>
+            Reports
+        </a>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0 bg-surface">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full h-16 px-md lg:px-xl sticky top-0 z-50 bg-surface shadow-sm flex-shrink-0">
+<!-- Mobile Brand (Hidden on Web) -->
+<div class="md:hidden flex items-center gap-sm">
+<img alt="Lexicon Logo" class="w-8 h-8 rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmwvR0bgHjbaKaGhJO8qGfW4eQfRvfTLUnvw4-re_0jsl7HEkFAxgJhNDljDOknyZqwXnWSITFbpFHwGN-ZRTeQf4gfzAj4P4G9BlbbT3Gqomdb2YRiKbNVj-cVgqGuoehO-dWsglgww4ftOZXIIl8unGVeMeEdBv1mZQ9zjyXGinzTX72Cn34govuEYz7Arictsa8LHVR_6hKJlqgvqiMzSJ4ayc1qq-4KVRNmonavUCBl6rjoBU4ThYgE60vlzwYHPbq-FqYrQ"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">Lexicon</span>
+</div>
+<!-- Search Bar -->
+<div class="hidden md:flex flex-1 max-w-md relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-[10px] pl-10 pr-4 py-2 font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow" placeholder="Search tickets, customers, or macros..." type="text"/>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-md ml-auto">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container rounded-full transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container rounded-full transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined">help</span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7MAhjBcVRfW_Y9tTMvl6Kmg3XaUY3dxQR6KIEBnXjsjXZ_DdwF43CAVfpf-Dk6N6yi6DU7JkQmLZwEvm8qxokYCS1eH4V_7kJHe-QIsDFkBxW4Z1EoGUP5P9m59G8OijmJGcZ536eIp9pEYQA7sdP12KvMUcRKAIWyasMHtNYgsaNo0aVgNL8soscOOU6evYUlEpAZK36oFfrF6itUdrnhCqutaU3PWlPgL83rjiAISAuoizYng93jvfQ7enxyEeSEMCRNVYPxA"/>
+</div>
+</header>
+<!-- Workspace Layout -->
+<main class="flex-1 flex overflow-hidden p-md gap-gutter relative">
+<!-- Left Pane: Ticket List (Main View) -->
+<section class="flex-1 flex flex-col bg-surface-container-lowest rounded-[16px] border border-outline-variant shadow-[0_2px_4px_rgba(0,0,0,0.04)] overflow-hidden">
+<!-- Toolbar -->
+<div class="p-md border-b border-surface-container flex flex-wrap items-center justify-between gap-sm bg-surface-container-lowest z-10">
+<div class="flex items-center gap-sm">
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface">Active Tickets</h2>
+<span class="bg-surface-container-low text-on-surface-variant px-2 py-1 rounded-full font-label-sm text-label-sm border border-outline-variant">1,204</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-xs px-3 py-1.5 bg-surface-container-lowest border border-outline-variant rounded-[8px] font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-xs px-3 py-1.5 bg-surface-container-lowest border border-outline-variant rounded-[8px] font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                            Sort
+                        </button>
+</div>
+</div>
+<!-- Multi-select Actions Bar (Contextual) -->
+<div class="bg-secondary-container text-on-secondary-container px-md py-sm flex items-center justify-between transition-all duration-300 transform origin-top h-12" id="multiSelectBar" style="display: none;">
+<div class="flex items-center gap-md">
+<span class="font-label-md text-label-md font-medium">2 selected</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="px-3 py-1 bg-white/20 hover:bg-white/30 rounded text-sm font-medium transition-colors">Assign</button>
+<button class="px-3 py-1 bg-white/20 hover:bg-white/30 rounded text-sm font-medium transition-colors">Change Status</button>
+<button class="px-3 py-1 bg-white/20 hover:bg-white/30 rounded text-sm font-medium transition-colors">Merge</button>
+<button class="px-3 py-1 bg-error-container text-on-error-container hover:bg-error/20 rounded text-sm font-medium transition-colors">Delete</button>
+<button class="p-1 hover:bg-white/20 rounded ml-2" onclick="document.getElementById('multiSelectBar').style.display='none'">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Filters Strip -->
+<div class="px-md py-sm border-b border-surface-container flex gap-2 overflow-x-auto whitespace-nowrap bg-surface-bright scrollbar-hide">
+<span class="inline-flex items-center gap-1 px-3 py-1 bg-surface-container border border-outline-variant rounded-full font-body-sm text-body-sm text-on-surface cursor-pointer hover:bg-surface-container-high transition-colors">
+                        Status: Open <span class="material-symbols-outlined text-[16px] text-outline">close</span>
+</span>
+<span class="inline-flex items-center gap-1 px-3 py-1 bg-surface-container border border-outline-variant rounded-full font-body-sm text-body-sm text-on-surface cursor-pointer hover:bg-surface-container-high transition-colors">
+                        Priority: High <span class="material-symbols-outlined text-[16px] text-outline">close</span>
+</span>
+<button class="inline-flex items-center gap-1 px-3 py-1 border border-dashed border-outline rounded-full font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Filter
+                    </button>
+</div>
+<!-- Table Container -->
+<div class="flex-1 overflow-auto bg-surface-container-lowest">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-lowest z-10 shadow-sm">
+<tr>
+<th class="p-3 border-b border-surface-container w-12 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" onclick="document.getElementById('multiSelectBar').style.display=this.checked?'flex':'none'" type="checkbox"/>
+</th>
+<th class="p-3 border-b border-surface-container font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider">Ticket ID</th>
+<th class="p-3 border-b border-surface-container font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider w-1/3">Subject</th>
+<th class="p-3 border-b border-surface-container font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider">Customer</th>
+<th class="p-3 border-b border-surface-container font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider">Priority</th>
+<th class="p-3 border-b border-surface-container font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider">Status</th>
+<th class="p-3 border-b border-surface-container font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider">Assignee</th>
+<th class="p-3 border-b border-surface-container font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider">Last Updated</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<!-- Row 1 (Selected/Active styling) -->
+<tr class="bg-surface-container-low border-b border-surface-container hover:bg-surface-container transition-colors cursor-pointer group">
+<td class="p-3 text-center">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-3 font-medium text-primary">#1042</td>
+<td class="p-3">
+<div class="font-medium text-on-surface truncate">API Rate Limit Exceeded on Production</div>
+<div class="text-on-surface-variant text-xs truncate">Getting 429 Too Many Requests since deployment...</div>
+</td>
+<td class="p-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-xs">SC</div>
+<span>Sarah Chen</span>
+</div>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-error-container text-on-error-container text-xs font-semibold">Urgent</span>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-surface-container-highest text-on-surface text-xs font-medium border border-outline-variant">Open</span>
+</td>
+<td class="p-3">
+<img alt="Assignee" class="w-6 h-6 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXfNO1u7ng2d2jIuqqQC-bc3VyLDHSIeMO0TPviOiXF9EUE_p9UdDC8DWEDtIu7QnqyTqwogTa88fCZOJsB2c7cQriWDw3DUGJqRKeX_BBKmrvy6ockuADB70-sJk3lvAMEkr-FKXGAB98VkP4BshjqQS-Eg5G1zM079fGjX7l8Zx9y80HcePnRpyD3TT5L-H2DcXC9JksmtssoVL4FbZAH2_PqCNDJyGfe6CZO2S2iaUPjyB_PL6N9F8wHKNzqLjb4FOOictJIw"/>
+</td>
+<td class="p-3 text-on-surface-variant text-xs whitespace-nowrap">10 min ago</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="p-3 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-3 font-medium text-on-surface-variant group-hover:text-primary transition-colors">#1041</td>
+<td class="p-3">
+<div class="font-medium text-on-surface truncate">Billing cycle discrepancy</div>
+<div class="text-on-surface-variant text-xs truncate">I was charged twice for the pro tier this month...</div>
+</td>
+<td class="p-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant text-on-surface flex items-center justify-center font-bold text-xs">JD</div>
+<span>John Doe</span>
+</div>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-surface-variant text-on-surface-variant text-xs font-medium">Normal</span>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#e6f4ea] text-[#137333] text-xs font-medium border border-[#ceead6]">Resolved</span>
+</td>
+<td class="p-3">
+<div class="w-6 h-6 rounded-full border border-dashed border-outline-variant flex items-center justify-center text-outline-variant">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+</div>
+</td>
+<td class="p-3 text-on-surface-variant text-xs whitespace-nowrap">2 hrs ago</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="p-3 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-3 font-medium text-on-surface-variant group-hover:text-primary transition-colors">#1040</td>
+<td class="p-3">
+<div class="font-medium text-on-surface truncate">Feature Request: Dark Mode Export</div>
+<div class="text-on-surface-variant text-xs truncate">Can we get an option to export PDFs in dark mode?</div>
+</td>
+<td class="p-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">AJ</div>
+<span>Alex Jones</span>
+</div>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-surface-variant text-on-surface-variant text-xs font-medium">Low</span>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#fef7e0] text-[#b06000] text-xs font-medium border border-[#feefc3]">Pending</span>
+</td>
+<td class="p-3">
+<img alt="Assignee" class="w-6 h-6 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeHqivoPwnd0CMYvrp4sRuR2KHlnluAwg7AEJjqWq5PLVvyRd7M5RGY1PfSw-4p7WQjOBhSWfaDHNVcyZpU-weLjE3klpVfd3RZpX8hYoQ2DJExK3pKRryoZ3cke2gdfIfAe_ik4mkidWPEU-qE3sXsnQpmYU4dkSd2kSn-SRQvSSKtuxWLrYefOsq31ftBRtZcRPl_tFXxzGc9Y5iGMDC6tJoMbTDlaxOexbPb9l0l2RaMci_wv79lL1m57uiA3_gtYjPdxBwYA"/>
+</td>
+<td class="p-3 text-on-surface-variant text-xs whitespace-nowrap">Yesterday</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-sm border-t border-surface-container flex items-center justify-between bg-surface-container-lowest text-sm text-on-surface-variant">
+<span>Showing 1 to 3 of 1,204</span>
+<div class="flex gap-1">
+<button class="p-1 rounded hover:bg-surface-container disabled:opacity-50"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+</div>
+</div>
+</section>
+<!-- Right Pane: Ticket Detail Drawer (Open) -->
+<aside class="w-full md:w-[400px] lg:w-[480px] bg-surface-container-lowest rounded-[16px] border border-outline-variant shadow-[0_8px_20px_rgba(0,0,0,0.08)] flex flex-col flex-shrink-0 absolute md:relative right-0 h-full md:h-auto z-30 transition-transform transform translate-x-0">
+<!-- Drawer Header -->
+<div class="p-md border-b border-surface-container flex flex-col gap-sm bg-surface-container-lowest z-10 rounded-t-[16px]">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-label-sm text-primary font-bold">#1042</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-error-container text-on-error-container text-[10px] font-bold uppercase tracking-wider">Urgent</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-surface-container-highest text-on-surface text-[10px] font-bold uppercase tracking-wider border border-outline-variant">Open</span>
+</div>
+<h3 class="font-headline-md text-headline-md-mobile font-semibold text-on-surface leading-tight">API Rate Limit Exceeded on Production</h3>
+</div>
+<div class="flex gap-1">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-md transition-colors tooltip-trigger" title="Copy Link"><span class="material-symbols-outlined text-[20px]">link</span></button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-md transition-colors md:hidden"><span class="material-symbols-outlined text-[20px]">close</span></button>
+</div>
+</div>
+<!-- Customer Quick Info -->
+<div class="flex items-center gap-3 mt-2 bg-surface p-2 rounded-lg border border-surface-container">
+<div class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-lg flex-shrink-0">SC</div>
+<div class="flex-1 min-w-0">
+<div class="font-label-md text-label-md font-semibold truncate">Sarah Chen</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">sarah.c@techcorp.io • TechCorp Inc.</div>
+</div>
+<div class="flex-shrink-0 text-right">
+<div class="text-[10px] font-semibold text-outline uppercase tracking-wide">MRR</div>
+<div class="font-label-sm text-label-sm text-[#137333]">$4,200</div>
+</div>
+</div>
+</div>
+<!-- Drawer Content Scrollable -->
+<div class="flex-1 overflow-y-auto drawer-scroll p-md bg-surface">
+<!-- Ticketing Timeline / Conversation Thread -->
+<div class="relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-outline-variant before:to-transparent">
+<!-- Event: Initial Message -->
+<div class="relative flex items-start gap-4 mb-6 group">
+<div class="absolute left-0 mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-surface border-2 border-surface-container z-10 shadow-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-sm">SC</div>
+</div>
+<div class="ml-14 flex-1">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-4 relative group-hover:shadow-md transition-shadow">
+<div class="flex justify-between items-baseline mb-2">
+<span class="font-label-md font-semibold text-on-surface">Sarah Chen</span>
+<span class="text-xs text-on-surface-variant">Today, 10:23 AM</span>
+</div>
+<div class="font-body-sm text-on-surface leading-relaxed whitespace-pre-wrap">Hi Support Team,
+
+We just deployed a major update to our backend and suddenly we are hitting 429 Too Many Requests errors across all our API endpoints using the Lexicon SDK. 
+
+Our volume hasn't spiked significantly on our end. Was there a change in rate limits recently? This is blocking our checkout flow on production.
+
+Need urgent assistance!</div>
+<!-- Attachments -->
+<div class="mt-3 flex gap-2">
+<div class="flex items-center gap-1.5 px-2 py-1 bg-surface-container rounded border border-outline-variant text-xs cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[14px] text-error">description</span>
+<span>error_logs.txt</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Event: System Action -->
+<div class="relative flex items-center gap-4 mb-6">
+<div class="absolute left-0 flex h-10 w-10 items-center justify-center z-10">
+<div class="w-6 h-6 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+</div>
+</div>
+<div class="ml-14 flex-1">
+<div class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="font-semibold text-on-surface">System</span> automatically assigned ticket to <span class="font-semibold text-on-surface">Engineering T2</span> based on keyword "API"
+                                    <span class="text-outline ml-2">10:24 AM</span>
+</div>
+</div>
+</div>
+<!-- Event: Agent Reply -->
+<div class="relative flex items-start gap-4 mb-6 group">
+<div class="absolute left-0 mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-surface border-2 border-surface-container z-10 shadow-sm">
+<img alt="Agent Avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1OvlnuXXFQoxfNkPooGl6UJ0RPo0dVvzP5mcNFBkSHi7xRupbyHHC1R9Jv6Y7-MW1ylOp70LNVa1neL0Nx9NAN7-BJSxyw0ohpI6F-56IEzAhX378q7uJ27IWL4RkrOWgCyUIid7YiwvdOd4CkC4V4BlSCZcb0RuqLi5_BnAO-ZfAeTYdBu_qfc6O4ya3rL4WB-wZ3npejPyd14AX2frwRFuSYqLeq_ocN2_sxRhuU50ZmyLj9apLmXrGwbaJnvL9j1Jg3OOgIA"/>
+</div>
+<div class="ml-14 flex-1">
+<div class="bg-primary/5 rounded-xl border border-primary/20 shadow-sm p-4 relative group-hover:shadow-md transition-shadow">
+<div class="flex justify-between items-baseline mb-2">
+<div class="flex items-center gap-2">
+<span class="font-label-md font-semibold text-primary">You</span>
+<span class="px-1.5 py-0.5 bg-primary/10 text-primary text-[10px] rounded font-bold uppercase">Staff</span>
+</div>
+<span class="text-xs text-on-surface-variant">Today, 10:35 AM</span>
+</div>
+<div class="font-body-sm text-on-surface leading-relaxed">Hi Sarah,
+
+Looking into this immediately. We did push an infrastructure update at 10:00 AM UTC, but it shouldn't have affected standard tier limits.
+
+Could you please confirm the exact API key prefix you are using (just the first 4 characters) so I can check our traffic logs for your specific tenant?
+
+I've escalated this to our devops channel in the meantime.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Editor / Reply Box -->
+<div class="p-md border-t border-surface-container bg-surface-container-lowest z-10 rounded-b-[16px]">
+<!-- Macro Suggestions (Glassmorphism hint) -->
+<div class="flex gap-2 mb-3 overflow-x-auto scrollbar-hide pb-1">
+<span class="text-[10px] font-bold text-outline-variant uppercase tracking-wider self-center mr-1">Suggested Macros</span>
+<button class="whitespace-nowrap px-2 py-1 bg-surface-variant/50 backdrop-blur-sm border border-outline-variant/50 rounded text-xs text-on-surface-variant hover:bg-surface-variant transition-colors">Request API Key Prefix</button>
+<button class="whitespace-nowrap px-2 py-1 bg-surface-variant/50 backdrop-blur-sm border border-outline-variant/50 rounded text-xs text-on-surface-variant hover:bg-surface-variant transition-colors">Escalate to Tier 3</button>
+</div>
+<div class="border border-outline-variant rounded-[10px] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary focus-within:shadow-[0_0_8px_rgba(53,37,205,0.2)] transition-all bg-white overflow-hidden">
+<!-- Rich Text Toolbar -->
+<div class="flex items-center gap-1 p-2 border-b border-surface-container bg-surface/50">
+<button class="p-1 text-on-surface-variant hover:bg-surface-container rounded"><span class="material-symbols-outlined text-[18px]">format_bold</span></button>
+<button class="p-1 text-on-surface-variant hover:bg-surface-container rounded"><span class="material-symbols-outlined text-[18px]">format_italic</span></button>
+<button class="p-1 text-on-surface-variant hover:bg-surface-container rounded"><span class="material-symbols-outlined text-[18px]">link</span></button>
+<div class="w-px h-4 bg-outline-variant mx-1"></div>
+<button class="p-1 text-on-surface-variant hover:bg-surface-container rounded"><span class="material-symbols-outlined text-[18px]">format_list_bulleted</span></button>
+<button class="p-1 text-on-surface-variant hover:bg-surface-container rounded"><span class="material-symbols-outlined text-[18px]">code</span></button>
+<div class="flex-1"></div>
+<button class="p-1 text-on-surface-variant hover:bg-surface-container rounded tooltip-trigger" title="Insert Macro"><span class="material-symbols-outlined text-[18px]">bolt</span></button>
+</div>
+<textarea class="w-full p-3 min-h-[100px] text-sm focus:outline-none resize-y" placeholder="Type your reply... (Press Cmd+Enter to send)"></textarea>
+<!-- Actions Footer -->
+<div class="p-2 bg-surface-container-lowest flex items-center justify-between">
+<div class="flex gap-2">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded"><span class="material-symbols-outlined text-[20px]">attach_file</span></button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded"><span class="material-symbols-outlined text-[20px]">image</span></button>
+</div>
+<div class="flex items-center gap-2">
+<!-- Status Split Button -->
+<div class="flex shadow-sm rounded-[8px] overflow-hidden">
+<button class="px-4 py-1.5 bg-white border border-outline-variant border-r-0 text-sm font-medium text-on-surface hover:bg-surface-container transition-colors">
+                                        Mark as Pending
+                                    </button>
+<button class="px-2 py-1.5 bg-white border border-outline-variant text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">arrow_drop_down</span>
+</button>
+</div>
+<button class="px-4 py-1.5 bg-gradient-to-r from-primary to-surface-tint text-white rounded-[8px] text-sm font-medium shadow-sm hover:opacity-90 transition-opacity flex items-center gap-1">
+                                    Send
+                                    <span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</div>
+</body></html>

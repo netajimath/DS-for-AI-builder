@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OTT Discover - Dark Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#650031", "on-background": "#e0e2ef", "surface-bright": "#363943",
+                        "primary-fixed-dim": "#d2bbff", "secondary-container": "#be0062", "on-primary-fixed": "#25005a",
+                        "on-tertiary-fixed": "#00174b", "on-primary-fixed-variant": "#5a00c6", "secondary": "#ffb1c7",
+                        "tertiary-container": "#185ce4", "inverse-on-surface": "#2d303a", "background": "#10131c",
+                        "on-secondary-container": "#ffd0dc", "secondary-fixed-dim": "#ffb1c7", "on-surface": "#e0e2ef",
+                        "inverse-surface": "#e0e2ef", "outline": "#958da1", "surface-dim": "#10131c",
+                        "surface-container-high": "#272a34", "tertiary-fixed-dim": "#b4c5ff", "on-secondary-fixed": "#3f001c",
+                        "surface-container": "#1c1f29", "primary": "#d2bbff", "tertiary-fixed": "#dbe1ff",
+                        "on-surface-variant": "#ccc3d8", "secondary-fixed": "#ffd9e2", "outline-variant": "#4a4455",
+                        "on-secondary-fixed-variant": "#8e0048", "on-error": "#690005", "on-primary-container": "#ede0ff",
+                        "surface-variant": "#31343f", "surface-tint": "#d2bbff", "error-container": "#93000a",
+                        "surface-container-lowest": "#0b0e17", "primary-fixed": "#eaddff", "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#31343f", "primary-container": "#7c3aed", "tertiary": "#b4c5ff",
+                        "surface": "#10131c", "on-primary": "#3f008e", "surface-container-low": "#181b25",
+                        "on-tertiary-fixed-variant": "#003ea8", "on-tertiary-container": "#e0e5ff", "on-tertiary": "#002a78",
+                        "inverse-primary": "#732ee4", "error": "#ffb4ab"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"
+                    },
+                    spacing: {
+                        "unit": "8px", "hero-gap": "48px", "gutter": "24px", "margin-mobile": "16px", "margin-desktop": "64px"
+                    },
+                    fontFamily: {
+                        "tabular-nums": ["Inter"], "display-hero": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    fontSize: {
+                        "tabular-nums": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+                        "display-hero": ["72px", { lineHeight: "80px", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "display-hero-mobile": ["40px", { lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "800" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "headline-lg-mobile": ["32px", { lineHeight: "38px", fontWeight: "700" }],
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "700" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-lg": ["48px", { lineHeight: "56px", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        /* Glassmorphism Inner Glow Base */
+        .glass-panel {
+            box-shadow: inset 1px 1px 0px 0px rgba(255, 255, 255, 0.05);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- SIDE NAVIGATION RAIL (Desktop translation of BottomNavBar JSON) -->
+<nav class="hidden md:flex flex-col w-[88px] h-full bg-surface-container/10 backdrop-blur-2xl border-r border-outline-variant/10 z-50 flex-shrink-0 items-center py-8 glass-panel shadow-[4px_0_24px_rgba(0,0,0,0.5)]">
+<!-- Brand -->
+<div class="mb-12 font-display-hero-mobile text-display-hero-mobile bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent tracking-tighter">
+                O
+            </div>
+<!-- Links -->
+<div class="flex flex-col gap-8 flex-1 w-full items-center mt-4">
+<!-- Active: Home -->
+<a class="group flex flex-col items-center justify-center text-primary scale-110 transition-all relative w-full py-2" href="#">
+<span class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-r-full shadow-[0_0_12px_rgba(210,187,255,0.8)]"></span>
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-label-caps opacity-100 transition-opacity">Home</span>
+</a>
+<a class="group flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary/80 transition-all hover:scale-105 w-full py-2" href="#">
+<span class="material-symbols-outlined mb-1">search</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-4">Search</span>
+</a>
+<a class="group flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary/80 transition-all hover:scale-105 w-full py-2 relative" href="#">
+<span class="absolute top-1 right-6 w-2 h-2 bg-error rounded-full animate-pulse shadow-[0_0_8px_rgba(255,180,171,0.8)]"></span>
+<span class="material-symbols-outlined mb-1">live_tv</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-4 w-max">Live</span>
+</a>
+<a class="group flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary/80 transition-all hover:scale-105 w-full py-2" href="#">
+<span class="material-symbols-outlined mb-1">bookmark</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-4 w-max">My List</span>
+</a>
+</div>
+<!-- Profile Bottom -->
+<a class="mt-auto group flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary/80 transition-all hover:scale-105 w-full" href="#">
+<div class="w-10 h-10 rounded-full bg-surface-variant border-2 border-transparent group-hover:border-primary transition-colors overflow-hidden relative">
+<span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-on-surface-variant">person</span>
+</div>
+</a>
+</nav>
+<!-- MAIN CANVAS -->
+<main class="flex-1 h-full overflow-y-auto no-scrollbar relative bg-background">
+<!-- TOP APP BAR (Gradient Overlay for Profile/Notifications context if needed, mostly hidden on Desktop as requested, but keeping fade) -->
+<div class="absolute top-0 w-full h-32 bg-gradient-to-b from-background/80 to-transparent z-40 pointer-events-none"></div>
+<!-- CINEMATIC HERO: Shadow Protocol -->
+<section class="relative w-full h-[870px] min-h-[600px] flex items-end pb-[120px] px-margin-mobile md:px-margin-desktop">
+<!-- Background Layer -->
+<div class="absolute inset-0 z-0">
+<img alt="Hero Background" class="w-full h-full object-cover object-top opacity-60 mix-blend-luminosity" data-alt="A high-budget cinematic still from a gritty sci-fi thriller titled 'Shadow Protocol'. A lone operative in tactical cyberpunk gear stands on a rain-slicked rooftop overlooking a sprawling, neon-lit megacity at night. The scene is bathed in moody atmospheric lighting, emphasizing deep blacks and electric neon violet accents that reflect off wet surfaces. The composition is wide and dramatic, utilizing a dark, high-contrast visual style typical of premium streaming platforms, designed to serve as an immersive hero background with ample negative space at the bottom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2omeRuoIcZq0N7gyiw8PU1YwrgcLhgGQWcUgVC_5Ngq5-3M6uCaul6rdlDSoSpwk012qbyD8kmuR_6eEC8QqMmPC-n9hL5Pzd2hND8Rk7rYpXP3Zk7QkYuV0aNnoW7rd72pN5XMCdxE76ycR80Z0Nd9s6F2RIWDCSgn710tlpMNN8W7WBZ5PbtjiwJzeNSK-SEd0GgAE2VY-a4pxXh_GNAH2bLfflcZl9cXtnYAr4OdfMb-lY6X9VtNvntzDUTGAn2KntdLHlkDA"/>
+<!-- Dynamic Tonal Atmospheric Glow based on primary color -->
+<div class="absolute inset-0 bg-primary/20 mix-blend-overlay"></div>
+</div>
+<!-- Gradient Fades for Typography Legibility -->
+<div class="absolute inset-0 z-10 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<div class="absolute inset-0 z-10 bg-gradient-to-r from-background via-background/40 to-transparent w-2/3"></div>
+<!-- Hero Content -->
+<div class="relative z-20 max-w-3xl flex flex-col gap-6 animate-[fadeInUp_1s_ease-out]">
+<!-- Brand/Type Label -->
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase bg-primary/10 px-3 py-1 rounded-sm border border-primary/20 backdrop-blur-md">Original Series</span>
+</div>
+<!-- Title -->
+<h1 class="font-display-hero-mobile md:font-display-hero text-display-hero-mobile md:text-display-hero text-on-background drop-shadow-2xl">
+                        Shadow Protocol
+                    </h1>
+<!-- Metadata -->
+<div class="flex items-center gap-4 text-on-surface-variant font-tabular-nums text-tabular-nums">
+<span class="text-[#4ade80] font-bold drop-shadow-[0_0_8px_rgba(74,222,128,0.5)]">96% Match</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>2024</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="border border-outline-variant px-1 rounded text-xs">U/A 16+</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Sci-Fi Espionage</span>
+</div>
+<!-- Synopsis (Optional, keeping concise) -->
+<p class="font-body-lg text-body-lg text-on-surface-variant/90 max-w-2xl line-clamp-2">
+                        When a rogue AI gains sentience within the global defense network, a decommissioned elite operative is the only asset capable of executing the shadow protocol before midnight.
+                    </p>
+<!-- CTAs -->
+<div class="flex items-center gap-4 mt-2">
+<button class="group flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary-fixed px-8 py-4 rounded-full font-headline-md text-[18px] hover:shadow-[0_0_32px_rgba(210,187,255,0.4)] transition-all hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            Resume S1:E4
+                        </button>
+<button class="flex items-center justify-center w-14 h-14 rounded-full bg-surface-variant/50 backdrop-blur-xl border border-outline-variant/30 text-on-surface hover:bg-surface-variant hover:text-primary transition-all hover:scale-105">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</section>
+<!-- CONTENT RAILS -->
+<div class="flex flex-col gap-[64px] pb-32 -mt-16 relative z-30">
+<!-- Rail 1: Continue Watching (Landscape with Progress) -->
+<section class="pl-margin-mobile md:pl-margin-desktop">
+<div class="flex items-center justify-between pr-margin-mobile md:pr-margin-desktop mb-4">
+<h2 class="font-headline-md text-headline-md text-on-background">Continue Watching</h2>
+<a class="text-primary hover:text-primary-fixed text-sm font-bold flex items-center gap-1 group" href="#">
+                            See All <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="flex overflow-x-auto no-scrollbar gap-gutter pb-8 snap-x snap-mandatory">
+<!-- Card 1 -->
+<div class="snap-start flex-none w-[280px] md:w-[340px] group cursor-pointer">
+<div class="relative aspect-video rounded-lg overflow-hidden glass-panel bg-surface-container border border-outline-variant/20 transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-[0_8px_32px_rgba(210,187,255,0.15)] group-hover:-translate-y-1">
+<img alt="Show 1" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A tense cinematic close-up from an espionage drama. Two figures converse secretly in a dimly lit, smoke-filled underground parking garage. The lighting is harsh and directional, creating strong silhouettes and deep shadows. The color grading leans towards cold cyans and deep navy, with a subtle neon violet rim light on the protagonist. The aesthetic is modern, high-fidelity, and gritty, fitting for a dark mode streaming interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD00V3x_86-pbvDTFFo21e6AmV48iNdZxmA-jFWwkUBIGCoEeKl-NBRpenRspVlBgtnXGTlVIqICANxgajd28-Ap-7B9l6AbuIcl8U6xSPvR_hFhBqdTw-mNOt9btmi4fnQJckvp6niZlIaQZFyl2d8j4q8NEZYp7hU3UxwVmbl7FxNsfRvuYYfPSwdCkioIJpMaIVj4CIKr400kSBCAX1_QxYzkjaFW1B9EQe2oFZVghSf72gPCeYg-ZgYuPfX3bzh0NG0S9u49hc"/>
+<!-- Play Overlay -->
+<div class="absolute inset-0 bg-background/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+<div class="w-12 h-12 rounded-full bg-primary/20 backdrop-blur-md border border-primary/50 flex items-center justify-center text-primary shadow-[0_0_20px_rgba(210,187,255,0.3)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="absolute bottom-0 left-0 w-full h-1.5 bg-surface-variant/80 backdrop-blur-sm">
+<div class="h-full bg-primary shadow-[0_0_10px_rgba(210,187,255,0.8)]" style="width: 45%;"></div>
+</div>
+</div>
+<div class="mt-3 flex justify-between items-start">
+<div>
+<h3 class="font-tabular-nums text-tabular-nums text-on-background group-hover:text-primary transition-colors">Echoes of the Fall</h3>
+<p class="text-sm text-on-surface-variant mt-0.5">S2:E1 "The Awakening"</p>
+</div>
+<span class="text-xs text-on-surface-variant">45m left</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="snap-start flex-none w-[280px] md:w-[340px] group cursor-pointer pr-margin-mobile md:pr-margin-desktop">
+<div class="relative aspect-video rounded-lg overflow-hidden glass-panel bg-surface-container border border-outline-variant/20 transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-[0_8px_32px_rgba(210,187,255,0.15)] group-hover:-translate-y-1">
+<img alt="Show 2" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A wide panoramic landscape shot of an alien planet with two moons in a deep purple and black sky. Jagged, dark obsidian mountains rise from a glowing bioluminescent sea. The lighting is ethereal and mysterious, dominated by deep shadows and vibrant neon violet and cyan accents. The overall aesthetic is highly detailed, cinematic sci-fi art, suitable for a premium dark mode UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVrxU_4VVcmOLKMy9B8tD4s1dNkB2WxyVUPcdIprS1L3vpT7jbyzcbVqSO0_E3w3iX1_X9eCHRi3wAhker4ONirn-tBAl6wau2uNpSnmuW1WGBlcHIjfBIZuh9V75WPAjRPvyOgo8-aDXcjArt8MjqDncJpP7WWKqSsVvT-vp9HJ1PxrZDjUCULHo5uX2KuLDc4pDr2Br-7cKOhCW8RwuYQmiRqlKCEQ5thHmp4ol9-B7h9xW2SxxwQlfsPCT1fVa_xMPv1pyWCIs"/>
+<div class="absolute inset-0 bg-background/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+<div class="w-12 h-12 rounded-full bg-primary/20 backdrop-blur-md border border-primary/50 flex items-center justify-center text-primary shadow-[0_0_20px_rgba(210,187,255,0.3)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1.5 bg-surface-variant/80 backdrop-blur-sm">
+<div class="h-full bg-primary shadow-[0_0_10px_rgba(210,187,255,0.8)]" style="width: 80%;"></div>
+</div>
+</div>
+<div class="mt-3 flex justify-between items-start">
+<div>
+<h3 class="font-tabular-nums text-tabular-nums text-on-background group-hover:text-primary transition-colors">Neon Drifters</h3>
+<p class="text-sm text-on-surface-variant mt-0.5">S1:E8 "Final Circuit"</p>
+</div>
+<span class="text-xs text-on-surface-variant">10m left</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Rail 2: Live Now (India vs Australia) -->
+<section class="pl-margin-mobile md:pl-margin-desktop relative">
+<!-- Background atmospheric glow for Live section -->
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-64 h-64 bg-error/10 blur-[100px] pointer-events-none rounded-full"></div>
+<div class="flex items-center gap-3 mb-4">
+<h2 class="font-headline-md text-headline-md text-on-background">Live Now</h2>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-error text-on-error animate-pulse shadow-[0_0_12px_rgba(255,180,171,0.5)]">Live</span>
+</div>
+<div class="flex overflow-x-auto no-scrollbar gap-gutter pb-8 snap-x snap-mandatory">
+<!-- Featured Live Card -->
+<div class="snap-start flex-none w-[320px] md:w-[480px] group cursor-pointer">
+<div class="relative aspect-video rounded-xl overflow-hidden glass-panel bg-surface-container border border-error/30 transition-all duration-300 group-hover:shadow-[0_12px_40px_rgba(255,180,171,0.2)] group-hover:-translate-y-1">
+<img alt="Cricket Match" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A dynamic wide shot of a massive, packed sports stadium at night under bright floodlights. The crowd is a blur of energy. The atmosphere is electric, with motion blur indicating fast action. The image has a broadcast-quality, high-contrast look with deep shadows in the stands and brilliant highlights on the pitch, fitting a premium dark mode streaming interface. Neon accents hint at the intensity of the live event." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuTyXT8LcLeWKt1xxxhGfVXG7o9MAjn8Y4YI-i-VJ7BZdxocxLKJrhmqbsLFpfFSP1qdVgugGbLIZRG-vpTYThSkdAYqUyoPopTgzmL6BLzHXBCsYxrojazPxMsvJQXKpTGotRRmGH5aAdD2ggyzr046ctMrxy_kwsO_e3oJUYFzR-JwuxxFQo_iBFltpF_kmaonZ4o4Y0_LyYGj5twtkMh_aBf46M4oxu02k6bq_ZtWGD_ldeeIG17ejss3FtyKHVDKVUeND3cPw"/>
+<!-- Live Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-2 py-1 rounded bg-black/60 backdrop-blur-md border border-white/10 text-xs font-bold text-white flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                                         Sports
+                                     </span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<p class="text-xs font-bold text-error uppercase tracking-wider mb-1 drop-shadow-md">T20 World Cup</p>
+<h3 class="font-headline-md text-headline-md text-on-background leading-tight drop-shadow-lg">India vs Australia</h3>
+</div>
+<div class="text-right">
+<p class="text-sm text-on-surface font-bold bg-black/50 px-2 py-1 rounded backdrop-blur-sm">IND 142/3</p>
+<p class="text-xs text-on-surface-variant mt-1">15.2 Overs</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Live Card -->
+<div class="snap-start flex-none w-[280px] md:w-[340px] group cursor-pointer pr-margin-mobile md:pr-margin-desktop">
+<div class="relative aspect-video rounded-lg overflow-hidden glass-panel bg-surface-container border border-outline-variant/20 transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-[0_8px_32px_rgba(210,187,255,0.15)]">
+<div class="absolute inset-0 bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[48px] text-on-surface-variant/30">breaking_news</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-background to-transparent">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-error/20 text-error border border-error/30 mb-2 inline-block">Live News</span>
+<h3 class="font-tabular-nums text-tabular-nums text-on-background">Global Market Update</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Rail 3: Top 10 in India (Vertical Cards with large numbers) -->
+<section class="pl-margin-mobile md:pl-margin-desktop">
+<h2 class="font-headline-md text-headline-md text-on-background mb-6">Top 10 in India Today</h2>
+<div class="flex overflow-x-auto no-scrollbar gap-8 pb-8 pt-4 snap-x snap-mandatory">
+<!-- Top 1 -->
+<div class="snap-start flex-none flex items-center relative group cursor-pointer">
+<!-- Large Number Overlay -->
+<span class="font-display-hero text-[140px] font-bold text-background group-hover:text-primary transition-colors leading-none tracking-tighter drop-shadow-[-2px_0_1px_rgba(255,255,255,0.2)] dark:drop-shadow-[-2px_0_1px_rgba(204,195,216,0.3)] absolute -left-6 z-10 select-none pointer-events-none">1</span>
+<!-- Vertical Card (2:3 aspect) -->
+<div class="w-[160px] md:w-[200px] aspect-[2/3] ml-12 relative rounded-lg overflow-hidden glass-panel bg-surface-container border border-outline-variant/20 transition-all duration-300 group-hover:border-primary group-hover:shadow-[0_0_40px_rgba(210,187,255,0.3)] z-20 group-hover:scale-105">
+<img alt="Top 1" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A striking vertical promotional poster for a dark fantasy series. A mysterious figure wearing an ornate, glowing mask stands in a foggy, ancient forest. The color palette is dominated by rich blacks and vibrant neon violet and magenta accents that emanate from the mask and flora. The style is hyper-detailed, sleek, and cinematic, designed to stand out on a dark UI background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTPNhzP_Onj9uVrV7IKQzH_I2cTHAFRviQdmNgFPOPyXC5AodbxohQKY-AhJ_vJzXfW_e8AekSGIS2bdm2htJjlovKryZ7oDfCjdZli1JVoCavIBA55A5rx79nG6tmXOWsPNO8piLdCvRaTv2PyB3DLW487EhcyFge2ruQVAwlNoqiRE3POT5q9-zFbL9aDj10mK9d4SPBJrIX1YYECg84A8PcUzb-7meLsUq7W8KpxPYriMmo6ZEylf8offEHusOtvf_qFmmD1OE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<!-- Top 2 -->
+<div class="snap-start flex-none flex items-center relative group cursor-pointer">
+<span class="font-display-hero text-[140px] font-bold text-background group-hover:text-primary transition-colors leading-none tracking-tighter drop-shadow-[-2px_0_1px_rgba(255,255,255,0.2)] dark:drop-shadow-[-2px_0_1px_rgba(204,195,216,0.3)] absolute -left-6 z-10 select-none pointer-events-none">2</span>
+<div class="w-[160px] md:w-[200px] aspect-[2/3] ml-16 relative rounded-lg overflow-hidden glass-panel bg-surface-container border border-outline-variant/20 transition-all duration-300 group-hover:border-primary group-hover:shadow-[0_0_40px_rgba(210,187,255,0.3)] z-20 group-hover:scale-105">
+<img alt="Top 2" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A vertical movie poster style image showing an intense dramatic portrait of a lead character bathed in harsh red and blue neon lights against a pitch-black background. Rain streaks down the foreground. The composition is tight and emotional, reflecting a high-stakes thriller aesthetic suitable for a modern premium streaming platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdDBO5T952v3Gma2E2CoMDwUF588NNb3OclP1BOOo6muHH83HyhdcT5e8gxY-DglzdiUjM8qagB4z7roY_avXshBubCiL9c7ssIzYo0hXfspWMZOLBUZtdLTu3KuxWODVLsHJvLqaS6P3iYiFv9yy5-ZVZ03GbU1afDoj9ZkBv86YpIqUGPd_8OTZugiMpTvQLW_UyfC9BZC7HPoU5ICcRuozjd0Mu21ATnJETKsPcF1C-alkAru4UW6L6jBPOErgT9ETbmXTXq54"/>
+</div>
+</div>
+<!-- Top 3 -->
+<div class="snap-start flex-none flex items-center relative group cursor-pointer pr-margin-mobile md:pr-margin-desktop">
+<span class="font-display-hero text-[140px] font-bold text-background group-hover:text-primary transition-colors leading-none tracking-tighter drop-shadow-[-2px_0_1px_rgba(255,255,255,0.2)] dark:drop-shadow-[-2px_0_1px_rgba(204,195,216,0.3)] absolute -left-6 z-10 select-none pointer-events-none">3</span>
+<div class="w-[160px] md:w-[200px] aspect-[2/3] ml-16 relative rounded-lg overflow-hidden glass-panel bg-surface-container border border-outline-variant/20 transition-all duration-300 group-hover:border-primary group-hover:shadow-[0_0_40px_rgba(210,187,255,0.3)] z-20 group-hover:scale-105">
+<div class="w-full h-full bg-surface-container-high flex flex-col items-center justify-center text-center p-4">
+<span class="material-symbols-outlined text-[48px] text-on-surface-variant/40 mb-2">movie</span>
+<span class="text-xs text-on-surface-variant">Coming Soon</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer spacing -->
+<div class="h-24"></div>
+</main>
+</div>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

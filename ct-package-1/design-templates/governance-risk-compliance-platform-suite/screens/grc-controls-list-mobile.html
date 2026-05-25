@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Controls List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tap-highlight-transparent {
+            -webkit-tap-highlight-color: transparent;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#151b2a",
+                        "on-tertiary-container": "#997f6a",
+                        "surface-bright": "#fcf8fa",
+                        "surface": "#fcf8fa",
+                        "primary": "#000000",
+                        "on-surface-variant": "#45474c",
+                        "on-primary-fixed-variant": "#404757",
+                        "on-surface": "#1b1b1d",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed-variant": "#584231",
+                        "secondary": "#1d4ed8",
+                        "tertiary-container": "#281809",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#dce1ff",
+                        "primary-fixed-dim": "#c0c6da",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f6f3f4",
+                        "surface-tint": "#585e6f",
+                        "on-secondary-container": "#fffbff",
+                        "outline": "#76777d",
+                        "inverse-surface": "#303031",
+                        "inverse-on-surface": "#f3f0f1",
+                        "on-tertiary-fixed": "#281809",
+                        "surface-dim": "#dcd9da",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#4069f2",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#fddcc4",
+                        "primary-container": "#151b2a",
+                        "on-primary-container": "#7d8496",
+                        "primary-fixed": "#dce2f6",
+                        "inverse-primary": "#c0c6da",
+                        "surface-container-highest": "#e5e2e3",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cc",
+                        "on-secondary-fixed": "#001551",
+                        "surface-variant": "#e5e2e3",
+                        "surface-container": "#f0edee",
+                        "on-background": "#1b1b1d",
+                        "on-error-container": "#93000a",
+                        "background": "#fcf8fa",
+                        "surface-container-high": "#eae7e9",
+                        "tertiary-fixed-dim": "#e0c1a9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-min": "248px",
+                        "gutter": "24px",
+                        "rhythm": "8px",
+                        "base": "4px",
+                        "sidebar-max": "280px"
+                    },
+                    "fontFamily": {
+                        "panel-title": ["Inter"],
+                        "badge": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-compact": ["Inter"],
+                        "section-title": ["Inter"],
+                        "label": ["Inter"],
+                        "hero-title": ["Inter"],
+                        "page-title": ["Inter"]
+                    },
+                    "fontSize": {
+                        "panel-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "badge": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "body-compact": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "section-title": ["22px", { "lineHeight": "30px", "fontWeight": "650" }],
+                        "label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "page-title": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-surface font-body-md text-on-surface antialiased pb-20 selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Mobile Header -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant shadow-sm px-4 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="p-2 -ml-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-section-title text-section-title text-primary">Controls</h1>
+</div>
+<button aria-label="More options" class="p-2 -mr-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<!-- Search & Filters -->
+<div class="bg-surface-container-lowest sticky top-16 z-30 px-4 py-3 shadow-[0_4px_12px_rgba(15,23,42,0.04)] border-b border-outline-variant/50">
+<div class="relative mb-3">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 font-body-compact text-body-compact text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-secondary focus:bg-surface-container-lowest transition-all" placeholder="Search controls..." type="text"/>
+</div>
+<div class="flex overflow-x-auto gap-2 pb-1 scrollbar-hide -mx-4 px-4 snap-x">
+<button class="snap-start shrink-0 flex items-center gap-1.5 px-3 py-1.5 bg-secondary-container text-on-secondary-container rounded-full font-label text-label transition-colors">
+<span>All Status</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_drop_down">arrow_drop_down</span>
+</button>
+<button class="snap-start shrink-0 flex items-center gap-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high rounded-full font-label text-label transition-colors">
+<span>Frameworks</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_drop_down">arrow_drop_down</span>
+</button>
+<button class="snap-start shrink-0 flex items-center gap-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high rounded-full font-label text-label transition-colors">
+<span>Owners</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_drop_down">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<!-- Main Content: Control Cards -->
+<main class="p-4 space-y-4">
+<!-- Card 1 (Compliant) -->
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.08)] border border-outline-variant/30 active:scale-[0.98] transition-transform cursor-pointer relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-[#10b981]"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="font-label text-label text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">CTL-001</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#10b981]/15 text-[#059669] font-badge text-badge">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+                    Compliant
+                </span>
+</div>
+<h3 class="font-panel-title text-panel-title text-on-surface mb-2 pr-8">Access Control Policy Enforcement</h3>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-compact text-body-compact">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="account_circle">account_circle</span>
+<span>IT Security</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="update">update</span>
+<span>2d ago</span>
+</div>
+</div>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant group-hover:text-secondary transition-colors" data-icon="chevron_right">chevron_right</span>
+</article>
+<!-- Card 2 (Warning) -->
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.08)] border border-outline-variant/30 active:scale-[0.98] transition-transform cursor-pointer relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-[#f59e0b]"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="font-label text-label text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">CTL-042</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f59e0b]/15 text-[#d97706] font-badge text-badge">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning" data-weight="fill">warning</span>
+                    Needs Review
+                </span>
+</div>
+<h3 class="font-panel-title text-panel-title text-on-surface mb-2 pr-8">Third-Party Vendor Risk Assessment</h3>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-compact text-body-compact">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="account_circle">account_circle</span>
+<span>Compliance Team</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="update">update</span>
+<span class="text-[#d97706] font-medium">Overdue</span>
+</div>
+</div>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant group-hover:text-secondary transition-colors" data-icon="chevron_right">chevron_right</span>
+</article>
+<!-- Card 3 (Error) -->
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.08)] border border-outline-variant/30 active:scale-[0.98] transition-transform cursor-pointer relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="font-label text-label text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">CTL-089</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-badge text-badge">
+<span class="material-symbols-outlined text-[14px]" data-icon="error" data-weight="fill">error</span>
+                    Non-Compliant
+                </span>
+</div>
+<h3 class="font-panel-title text-panel-title text-on-surface mb-2 pr-8">Data Encryption at Rest</h3>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-compact text-body-compact">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="account_circle">account_circle</span>
+<span>Database Admin</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="update">update</span>
+<span>5h ago</span>
+</div>
+</div>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant group-hover:text-secondary transition-colors" data-icon="chevron_right">chevron_right</span>
+</article>
+<!-- Card 4 (Draft) -->
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_12px_rgba(15,23,42,0.08)] border border-outline-variant/30 active:scale-[0.98] transition-transform cursor-pointer relative overflow-hidden group opacity-80">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-surface-tint"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="font-label text-label text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">CTL-102</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-badge text-badge">
+<span class="material-symbols-outlined text-[14px]" data-icon="draft" data-weight="fill">draft</span>
+                    Draft
+                </span>
+</div>
+<h3 class="font-panel-title text-panel-title text-on-surface mb-2 pr-8">Incident Response Playbook Updates</h3>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-compact text-body-compact">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="account_circle">account_circle</span>
+<span>Unassigned</span>
+</div>
+</div>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant group-hover:text-secondary transition-colors" data-icon="chevron_right">chevron_right</span>
+</article>
+</main>
+<!-- Floating Action Button -->
+<button aria-label="Add Control" class="fixed bottom-20 right-4 z-40 w-14 h-14 bg-primary-container text-on-primary-container rounded-2xl shadow-[0_8px_16px_rgba(15,23,42,0.2)] flex items-center justify-center hover:bg-on-surface hover:text-surface-container-lowest active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar (From JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 md:hidden px-4 bg-surface-container-highest dark:bg-surface-container-highest rounded-t-xl border-t border-outline-variant shadow-[0_-4px_12px_rgba(15,23,42,0.08)] tap-highlight-transparent">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant active:scale-90 transition-transform w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label text-label">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold active:scale-90 transition-transform w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="search" data-weight="fill">search</span>
+<span class="font-label text-label">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant active:scale-90 transition-transform w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="task">task</span>
+<span class="font-label text-label">Tasks</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant active:scale-90 transition-transform w-16 h-full relative">
+<span class="material-symbols-outlined mb-1" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-4 w-2 h-2 bg-error rounded-full"></span>
+<span class="font-label text-label">Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant active:scale-90 transition-transform w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="menu">menu</span>
+<span class="font-label text-label">More</span>
+</button>
+</nav>
+</body></html>

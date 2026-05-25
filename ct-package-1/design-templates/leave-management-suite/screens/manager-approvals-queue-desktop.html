@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WorkforceFlow | Approval Workbench</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .workbench-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #3525cd 100%);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-tint": "#4d44e3",
+                        "primary-container": "#4f46e5",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-container": "#94eae0",
+                        "on-secondary-fixed": "#00174b",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-container": "#fefcff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#316bf3",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#006c64",
+                        "surface-container": "#e5eeff",
+                        "secondary": "#0051d5",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#c3c0ff",
+                        "primary": "#3525cd",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#dad7ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-dim": "#cbdbf5",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-fixed": "#00201d",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "3xl": "64px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "margin-desktop": "32px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Sora"],
+                        "display-hero": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-hero": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body data-show-widget="true" class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-16 bg-surface shadow-sm z-50">
+<div class="flex items-center gap-md">
+<span class="font-display-hero text-headline-md text-primary">WorkforceFlow</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="hidden md:flex gap-md">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-sm text-label-sm">Request</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-label-sm">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary font-bold bg-surface-container-high px-4 py-1 rounded-full">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-sm text-label-sm">Approvals</span>
+</button>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="Employee Profile" class="w-8 h-8 rounded-full border-2 border-primary-container object-cover" data-alt="A professional headshot of a middle-aged male executive with a warm, confident expression. He is wearing a tailored navy blazer over a crisp white shirt. The background is a soft-focus corporate office with bright, natural lighting and cool blue tones, matching a high-end productivity app's clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBby-WntxGrcX9j4AJiVD0AkaU-i2wLqKaYXMn52zFd6aRfQSnUHnDTYe7j4n9qQAk2JFlXbg87f4_KHO6BDPjkLkqlyTDnBvqKR-ZMtmkSN7V5sw2Yd8ufkOaElAhRGSulDBIb9MCOw6EZ0eQGfKWpyFioShrFfuFzamjpUEQit_sNw06bkhEwuIJpF9vc-HVPCSouZDz-BHMGuUpmC6soC21jVMyKdj66BRtVG24L8EaXfrDfEPf2pg41Dj54xHL26xre46VgQeY"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- NavigationDrawer -->
+<aside class="hidden lg:flex flex-col p-md h-full w-80 bg-surface-container-low border-r border-outline-variant/30 shrink-0">
+<div class="mb-xl px-sm">
+<div class="flex items-center gap-md">
+<img alt="Alex Rivers" class="w-12 h-12 rounded-full object-cover" data-alt="A close-up portrait of a professional man in his late 30s with short, styled dark hair and a friendly, approachable demeanor. He is in a brightly lit, modern architectural space with glass and steel elements. The color palette is composed of soft blues, whites, and greys, reflecting a professional and efficient workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqLiF7nkwSA_QOPVOW7efWxtNWDr1Ia708Z642yaUCEDRdttBr02lRslL7AsVtx8Hmp3_zWhHRlPqVFIknp1dKamafYRmtYgEvMPvddrBP4GkzxauWb8oP8Sesp06-6hWJ78Y4H_b4Uhg-teFTmfubQHZCg_HPqIBA4y38gy_jue1nw_n6a9ZB-YGzep7ir2WhlL7ZQa1viM7zavDf0CHTjS9eqPSptcvshEUbHVVySEl4OgGgN2hCU25WPzkFul1huwrkf6Yx1ws"/>
+<div class="flex flex-col">
+<span class="font-headline-md text-body-lg font-bold text-on-surface">Alex Rivers</span>
+<span class="text-body-sm text-on-surface-variant">Operations Manager</span>
+<span class="text-xs font-semibold text-primary mt-1">Design Ops</span>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-xs flex-1">
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">policy</span>
+<span class="font-label-md">Company Policies</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md">Accrual History</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+<button class="flex items-center gap-md p-md rounded-lg text-error hover:bg-error-container/20 transition-colors mt-auto">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Logout</span>
+</button>
+</aside>
+<!-- Main Content (Master-Detail) -->
+<main class="flex-1 flex overflow-hidden bg-surface">
+<!-- Master List (Left Side) -->
+<section class="w-[420px] border-r border-outline-variant/30 flex flex-col bg-surface-container-lowest">
+<div class="p-lg border-b border-outline-variant/20">
+<h1 class="font-headline-md text-headline-md text-on-background mb-base">Approvals Queue</h1>
+<p class="text-body-sm text-on-surface-variant">3 Pending requests require action</p>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-sm">
+<!-- Request Item Active -->
+<div class="bg-primary-container p-md rounded-xl shadow-md border-l-4 border-primary cursor-pointer transition-all">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<img alt="Aisha Menon" class="w-10 h-10 rounded-full border border-on-primary/30" data-alt="A professional headshot of a young woman with dark hair and a confident smile. She is wearing a modern green silk blouse. The background is a clean, minimal workspace with soft lighting, matching the professional and bright aesthetic of a high-end enterprise application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwmqKAADLaZ9zWMnFpkPOTC7fWT52diPdlOyuDcKrfW3mpoFK_4aJ8Cm7GSfKhEp174e8VLuVqha77SrCBMToN8htlAH0khOYCMcqs-JjRyW2QiDR4WKeuxLB842lQqHlF-HzDokw39aUEXp95YIpyHFsYMbaE9VYbw-xx6SexgyJl4-hDXOabG1E18ckUl8LE-GT5gtuWc_k9LRc_ppszXTokgFc3PbrMTOk5Lv5S6VgP-0w_i5pTXztezLRBtvY8xyjNdDRv6fg"/>
+<div>
+<h3 class="font-label-md text-on-primary">Aisha Menon</h3>
+<span class="text-xs text-on-primary-container opacity-80">LR-2026-1024</span>
+</div>
+</div>
+<span class="bg-secondary px-2 py-1 rounded text-[10px] font-bold text-white">VACATION</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-xs text-on-primary-container opacity-80 mb-1">Duration</p>
+<p class="text-sm font-semibold text-on-primary">Oct 12 - Oct 18</p>
+</div>
+<span class="material-symbols-outlined text-on-primary">arrow_forward_ios</span>
+</div>
+</div>
+<!-- Request Item -->
+<div class="bg-white p-md rounded-xl border border-outline-variant/30 hover:border-primary/40 cursor-pointer transition-all shadow-sm">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<img alt="Vikram Malhotra" class="w-10 h-10 rounded-full" data-alt="A professional portrait of a man in his early 40s with a sharp, professional look. He is wearing a grey tailored sweater. The setting is a bright, modern corporate environment with soft, ambient lighting. The visual style is crisp and modern, fitting for a sophisticated HR management platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNbUJr7X4AViPV1oNM3uhgvU_Z5Z2QD6KG4FuDHNt1S2_gnLK2mt9hwIbAbeHBjpym_b94UxjdH9YdNw-CYmky2QQs5v6IypiDfgIoQ2bGuyrYdi5DfKfWcDhLSS5FP4Ka8PF6M6yqHncva_u4rm6xG80kaXYZQChF_ORXxSAtqNBDURBJBWRhCc2M7ISK2ITA5D-8RGB4IGrHwKbbmX5QN7g-7nqzWhtJTB6IpYnrm42Nd738Zys3sslhZHiRBF10Kzm3IcRgg68"/>
+<div>
+<h3 class="font-label-md text-on-surface">Vikram Malhotra</h3>
+<span class="text-xs text-on-surface-variant">LR-2026-1025</span>
+</div>
+</div>
+<span class="bg-tertiary-container/10 px-2 py-1 rounded text-[10px] font-bold text-tertiary">SICK LEAVE</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-xs text-on-surface-variant mb-1">Duration</p>
+<p class="text-sm font-semibold text-on-surface">Oct 10 (1 Day)</p>
+</div>
+</div>
+</div>
+<!-- Request Item -->
+<div class="bg-white p-md rounded-xl border border-outline-variant/30 hover:border-primary/40 cursor-pointer transition-all shadow-sm">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<img alt="Sarah Jenkins" class="w-10 h-10 rounded-full" data-alt="A professional headshot of a business woman with a confident and kind expression. She is wearing a modern charcoal blazer. The background is a minimalistic, high-key office space with neutral tones. The aesthetic is professional, clean, and highly efficient, consistent with a modern corporate software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBNI19GNNxH4SYGL3_rkaUjl5ChnahmVDA-DcOBZBTWgrmVHkg1dwVxOWVMIkpC00rh6s3ughjbXJZ0sDfFBlYYqHxbjfArMZkHjC3R1xTWzYxUsYoVlB2l5QmB_-ftF4CiOwsC4rF8GZdUtDZS1kHDpYPQWh-Bw1IodKq2qVMXHdz7X9qFyNXdkJO-ugV5JeZ4fv7-FXFeSXRbvkjngVwwOzh0_gAtX_qstKd2t6LTT3HgwSUqoO3AeTz93kud5UUaBadbLZ1hI8"/>
+<div>
+<h3 class="font-label-md text-on-surface">Sarah Jenkins</h3>
+<span class="text-xs text-on-surface-variant">LR-2026-1026</span>
+</div>
+</div>
+<span class="bg-secondary-container/10 px-2 py-1 rounded text-[10px] font-bold text-secondary">PERSONAL</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-xs text-on-surface-variant mb-1">Duration</p>
+<p class="text-sm font-semibold text-on-surface">Oct 24 - Oct 25</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Detail Detail (Right Side) -->
+<section class="flex-1 flex flex-col h-full bg-surface-container-low overflow-y-auto">
+<!-- Header Workbench -->
+<div class="p-xl workbench-gradient text-white">
+<div class="flex justify-between items-start mb-lg">
+<div>
+<nav class="flex items-center gap-xs text-on-primary-container/70 text-xs mb-sm">
+<span>Approvals</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-white">Aisha Menon</span>
+</nav>
+<h2 class="font-display-hero text-headline-lg mb-xs">Approval Workbench</h2>
+<p class="text-on-primary-container/90">Request ID: LR-2026-1024 • Submitted Oct 02, 2026</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-white/10 hover:bg-white/20 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined">print</span>
+</button>
+<button class="bg-white/10 hover:bg-white/20 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined">history</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="bg-white/10 backdrop-blur-md rounded-xl p-md border border-white/20">
+<p class="text-xs text-on-primary-container/80 uppercase font-bold mb-xs">Employee</p>
+<div class="flex items-center gap-sm">
+<img alt="Aisha Menon" class="w-12 h-12 rounded-full object-cover border-2 border-white" data-alt="A professional headshot of a woman in her late 20s with a confident and capable look, wearing a green business blouse. The environment is bright and modern, with soft lighting and a professional blue and white color scheme. The mood is efficient and professional, tailored for a high-performance HR software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnAvTbMZziDnSy3epcUVjFqUhPHBtNZ9AQcvQ-VnSiQycSltpuWvXJWJ35SNVL_A_c4sMV68rM4orh9sHDirYmC4sTReRohEHkryUSfcJGDCuFRYn7Pk6HVO71GP468AFD386bGk5V_SpVFRqOXAphc6-Ccpt3NNVLHLtqreqlix09CtDWVhFHBnZsHVUywN_g-pVPxwjCasTvdi2HRACQS1j5XruQ3oA7w0f1GGAs5NjhOddqoluHFuvVSXuldi9L0U-fiz2YzVQ"/>
+<div>
+<p class="font-bold">Aisha Menon</p>
+<p class="text-xs opacity-80">Senior UX Researcher</p>
+</div>
+</div>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-xl p-md border border-white/20">
+<p class="text-xs text-on-primary-container/80 uppercase font-bold mb-xs">Time Off Type</p>
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-lg bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white">beach_access</span>
+</div>
+<div>
+<p class="font-bold">Annual Vacation</p>
+<p class="text-xs opacity-80">5 Working Days</p>
+</div>
+</div>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-xl p-md border border-white/20">
+<p class="text-xs text-on-primary-container/80 uppercase font-bold mb-xs">Backup Owner</p>
+<div class="flex items-center gap-sm">
+<img alt="Neha Sharma" class="w-12 h-12 rounded-full object-cover border-2 border-white" data-alt="A professional portrait of a female professional with a warm and engaged expression. She is wearing a modern teal blazer. The setting is a sleek, brightly lit contemporary office. The style is polished and high-end, perfectly suited for a modern management software environment with its professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwNwvv-V3Zc91NyHbJ7_APM3BvnZTox7nYRxnR4gm2XUChK4UGkxEEKPiZnMu6DzY3UvZ91xFIBri2kihpvpnERehw_Df1kIweL2sHGcbjJizRdPQ0iygEku306oruTiLKqS6w0-lKSHVnaoCq61oVAijdGa2e31yvEvCFxrB2N-nX2ZcsAUGbzWUKuwXVsyCFa5U4Vg7Gy22FlbERZRye4j9LNGvpwG7t-BmNdhGbPejvs9o8sBTsCX7mR785gz6yEVY7Xw7et3E"/>
+<div>
+<p class="font-bold">Neha Sharma</p>
+<p class="text-xs opacity-80">UX Lead (Primary)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Analysis Canvas -->
+<div class="p-xl grid grid-cols-1 xl:grid-cols-2 gap-lg">
+<!-- Balance Impact Card -->
+<div class="bg-white p-lg rounded-2xl shadow-sm border border-outline-variant/20">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-body-lg text-on-background">Balance Impact</h3>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between items-center pb-sm border-b border-outline-variant/10">
+<span class="text-on-surface-variant">Current Balance</span>
+<span class="font-bold text-on-background">18.5 Days</span>
+</div>
+<div class="flex justify-between items-center pb-sm border-b border-outline-variant/10 text-error">
+<span class="font-medium">Requested Duration</span>
+<span class="font-bold">- 5.0 Days</span>
+</div>
+<div class="flex justify-between items-center pt-sm bg-surface-container-low p-md rounded-lg">
+<span class="font-bold text-on-background">Projected Balance</span>
+<span class="text-headline-md text-primary">13.5 Days</span>
+</div>
+</div>
+<div class="mt-lg p-md bg-secondary-container/5 rounded-xl border border-secondary-container/20 flex gap-md">
+<span class="material-symbols-outlined text-secondary">info</span>
+<p class="text-xs text-on-surface-variant">Aisha has no other pending requests for this quarter. Accrual rate remains consistent at 1.67 days/month.</p>
+</div>
+</div>
+<!-- Overlap Warning Card -->
+<div class="bg-white p-lg rounded-2xl shadow-sm border border-outline-variant/20 border-l-4 border-error">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-body-lg text-error">Overlap Warnings</h3>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex flex-col gap-md">
+<div class="p-md rounded-xl bg-error-container/10 border border-error/20">
+<div class="flex items-center gap-sm mb-sm">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<p class="font-bold text-on-surface text-sm">Critical Capacity Conflict</p>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                    Vikram Malhotra is also requesting <strong>Oct 12-13</strong>. If both are approved, the Design Ops team capacity will drop below 60%.
+                                </p>
+</div>
+<div class="p-md rounded-xl bg-surface-container-low border border-outline-variant/20">
+<div class="flex items-center gap-sm mb-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<p class="font-bold text-on-surface text-sm">Project Milestone</p>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                    This request coincides with the 'Nova Dashboard' Sprint Review on Oct 15. Backup owner Neha Sharma is confirmed for the session.
+                                </p>
+</div>
+</div>
+</div>
+<!-- Action Panel -->
+<div class="xl:col-span-2 bg-white p-lg rounded-2xl shadow-lg border border-primary/20">
+<div class="mb-lg">
+<label class="font-label-md text-on-background mb-sm block">Manager Comments (Optional)</label>
+<textarea class="w-full rounded-xl border border-outline-variant p-md focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all outline-none text-body-md" placeholder="Provide context for your decision..." rows="3"></textarea>
+</div>
+<div class="flex flex-col md:flex-row gap-md">
+<button class="flex-1 py-4 bg-primary text-white font-bold rounded-xl shadow-md hover:bg-primary/90 active:scale-[0.98] transition-all flex items-center justify-center gap-md">
+<span class="material-symbols-outlined">check_circle</span>
+                                Approve Request
+                            </button>
+<button class="flex-1 py-4 bg-white text-error border-2 border-error font-bold rounded-xl hover:bg-error/5 active:scale-[0.98] transition-all flex items-center justify-center gap-md">
+<span class="material-symbols-outlined">cancel</span>
+                                Reject Request
+                            </button>
+<button class="flex-1 py-4 bg-white text-on-surface-variant border-2 border-outline-variant font-bold rounded-xl hover:bg-surface-container-low active:scale-[0.98] transition-all flex items-center justify-center gap-md">
+<span class="material-symbols-outlined">edit_calendar</span>
+                                Change Dates
+                            </button>
+</div>
+<p class="text-center text-[10px] text-on-surface-variant mt-md">Approving will notify the employee and update their calendar and balance automatically.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+        // Simple interactive micro-interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body></html>

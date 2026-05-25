@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fitness App - Activity Log</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#341100",
+                      "surface-container-high": "#e2e7ff",
+                      "on-tertiary-container": "#fffbff",
+                      "surface-variant": "#dae2fd",
+                      "tertiary-container": "#c05400",
+                      "on-primary-container": "#f7fff2",
+                      "surface-tint": "#006e2d",
+                      "on-secondary-fixed": "#00174b",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "secondary": "#0051d5",
+                      "primary": "#006b2c",
+                      "secondary-fixed": "#dbe1ff",
+                      "on-surface": "#131b2e",
+                      "surface-dim": "#d2d9f4",
+                      "outline-variant": "#bdcaba",
+                      "on-secondary-container": "#fefcff",
+                      "background": "#faf8ff",
+                      "primary-fixed-dim": "#62df7d",
+                      "tertiary": "#994100",
+                      "primary-container": "#00873a",
+                      "tertiary-fixed-dim": "#ffb690",
+                      "on-surface-variant": "#3e4a3d",
+                      "secondary-container": "#316bf3",
+                      "primary-fixed": "#7ffc97",
+                      "surface-container-highest": "#dae2fd",
+                      "error-container": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "surface-container": "#eaedff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#faf8ff",
+                      "inverse-on-surface": "#eef0ff",
+                      "on-primary-fixed": "#002109",
+                      "error": "#ba1a1a",
+                      "outline": "#6e7b6c",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed": "#ffdbca",
+                      "surface-container-low": "#f2f3ff",
+                      "surface": "#faf8ff",
+                      "inverse-surface": "#283044",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#005320",
+                      "on-background": "#131b2e",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#62df7d",
+                      "on-tertiary-fixed-variant": "#783200"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "gutter": "16px",
+                      "lg": "32px",
+                      "margin-desktop": "40px",
+                      "md": "24px",
+                      "margin-mobile": "16px",
+                      "sm": "16px",
+                      "xl": "48px",
+                      "xs": "8px"
+              },
+              "fontFamily": {
+                      "page-title": [
+                              "Inter"
+                      ],
+                      "hero-title-mobile": [
+                              "Inter"
+                      ],
+                      "hero-title": [
+                              "Inter"
+                      ],
+                      "section-title": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "page-title": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "hero-title-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "750"
+                              }
+                      ],
+                      "hero-title": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "750"
+                              }
+                      ],
+                      "section-title": [
+                              "22px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "650"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "22px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .bottom-sheet {
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bottom-sheet.open {
+            transform: translateY(0);
+        }
+        .backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background min-h-screen pb-24 relative overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 bg-surface dark:bg-surface shadow-sm z-40 sticky">
+<div class="flex justify-between items-center px-margin-mobile h-14 w-full">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0 cursor-pointer active:scale-95 transition-transform">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A close up portrait photo of an athletic person looking confident. The lighting is bright and modern, fitting a high-performance fitness application in light mode. The color palette emphasizes clean whites, skin tones, and subtle athletic accents. The mood is energetic and focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLKd1uEomYEyz_Nj7dFUMews2KDfGDp3l-V_kiBN7A19HzZov5yDevro9IhLg0rvgsOSDL6R6x3rh4uBjCnUxeP07VECVbAMK7szOj2Fn8VcvmMPJIQDvWcr6NGhJ6s3XvabO1RUQ6EeL1yZ1h23929fr84yKgyW960kSczDWsuYRjwG5QFb64J4AkT5YtK9GxMpMT_Ghyru7RyeMeXvZqUmZys8pai7HH8ES8ktkMjy2k87tDZ6E5n1S2dVCNDgbAMxDwGUICGPJE"/>
+</div>
+<h1 class="font-page-title text-page-title text-primary dark:text-primary-fixed-dim">Fitness App</h1>
+</div>
+<button class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-95 transition-transform text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-margin-mobile pt-sm pb-lg space-y-md">
+<!-- Search and Filter -->
+<section class="space-y-sm">
+<!-- Search Bar -->
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</div>
+<input class="block w-full pl-[40px] pr-sm py-xs h-[44px] bg-[#F1F5F9] border-none rounded-[10px] text-on-surface font-body-md text-body-md placeholder-[#475569] focus:ring-2 focus:ring-primary focus:bg-surface focus:shadow-[0_0_8px_rgba(0,107,44,0.3)] transition-all" placeholder="Search past sessions..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex overflow-x-auto hide-scrollbar gap-xs py-base">
+<button class="flex-shrink-0 px-md h-10 rounded-full bg-primary text-on-primary font-label-sm text-label-sm active:scale-95 transition-transform flex items-center justify-center">All</button>
+<button class="flex-shrink-0 px-md h-10 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm active:scale-95 transition-transform flex items-center justify-center border border-transparent">Strength</button>
+<button class="flex-shrink-0 px-md h-10 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm active:scale-95 transition-transform flex items-center justify-center border border-transparent">Cardio</button>
+<button class="flex-shrink-0 px-md h-10 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm active:scale-95 transition-transform flex items-center justify-center border border-transparent">Yoga</button>
+</div>
+</section>
+<!-- Activity List -->
+<section class="space-y-sm">
+<h2 class="font-section-title text-section-title text-on-surface">Recent Activity</h2>
+<!-- Card 1: Strength -->
+<div class="bg-surface-container-lowest rounded-[16px] shadow-[0_8px_24px_rgba(15,23,42,0.04)] border-l-4 border-primary p-sm active:ring-2 active:ring-inset active:ring-primary transition-all cursor-pointer" onclick="toggleSheet()">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-xs">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-bold text-on-surface">Upper Body Strength</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Today, 07:00 AM</p>
+</div>
+</div>
+<div class="px-2 py-1 rounded-[12px] bg-primary/10 text-primary font-label-sm text-label-sm">Strength</div>
+</div>
+<div class="flex justify-between items-center px-xs">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Duration</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">45 min</p>
+</div>
+<div class="w-[1px] h-8 bg-surface-variant"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Calories</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">320 kcal</p>
+</div>
+<div class="w-[1px] h-8 bg-surface-variant"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Avg HR</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">125 bpm</p>
+</div>
+</div>
+</div>
+<!-- Card 2: Cardio -->
+<div class="bg-surface-container-lowest rounded-[16px] shadow-[0_8px_24px_rgba(15,23,42,0.04)] border-l-4 border-[#F97316] p-sm active:ring-2 active:ring-inset active:ring-primary transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-xs">
+<div class="w-10 h-10 rounded-full bg-[#F97316]/10 text-[#F97316] flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="directions_run">directions_run</span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-bold text-on-surface">Morning 5K Run</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Yesterday, 06:30 AM</p>
+</div>
+</div>
+<div class="px-2 py-1 rounded-[12px] bg-[#F97316]/10 text-[#F97316] font-label-sm text-label-sm">Cardio</div>
+</div>
+<div class="flex justify-between items-center px-xs">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Duration</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">28 min</p>
+</div>
+<div class="w-[1px] h-8 bg-surface-variant"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Calories</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">415 kcal</p>
+</div>
+<div class="w-[1px] h-8 bg-surface-variant"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Avg HR</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">158 bpm</p>
+</div>
+</div>
+</div>
+<!-- Card 3: Yoga -->
+<div class="bg-surface-container-lowest rounded-[16px] shadow-[0_8px_24px_rgba(15,23,42,0.04)] border-l-4 border-[#8B5CF6] p-sm active:ring-2 active:ring-inset active:ring-primary transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-xs">
+<div class="w-10 h-10 rounded-full bg-[#8B5CF6]/10 text-[#8B5CF6] flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="self_improvement">self_improvement</span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-bold text-on-surface">Vinyasa Flow</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Oct 24, 18:00 PM</p>
+</div>
+</div>
+<div class="px-2 py-1 rounded-[12px] bg-[#8B5CF6]/10 text-[#8B5CF6] font-label-sm text-label-sm">Yoga</div>
+</div>
+<div class="flex justify-between items-center px-xs">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Duration</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">60 min</p>
+</div>
+<div class="w-[1px] h-8 bg-surface-variant"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Calories</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">180 kcal</p>
+</div>
+<div class="w-[1px] h-8 bg-surface-variant"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Avg HR</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">95 bpm</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-30 rounded-t-xl bg-surface dark:bg-surface shadow-[0_-4px_12px_rgba(15,23,42,0.04)] block md:hidden">
+<div class="w-full h-16 flex justify-around items-center px-base">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container-low active:scale-90 transition-transform duration-200 w-full h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim border-t-2 border-primary pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container-low active:scale-90 transition-transform duration-200 w-full h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="fitness_center" data-weight="fill" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+<span class="font-label-sm text-label-sm mt-1">Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container-low active:scale-90 transition-transform duration-200 w-full h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-sm text-label-sm mt-1">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container-low active:scale-90 transition-transform duration-200 w-full h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-sm text-label-sm mt-1">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container-low active:scale-90 transition-transform duration-200 w-full h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Bottom Sheet Backdrop -->
+<div class="backdrop fixed inset-0 bg-inverse-surface/40 z-40" id="sheetBackdrop" onclick="toggleSheet()"></div>
+<!-- Detail Bottom Sheet -->
+<div class="bottom-sheet fixed bottom-0 left-0 w-full bg-surface-container-lowest rounded-t-[24px] shadow-[0_-8px_32px_rgba(15,23,42,0.1)] z-50 flex flex-col max-h-[795px]" id="detailSheet">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center py-3 cursor-pointer" onclick="toggleSheet()">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full"></div>
+</div>
+<div class="px-margin-mobile pb-xl overflow-y-auto hide-scrollbar flex-1">
+<!-- Header -->
+<div class="flex justify-between items-start mb-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<div class="px-2 py-1 rounded-[12px] bg-primary/10 text-primary font-label-sm text-label-sm">Strength</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Today, 07:00 AM</span>
+</div>
+<h2 class="font-page-title text-page-title text-on-surface">Upper Body Strength</h2>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform" onclick="toggleSheet()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Primary Metrics Grid -->
+<div class="grid grid-cols-2 gap-sm mb-md">
+<div class="bg-surface-container-low rounded-[16px] p-sm">
+<div class="flex items-center gap-xs text-primary mb-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="timer">timer</span>
+<span class="font-label-sm text-label-sm">Duration</span>
+</div>
+<p class="font-section-title text-section-title text-on-surface">45:00</p>
+</div>
+<div class="bg-surface-container-low rounded-[16px] p-sm">
+<div class="flex items-center gap-xs text-[#F97316] mb-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="local_fire_department">local_fire_department</span>
+<span class="font-label-sm text-label-sm">Calories</span>
+</div>
+<p class="font-section-title text-section-title text-on-surface">320 <span class="font-body-md text-body-md text-on-surface-variant">kcal</span></p>
+</div>
+</div>
+<!-- Heart Rate Section -->
+<div class="bg-surface-container-low rounded-[16px] p-sm mb-md">
+<h3 class="font-body-md text-body-md font-bold text-on-surface mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px] text-error" data-icon="favorite">favorite</span>
+                    Heart Rate Zones
+                </h3>
+<!-- Mock Chart Area -->
+<div class="h-32 w-full bg-gradient-to-t from-surface-variant to-transparent rounded-lg mb-sm relative overflow-hidden flex items-end">
+<!-- Abstract mock bars for visual representation -->
+<div class="w-1/6 h-[30%] bg-outline-variant/40 rounded-t-sm mx-0.5"></div>
+<div class="w-1/6 h-[50%] bg-primary/40 rounded-t-sm mx-0.5"></div>
+<div class="w-1/6 h-[80%] bg-[#EAB308]/60 rounded-t-sm mx-0.5"></div>
+<div class="w-1/6 h-[60%] bg-[#EAB308]/60 rounded-t-sm mx-0.5"></div>
+<div class="w-1/6 h-[90%] bg-[#F97316]/60 rounded-t-sm mx-0.5"></div>
+<div class="w-1/6 h-[40%] bg-primary/40 rounded-t-sm mx-0.5"></div>
+</div>
+<!-- Zone Breakdown -->
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Peak (170+ bpm)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">2 min</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-[#F97316]"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Cardio (150-169 bpm)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">15 min</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-[#EAB308]"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fat Burn (130-149 bpm)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">20 min</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Warm Up (&lt;130 bpm)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">8 min</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-sm">
+<button class="flex-1 h-10 rounded-[10px] bg-primary text-on-primary font-label-sm text-label-sm active:scale-95 transition-transform flex items-center justify-center">Share Workout</button>
+<button class="w-10 h-10 rounded-[10px] bg-transparent border border-secondary text-secondary flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+        function toggleSheet() {
+            const sheet = document.getElementById('detailSheet');
+            const backdrop = document.getElementById('sheetBackdrop');
+            sheet.classList.toggle('open');
+            backdrop.classList.toggle('open');
+            
+            if(sheet.classList.contains('open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+</body></html>

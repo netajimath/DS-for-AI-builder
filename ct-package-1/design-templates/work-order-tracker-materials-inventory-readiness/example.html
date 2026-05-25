@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#001551",
+                    "secondary-fixed": "#dce1ff",
+                    "inverse-primary": "#bec6e0",
+                    "primary-fixed-dim": "#bec6e0",
+                    "inverse-surface": "#213145",
+                    "secondary": "#1d4ed8",
+                    "primary-fixed": "#dae2fd",
+                    "on-surface": "#0b1c30",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "surface-tint": "#565e74",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#45464d",
+                    "tertiary-container": "#00201d",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-high": "#dce9ff",
+                    "on-error": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "background": "#f8f9ff",
+                    "surface-container": "#e5eeff",
+                    "tertiary": "#000000",
+                    "surface-container-low": "#eff4ff",
+                    "error-container": "#ffdad6",
+                    "outline": "#76777d",
+                    "surface": "#f8f9ff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-container": "#4069f2",
+                    "on-tertiary-fixed": "#00201d",
+                    "on-secondary-container": "#fffbff",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary-container": "#7c839b",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-container": "#389189",
+                    "primary": "#000000",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed": "#9cf2e8",
+                    "surface-dim": "#cbdbf5",
+                    "tertiary-fixed-dim": "#80d5cb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Sora"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "technical-id": ["IBM Plex Mono"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "technical-id": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(100px, auto);
+            gap: 16px;
+        }
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface cursor-pointer" data-icon="menu">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Work Order Tracker</h1>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface cursor-pointer p-2 rounded-full hover:bg-surface-container-low" data-icon="notifications">notifications</span>
+</div>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Hero Section / Context -->
+<section class="mb-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<p class="font-technical-id text-technical-id text-secondary uppercase tracking-widest mb-xs">Logistics &amp; Supply</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Materials Readiness</h2>
+</div>
+<div class="flex gap-sm">
+<button class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-lg font-label-sm text-label-sm flex items-center gap-xs hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="sync">sync</span>
+                        Inventory Refresh
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Layout for Materials -->
+<div class="bento-grid">
+<!-- Main Inventory List -->
+<div class="col-span-1 md:col-span-3 glass-card rounded-xl p-md shadow-sm">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md">Active Inventory</h3>
+<span class="font-technical-id text-technical-id bg-surface-container px-2 py-1 rounded">3 Items Tracked</span>
+</div>
+<div class="space-y-sm">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-md bg-white border border-outline-variant rounded-xl hover:shadow-md transition-shadow">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings_input_component">settings_input_component</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-bold">Belt Tensioner Kit</h4>
+<p class="font-technical-id text-technical-id text-on-surface-variant">SKU: BTK-900-X</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-on-surface">3</span>
+<p class="font-label-sm text-label-sm text-outline">Available</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-md bg-white border border-outline-variant rounded-xl hover:shadow-md transition-shadow">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="build_circle">build_circle</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-bold">Coupling Inspection Kit</h4>
+<p class="font-technical-id text-technical-id text-on-surface-variant">SKU: CIK-442-A</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-on-surface">5</span>
+<p class="font-label-sm text-label-sm text-outline">Available</p>
+</div>
+</div>
+<!-- Item 3: Low Stock Warning -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-md bg-error-container/20 border border-error/30 rounded-xl animate-pulse-subtle">
+<div class="flex items-center gap-md mb-md md:mb-0">
+<div class="w-12 h-12 bg-error-container rounded-lg flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined" data-icon="warning" data-weight="fill">warning</span>
+</div>
+<div>
+<div class="flex items-center gap-sm">
+<h4 class="font-body-lg text-body-lg font-bold">Conveyor Belt Spare</h4>
+<span class="bg-error text-white px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-tighter">Low Stock</span>
+</div>
+<p class="font-technical-id text-technical-id text-on-error-container">SKU: CBS-112-L</p>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-error">1</span>
+<p class="font-label-sm text-label-sm text-on-error-container">In Stock</p>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-sm text-label-sm hover:scale-105 transition-transform active:scale-95">
+                                Request Material
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Reservation Card -->
+<div class="col-span-1 glass-card rounded-xl p-md flex flex-col border-secondary-container/40 bg-secondary-container/5">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-secondary" data-icon="bookmark" data-weight="fill">bookmark</span>
+<h3 class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">Active Reservation</h3>
+</div>
+<div class="mb-lg">
+<p class="font-technical-id text-[18px] text-on-surface font-bold">RES-2026-1182</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Allocated for WO-9942</p>
+</div>
+<div class="flex-grow space-y-sm">
+<div class="flex justify-between text-label-sm">
+<span class="text-outline">Status</span>
+<span class="text-on-tertiary-container font-bold">Staged for Pickup</span>
+</div>
+<div class="flex justify-between text-label-sm">
+<span class="text-outline">Technician</span>
+<span class="text-on-surface">Lead Tech #9942</span>
+</div>
+<div class="flex justify-between text-label-sm">
+<span class="text-outline">Bay Location</span>
+<span class="text-on-surface font-technical-id">SEC-4B</span>
+</div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant">
+<div class="w-full aspect-square bg-white rounded-lg p-2 border border-outline-variant flex items-center justify-center">
+<!-- Placeholder for a QR Code or Technical Spec image -->
+<div class="relative w-full h-full bg-surface-container rounded flex items-center justify-center overflow-hidden">
+<img alt="QR Code Placeholder" class="w-full h-full object-cover opacity-20" data-alt="A clean, minimalist high-tech QR code rendered in deep navy blue on a bright white background. The image is framed within a professional technical dashboard interface with subtle grid lines and digital scanning markers. The lighting is bright and industrial, emphasizing clarity and precision for an operational field service application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHxSft4_5GqNNbZsyo6s4DNQFMsvP5mJc7HtsLZDgthom4VWKZNWfY-HGHJ4x45Is2baZW_DS-L_thrtKtW9AJSkpCWHOiQCgEB1BkNfawFBThOuED8Q_09f0U2sVex2qbr0TJvts2dBDHGvNL2GGgO2dErnD-Bpe85Ef-bZ0CqKZbsSkluNwUdcerlawKEO3AAazzaaVa5Wyq_XsbkV6TqM6TeWSuU_u1pT0TWDL4XPt1m5cZ68DciTi4pnAqx2vKV6BFnQSLgwk"/>
+<span class="absolute material-symbols-outlined text-secondary scale-[2.5]" data-icon="qr_code_2">qr_code_2</span>
+</div>
+</div>
+<p class="text-center font-label-sm text-label-sm mt-sm text-outline">Scan to Verify Pickup</p>
+</div>
+</div>
+<!-- Warehouse Visualization / Resource Health -->
+<div class="col-span-1 md:col-span-2 glass-card rounded-xl overflow-hidden relative min-h-[200px]">
+<img alt="Warehouse view" class="absolute inset-0 w-full h-full object-cover" data-alt="A wide-angle, high-perspective view of a modern industrial warehouse with organized high-bay racking systems. The scene is illuminated by soft, natural light coming through high windows, creating a bright and airy atmosphere. The color palette consists of clean whites, light greys, and corporate blues, maintaining a professional and efficient tone consistent with a mission control dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-hQXzk2bvV6axTRHW6nQANSb6CXED05LtjXopBpgiEuqZe29_oqRIRO9MoGoeGlVEDH-nwbT3PDZSv4_yxg4b5S3zzhofrcpeSbNMKJ10h0mULMFpF3QCE0lIa-fCSsmSVK5Oq39W1ESBPsOq6So3tENwMeHAUhr3qV9L9ZZedCU8oO3ly7h8Ylkzh5JPEKb1V2hq7nBI1gEnJm52lNbKorMK8BUJvsIuwW4Q_xZ3_dCJNqMPxZmex4dcoG5LvUonkNfnIz-AhzA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-md w-full">
+<div class="flex items-center gap-sm mb-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed animate-pulse"></span>
+<p class="font-label-sm text-label-sm text-white/80 uppercase">Real-time Readiness</p>
+</div>
+<h3 class="text-white font-headline-md text-headline-md">Regional Hub Capacity</h3>
+<div class="mt-sm flex gap-md">
+<div>
+<p class="text-[24px] font-bold text-white">92%</p>
+<p class="text-[10px] text-white/60 uppercase">Inventory Health</p>
+</div>
+<div class="border-l border-white/20 pl-md">
+<p class="text-[24px] font-bold text-white">4.2h</p>
+<p class="text-[10px] text-white/60 uppercase">Avg. Restock Time</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions Card -->
+<div class="col-span-1 md:col-span-2 glass-card rounded-xl p-md border-l-4 border-l-secondary flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs">Quick Dispatch</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Emergency part sourcing from neighboring sectors.</p>
+</div>
+<div class="grid grid-cols-2 gap-sm mt-md">
+<div class="p-sm bg-surface rounded-lg border border-outline-variant text-center hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-secondary group-hover:text-on-secondary-container" data-icon="local_shipping">local_shipping</span>
+<p class="font-label-sm text-label-sm mt-xs">Express Delivery</p>
+</div>
+<div class="p-sm bg-surface rounded-lg border border-outline-variant text-center hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-secondary group-hover:text-on-secondary-container" data-icon="person_search">person_search</span>
+<p class="font-label-sm text-label-sm mt-xs">Courier Find</p>
+</div>
+<div class="p-sm bg-surface rounded-lg border border-outline-variant text-center hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-secondary group-hover:text-on-secondary-container" data-icon="map">map</span>
+<p class="font-label-sm text-label-sm mt-xs">Part Locator</p>
+</div>
+<div class="p-sm bg-surface rounded-lg border border-outline-variant text-center hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-secondary group-hover:text-on-secondary-container" data-icon="history">history</span>
+<p class="font-label-sm text-label-sm mt-xs">Order Logs</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Execution Bar (Persistent global actions) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-lg z-40 glass-card rounded-2xl p-sm flex items-center justify-between shadow-xl border-secondary-container/20">
+<div class="flex items-center gap-md pl-md">
+<span class="material-symbols-outlined text-error" data-icon="emergency">emergency</span>
+<div>
+<p class="font-label-sm text-label-sm font-bold">Resource Alert</p>
+<p class="text-[10px] text-outline">1 Critical Low Stock</p>
+</div>
+</div>
+<button class="bg-error text-on-error px-6 py-3 rounded-xl font-headline-md text-headline-md flex items-center gap-sm hover:brightness-110 active:scale-95 transition-all">
+            Resolve Alert
+        </button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 pb-2 h-20 bg-surface/80 backdrop-blur-md border-t border-outline-variant shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-sm text-label-sm">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="distance">distance</span>
+<span class="font-label-sm text-label-sm">Routing</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 scale-90 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" data-weight="fill">inventory_2</span>
+<span class="font-label-sm text-label-sm">Materials</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for stock pulse
+        const lowStockBanner = document.querySelector('.animate-pulse-subtle');
+        if (lowStockBanner) {
+            setInterval(() => {
+                lowStockBanner.classList.toggle('bg-error-container/30');
+            }, 1500);
+        }
+    </script>
+</body></html>

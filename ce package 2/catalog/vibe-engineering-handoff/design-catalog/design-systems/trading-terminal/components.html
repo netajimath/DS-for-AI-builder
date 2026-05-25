@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trading Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* trading-terminal — tokens.css · vibe-design-system/v1 */
+:root {
+  --bg-page:#0D1117; --bg-surface:#161B22; --bg-sunken:#21262D; --bg-field:#21262D;
+  --text-primary:#E6EDF3; --text-secondary:#8B949E; --text-tertiary:#484F58;
+  --border:#30363D; --border-subtle:#21262D; --border-divider:#1C2128;
+    --brand:#F59E0B;--brand-hover:#d78b09;--brand-pressed:#bf7b08;--brand-subtle:#fdf3e1;--text-on-brand:#1a1a1a;--text-link:var(--brand);--border-focus:var(--brand);--focus-ring:0 0 0 3px #f9c46c88;
+  --gain:#22C55E; --gain-bg:#0A2A14; --gain-subtle:#162B1E;
+  --loss:#EF4444; --loss-bg:#2D0A0A; --loss-subtle:#2D1414;
+  --neutral:#8B949E;
+  --ok-fg:#22C55E;--ok-bg:#0A2A14;--ok-bd:#22C55E;
+  --warn-fg:#F59E0B;--warn-bg:#2D1F00;--warn-bd:#F59E0B;
+  --err-fg:#EF4444;--err-bg:#2D0A0A;--err-bd:#EF4444;
+  --crit-fg:#FCA5A5;--crit-bg:#3D0000;--crit-bd:#FCA5A5;
+  --info-fg:var(--brand);--info-bg:#1F1A00;--info-bd:var(--brand);
+  --font-display:Inter,system-ui,sans-serif;
+  --font-body:Inter,system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;
+  --space-20:20px;--space-24:24px;--space-32:32px;--space-48:48px;
+  --radius-control:4px;--radius-card:6px;--radius-overlay:10px;--radius-pill:9999px;
+  --shadow-ring:0 0 0 1px var(--border);
+  --shadow-1:0 1px 4px rgba(0,0,0,.4);--shadow-2:0 4px 14px rgba(0,0,0,.5);--shadow-3:0 16px 40px rgba(0,0,0,.6);
+  --motion-fast:80ms;--motion-standard:150ms;--ease:cubic-bezier(.2,0,0,1);
+}
+[data-theme="light"]{--brand:#D97706;--brand-hover:#be6805;--brand-subtle:#faeee1;--text-on-brand:#1a1a1a;--focus-ring:0 0 0 3px #e8ad6988;}
+</style>
+</head><body><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body,Inter,sans-serif);background:var(--bg-page);color:var(--text-primary);font-size:13px;padding:24px}
+.w{max-width:980px;margin:0 auto} h1{font-size:19px;font-weight:700;margin-bottom:3px}
+.sub{font-size:10px;color:var(--text-tertiary);font-family:var(--font-mono);margin-bottom:24px}
+.sec{margin-bottom:28px} h2{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:4px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-start}
+.card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);box-shadow:var(--shadow-1);overflow:hidden}
+.badge{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:9999px;font-size:10px;font-weight:600;border:1px solid}
+.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.err{background:var(--err-bg);color:var(--err-fg);border-color:var(--err-bd)}
+.info{background:var(--info-bg);color:var(--info-fg);border-color:var(--info-bd)}
+.brand-badge{background:var(--brand-subtle);color:var(--brand);border-color:var(--brand)}
+.btn{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:var(--radius-control);border:1px solid transparent;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.bp{background:var(--brand);color:var(--text-on-brand)} .bs{background:var(--bg-surface);color:var(--text-primary);border-color:var(--border)}
+.mono{font-family:var(--font-mono)!important}
+th{background:var(--bg-sunken);color:var(--text-tertiary);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:7px 11px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:8px 11px;border-bottom:1px solid var(--border-divider,#f0f0f0);font-size:12.5px}
+tr:last-child td{border:none} tr:hover td{background:var(--bg-sunken)}
+table{width:100%;border-collapse:collapse}
+
+body{background:#0D1117;color:#E6EDF3}
+.price-up{color:#22C55E;background:#162B1E}
+.price-dn{color:#EF4444;background:#2D1414}
+.gain{color:#22C55E} .loss{color:#EF4444}
+.ob-bid td{color:#22C55E} .ob-ask td{color:#EF4444}
+</style>
+<div class="w" style="max-width:960px">
+<h1 style="color:#E6EDF3">Trading Terminal</h1>
+<p class="sub" style="color:#484F58">Amber #F59E0B · dark trading · "Every tick counts."</p>
+<div class="sec"><h2 style="color:#484F58">Price watchlist</h2>
+<div class="card" style="background:#161B22;border-color:#30363D"><table>
+  <thead><tr><th style="background:#21262D;color:#484F58">Symbol</th><th style="background:#21262D;color:#484F58">Last</th><th style="background:#21262D;color:#484F58;text-align:right">Change</th><th style="background:#21262D;color:#484F58;text-align:right">Change %</th><th style="background:#21262D;color:#484F58;text-align:right">Volume</th></tr></thead>
+  <tbody>
+    <tr class="price-up"><td class="mono" style="font-weight:600;color:#F59E0B">AAPL</td><td class="mono" style="font-weight:700;color:#22C55E">$182.45</td><td class="mono" style="text-align:right;color:#22C55E">+1.23</td><td class="mono" style="text-align:right;color:#22C55E">▲ +0.68%</td><td class="mono" style="text-align:right;color:#8B949E">48.2M</td></tr>
+    <tr><td class="mono" style="font-weight:600">MSFT</td><td class="mono" style="font-weight:700">$419.22</td><td class="mono" style="text-align:right;color:#EF4444">-2.18</td><td class="mono" style="text-align:right;color:#EF4444">▼ -0.52%</td><td class="mono" style="text-align:right;color:#8B949E">22.1M</td></tr>
+    <tr><td class="mono" style="font-weight:600">GOOGL</td><td class="mono" style="font-weight:700">$174.88</td><td class="mono" style="text-align:right;color:#22C55E">+0.44</td><td class="mono" style="text-align:right;color:#22C55E">▲ +0.25%</td><td class="mono" style="text-align:right;color:#8B949E">18.7M</td></tr>
+    <tr><td class="mono" style="font-weight:600">BTC-USD</td><td class="mono" style="font-weight:700">$67,842</td><td class="mono" style="text-align:right;color:#EF4444">-1,204</td><td class="mono" style="text-align:right;color:#EF4444">▼ -1.74%</td><td class="mono" style="text-align:right;color:#8B949E">$42.1B</td></tr>
+  </tbody>
+</table></div></div>
+<div class="sec"><h2 style="color:#484F58">Order book (AAPL) + Positions</h2>
+<div class="row">
+  <div class="card" style="background:#161B22;border-color:#30363D;min-width:200px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;background:#21262D;padding:6px 10px">
+      <span style="color:#22C55E">BID</span><span style="color:#EF4444;text-align:right">ASK</span></div>
+    <table style="width:100%;border-collapse:collapse;font-size:11.5px">
+      <tr><td class="mono" style="padding:4px 10px;color:#22C55E">$182.44</td><td class="mono" style="padding:4px 10px;color:#8B949E;text-align:right">1,200</td></tr>
+      <tr style="background:#1A2A1A"><td class="mono" style="padding:4px 10px;color:#22C55E;font-weight:700">$182.45</td><td class="mono" style="padding:4px 10px;color:#8B949E;text-align:right">4,800</td></tr>
+      <tr style="background:#21262D"><td colspan="2" style="padding:4px 10px;text-align:center;font-size:10px;color:#F59E0B;font-family:var(--font-mono);font-weight:700">Spread: $0.01</td></tr>
+      <tr style="background:#2A1A1A"><td class="mono" style="padding:4px 10px;color:#EF4444;font-weight:700">$182.46</td><td class="mono" style="padding:4px 10px;color:#8B949E;text-align:right">3,200</td></tr>
+      <tr><td class="mono" style="padding:4px 10px;color:#EF4444">$182.47</td><td class="mono" style="padding:4px 10px;color:#8B949E;text-align:right">900</td></tr>
+    </table>
+  </div>
+  <div class="card" style="background:#161B22;border-color:#30363D;flex:1;min-width:320px"><table>
+    <thead><tr><th style="background:#21262D;color:#484F58">Symbol</th><th style="background:#21262D;color:#484F58">Side</th><th style="background:#21262D;color:#484F58;text-align:right">Qty</th><th style="background:#21262D;color:#484F58;text-align:right">Avg price</th><th style="background:#21262D;color:#484F58;text-align:right">Mark</th><th style="background:#21262D;color:#484F58;text-align:right">P&L</th></tr></thead>
+    <tbody>
+      <tr><td class="mono" style="font-weight:600">AAPL</td><td><span style="background:#0A2A14;color:#22C55E;padding:1px 7px;border-radius:3px;font-size:10px;font-weight:700">LONG</span></td><td class="mono" style="text-align:right">100</td><td class="mono" style="text-align:right">$180.10</td><td class="mono" style="text-align:right">$182.45</td><td class="mono" style="text-align:right;color:#22C55E;font-weight:700">+$235.00</td></tr>
+      <tr><td class="mono" style="font-weight:600">MSFT</td><td><span style="background:#2D0A0A;color:#EF4444;padding:1px 7px;border-radius:3px;font-size:10px;font-weight:700">SHORT</span></td><td class="mono" style="text-align:right">50</td><td class="mono" style="text-align:right">$418.00</td><td class="mono" style="text-align:right">$419.22</td><td class="mono" style="text-align:right;color:#EF4444;font-weight:700">−$61.00</td></tr>
+    </tbody>
+  </table></div>
+</div></div>
+</div></body></html>

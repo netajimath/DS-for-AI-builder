@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VaultLink | Document Verification - LOAN-2026-88421</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f2f0f3",
+                        "outline-variant": "#c4c6ce",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "surface-container-highest": "#e4e2e5",
+                        "surface-container-low": "#f5f3f6",
+                        "primary-fixed-dim": "#b5c7ea",
+                        "on-background": "#1b1b1e",
+                        "primary-container": "#0b1f3a",
+                        "on-tertiary-fixed-variant": "#613f20",
+                        "on-tertiary-fixed": "#2e1500",
+                        "background": "#fbf9fb",
+                        "primary": "#000615",
+                        "tertiary-fixed": "#ffdcc1",
+                        "surface-container-high": "#e9e7ea",
+                        "surface-container": "#efedf0",
+                        "surface-variant": "#e4e2e5",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#001551",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dbd9dc",
+                        "inverse-surface": "#303033",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#7587a7",
+                        "on-tertiary-container": "#a87e59",
+                        "surface": "#fbf9fb",
+                        "outline": "#75777e",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#eebd94",
+                        "on-surface": "#1b1b1e",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#071c36",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#0d0400",
+                        "secondary-container": "#4069f2",
+                        "on-surface-variant": "#44474d",
+                        "surface-bright": "#fbf9fb",
+                        "primary-fixed": "#d6e3ff",
+                        "secondary": "#1d4ed8",
+                        "tertiary-container": "#321800",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-tint": "#4d5f7d",
+                        "on-primary-fixed-variant": "#364764",
+                        "inverse-primary": "#b5c7ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "container-max-width": "1280px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "headline-sm": ["Sora"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .ocr-highlight {
+            background-color: rgba(64, 105, 242, 0.1);
+            border: 1.5px solid #4069f2;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .ocr-highlight:hover { background-color: rgba(64, 105, 242, 0.2); }
+        .canvas-bg { background-color: #F8FAFC; }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden">
+<!-- Persistent Sidebar -->
+<aside class="h-screen w-72 fixed left-0 top-0 border-r border-outline-variant bg-surface-container-low flex flex-col py-6 space-y-2 z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">VaultLink</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-70">Premier Lending Platform</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 font-bold scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md">Loan Pipeline</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Borrower Directory</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Operations Queue</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reporting</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/30 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-72 flex flex-col h-screen overflow-hidden">
+<!-- Top AppBar -->
+<header class="h-20 sticky top-0 z-40 w-full border-b border-outline-variant bg-surface/80 backdrop-blur-md flex items-center justify-between px-10">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Case LOAN-2026-88421</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Verification Workflow / Income Analysis</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 w-64" placeholder="Search data points..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">history_edu</span>
+<div class="w-10 h-10 rounded-full border border-secondary p-0.5">
+<img alt="Admin Profile" class="w-full h-full rounded-full object-cover" data-alt="A professional headshot of a senior loan officer with a focused, trustworthy expression, wearing a tailored navy suit and sitting in a bright, contemporary high-end bank office with large windows. The lighting is crisp and corporate, emphasizing a reliable and institutional professional atmosphere with subtle blue and grey color accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARlesLdOe4hr4BJt0LqP5DbdPocFcOc7-1Ep6kaMwkNKkjlutUgFd48l_6liNJqEk03tWSU328iECmG2gx0bv2QSrq9f7oc54q0iZ-Tb0XInKmww483gwDBb23SAR5bcodG4oaAX3RnJ1UESGpWrQQ2P9D4eHJYTYgnH-wbsWlfFzkGXLD-AqOWLgoHW8BkTElAM8lqSxG7loPm-WcCE2O1pOPDcJBv34L3-0TulyjnA_cGuJwg4E2uf60FcZfhXD-iAc5df10rlI"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Split-View Layout Container -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Panel: Document Checklist -->
+<section class="w-80 flex flex-col border-r border-outline-variant bg-white">
+<div class="p-6 border-b border-outline-variant bg-surface-container-lowest">
+<h3 class="font-label-md text-label-md text-primary mb-1">Documentation Status</h3>
+<div class="flex items-center gap-2">
+<div class="h-2 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4"></div>
+</div>
+<span class="text-[10px] font-bold text-secondary">75%</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
+<!-- Status Card: Verified -->
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:shadow-sm transition-all cursor-pointer group">
+<div class="flex items-start justify-between mb-2">
+<span class="material-symbols-outlined text-green-600 bg-green-50 p-1.5 rounded-lg text-lg">verified</span>
+<span class="text-[10px] font-bold uppercase tracking-tight text-green-700 bg-green-50 px-2 py-0.5 rounded-full">Verified</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary mb-1">PAN Card</h4>
+<p class="text-[11px] text-on-surface-variant">Verified on 24 Oct, 2023</p>
+</div>
+<!-- Status Card: Verified -->
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:shadow-sm transition-all cursor-pointer">
+<div class="flex items-start justify-between mb-2">
+<span class="material-symbols-outlined text-green-600 bg-green-50 p-1.5 rounded-lg text-lg">id_card</span>
+<span class="text-[10px] font-bold uppercase tracking-tight text-green-700 bg-green-50 px-2 py-0.5 rounded-full">Verified</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary mb-1">Aadhaar Card</h4>
+<p class="text-[11px] text-on-surface-variant">e-KYC biometric confirmed</p>
+</div>
+<!-- Status Card: Needs Review (Active) -->
+<div class="p-4 rounded-xl border-2 border-secondary bg-secondary-container/5 shadow-sm transition-all cursor-pointer ring-4 ring-secondary/5">
+<div class="flex items-start justify-between mb-2">
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-1.5 rounded-lg text-lg">account_balance</span>
+<span class="text-[10px] font-bold uppercase tracking-tight text-on-secondary-fixed-variant bg-secondary-fixed px-2 py-0.5 rounded-full">In Review</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary mb-1">Bank Statement (6M)</h4>
+<p class="text-[11px] text-on-surface-variant font-medium">HDFC Bank - Q3/Q4 2023</p>
+</div>
+<!-- Status Card: Pending -->
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest opacity-60 hover:opacity-100 transition-all cursor-pointer">
+<div class="flex items-start justify-between mb-2">
+<span class="material-symbols-outlined text-on-surface-variant bg-surface-container p-1.5 rounded-lg text-lg">description</span>
+<span class="text-[10px] font-bold uppercase tracking-tight text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">Pending</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary mb-1">Tax Returns (FY23)</h4>
+<p class="text-[11px] text-on-surface-variant">Awaiting applicant upload</p>
+</div>
+</div>
+</section>
+<!-- Center Panel: Document Previewer -->
+<section class="flex-1 bg-surface-container-low p-8 flex flex-col items-center overflow-y-auto custom-scrollbar">
+<div class="w-full max-w-4xl bg-white rounded-xl shadow-lg border border-outline-variant min-h-[1200px] relative p-16 font-serif text-slate-800">
+<!-- Bank Statement Mock Design -->
+<div class="flex justify-between items-start mb-12">
+<div>
+<h2 class="text-3xl font-bold text-slate-900 mb-2">HDFC BANK</h2>
+<p class="text-sm">We understand your world</p>
+</div>
+<div class="text-right text-xs">
+<p class="font-bold">Account Number: 50100421298842</p>
+<p>Statement Period: Jul 01, 2023 - Dec 31, 2023</p>
+<p>Branch: Mumbai Main, Fort</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-8 mb-12 border-y border-slate-200 py-6">
+<div>
+<p class="text-[10px] uppercase text-slate-400 font-bold mb-1">Account Holder</p>
+<p class="font-bold text-lg relative group">
+                                ARJUN V. MALHOTRA
+                                <span class="ocr-highlight absolute -inset-1 z-10" title="OCR Verified: 99.8% confidence"></span>
+</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-slate-400 font-bold mb-1">Opening Balance</p>
+<p class="font-bold text-lg">₹ 1,42,850.22</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-slate-400 font-bold mb-1">Closing Balance</p>
+<p class="font-bold text-lg text-blue-800 relative group">
+                                ₹ 4,12,094.15
+                                <span class="ocr-highlight absolute -inset-1 z-10" title="OCR Verified: Sum match confirmed"></span>
+</p>
+</div>
+</div>
+<div class="space-y-4">
+<h3 class="font-bold text-sm uppercase tracking-widest border-b pb-2 mb-4">Transaction Summary</h3>
+<!-- Header Row -->
+<div class="grid grid-cols-12 text-[10px] font-bold text-slate-400 border-b pb-2">
+<div class="col-span-2">DATE</div>
+<div class="col-span-6">DESCRIPTION</div>
+<div class="col-span-2 text-right">WITHDRAWAL</div>
+<div class="col-span-2 text-right">DEPOSIT</div>
+</div>
+<!-- Data Row 1 -->
+<div class="grid grid-cols-12 text-xs py-3 border-b border-slate-100">
+<div class="col-span-2">05 NOV 2023</div>
+<div class="col-span-6 font-medium">SALARY / INFOSYS TECHNOLOGIES / NOV</div>
+<div class="col-span-2 text-right text-slate-400">-</div>
+<div class="col-span-2 text-right font-bold text-green-700 relative">
+                                ₹ 2,15,000.00
+                                <span class="ocr-highlight absolute -inset-1 z-10"></span>
+</div>
+</div>
+<!-- Data Row 2 -->
+<div class="grid grid-cols-12 text-xs py-3 border-b border-slate-100">
+<div class="col-span-2">08 NOV 2023</div>
+<div class="col-span-6">ATM WDL / CASH / MUMBAI-442</div>
+<div class="col-span-2 text-right">₹ 20,000.00</div>
+<div class="col-span-2 text-right text-slate-400">-</div>
+</div>
+<!-- Data Row 3 -->
+<div class="grid grid-cols-12 text-xs py-3 border-b border-slate-100 bg-blue-50/30">
+<div class="col-span-2">12 NOV 2023</div>
+<div class="col-span-6 font-medium">LOAN REPAYMENT / AXIS BANK / EMI</div>
+<div class="col-span-2 text-right font-bold text-red-700 relative">
+                                ₹ 42,500.00
+                                <span class="ocr-highlight absolute -inset-1 z-10" title="System Flag: Active Debt detected"></span>
+</div>
+<div class="col-span-2 text-right text-slate-400">-</div>
+</div>
+<!-- Data Row 4 -->
+<div class="grid grid-cols-12 text-xs py-3 border-b border-slate-100">
+<div class="col-span-2">15 NOV 2023</div>
+<div class="col-span-6">UPI / ZOMATO-PAY-X / ORDERS</div>
+<div class="col-span-2 text-right">₹ 1,240.00</div>
+<div class="col-span-2 text-right text-slate-400">-</div>
+</div>
+<div class="h-64 flex items-center justify-center border-2 border-dashed border-slate-200 rounded-lg mt-12">
+<p class="text-xs text-slate-400 italic">Remaining 48 transactions on Page 2-4...</p>
+</div>
+</div>
+<!-- Watermark -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] rotate-45 select-none">
+<span class="text-9xl font-bold text-slate-900">VAULTLINK PREVIEW</span>
+</div>
+</div>
+<!-- Floating Toolbar -->
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-full shadow-2xl z-50">
+<button class="p-2 hover:bg-white/10 rounded-full"><span class="material-symbols-outlined">zoom_in</span></button>
+<button class="p-2 hover:bg-white/10 rounded-full"><span class="material-symbols-outlined">zoom_out</span></button>
+<div class="h-4 w-px bg-white/20 mx-1"></div>
+<button class="p-2 hover:bg-white/10 rounded-full"><span class="material-symbols-outlined">print</span></button>
+<button class="p-2 hover:bg-white/10 rounded-full"><span class="material-symbols-outlined">download</span></button>
+<div class="h-4 w-px bg-white/20 mx-1"></div>
+<span class="text-xs font-medium px-2">Page 1 of 4</span>
+</div>
+</section>
+<!-- Right Panel: Verification Controls -->
+<section class="w-96 flex flex-col border-l border-outline-variant bg-white">
+<div class="p-6 border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Verify Decision</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reviewing Income Stability &amp; Debt Ratio</p>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-8">
+<!-- Extraction Data List -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Extracted Data</h4>
+<span class="text-[10px] font-bold text-secondary bg-secondary-fixed px-2 py-0.5 rounded">AI CONFIDENCE: 98%</span>
+</div>
+<div class="space-y-3">
+<div class="flex flex-col p-3 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<span class="text-[10px] text-on-surface-variant mb-1">Primary Monthly Income</span>
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">₹ 2,15,000.00</span>
+<span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+</div>
+</div>
+<div class="flex flex-col p-3 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<span class="text-[10px] text-on-surface-variant mb-1">Average Daily Balance</span>
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">₹ 1,88,420.15</span>
+<span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+</div>
+</div>
+<div class="flex flex-col p-3 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<span class="text-[10px] text-on-surface-variant mb-1">External EMI Obligations</span>
+<div class="flex items-center justify-between">
+<span class="font-bold text-red-600">₹ 42,500.00</span>
+<span class="material-symbols-outlined text-error text-sm">warning</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Observation Input -->
+<div class="space-y-3">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Officer Remarks</label>
+<textarea class="w-full p-4 text-body-sm bg-surface rounded-xl border border-outline-variant focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all resize-none" placeholder="Add specific notes about income patterns or anomalies..." rows="4"></textarea>
+</div>
+<!-- Risk Indicator -->
+<div class="p-4 bg-tertiary-fixed rounded-xl flex items-start gap-3 border border-tertiary-container/10">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant">info</span>
+<div>
+<p class="font-label-md text-label-md text-on-tertiary-fixed">Policy Threshold Alert</p>
+<p class="text-[11px] text-on-tertiary-fixed-variant leading-relaxed">The debt-to-income ratio (DTI) for this applicant is 19.7%, which is well within the 40% institutional limit.</p>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-6 border-t border-outline-variant bg-surface-container-low space-y-3">
+<button class="w-full h-12 bg-primary text-white font-label-md text-label-md rounded-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        Approve &amp; Verify Document
+                    </button>
+<button class="w-full h-12 bg-white text-error border border-error/30 font-label-md text-label-md rounded-lg hover:bg-error/5 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">cancel</span>
+                        Reject with Reason
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<script>
+        // Micro-interaction for OCR highlights
+        document.querySelectorAll('.ocr-highlight').forEach(highlight => {
+            highlight.addEventListener('click', () => {
+                const title = highlight.getAttribute('title');
+                if(title) {
+                    // Logic for showing extra data tooltips could go here
+                    console.log('OCR Meta:', title);
+                }
+            });
+        });
+
+        // Simulating active transitions
+        const navItems = document.querySelectorAll('aside nav a');
+        navItems.forEach(item => {
+            item.addEventListener('mousedown', () => {
+                item.style.transform = 'scale(0.97)';
+            });
+            item.addEventListener('mouseup', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

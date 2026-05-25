@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neon Noir - Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;780&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#a078ff",
+                    "error-container": "#93000a",
+                    "secondary-container": "#aa0266",
+                    "on-primary-fixed": "#23005c",
+                    "tertiary-container": "#009fb4",
+                    "on-tertiary": "#00363e",
+                    "surface-variant": "#31343f",
+                    "secondary": "#ffb0cd",
+                    "tertiary-fixed-dim": "#2fd9f4",
+                    "tertiary": "#2fd9f4",
+                    "inverse-on-surface": "#2d303a",
+                    "background": "#10131c",
+                    "on-surface-variant": "#cbc3d7",
+                    "surface-dim": "#10131c",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#6d3bd7",
+                    "tertiary-fixed": "#a2eeff",
+                    "primary": "#d0bcff",
+                    "secondary-fixed": "#ffd9e4",
+                    "error": "#ffb4ab",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "on-secondary": "#640039",
+                    "primary-fixed-dim": "#d0bcff",
+                    "on-tertiary-fixed": "#001f25",
+                    "surface-container-high": "#272a34",
+                    "outline-variant": "#494454",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#004e5a",
+                    "on-tertiary-container": "#002f36",
+                    "on-secondary-fixed": "#3e0022",
+                    "surface-container-low": "#181b25",
+                    "on-primary-fixed-variant": "#5516be",
+                    "surface-container-lowest": "#0b0e17",
+                    "surface": "#10131c",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "on-background": "#e0e2ef",
+                    "surface-container-highest": "#31343f",
+                    "surface-container": "#1c1f29",
+                    "on-primary-container": "#340080",
+                    "on-surface": "#e0e2ef",
+                    "inverse-surface": "#e0e2ef",
+                    "primary-fixed": "#e9ddff",
+                    "outline": "#958ea0",
+                    "surface-tint": "#d0bcff",
+                    "on-secondary-container": "#ffbad3",
+                    "on-primary": "#3c0091",
+                    "surface-bright": "#363943"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px",
+                    "gutter": "24px",
+                    "sm": "16px",
+                    "lg": "48px",
+                    "base": "4px",
+                    "xs": "8px",
+                    "md": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-hero": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "780"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "780"}],
+                    "display-hero": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "780"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+        .neon-glow {
+            position: absolute;
+            background: radial-gradient(circle, rgba(160,120,255,0.15) 0%, rgba(10,10,10,0) 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-hidden flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar (Web) -->
+<header class="bg-surface/60 backdrop-blur-xl dark:bg-surface-container/60 text-primary dark:text-primary-fixed-dim border-b border-white/10 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full fixed top-0 z-50 transition-colors">
+<div class="flex items-center gap-md">
+<span class="font-display-hero text-headline-md-mobile md:text-headline-md tracking-tighter text-primary dark:text-primary-fixed-dim">NEON NOIR</span>
+</div>
+<div class="hidden md:flex flex-1 max-w-xl mx-lg relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-high rounded-full py-xs pl-xl pr-sm text-on-surface border border-white/5 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 outline-none font-body-md transition-all" placeholder="Search artists, songs, or podcasts..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 rounded-full hover:bg-white/5 transition-colors flex items-center justify-center relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 flex-shrink-0 cursor-pointer">
+<img alt="Aanya Rao" class="w-full h-full object-cover" data-alt="Close up portrait of a young woman with a cyberpunk neon lighting aesthetic, soft purple and blue light reflecting on her skin, dark immersive background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9ywKXiAE8K6WKkEwrfnp2ya44UpJY2GDImgIkMMT38J_965OTJ6CP8Frnj8nyjdCiBX0QbhHKcpZxiTNfhW3KNvMQFCf9li9YlV6pE76x6wGGJNxz4lS8iKOgyyRSh7SVzWAoKbd_VNfMPxcEYb2uQY6H9Zb1KGeJLbWfc5VY836yPezLI-D8NFPd8NFOSOKzX8n3lMD_1tZrrRg8DCJ3ltSAWYAXq8kAVY2ipgi0oIl2BjDXadRwU_m-sEdqw1gPGlRMlzAfrwA"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16 overflow-hidden">
+<!-- SideNav (Web) -->
+<nav class="hidden md:flex flex-col w-64 bg-surface-container-lowest/50 border-r border-white/5 p-sm gap-lg overflow-y-auto z-40">
+<div class="space-y-base mt-sm">
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg bg-white/5 text-primary font-bold transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-md text-label-md">Explore</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">library_music</span>
+<span class="font-label-md text-label-md">Library</span>
+</a>
+</div>
+<div class="space-y-sm">
+<p class="px-sm font-label-sm text-label-sm text-outline uppercase tracking-wider">Playlists</p>
+<div class="space-y-base">
+<a class="block px-sm py-xs text-on-surface-variant hover:text-primary transition-colors truncate font-body-md text-body-md" href="#">Synthwave Nights</a>
+<a class="block px-sm py-xs text-on-surface-variant hover:text-primary transition-colors truncate font-body-md text-body-md" href="#">Cyber Grind</a>
+<a class="block px-sm py-xs text-on-surface-variant hover:text-primary transition-colors truncate font-body-md text-body-md" href="#">Deep Focus</a>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto hide-scrollbar relative pb-24">
+<div class="neon-glow top-0 left-0 w-[800px] h-[800px]"></div>
+<div class="p-margin-mobile md:p-margin-desktop space-y-xl max-w-7xl mx-auto">
+<!-- Hero Section -->
+<section class="relative rounded-2xl overflow-hidden min-h-[400px] flex items-end p-lg group cursor-pointer border border-white/5 hover:border-white/10 transition-colors">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent z-10 pointer-events-none"></div>
+<img alt="Hero Art" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-700" data-alt="Abstract 3D rendering of rain falling in a neon lit cyberpunk city, deep purples and blues, moody cinematic lighting, high contrast aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-eHE4vtIXeZYzuX3mc_TTUiruB4AJe7NaRvq0gHDXVSC5TS4ToTYBP-9mm0rA-oC_kNge33el29EumDgI6wB1dYa8lBbgUftOFf81DRaKnzwaSxInh2kLYOo0DJzxj_zGDrnHF0cBfbqycSl3oqBwOTA3QD4TRlNVTRlYogksjP6vkkPvZqTslOD_BB927_s822xfuH0pc9Q2TI_aT7D8NWtGpVPJuWcV8gzK0XDiSxa8My4O1HaJE3pU66pZ1ZQAJBWRmI_4ACw"/>
+<div class="relative z-20 w-full flex justify-between items-end">
+<div class="max-w-2xl space-y-sm">
+<span class="inline-block px-sm py-1 rounded-full bg-primary/20 text-primary font-label-sm text-label-sm border border-primary/30 backdrop-blur-md">Featured Release</span>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Midnight Monsoon</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Aria Sen • Electronic • 2023</p>
+<div class="flex gap-sm pt-sm">
+<button class="flex items-center gap-xs px-md py-xs rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label-md text-label-md hover:brightness-110 transition-all shadow-[0_0_15px_rgba(160,120,255,0.4)]">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                                    Play Now
+                                </button>
+<button class="flex items-center gap-xs px-md py-xs rounded-full bg-white/10 text-on-surface font-label-md text-label-md hover:bg-white/20 transition-all border border-white/10 backdrop-blur-md">
+<span class="material-symbols-outlined">favorite_border</span>
+                                    Save
+                                </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Continue Listening -->
+<section class="space-y-md">
+<h2 class="font-headline-md text-headline-md text-on-surface px-xs">Continue Listening</h2>
+<div class="flex gap-md overflow-x-auto hide-scrollbar pb-xs -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Card 1 -->
+<div class="glass-card rounded-xl p-xs w-48 flex-shrink-0 cursor-pointer group">
+<div class="aspect-square rounded-lg overflow-hidden relative mb-sm">
+<img alt="Album" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Moody dark photograph of a vintage analog synthesizer keyboard lit by a single blue neon tube light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcXA1Rj5Rinp-AZm6Z8ZsQUuOVDPrhloqmi2KG7PdmwmvS0PHXc4rxgMxmOGotdAOYpahwjM1roW0CfpRvjIsdHdTGT0XnOWEgjvPmy5mZVICTJnPnVIrcetUz4Y43Tmx8u6hYd-qAArxV3wD3amf_Gm26Djejp-qNQEnxlwbmwi2nsPM97n9wc1n8WjgEkP-S7wShIezcozaPn_NGn17YuLUEgzV1Rlk0BxI4uOh-_FHAg5ex04PHwb2TTNgdTS86gsmVF1m_6l4"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-white drop-shadow-lg" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface truncate px-xs">Analog Dreams</h3>
+<p class="font-body-md text-[13px] text-on-surface-variant truncate px-xs">The Midnight</p>
+</div>
+<!-- Card 2 -->
+<div class="glass-card rounded-xl p-xs w-48 flex-shrink-0 cursor-pointer group">
+<div class="aspect-square rounded-lg overflow-hidden relative mb-sm">
+<img alt="Album" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract liquid art with swirling dark purple, magenta and black colors, sleek and modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlVTYxtUv32L6_5xEfOqs08PeZJROHvCSxT87jqAQU-RBLm8bXAPNuA0eeeVJa90hHusBho2mlawh7OVmVfwYkRU0YHAltjmvFnH1SGAJmztl3HRSVMCVvi4bEhAEE1aJi9dGg3zBJnRfoyJQLA2cgsGLltu3TjvmUxxMMidesWbgtvJxMjwzCxVjTSXq1Tw1INRguC5KN6O1L1CQL-ufIX27J50JECLNn675hWSEQcFgtQJn4_WyId6-j1ZE_Yh19Qsc_4K_jYns"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-white drop-shadow-lg" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface truncate px-xs">Void Walker</h3>
+<p class="font-body-md text-[13px] text-on-surface-variant truncate px-xs">Kaelen</p>
+</div>
+<!-- Card 3 -->
+<div class="glass-card rounded-xl p-xs w-48 flex-shrink-0 cursor-pointer group">
+<div class="aspect-square rounded-lg overflow-hidden relative mb-sm">
+<img alt="Album" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic neon city street at night from a low angle, raining, highly detailed cyberpunk aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQUbwHj538NS5qcdHqZoDwHuhg-L59fnFUAW3WSBUi_M38DJADv4sBFq5WaWC7TlbgBD6eLe-25ykIK0oUf5TrOJ-aNoLagKX39lv08BuIrq9d-oz5njEQEP3pfJFou6hvLojVgYnMf_JqUJbM6lPFhliwc8ZZs8oRk9BO-iKTmU7FN9dp7TO23SioDpJT252KKgYWx-MR0U53i-CFHq8Y05jWFOLIHekSuiuynHJl7Mecsurl7ecywkshIJ2AM2jxQunREAB5QVw"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-white drop-shadow-lg" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface truncate px-xs">Neon City</h3>
+<p class="font-body-md text-[13px] text-on-surface-variant truncate px-xs">Various Artists</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Right Panel (Now Playing - Desktop) -->
+<aside class="hidden lg:flex flex-col w-80 bg-surface-container-low border-l border-white/5 p-md z-30">
+<div class="flex-1 flex flex-col items-center justify-center text-center space-y-md">
+<div class="w-full aspect-square rounded-2xl overflow-hidden shadow-2xl relative mb-sm border border-white/10">
+<img alt="Now Playing Art" class="w-full h-full object-cover" data-alt="Abstract 3D rendering of rain falling in a neon lit cyberpunk city, deep purples and blues, moody cinematic lighting, high contrast aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjzsXqjcJpZ5CH3yfrMLknTOsbUUlwFKVlAMVRB7kI9OOAy7FuuXiv_1jRl9BQDcjShfX2pFnlGjgmMP4bn-jbq0YExkADq5EvZ22TQgRNvsNR_PWxf5PMUdTWkyaIqSUEXxVQXMh74peTGm1PB0Gh2XTBrxUqNK65Rm4mKVyv7QeYAqJW-12Uutxsg7DEEQcQXg8Y3NQJ6XX3VyGZcUOUB7j50EI1vRt5FCY5cdmuc2eLfAjRi9KFoyOb8nipEuOdYw14CG8UCus"/>
+</div>
+<div class="space-y-xs w-full">
+<h3 class="font-headline-md text-headline-md text-on-surface truncate">Midnight Monsoon</h3>
+<p class="font-body-md text-body-md text-primary truncate">Aria Sen</p>
+</div>
+</div>
+<div class="mt-auto space-y-sm pt-md border-t border-white/5">
+<h4 class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Up Next</h4>
+<div class="flex items-center gap-sm p-xs rounded-lg hover:bg-white/5 cursor-pointer transition-colors">
+<img alt="Next Track" class="w-10 h-10 rounded object-cover" data-alt="Abstract fluid dark background with a single streak of bright pink light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-3mwx7-wKitSLqQwho4rTNy08aofEgmgiAFSM64cf03A0Mj7SpUiLFgFD16E7O1PlhzGGdDi2GiI2nAHvYsjX-EfOANkQxJyQwtyC1PF7Ge1CT0QEMRlT7fPmQGJP6iUipf8jSTdaYahFKnAeJXlP9rzjSLz6l7uC-NcCOyjy00PL8NfAJmxUrxXZVCOFvQvL9a1NyKGsuugL6gwj0GjuKjcMLWOU5EhyoeZ7X-DzIP3egCP05muC9AExpFdRvDqgk2vLXiAJGrc"/>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Neon Rain</p>
+<p class="font-body-md text-[12px] text-on-surface-variant truncate">Syntax</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface/80 backdrop-blur-2xl dark:bg-surface-container-lowest/80 text-primary dark:text-primary-fixed-dim border-t border-white/10 shadow-lg">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim drop-shadow-[0_0_8px_rgba(208,188,255,0.6)] scale-110 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-sm text-label-sm mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+<span class="font-label-sm text-label-sm mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

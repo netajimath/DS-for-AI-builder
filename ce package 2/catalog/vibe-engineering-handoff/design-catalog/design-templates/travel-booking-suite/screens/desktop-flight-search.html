@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Travel — Flight Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+              "background": "#f8fafc",
+              "surface": "#ffffff",
+              "surface-dim": "#dde3ea",
+              "surface-bright": "#ffffff",
+              "surface-container": "#eceef0",
+              "surface-container-low": "#f2f4f6",
+              "surface-container-high": "#e6e8ea",
+              "surface-container-highest": "#e0e3e5",
+              "surface-container-lowest": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "surface-tint": "#4d5f7d",
+              "outline": "#75777e",
+              "outline-variant": "#c4c6ce",
+              "on-background": "#191c1e",
+              "on-surface": "#191c1e",
+              "on-surface-variant": "#44474d",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-error": "#ffffff",
+              "on-primary-container": "#7587a7",
+              "on-secondary-container": "#fffbff",
+              "on-tertiary-container": "#0c92b3",
+              "on-primary-fixed": "#071c36",
+              "on-secondary-fixed": "#001551",
+              "on-tertiary-fixed": "#001f28",
+              "on-primary-fixed-variant": "#364764",
+              "on-secondary-fixed-variant": "#0039b5",
+              "on-tertiary-fixed-variant": "#004e61",
+              "on-error-container": "#93000a",
+              "inverse-primary": "#b5c7ea",
+              "inverse-surface": "#2d3133",
+              "inverse-on-surface": "#eff1f3",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "secondary": "#1d4ed8",
+              "secondary-fixed": "#dce1ff",
+              "secondary-fixed-dim": "#b7c4ff",
+              "secondary-container": "#4069f2",
+              "tertiary": "#00070a",
+              "tertiary-container": "#00222c",
+              "tertiary-fixed": "#b7eaff",
+              "tertiary-fixed-dim": "#6cd3f7",
+              "primary": "#0284c7",
+              "primary-container": "#0369a1",
+              "primary-fixed": "#0284c7",
+              "primary-fixed-dim": "#0284c7"
+
+      },
+      spacing: {
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "32px",
+              "gutter": "24px",
+              "base": "4px",
+              "margin-desktop": "32px",
+              "margin-mobile": "16px"
+
+      },
+      borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+
+      },
+      fontFamily: {
+              "body-lg": [
+                            "Inter"
+              ],
+              "body-md": [
+                            "Inter"
+              ],
+              "body-sm": [
+                            "Inter"
+              ],
+              "headline-lg": [
+                            "Inter"
+              ],
+              "headline-md": [
+                            "Inter"
+              ],
+              "headline-sm": [
+                            "Inter"
+              ],
+              "display-lg": [
+                            "Inter"
+              ],
+              "label-md": [
+                            "JetBrains Mono"
+              ],
+              "label-sm": [
+                            "JetBrains Mono"
+              ]
+
+      },
+      fontSize: {
+              "display-lg": [
+                            "40px",
+                            {
+                                          "lineHeight": "48px",
+                                          "letterSpacing": "-0.02em",
+                                          "fontWeight": "700"
+                            }
+              ],
+              "headline-lg": [
+                            "28px",
+                            {
+                                          "lineHeight": "36px",
+                                          "letterSpacing": "-0.01em",
+                                          "fontWeight": "700"
+                            }
+              ],
+              "headline-md": [
+                            "22px",
+                            {
+                                          "lineHeight": "28px",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "headline-sm": [
+                            "18px",
+                            {
+                                          "lineHeight": "24px",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "body-lg": [
+                            "16px",
+                            {
+                                          "lineHeight": "24px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "body-md": [
+                            "14px",
+                            {
+                                          "lineHeight": "20px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "body-sm": [
+                            "13px",
+                            {
+                                          "lineHeight": "18px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "label-md": [
+                            "12px",
+                            {
+                                          "lineHeight": "16px",
+                                          "letterSpacing": "0.05em",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "label-sm": [
+                            "11px",
+                            {
+                                          "lineHeight": "16px",
+                                          "letterSpacing": "0.06em",
+                                          "fontWeight": "600"
+                            }
+              ]
+
+      }
+    }
+  }
+}
+</script>
+<style>
+body { font-family: 'Inter', sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head><div class="min-h-screen bg-background text-on-background antialiased"><div class="bg-primary text-on-primary px-gutter py-xl"><div class="max-w-5xl mx-auto"><h1 class="text-display-lg font-bold mb-lg">Where are you going?</h1><div class="bg-white/15 rounded-2xl p-md border border-white/20 grid grid-cols-4 gap-sm"><div class="bg-white/20 rounded-xl p-sm col-span-2"><div class="text-xs text-white/60 mb-xs">FROM — TO</div><div class="text-headline-sm font-bold">London LHR → Tokyo HND</div></div><div class="bg-white/20 rounded-xl p-sm"><div class="text-xs text-white/60 mb-xs">DEPART</div><div class="font-label-md text-headline-sm font-bold">Jun 15</div></div><div class="bg-white/20 rounded-xl p-sm"><div class="text-xs text-white/60 mb-xs">RETURN</div><div class="font-label-md text-headline-sm font-bold">Jun 22</div></div></div><button class="mt-md bg-white text-primary px-xl py-sm rounded-xl font-semibold text-headline-sm">Search flights</button></div></div><div class="max-w-5xl mx-auto px-gutter py-lg"><p class="text-body-sm text-on-surface-variant mb-md"><strong>3 results</strong> for LHR → HND · Jun 15–22 · 2 adults</p><div class="bg-surface-container-lowest border border-primary bg-primary/5 rounded-2xl p-md mb-md flex items-center gap-lg"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold text-sm flex-shrink-0">JL</div><div class="flex-1 grid grid-cols-3 gap-md items-center"><div><div class="font-label-md text-label-md text-headline-lg font-bold">09:00</div><div class="font-label-md text-label-md text-on-surface-variant">LHR</div></div><div class="text-center"><div class="text-body-sm text-on-surface-variant">11h 25m</div><div class="h-px bg-outline-variant my-xs"></div><div class="text-label-sm text-on-surface-variant">Non-stop</div></div><div class="text-right"><div class="font-label-md text-label-md text-headline-lg font-bold">06:25+1</div><div class="font-label-md text-label-md text-on-surface-variant">HND</div></div></div><div class="text-right flex-shrink-0"><div class="font-label-md text-label-md text-2xl font-bold text-primary">£842</div><div class="text-label-sm text-on-surface-variant">per person</div><button class="mt-sm px-md py-xs bg-primary text-on-primary rounded-xl text-body-sm font-semibold">Selected ✓</button></div></div><div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-md mb-md flex items-center gap-lg"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold text-sm flex-shrink-0">BA</div><div class="flex-1 grid grid-cols-3 gap-md items-center"><div><div class="font-label-md text-label-md text-headline-lg font-bold">14:30</div><div class="font-label-md text-label-md text-on-surface-variant">LHR</div></div><div class="text-center"><div class="text-body-sm text-on-surface-variant">13h 50m</div><div class="h-px bg-outline-variant my-xs"></div><div class="text-label-sm text-on-surface-variant">1 stop PVG</div></div><div class="text-right"><div class="font-label-md text-label-md text-headline-lg font-bold">14:20+1</div><div class="font-label-md text-label-md text-on-surface-variant">HND</div></div></div><div class="text-right flex-shrink-0"><div class="font-label-md text-label-md text-2xl font-bold text-primary">£614</div><div class="text-label-sm text-on-surface-variant">per person</div><button class="mt-sm px-md py-xs border border-outline-variant text-on-surface rounded-xl text-body-sm font-semibold">Select</button></div></div><div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-md mb-md flex items-center gap-lg"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold text-sm flex-shrink-0">NH</div><div class="flex-1 grid grid-cols-3 gap-md items-center"><div><div class="font-label-md text-label-md text-headline-lg font-bold">21:00</div><div class="font-label-md text-label-md text-on-surface-variant">LHR</div></div><div class="text-center"><div class="text-body-sm text-on-surface-variant">11h 45m</div><div class="h-px bg-outline-variant my-xs"></div><div class="text-label-sm text-on-surface-variant">Non-stop</div></div><div class="text-right"><div class="font-label-md text-label-md text-headline-lg font-bold">20:45+1</div><div class="font-label-md text-label-md text-on-surface-variant">HND</div></div></div><div class="text-right flex-shrink-0"><div class="font-label-md text-label-md text-2xl font-bold text-primary">£904</div><div class="text-label-sm text-on-surface-variant">per person</div><button class="mt-sm px-md py-xs border border-outline-variant text-on-surface rounded-xl text-body-sm font-semibold">Select</button></div></div></div></div></body></html>

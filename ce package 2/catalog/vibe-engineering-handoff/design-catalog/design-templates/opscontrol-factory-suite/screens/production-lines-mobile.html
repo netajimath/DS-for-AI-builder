@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Production Lines - Factory Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;family=IBM+Plex+Mono:wght@450&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#f2f4f6",
+                      "primary-container": "#131b2e",
+                      "primary-fixed": "#dae2fd",
+                      "on-secondary-fixed-variant": "#0039b5",
+                      "tertiary-container": "#00201d",
+                      "on-background": "#191c1e",
+                      "on-error-container": "#93000a",
+                      "secondary": "#1d4ed8",
+                      "primary": "#000000",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-tertiary-fixed": "#00201d",
+                      "background": "#f7f9fb",
+                      "on-surface-variant": "#45464d",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#d8dadc",
+                      "tertiary-fixed": "#9cf2e8",
+                      "surface-container-high": "#e6e8ea",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#7c839b",
+                      "on-secondary-fixed": "#001551",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#000000",
+                      "surface-variant": "#e0e3e5",
+                      "on-secondary-container": "#fffbff",
+                      "inverse-primary": "#bec6e0",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-container": "#eceef0",
+                      "on-tertiary-container": "#389189",
+                      "tertiary-fixed-dim": "#80d5cb",
+                      "surface-tint": "#565e74",
+                      "secondary-container": "#4069f2",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-primary": "#ffffff",
+                      "outline": "#76777d",
+                      "secondary-fixed-dim": "#b7c4ff",
+                      "inverse-surface": "#2d3133",
+                      "on-surface": "#191c1e",
+                      "surface": "#f7f9fb",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c6c6cd",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-container-highest": "#e0e3e5",
+                      "secondary-fixed": "#dce1ff",
+                      "surface-bright": "#f7f9fb",
+                      "primary-fixed-dim": "#bec6e0"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "container-max": "1440px",
+                      "rhythm": "8px",
+                      "gutter": "24px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "data-mono": [
+                              "IBM Plex Mono"
+                      ],
+                      "page-title": [
+                              "Inter"
+                      ],
+                      "compact": [
+                              "Inter"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "hero": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ],
+                      "section-title": [
+                              "Inter"
+                      ],
+                      "panel-header": [
+                              "Inter"
+                      ],
+                      "hero-mobile": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "450"
+                              }
+                      ],
+                      "page-title": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "compact": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "hero": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "750"
+                              }
+                      ],
+                      "label": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "section-title": [
+                              "22px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "650"
+                              }
+                      ],
+                      "panel-header": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "hero-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "750"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { background-color: #F8FAFC; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+        .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+        .glass-header { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-surface text-on-surface antialiased pb-24 md:hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center h-16 px-margin-mobile pt-safe transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-on-surface cursor-pointer active:opacity-70" data-icon="factory">factory</span>
+<h1 class="font-page-title text-page-title text-primary dark:text-on-surface tracking-tight">Production Lines</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-70 text-on-surface-variant dark:text-outline">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-70 text-on-surface-variant dark:text-outline">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-[88px] px-margin-mobile flex flex-col gap-rhythm">
+<!-- Filter Chips -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label whitespace-nowrap">All Lines</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label whitespace-nowrap">Active</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label whitespace-nowrap">Down</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label whitespace-nowrap">Scheduled</button>
+</div>
+<!-- Line Cards -->
+<div class="flex flex-col gap-4 mt-2">
+<!-- Card 1: On Track -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-tertiary-container to-tertiary-fixed"></div>
+<div class="flex justify-between items-start mb-4 mt-1">
+<div>
+<h2 class="font-panel-header text-panel-header text-primary">Line 04</h2>
+<p class="font-compact text-compact text-on-surface-variant">Packaging</p>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E6F4EA] text-[#137333] border border-[#CEEAD6]">
+<div class="w-1.5 h-1.5 rounded-full bg-[#137333]"></div>
+<span class="font-label text-label">On Track</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="font-label text-label text-on-surface-variant mb-1">THROUGHPUT</p>
+<div class="flex items-baseline gap-1">
+<span class="font-data-mono text-data-mono text-primary">8,420</span>
+<span class="font-compact text-compact text-outline">/ 8,500</span>
+</div>
+</div>
+<div>
+<p class="font-label text-label text-on-surface-variant mb-1">MACHINE SPEED</p>
+<div class="flex items-baseline gap-1">
+<span class="font-data-mono text-data-mono text-primary">120</span>
+<span class="font-compact text-compact text-outline">u/min</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: At Risk -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-error to-[#FFB4AB]"></div>
+<div class="flex justify-between items-start mb-4 mt-1">
+<div>
+<h2 class="font-panel-header text-panel-header text-primary">Line 07</h2>
+<p class="font-compact text-compact text-on-surface-variant">Assembly</p>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FCE8E6] text-[#A50E0E] border border-[#FAD2CF]">
+<div class="w-1.5 h-1.5 rounded-full bg-[#A50E0E] animate-pulse"></div>
+<span class="font-label text-label">At Risk</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="font-label text-label text-on-surface-variant mb-1">THROUGHPUT</p>
+<div class="flex items-baseline gap-1">
+<span class="font-data-mono text-data-mono text-error">4,100</span>
+<span class="font-compact text-compact text-outline">/ 6,000</span>
+</div>
+</div>
+<div>
+<p class="font-label text-label text-on-surface-variant mb-1">MACHINE SPEED</p>
+<div class="flex items-baseline gap-1">
+<span class="font-data-mono text-data-mono text-error">85</span>
+<span class="font-compact text-compact text-outline">u/min</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Down -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] relative overflow-hidden opacity-75">
+<div class="absolute top-0 left-0 w-full h-1 bg-surface-variant"></div>
+<div class="flex justify-between items-start mb-4 mt-1">
+<div>
+<h2 class="font-panel-header text-panel-header text-primary">Line 02</h2>
+<p class="font-compact text-compact text-on-surface-variant">Molding</p>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-variant text-on-surface-variant border border-outline-variant">
+<div class="w-1.5 h-1.5 rounded-full bg-outline"></div>
+<span class="font-label text-label">Down</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="font-label text-label text-on-surface-variant mb-1">THROUGHPUT</p>
+<div class="flex items-baseline gap-1">
+<span class="font-data-mono text-data-mono text-on-surface-variant">0</span>
+<span class="font-compact text-compact text-outline">/ 5,000</span>
+</div>
+</div>
+<div>
+<p class="font-label text-label text-on-surface-variant mb-1">MACHINE SPEED</p>
+<div class="flex items-baseline gap-1">
+<span class="font-data-mono text-data-mono text-on-surface-variant">0</span>
+<span class="font-compact text-compact text-outline">u/min</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant dark:border-outline shadow-[0_-4px_6px_-1px_rgba(15,23,42,0.05)] fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe px-2">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-secondary dark:hover:text-secondary-fixed transition-all active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label text-label">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 hover:text-secondary dark:hover:text-secondary-fixed transition-all active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined mb-1" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label text-label">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-secondary dark:hover:text-secondary-fixed transition-all active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined mb-1" data-icon="analytics">analytics</span>
+<span class="font-label text-label">Activity</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-secondary dark:hover:text-secondary-fixed transition-all active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined mb-1" data-icon="notifications">notifications</span>
+<span class="font-label text-label">Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-secondary dark:hover:text-secondary-fixed transition-all active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label text-label">Profile</span>
+</button>
+</nav>
+</body></html>

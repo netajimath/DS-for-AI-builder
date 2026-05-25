@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Robot Detail &amp; Telemetry - AMR-017</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "outline-variant": "#c6c6cd",
+                        "secondary": "#1d4ed8",
+                        "tertiary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "inverse-primary": "#bec6e0",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-tint": "#565e74",
+                        "surface-dim": "#d8dadc",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-container": "#00201d",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface-variant": "#45464d",
+                        "on-primary-fixed": "#131b2e",
+                        "outline": "#76777d",
+                        "on-surface": "#191c1e",
+                        "primary": "#000000",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary-fixed": "#001551",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-variant": "#e0e3e5",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "on-tertiary-container": "#389189",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-container": "#eceef0",
+                        "secondary-container": "#4069f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "panel-gap": "24px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "mono-label": ["IBM Plex Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "mono-data": ["IBM Plex Mono"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "mono-label": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "mono-data": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Dashboard specific layout constraints */
+        .fixed-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 24px;
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen left-0 w-64 bg-primary-container dark:bg-primary-container shadow-md py-6 flex-shrink-0 z-20">
+<div class="px-6 mb-8 flex items-center gap-4">
+<img alt="System Logo" class="w-10 h-10 rounded-full border border-on-primary-container" data-alt="A clean, minimalist logo of an abstract robotic eye or gear structure, utilizing a dark high-priority blue and sharp metallic silver. The logo is set against a very dark grey background, representing an industrial operational system. Lighting is stark and functional, emphasizing precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvnT-Pyc98qsYhRz3hv1J73HncKZxznayr4RPnZsynPdL5Gyd4O_777N1xN3aI0cOthnn628N8DCnbvZXwPwTNtNhqYw9fHFr8c2_SV6lwL880LJkX_nLVogN2cBWUjFw_e1lDE2SWtgE7UP6Dax3utzrij31XKB0rU03UUT2GLuxfvHHZrsTibC_5bVZI2jP8UugzWD_HIM9cMBOY4L-Qy8wfxRA1ugYvdWRhku7ut06gKShXg8q41KoxRzPeq1ujcHei4w3qAIE"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-on-primary-container">Fleet Ops</h1>
+<p class="font-mono-data text-mono-data text-on-primary-container opacity-70">v2.4 Stable</p>
+</div>
+</div>
+<ul class="flex-1 space-y-2">
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-150 font-mono-label text-mono-label" href="#"><span class="material-symbols-outlined">dashboard</span> Command Center</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-150 font-mono-label text-mono-label" href="#"><span class="material-symbols-outlined">assignment_late</span> Mission Queue</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-150 font-mono-label text-mono-label" href="#"><span class="material-symbols-outlined">map</span> Live Map</a></li>
+<li><a class="flex items-center gap-3 bg-secondary text-on-secondary rounded-lg mx-2 px-4 py-3 font-mono-label text-mono-label shadow-[inset_0_0_8px_rgba(255,255,255,0.2)]" href="#"><span class="material-symbols-outlined">precision_manufacturing</span> Robots</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-150 font-mono-label text-mono-label" href="#"><span class="material-symbols-outlined">bar_chart</span> Reports</a></li>
+</ul>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 bg-transparent border border-on-primary-container text-on-primary-container rounded hover:bg-on-primary-fixed-variant transition-colors font-mono-label text-mono-label flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">build</span> System Diagnostics
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-16 bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant dark:border-outline flex-shrink-0 z-10">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface tracking-tight">Robotics Control Platform</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center border-b-2 border-transparent px-2 h-16">
+<span class="text-on-surface-variant font-mono-label text-mono-label">Bengaluru Fulfillment Center</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-colors text-on-surface-variant"><span class="material-symbols-outlined">warning</span></button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-colors text-on-surface-variant"><span class="material-symbols-outlined">notifications</span></button>
+</div>
+<div class="w-px h-8 bg-outline-variant mx-2"></div>
+<button class="px-6 py-2 bg-error text-on-error font-mono-label text-mono-label rounded tracking-widest hover:bg-[#a31616] transition-colors border-t border-[rgba(255,255,255,0.3)] shadow-sm font-bold">E-STOP</button>
+</div>
+</header>
+<!-- Scrollable Dashboard Area -->
+<div class="flex-1 overflow-y-auto p-margin-desktop bg-surface">
+<!-- Context Header: AMR-017 -->
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4 border-b border-outline-variant pb-6">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<h1 class="font-headline-lg text-headline-lg text-primary">AMR-017</h1>
+<span class="px-3 py-1 bg-surface-container-highest border border-outline-variant rounded-full font-mono-label text-mono-label text-on-surface">Vega-17</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1.5 px-2.5 py-1 bg-[#fff5f5] border border-[#ffcfcf] text-[#c53030] rounded-sm font-mono-data text-mono-data font-medium">
+<span class="material-symbols-outlined text-[14px]">error</span> Waiting for Remote Assist
+                        </span>
+<span class="text-on-surface-variant font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Last ping: 2s ago
+                        </span>
+</div>
+</div>
+<!-- Action Panel (Inline Top) -->
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline text-on-surface rounded hover:border-secondary hover:text-secondary transition-colors font-mono-label text-mono-label flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">pause_circle</span> Put on Hold
+                    </button>
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline text-on-surface rounded hover:border-secondary hover:text-secondary transition-colors font-mono-label text-mono-label flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">bug_report</span> Run Diagnostic
+                    </button>
+<button class="px-4 py-2 bg-secondary text-on-secondary rounded hover:bg-on-secondary-fixed-variant transition-colors font-mono-label text-mono-label flex items-center gap-2 border-t border-[rgba(255,255,255,0.2)] shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add_task</span> Create Ticket
+                    </button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="fixed-grid">
+<!-- Vital Stats Panel (Spans 12 cols top) -->
+<div class="col-span-12 grid grid-cols-2 lg:grid-cols-4 gap-panel-gap mb-4">
+<!-- Battery -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-4 flex items-center gap-4 shadow-sm">
+<div class="w-12 h-12 rounded-full bg-[#fffbeb] text-[#b45309] flex items-center justify-center">
+<span class="material-symbols-outlined" data-weight="fill">battery_3_bar</span>
+</div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant mb-1">Battery Level</p>
+<p class="font-headline-md text-headline-md text-primary">31%</p>
+</div>
+</div>
+<!-- Network -->
+<div class="bg-surface-container-lowest border border-[#ffcfcf] rounded p-4 flex items-center gap-4 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="w-12 h-12 rounded-full bg-[#fff5f5] text-[#c53030] flex items-center justify-center">
+<span class="material-symbols-outlined" data-weight="fill">signal_wifi_bad</span>
+</div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant mb-1">Network</p>
+<p class="font-headline-sm text-headline-sm text-[#c53030]">Degraded</p>
+</div>
+</div>
+<!-- Lidar -->
+<div class="bg-surface-container-lowest border border-[#ffcfcf] rounded p-4 flex items-center gap-4 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="w-12 h-12 rounded-full bg-[#fff5f5] text-[#c53030] flex items-center justify-center">
+<span class="material-symbols-outlined" data-weight="fill">radar</span>
+</div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant mb-1">Lidar Status</p>
+<p class="font-headline-sm text-headline-sm text-[#c53030]">Degraded</p>
+</div>
+</div>
+<!-- Motor Temp -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-4 flex items-center gap-4 shadow-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined" data-weight="fill">thermostat</span>
+</div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant mb-1">Motor Temp</p>
+<p class="font-headline-md text-headline-md text-primary">48°C</p>
+</div>
+</div>
+</div>
+<!-- Left Column: Telemetry Charts (Spans 8) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-panel-gap">
+<!-- Confidence Metrics -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-primary">Sensor Confidence Telemetry</h3>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Live (1Hz)</span>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Lidar Confidence -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-mono-label text-mono-label text-on-surface-variant">LIDAR CONFIDENCE</span>
+<span class="font-headline-md text-headline-md text-[#b45309]">72%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mb-2">
+<div class="bg-[#b45309] h-2 rounded-full" style="width: 72%"></div>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant">Warning threshold: 75%</p>
+</div>
+<!-- Vision Confidence -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-mono-label text-mono-label text-on-surface-variant">VISION CONFIDENCE</span>
+<span class="font-headline-md text-headline-md text-primary">84%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mb-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 84%"></div>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant">Optimal range</p>
+</div>
+</div>
+</div>
+<!-- Wheel Encoder Drift Chart Placeholder -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm flex flex-col h-80">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-primary">Wheel Encoder Drift</h3>
+<div class="flex gap-2">
+<button class="px-2 py-1 bg-surface-container-high rounded font-mono-data text-mono-data">1H</button>
+<button class="px-2 py-1 bg-secondary text-on-secondary rounded font-mono-data text-mono-data">4H</button>
+</div>
+</div>
+<div class="flex-1 p-6 flex items-center justify-center bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTEgMWgyMHYyMEgxek0wIDBoMjB2MjBIMHoiIGZpbGw9IiNlNmVhZjIiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPg==')] opacity-60">
+<!-- Mock Chart Area -->
+<div class="w-full h-full border-l border-b border-outline-variant relative">
+<div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-[#c53030]/10 to-transparent border-t border-[#c53030]/50 border-dashed"></div>
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<polyline fill="none" points="0,80 20,75 40,85 60,60 80,45 100,50" stroke="#1d4ed8" stroke-width="2"></polyline>
+<polyline fill="none" points="0,50 20,45 40,40 60,20 80,10 100,5" stroke="#c53030" stroke-width="2"></polyline>
+</svg>
+<div class="absolute top-2 right-4 bg-surface-container-lowest border border-outline-variant p-2 rounded shadow text-mono-data font-mono-data">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span> Left Motor</div>
+<div class="flex items-center gap-2 mt-1"><span class="w-2 h-2 rounded-full bg-[#c53030]"></span> Right Motor (Drift)</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Logs & Maintenance (Spans 4) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-panel-gap">
+<!-- Active Faults -->
+<div class="bg-primary-container text-on-primary-container rounded shadow-md relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-error"></div>
+<div class="px-5 py-4 border-b border-[rgba(255,255,255,0.1)] flex items-center gap-2">
+<span class="material-symbols-outlined text-error">warning</span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary-container">Active Faults</h3>
+</div>
+<div class="p-0">
+<table class="w-full text-left">
+<tbody>
+<tr class="border-b border-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+<td class="p-4 align-top">
+<span class="inline-block px-2 py-0.5 bg-[#b45309]/20 text-[#fbbf24] border border-[#b45309]/50 rounded text-[10px] font-mono-label tracking-wider mb-1">MEDIUM</span>
+<p class="font-mono-label text-mono-label text-white">LIDAR-DEG-041</p>
+<p class="font-body-sm text-body-sm opacity-70 mt-1">Point cloud density dropped below 80% expected threshold in sector 4.</p>
+</td>
+</tr>
+<tr class="hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+<td class="p-4 align-top">
+<span class="inline-block px-2 py-0.5 bg-surface-tint/20 text-inverse-primary border border-surface-tint/50 rounded text-[10px] font-mono-label tracking-wider mb-1">LOW</span>
+<p class="font-mono-label text-mono-label text-white">NET-LAT-112</p>
+<p class="font-body-sm text-body-sm opacity-70 mt-1">Intermittent packet loss on primary control channel (&gt;150ms).</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Maintenance Timeline -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm flex-1">
+<div class="px-5 py-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-primary">Maintenance Timeline</h3>
+<button class="text-secondary hover:underline font-mono-data text-mono-data">View Full History</button>
+</div>
+<div class="p-5 relative">
+<!-- Timeline Line -->
+<div class="absolute left-7 top-6 bottom-6 w-px bg-outline-variant"></div>
+<ul class="space-y-6 relative">
+<li class="flex gap-4">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest border-2 border-secondary z-10 flex-shrink-0 mt-0.5"></div>
+<div>
+<p class="font-mono-label text-mono-label text-primary">Schedule Calibration</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Required due to Right Motor Drift.</p>
+<button class="mt-2 px-3 py-1.5 bg-surface-container-high border border-outline-variant text-on-surface rounded text-mono-data font-mono-data hover:bg-surface-dim transition-colors">Schedule Now</button>
+</div>
+</li>
+<li class="flex gap-4">
+<div class="w-5 h-5 rounded-full bg-surface-container-highest border border-outline-variant z-10 flex-shrink-0 mt-0.5"></div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant">Last PM Inspection</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Completed by Tech #8442.</p>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1 opacity-60">12 Days Ago</p>
+</div>
+</li>
+<li class="flex gap-4">
+<div class="w-5 h-5 rounded-full bg-surface-container-highest border border-outline-variant z-10 flex-shrink-0 mt-0.5"></div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant">Firmware Update v2.4.1</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Navigation stack patch.</p>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1 opacity-60">45 Days Ago</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

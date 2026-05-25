@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Asset Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-surface-variant": "#45464d",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#316bf3",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "primary-container": "#131b2e",
+                        "surface-variant": "#e0e3e5",
+                        "secondary": "#0051d5",
+                        "outline-variant": "#c6c6cd",
+                        "primary": "#000000",
+                        "on-secondary-container": "#fefcff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "outline": "#76777d",
+                        "tertiary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#389189",
+                        "on-primary-container": "#7c839b",
+                        "inverse-surface": "#2d3133",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-tint": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-container-high": "#e6e8ea",
+                        "background": "#f7f9fb",
+                        "tertiary-container": "#00201d",
+                        "surface-dim": "#d8dadc",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#bec6e0",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["IBM Plex Sans"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["IBM Plex Sans"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["IBM Plex Sans"],
+                        "label-md": ["Inter"],
+                        "metric-md": ["IBM Plex Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "metric-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .asset-gradient {
+            background: linear-gradient(135deg, #0051d5 0%, #131b2e 100%);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-surface text-on-surface pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-bold text-headline-md">
+                AF
+            </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Asset Command</h1>
+<p class="font-label-md text-label-md text-on-surface-variant leading-none">Apex FinServ</p>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-secondary">notifications</span>
+</button>
+</header>
+<main class="mt-20 px-margin-mobile space-y-6">
+<!-- KPI Grid (2x2) -->
+<section class="grid grid-cols-2 gap-3">
+<div class="glass-card p-4 rounded-xl shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Total Assets</span>
+<span class="font-metric-md text-metric-md text-primary">42.8k</span>
+<div class="flex items-center text-[10px] font-bold text-secondary mt-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 2.4%
+                </div>
+</div>
+<div class="glass-card p-4 rounded-xl shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Assigned</span>
+<span class="font-metric-md text-metric-md text-primary">28.9k</span>
+<div class="w-full bg-surface-container h-1 rounded-full mt-3">
+<div class="bg-secondary h-1 rounded-full w-[67%]"></div>
+</div>
+</div>
+<div class="glass-card p-4 rounded-xl shadow-sm border-l-4 border-l-error">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">License Risk</span>
+<span class="font-metric-md text-metric-md text-error">₹1.8 Cr</span>
+<p class="text-[10px] text-on-surface-variant mt-1">14 Contracts at risk</p>
+</div>
+<div class="glass-card p-4 rounded-xl shadow-sm border-l-4 border-l-tertiary-fixed-dim">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Reclaim Opp</span>
+<span class="font-metric-md text-metric-md text-on-tertiary-fixed-variant">₹74.6L</span>
+<p class="text-[10px] text-on-surface-variant mt-1">Available to harvest</p>
+</div>
+</section>
+<!-- itamAiRecommendationCard: Swipeable Carousel -->
+<section>
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-headline-md text-headline-md">AI Insights</h2>
+<span class="font-label-md text-label-md text-secondary">View All</span>
+</div>
+<div class="flex overflow-x-auto gap-4 hide-scrollbar snap-x snap-mandatory">
+<div class="min-w-[85%] snap-center asset-gradient p-5 rounded-2xl text-white relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">auto_awesome</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary-fixed">bolt</span>
+<span class="font-label-md text-label-md text-secondary-fixed tracking-widest uppercase">Optimization Alert</span>
+</div>
+<p class="font-body-lg text-body-lg font-medium mb-4">License Reclaim: 780 unused M365 E5 licenses (₹42.4L savings)</p>
+<button class="bg-white text-primary px-4 py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-transform">
+                        Initiate Reclaim
+                    </button>
+</div>
+<div class="min-w-[85%] snap-center bg-primary-container p-5 rounded-2xl text-white relative overflow-hidden">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary-fixed">verified</span>
+<span class="font-label-md text-label-md text-tertiary-fixed tracking-widest uppercase">Compliance</span>
+</div>
+<p class="font-body-lg text-body-lg font-medium mb-4">Autodesk Audit Prep: 12 potential over-deployments detected in Pune DC.</p>
+<button class="bg-tertiary-fixed-dim text-on-tertiary-fixed px-4 py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-transform">
+                        Review Audit Gap
+                    </button>
+</div>
+</div>
+</section>
+<!-- itamLifecycleRiskCard -->
+<section class="space-y-3">
+<h2 class="font-headline-md text-headline-md">Lifecycle Risks</h2>
+<div class="glass-card rounded-xl divide-y divide-outline-variant">
+<div class="p-4 flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-error-container">history</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-body-md text-body-md font-bold">846 EOL/EOS devices</h3>
+<span class="bg-error-container text-on-error-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Critical</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Windows 10 Pro workstations reaching end of support in 45 days.</p>
+</div>
+</div>
+<div class="p-4 flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-error-container">gpp_maybe</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-body-md text-body-md font-bold">38 unencrypted laptops</h3>
+<span class="bg-error-container text-on-error-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Security</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">BitLocker disabled or failed on new Mac deployments.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- itamInventoryExceptionQueue -->
+<section class="space-y-3">
+<h2 class="font-headline-md text-headline-md">Exception Queue</h2>
+<div class="bg-surface-container rounded-xl p-4 flex items-center justify-between border border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-secondary">rebase_edit</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-bold">612 Discovery mismatches</p>
+<p class="text-[12px] text-on-surface-variant leading-tight">Need reconciliation against PO records</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+<!-- Graphic Element: Data Map Preview -->
+<div class="rounded-xl overflow-hidden h-32 relative group">
+<img class="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 transition-all duration-500" data-alt="A sophisticated data visualization dashboard showing interconnected tech infrastructure nodes glowing in vibrant blues and cyans against a dark tech-focused background. The scene is illuminated with a cinematic, high-contrast lighting that emphasizes professional IT management. The style is modern corporate, featuring clean lines and a premium finish consistent with high-end enterprise software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnM4d78U6qGgXEghUkC04oIdxBc-5jItZFsiq2PcDLmsAJSNTOi0HfMGNmMwVJrUFpd51g2kXLyNrfXR8NggDYIudnDykGweWGVckKfxEk05_Y4FWtAL_SZBTkLVZC5nCuvyh49hSOm0nSoJbQtwfg9Snf27unSoPIAJiKfRaeFtdCDNN4etk1qgl52dhkXtYsshQMkDI8vK8pZbUdTLMc3iEDRwMx-lFKOoQJBN1J_lZl-90JudWUpDqm03_dZM6TdskbEnH7W_A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/80 to-transparent flex items-end p-4">
+<span class="text-white font-label-md text-label-md">Regional Asset Utilization (APAC)</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile pt-2 pb-6 bg-surface-container border-t border-outline-variant rounded-t-xl shadow-lg">
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 translate-y-[-2px] transition-all duration-200">
+<span class="material-symbols-outlined" data-weight="fill">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-1 hover:text-secondary">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-1 hover:text-secondary">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md text-label-md">Software</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-1 hover:text-secondary">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-md text-label-md">Scan</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-1 hover:text-secondary">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-label-md">More</span>
+</button>
+</nav>
+<script>
+        // Simple Interaction logic for active state feeling
+        document.querySelectorAll('nav button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('nav button').forEach(b => {
+                    b.className = "flex flex-col items-center justify-center text-on-surface-variant py-1 transition-all duration-200";
+                    const spanIcon = b.querySelector('.material-symbols-outlined');
+                    if(spanIcon) spanIcon.style.fontVariationSettings = "'FILL' 0";
+                });
+                this.className = "flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 translate-y-[-2px] transition-all duration-200";
+                const activeIcon = this.querySelector('.material-symbols-outlined');
+                if(activeIcon) activeIcon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+    </script>
+</body></html>

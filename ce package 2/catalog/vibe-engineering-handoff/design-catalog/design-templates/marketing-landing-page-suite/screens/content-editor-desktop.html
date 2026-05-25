@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conversion Studio | Content Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(18, 33, 49, 0.8);
+            border: 1px solid rgba(69, 71, 76, 0.4);
+        }
+        .inner-glow {
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+        .cta-gradient {
+            background: linear-gradient(135deg, #c0c6da 0%, #b4c5ff 100%);
+        }
+        .action-glow {
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+        }
+        /* Custom scrollbar for high-density UI */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #051424; }
+        ::-webkit-scrollbar-thumb { background: #45474c; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#5a00c6",
+                        "on-background": "#d4e4fa",
+                        "on-primary-container": "#777d8f",
+                        "primary-fixed-dim": "#c0c6da",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#151b2a",
+                        "inverse-on-surface": "#233143",
+                        "tertiary": "#d2bbff",
+                        "surface-variant": "#273647",
+                        "primary": "#c0c6da",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#051424",
+                        "on-secondary-fixed": "#00174b",
+                        "secondary-container": "#0053db",
+                        "secondary-fixed": "#dbe1ff",
+                        "outline": "#909096",
+                        "inverse-primary": "#585e6f",
+                        "tertiary-fixed": "#eaddff",
+                        "surface-container": "#122131",
+                        "surface-dim": "#051424",
+                        "on-surface-variant": "#c6c6cc",
+                        "surface-tint": "#c0c6da",
+                        "outline-variant": "#45474c",
+                        "surface-container-low": "#0d1c2d",
+                        "surface-container-high": "#1c2b3c",
+                        "primary-container": "#0b1220",
+                        "secondary": "#b4c5ff",
+                        "on-tertiary-container": "#9359ff",
+                        "primary-fixed": "#dce2f6",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-secondary": "#002a78",
+                        "on-primary": "#2a3040",
+                        "on-tertiary-fixed": "#25005a",
+                        "surface-container-highest": "#273647",
+                        "tertiary-fixed-dim": "#d2bbff",
+                        "on-error": "#690005",
+                        "inverse-surface": "#d4e4fa",
+                        "background": "#051424",
+                        "on-secondary-container": "#cdd7ff",
+                        "surface-bright": "#2c3a4c",
+                        "on-tertiary": "#3f008e",
+                        "tertiary-container": "#190042",
+                        "surface-container-lowest": "#010f1f",
+                        "on-primary-fixed-variant": "#404757",
+                        "error-container": "#93000a",
+                        "on-surface": "#d4e4fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 backdrop-blur-xl bg-surface/80 border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-extrabold text-on-surface">Conversion Studio</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Workspaces</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Teams</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Ready for review</span>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md font-bold active:scale-95 transition-transform">
+                Publish
+            </button>
+<div class="flex items-center gap-3 ml-2 border-l border-outline-variant pl-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">account_circle</span>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="docked left-0 h-full w-64 flex flex-col py-6 px-4 bg-surface-container shadow-sm shrink-0">
+<div class="flex flex-col gap-1 mb-8">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-[20px]">edit_note</span>
+</div>
+<div>
+<p class="font-bold text-on-surface leading-tight">Editor</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Workspace</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<p class="text-label-sm font-label-sm text-on-surface-variant px-2 mb-2 uppercase tracking-tighter opacity-50">Page Sections</p>
+<div class="flex items-center gap-3 p-3 text-secondary font-bold border-r-2 border-secondary bg-surface-variant/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-body-md text-body-md">Hero Section</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="inbox">inbox</span>
+<span class="font-body-md text-body-md">Features Grid</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-body-md text-body-md">Pricing Table</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="schedule_send">schedule_send</span>
+<span class="font-body-md text-body-md">Conversion Stats</span>
+</div>
+</nav>
+<div class="mt-auto space-y-1 pt-6 border-t border-outline-variant/30">
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace (Canvas) -->
+<main class="flex-1 bg-surface-container-low p-8 overflow-y-auto relative">
+<div class="max-w-4xl mx-auto">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-4">
+<div class="flex gap-1">
+<button class="p-1 hover:bg-surface-variant rounded transition-colors"><span class="material-symbols-outlined text-[18px]">laptop</span></button>
+<button class="p-1 hover:bg-surface-variant rounded transition-colors opacity-40"><span class="material-symbols-outlined text-[18px]">tablet</span></button>
+<button class="p-1 hover:bg-surface-variant rounded transition-colors opacity-40"><span class="material-symbols-outlined text-[18px]">smartphone</span></button>
+</div>
+<span class="text-outline text-sm">1440 x 900 px</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1 text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[16px]">visibility</span> Preview</button>
+</div>
+</div>
+<!-- Live Preview Hero Section -->
+<section class="relative group rounded-2xl overflow-hidden shadow-2xl border border-outline-variant/20 bg-surface-container-high p-16 min-h-[500px] flex flex-col items-center justify-center text-center">
+<!-- Inline Controls Overlay -->
+<div class="absolute inset-0 border-2 border-primary border-dashed opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10"></div>
+<div class="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+<button class="p-2 bg-surface rounded-lg border border-outline-variant shadow hover:bg-surface-variant"><span class="material-symbols-outlined text-secondary">drag_indicator</span></button>
+<button class="p-2 bg-surface rounded-lg border border-outline-variant shadow hover:bg-surface-variant"><span class="material-symbols-outlined text-primary">add_circle</span></button>
+</div>
+<!-- Content -->
+<div class="relative z-0">
+<div class="inline-block px-4 py-1 rounded-full bg-tertiary/10 border border-tertiary/20 text-tertiary text-label-sm font-label-sm mb-6">
+                            GROWTH ACCELERATOR v2.4
+                        </div>
+<h1 class="font-display-xl text-display-xl text-on-surface max-w-2xl mb-8 outline-none focus:ring-2 focus:ring-primary focus:ring-offset-4 focus:ring-offset-surface-container-high rounded" contenteditable="true">
+                            Scale Your Growth with Precision Data
+                        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mb-10 outline-none focus:ring-2 focus:ring-primary rounded p-2" contenteditable="true">
+                            Automate your conversion funnels with AI-driven insights that identify high-value opportunities before your competitors do.
+                        </p>
+<div class="flex items-center justify-center gap-4">
+<button class="px-8 py-4 rounded-xl cta-gradient text-on-primary font-bold text-lg action-glow active:scale-95 transition-all">Start Converting</button>
+<button class="px-8 py-4 rounded-xl border-2 border-secondary text-secondary font-bold text-lg hover:bg-secondary/5 transition-all">View Demo</button>
+</div>
+</div>
+<!-- Background Abstract Graphic -->
+<div class="absolute inset-0 -z-10 overflow-hidden opacity-20">
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-secondary/30 rounded-full blur-[100px]"></div>
+<div class="absolute -bottom-20 -left-20 w-96 h-96 bg-tertiary/20 rounded-full blur-[100px]"></div>
+</div>
+</section>
+<!-- Next Section Hint -->
+<div class="mt-12 opacity-30 flex flex-col items-center">
+<span class="material-symbols-outlined">expand_more</span>
+<div class="w-full h-32 bg-surface-variant/20 rounded-xl mt-4 border border-dashed border-outline"></div>
+</div>
+</div>
+</main>
+<!-- Right Panel (Properties & Asset Picker) -->
+<aside class="docked right-0 h-full w-80 bg-surface-container border-l border-outline-variant flex flex-col shrink-0">
+<div class="p-6 border-b border-outline-variant">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">tune</span>
+<h3 class="font-headline-md text-headline-md font-bold">Properties</h3>
+</div>
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="flex-1 py-1.5 text-label-sm font-label-sm bg-surface-container-highest rounded shadow text-on-surface">Content</button>
+<button class="flex-1 py-1.5 text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface">Design</button>
+<button class="flex-1 py-1.5 text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface">Logic</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<!-- Copy Editor -->
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant block mb-3 uppercase tracking-widest">Main Headline</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-4 text-body-md text-on-surface focus:border-secondary outline-none transition-all h-32 resize-none">Scale Your Growth with Precision Data</textarea>
+<div class="flex justify-between items-center mt-2">
+<span class="text-[10px] text-outline">35 / 60 characters</span>
+<span class="text-[10px] text-secondary font-bold">SEO Optimal</span>
+</div>
+</div>
+<!-- Asset Picker -->
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant block mb-3 uppercase tracking-widest">Featured Asset</label>
+<div class="grid grid-cols-2 gap-3">
+<div class="relative aspect-video rounded-lg overflow-hidden border-2 border-primary group cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A high-tech digital visualization featuring vibrant neon blue and purple data streams flowing through a dark, grid-like virtual environment. The lighting is sharp and futuristic, creating a premium high-contrast bold aesthetic that symbolizes cutting-edge marketing analytics. The mood is sophisticated and energetic, perfectly aligning with a data-driven growth platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLhBfC-cPFKjNXrUymfEzKUFcJubgRgPR61-wh4929p4p74WB9VwNDW8zqHSDo4RyylNq05dnUjCuL5u_Tt3npV6WFLNuN2hkCLe6sn5n6FkRy4cJlehoirbxxyNxDd6-XfF5FYYMIj_IZdh59hNqvLc4B8r350bPmf0uaWhbSsBT2RXPEVlGVANH7n3pMi08ieDBg4rqlbXfgt4qeGv0QSo3PB9ljRJy1zZX0KBOIDL1OQoRdgvtE-EgtavC34FK4Q_9b4O8qc_M"/>
+<div class="absolute inset-0 bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">check_circle</span>
+</div>
+</div>
+<div class="aspect-video rounded-lg overflow-hidden border border-outline-variant hover:border-secondary transition-all cursor-pointer group">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Abstract 3D architectural renders showing interconnected glass layers and metallic surfaces reflecting soft purple and blue ambient light. The composition is clean and minimalist, evoking a sense of structural clarity and professional performance. Deep navy shadows provide depth, creating a high-trust corporate modern visual style suitable for a marketing workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIJRe8EestAvewVsbJTkQwcrzERqeKlai5Mk_5JhiwhpmXvri7MzqDIsKrORpK4SiEotroJQ73nNuP3s_ygK7Rso6qFl4SOlSjZSWbuv6wJhgz-giXQXkh1XnzFYQQ6Q64oirolcrMdIqXq_jDF3kHbjN-9IrBOJHYvAkKZxEBdOk42VJW2Vj4FmG3C8k4e5M6sCN8vG_H4mIKsmtdnIzopLL8jc7p9smwxCJLno8RMOjVfETnGDCB-_MitYS6SIopOR_pei1KgzE"/>
+</div>
+</div>
+<button class="w-full mt-4 py-3 border-2 border-dashed border-outline-variant rounded-xl flex items-center justify-center gap-2 text-on-surface-variant hover:border-secondary hover:text-secondary transition-all">
+<span class="material-symbols-outlined">add_photo_alternate</span>
+<span class="text-label-md font-label-md">Browse Media Library</span>
+</button>
+</div>
+<!-- CTA Properties -->
+<div class="space-y-4">
+<label class="text-label-sm font-label-sm text-on-surface-variant block uppercase tracking-widest">Action Mapping</label>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">link</span>
+<div>
+<p class="text-label-md font-label-md">Button Link</p>
+<p class="text-[10px] text-outline">/get-started-v2</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Panel Footer -->
+<div class="p-6 bg-surface-container-high border-t border-outline-variant">
+<button class="w-full py-4 bg-secondary-container text-on-secondary-container font-bold rounded-xl active:scale-95 transition-transform">
+                    Save Changes
+                </button>
+</div>
+</aside>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('[contenteditable="true"]');
+            
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.closest('section').classList.add('ring-2', 'ring-primary/20');
+                });
+                
+                input.addEventListener('blur', () => {
+                    input.closest('section').classList.remove('ring-2', 'ring-primary/20');
+                    // Sync with property panel if they were the same
+                    if (input.tagName === 'H1') {
+                        document.querySelector('textarea').value = input.innerText;
+                    }
+                });
+            });
+
+            // Sync property textarea back to canvas
+            const headlineArea = document.querySelector('textarea');
+            const canvasHeadline = document.querySelector('h1[contenteditable="true"]');
+            
+            headlineArea.addEventListener('input', (e) => {
+                canvasHeadline.innerText = e.target.value;
+            });
+        });
+    </script>
+</body></html>

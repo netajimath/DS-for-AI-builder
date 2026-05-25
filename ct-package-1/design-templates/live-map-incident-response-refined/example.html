@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Map / Incident Response</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eff1f3",
+                        "primary": "#000000",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#389189",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-container": "#7c839b",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "outline": "#76777d",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed": "#00201d",
+                        "secondary-container": "#4069f2",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "background": "#f7f9fb",
+                        "primary-container": "#131b2e",
+                        "surface-container": "#eceef0",
+                        "tertiary": "#000000",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-container": "#00201d",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary-fixed": "#131b2e",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#dae2fd",
+                        "secondary": "#1d4ed8",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "inverse-primary": "#bec6e0",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed": "#dce1ff",
+                        "on-secondary-fixed": "#001551",
+                        "inverse-surface": "#2d3133"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "panel-gap": "24px",
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "mono-label": ["IBM Plex Mono"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "mono-data": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-label": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "mono-data": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .map-pattern {
+            background-color: #f2f4f6;
+            background-image: radial-gradient(#c6c6cd 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-hidden antialiased">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface flex justify-between items-center px-margin-mobile py-unit max-w-7xl mx-auto border-b border-outline-variant shadow-sm h-14 shrink-0">
+<div class="flex items-center gap-2 text-primary hover:bg-surface-container transition-colors rounded px-1 -ml-1">
+<span class="material-symbols-outlined font-headline-sm text-headline-sm" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight">Bengaluru Center</span>
+</div>
+<!-- E-STOP Action -->
+<button class="bg-error text-on-error font-mono-label text-mono-label px-4 py-2 rounded border border-on-error-container uppercase tracking-widest shadow-sm active:scale-95 transition-transform flex items-center gap-1" onclick="if(confirm('Initiate Facility-Wide Emergency Stop?')) alert('E-STOP Triggered');">
+<span class="material-symbols-outlined text-[16px]">stop_circle</span>
+            E-STOP
+        </button>
+</header>
+<!-- Main Live Map Canvas -->
+<main class="flex-1 relative w-full overflow-hidden touch-none map-pattern bg-surface-container-low">
+<!-- Immersive Map Background Placeholder -->
+<div class="absolute inset-0 w-full h-full opacity-60 mix-blend-multiply" data-alt="A stylized, light-mode blueprint or satellite view of a modern warehouse facility layout. Features clean lines for aisles, storage zones, and staging areas in subtle blue and grey hues." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAjVOD5v6P8Dns4fKZeKMGjYrZXZ9r8IhfRM9HgA_j6Zv12oXmhV6rG8zSU-9ZJcfXvtnyg99hOxcWU8UuVuz9fpj0C-IQ6cuBlyxvuEC_dBPQwxwG8xKPvKf-9JexQr8fr4BP4dwqI5cuMHGtNL-8Xn-gT7-5n3y_pzFXEamA6RDnQv0C-ovqExoiIyh-OA0z38o55ROJfrqXv8ssu8SatYSNlSL0RUtlFkRfzd7k92fCdisI2X_8zH2hueXcOM8-MoBSouvO-0Ak'); background-size: cover; background-position: center;">
+</div>
+<!-- Map Overlays (Zones and Routes) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Route Path for AMR-042 -->
+<path d="M 20 30 Q 35 30 40 45 T 70 50" fill="none" opacity="0.6" stroke="#1d4ed8" stroke-dasharray="1 1" stroke-width="0.5"></path>
+<!-- Restricted Zone (Zone R-04) -->
+<rect fill="#131b2e" height="15" opacity="0.1" stroke="#131b2e" stroke-width="0.2" width="20" x="10" y="10"></rect>
+<text fill="#131b2e" font-family="IBM Plex Mono" font-size="2" opacity="0.5" x="12" y="14">ZONE R-04</text>
+<!-- Dynamic Caution Zone (Zone C-12) -->
+<rect fill="#ba1a1a" height="20" opacity="0.1" stroke="#ba1a1a" stroke-dasharray="0.5 0.5" stroke-width="0.2" width="25" x="55" y="45"></rect>
+<text fill="#ba1a1a" font-family="IBM Plex Mono" font-size="2" opacity="0.7" x="57" y="49">ZONE C-12</text>
+</svg>
+<!-- Layer Controls & Map Tools FABs -->
+<div class="absolute top-4 right-4 z-30 flex flex-col gap-2">
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full p-3 shadow-md hover:bg-surface-container transition-colors" title="Layers">
+<span class="material-symbols-outlined">layers</span>
+</button>
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full p-3 shadow-md hover:bg-surface-container transition-colors" title="Center on Fleet">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<!-- Robot Markers -->
+<!-- Normal Robot (AMR-042) -->
+<div class="absolute top-[30%] left-[20%] transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10 transition-all duration-1000 ease-linear">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-md transform translate-y-1"></div>
+<div class="bg-primary text-on-primary rounded-full p-2 border border-surface shadow-sm relative z-10">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="mt-1 bg-surface-container-lowest border border-outline-variant rounded px-1.5 py-0.5 shadow-sm">
+<span class="font-mono-data text-mono-data text-on-surface">AMR-042</span>
+</div>
+</div>
+<!-- Incident Robot (AMR-017) -->
+<div class="absolute top-[55%] left-[65%] transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-20">
+<div class="absolute w-16 h-16 bg-error rounded-full animate-ping opacity-30 z-0"></div>
+<div class="bg-error text-on-error rounded-full p-2 border-2 border-surface shadow-md relative z-10">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="mt-1 bg-error-container border border-error rounded px-1.5 py-0.5 shadow-sm relative z-10">
+<span class="font-mono-data text-mono-data text-on-error-container font-bold">AMR-017</span>
+</div>
+</div>
+<!-- Incident Response Panel (Bottom Sheet Overlay) -->
+<div class="absolute bottom-[80px] left-0 w-full px-margin-mobile z-40 pb-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-2xl p-4 flex flex-col gap-4 relative overflow-hidden max-h-[80vh] overflow-y-auto">
+<!-- Subtle Gradient Accent for Error State -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-error to-transparent"></div>
+<!-- Header -->
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-mono-label text-mono-label text-error font-bold tracking-wider">INC-2026-1186</span>
+<span class="bg-error-container text-on-error-container font-mono-data px-1.5 py-0.5 rounded ml-2">Remote Assist Required</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Obstacle confidence low</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span> AMR-017
+                            <span class="mx-1">•</span>
+<span class="material-symbols-outlined text-[14px]">location_on</span> Zone C
+                        </p>
+</div>
+</div>
+<!-- Context & Sensors -->
+<div class="bg-surface-container rounded p-3 border border-outline-variant/50">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-[18px] mt-0.5">sensors_off</span>
+<div>
+<h3 class="font-body-sm text-body-sm font-semibold text-on-surface">Lidar + Vision mismatch</h3>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-0.5">Lidar detects clear path, Vision detects unclassified object. Path blocked.</p>
+</div>
+</div>
+</div>
+<!-- Camera Snapshot Placeholder -->
+<div class="w-full h-40 bg-surface-container rounded-lg border border-outline overflow-hidden relative shadow-inner">
+<div class="absolute inset-0 bg-cover bg-center mix-blend-luminosity opacity-80" data-alt="A low-resolution, high-contrast greyscale camera feed from an autonomous mobile robot on an industrial warehouse floor. The lighting is harsh and overhead, typical of a modern logistics center. In the center of the frame, a blurry, unidentifiable pallet obstructs the path. The overall aesthetic is gritty, technical, and strictly utilitarian, reflecting a machine-vision perspective." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdQuLgswosTf4Mbuy1aJKxD4skTaAcGAfKahnTmMEyHfR7ErSuiwzye-JYZ8ENwuKAo7qjj-90s_fO__yI6P5Sv93Scq_pqweR1Ij6yGz5iGslAObEYfmcfFIYOPPZsul5Mj2KCJnQkAKdFChlaARhCBpyUPl7O2RQBs51mgJDbilgqmHagGtohXWRJUXyQ2Lfg4kEF7KYJ55tgMnOhmiyX7s90tVwAH42vzacEPHD2Z2fF5vTnYMlMn1QrsGa4OF4Nsy-1xrot7o');">
+</div>
+<!-- UI Overlays on Camera -->
+<div class="absolute top-2 left-2 bg-primary/80 backdrop-blur-sm text-on-primary font-mono-data text-mono-data px-2 py-1 rounded flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                    CAM-FRONT-01 LIVE
+                </div>
+<!-- Bounding box simulation -->
+<div class="absolute top-1/4 left-1/3 w-1/3 h-1/2 border-2 border-error border-dashed bg-error/10">
+<span class="absolute -top-5 left-0 bg-error text-on-error font-mono-data text-[8px] px-1">OBJ: UNKNOWN 34%</span>
+</div>
+</div>
+<!-- AI Recommendation -->
+<div class="flex items-center gap-2 bg-primary-fixed/30 p-2 rounded border border-primary-fixed">
+<span class="material-symbols-outlined text-secondary text-[18px]">auto_awesome</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">AI Suggests: Reroute through Aisle 9</span>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2 mt-2">
+<button class="w-full bg-secondary text-on-secondary font-body-md text-body-md font-medium py-3 rounded border border-transparent shadow-sm hover:bg-secondary/90 flex justify-center items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]">remote_gen</span>
+                        Open Remote Assist
+                    </button>
+<div class="flex gap-2">
+<button class="flex-1 bg-surface-container-lowest text-on-surface border border-outline font-body-md text-body-md font-medium py-2 rounded hover:bg-surface-container flex justify-center items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">alt_route</span>
+                            Reroute Robot
+                        </button>
+<button class="flex-1 bg-surface-container-lowest text-error border border-error-container font-body-md text-body-md font-medium py-2 rounded hover:bg-error-container flex justify-center items-center gap-2 transition-colors">
+                            Dismiss
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe bg-surface border-t border-outline-variant shadow-lg h-[64px] md:hidden">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm text-body-sm mt-1">Home</span>
+</a>
+<!-- Map (ACTIVE STATE - based on semantic context "Live Map") -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-3 py-1 scale-95 duration-100 shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-body-sm text-body-sm mt-1 font-medium">Map</span>
+</a>
+<!-- Tasks -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="font-body-sm text-body-sm mt-1">Tasks</span>
+</a>
+<!-- Robots -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-sm text-body-sm mt-1">Robots</span>
+</a>
+<!-- More -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-body-sm text-body-sm mt-1">More</span>
+</a>
+</nav>
+<!-- Support block for iOS safe area -->
+<div class="h-safe w-full bg-surface md:hidden"></div>
+</body></html>

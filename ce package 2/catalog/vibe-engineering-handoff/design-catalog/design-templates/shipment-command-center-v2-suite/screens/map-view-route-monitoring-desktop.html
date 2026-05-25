@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shipment Command Center - Map View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-surface-variant": "#45464d",
+                        "surface": "#f8f9ff",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "surface-tint": "#565e74",
+                        "tertiary-fixed": "#9cf2e8",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed": "#001551",
+                        "inverse-surface": "#213145",
+                        "tertiary": "#000000",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd",
+                        "outline": "#76777d",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#00201d",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-container": "#7c839b",
+                        "on-background": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-fixed": "#dce1ff",
+                        "primary": "#000000",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#4069f2",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "primary-fixed": "#dae2fd",
+                        "primary-container": "#131b2e",
+                        "secondary": "#1d4ed8",
+                        "on-surface": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-container": "#389189",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed-dim": "#bec6e0",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "x-small": "4px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "large": "24px",
+                        "small": "8px",
+                        "x-large": "32px",
+                        "medium": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "data-mono": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+        .map-gradient-overlay {
+            background: linear-gradient(to right, rgba(248, 250, 252, 0.9) 0%, rgba(248, 250, 252, 0) 40%);
+        }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden">
+<!-- Top Navigation Shell -->
+<header class="flex justify-between items-center w-full px-container-margin h-16 sticky top-0 z-50 bg-surface-container-lowest shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-medium">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Shipment Command Center</span>
+<div class="relative ml-large hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-body-sm w-80 focus:ring-2 focus:ring-secondary/20" placeholder="Search shipments, vehicles..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-medium">
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-secondary">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-secondary">help</span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full ml-small border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf9u4eXOxGTWglYl9wRDxqeHjkaQHLIOtp7dhVww9pEYGN1y0qgisbuMvuTvTzUJ0A8hEpizyG_9-464T9HzEI1QBK9d44JOwcLKquv0z0VVnZ4alOmWtWUWHjmroNStCJZOpuxqnkcWpb20Jqn0bRSH5pmyVEPeshkaypEVJNvevbP5BXKi2fbytXU12Kt3v3ydCDbil7zsiIC8xvVtqgoiEOhUMy7CsVFnN6Bn_2u3hoSm87cML2ObI2feAcJeY3WPMTxVJX6SA"/>
+</div>
+</header>
+<div class="flex h-[calc(100vh-64px)] overflow-hidden">
+<!-- Sidebar Navigation Shell -->
+<nav class="h-full w-64 z-40 flex flex-col py-large bg-primary-container shadow-lg shrink-0">
+<div class="px-large mb-large">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-primary-container">Shipment Command</h2>
+<p class="text-label-sm text-on-primary-container/70">Logistics Ops v2.0</p>
+</div>
+<div class="flex flex-col flex-1">
+<a class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all hover:bg-on-primary-fixed-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Command Center</span>
+</a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all hover:bg-on-primary-fixed-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-md text-label-md">Shipment Queue</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container font-semibold rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 shadow-md" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-md text-label-md">Map View</span>
+</a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all hover:bg-on-primary-fixed-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="font-label-md text-label-md">Exceptions</span>
+</a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all hover:bg-on-primary-fixed-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</div>
+<div class="px-4 mt-auto space-y-2">
+<button class="w-full bg-secondary text-on-secondary py-3 rounded-xl font-label-md flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+                    New Shipment
+                </button>
+<div class="pt-large border-t border-on-primary-container/10">
+<a class="text-on-primary-container/70 hover:text-on-primary-container px-4 py-2 flex items-center gap-3 transition-all hover:bg-on-primary-fixed-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container px-4 py-2 flex items-center gap-3 transition-all hover:bg-on-primary-fixed-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area: Map Canvas -->
+<main class="flex-1 relative bg-surface-container-low">
+<!-- Full-Screen Map Background -->
+<div class="absolute inset-0 z-0 bg-cover bg-center" data-alt="A highly detailed professional logistics map showing a top-down satellite view of the Indian subcontinent with stylized blue and teal glowing route overlays. The map is minimalist and modern, using a light mode aesthetic with white and pale blue tones. Tiny glowing dots represent active shipments on national highways, with one prominent orange route indicating a delay. The visual style is crisp, clean, and data-driven, reminiscent of a high-tech mission control dashboard." data-location="India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFNFB1uLHQ2EtiKeups0xaZQcmnS86Wmqd6PWMlbNTb6axgEnuS-itVs7gPZmsjPt2O3mWzVwxaDCrCZqbIHumhuWXdWkJ5ke_J4Nhb6N1MLAhh9xC63Hopzrs3fAkEW19OV1AmqSYgtTE1NL_W8OuveGe5sgSEBqIcVvhkBeFH32cgkmToQwGYSsgQZglx_v2WSM4Op1hqFsIMkSBEE-ZMDN60v-bVNdn-3GsBJXUTcf2DjtW4cGB6jpgzoJgB5sddRzs5-zZU3c')">
+<!-- Map Overlay Gradient for UI Legibility -->
+<div class="absolute inset-0 map-gradient-overlay"></div>
+</div>
+<!-- Floating Map Controls -->
+<div class="absolute top-large right-large z-20 flex flex-col gap-small">
+<div class="bg-surface-container-lowest shadow-md rounded-lg p-1 flex flex-col border border-outline-variant">
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-md text-on-surface">
+<span class="material-symbols-outlined">add</span>
+</button>
+<div class="h-px bg-outline-variant mx-1"></div>
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-md text-on-surface">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<button class="bg-surface-container-lowest shadow-md rounded-lg p-2 border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">layers</span>
+</button>
+<button class="bg-surface-container-lowest shadow-md rounded-lg p-2 border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<!-- Left Detail Panel (Shipment Info) -->
+<aside class="absolute top-large left-large bottom-large w-96 z-10 flex flex-col gap-gutter">
+<!-- Header Breadcrumb/Title -->
+<div class="bg-white/90 backdrop-blur-md rounded-xl p-medium shadow-md border border-outline-variant/30">
+<div class="flex items-center gap-small text-on-surface-variant font-label-md mb-base">
+<span>Shipments</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-secondary font-semibold">TRK-8842-PN</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pune Plant → Chennai DC</h3>
+<p class="text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+                                Scania G410 Heavy Duty
+                            </p>
+</div>
+<span class="px-2 py-1 bg-error-container text-on-error-container font-label-sm rounded-md border border-error/20">DELAYED</span>
+</div>
+</div>
+<!-- Active Disruption Card -->
+<div class="bg-error-container/40 backdrop-blur-md border-l-4 border-error p-medium rounded-r-xl shadow-md">
+<div class="flex items-start gap-small">
+<span class="material-symbols-outlined text-error mt-x-small" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-error-container">Highway Closure at NH-48</h4>
+<p class="text-body-sm text-on-error-container/80 mt-1">Landslide clearance near Satara. Expected delay: 15.5h</p>
+<div class="mt-medium flex gap-small">
+<button class="bg-error text-white text-label-sm px-4 py-2 rounded-lg font-semibold hover:brightness-110 active:scale-95 transition-all">
+                                    Recalculate Route
+                                </button>
+<button class="border border-error/30 text-error text-label-sm px-4 py-2 rounded-lg font-semibold hover:bg-error/5 transition-all">
+                                    View Live Feed
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Route Progress Timeline Card -->
+<div class="bg-white shadow-lg rounded-xl flex-1 flex flex-col overflow-hidden border border-outline-variant/20">
+<div class="p-medium border-b border-outline-variant/10 flex justify-between items-center">
+<span class="font-label-md text-label-md uppercase text-on-surface-variant">Route Progress</span>
+<span class="text-data-mono text-secondary">742 / 1,180 KM</span>
+</div>
+<div class="p-medium flex-1 overflow-y-auto custom-scrollbar">
+<div class="relative space-y-large pl-8">
+<!-- Vertical Timeline Line -->
+<div class="absolute left-[11px] top-2 bottom-2 w-0.5 bg-outline-variant"></div>
+<!-- Step 1: Departed -->
+<div class="relative">
+<div class="absolute -left-[27px] top-1 w-5 h-5 rounded-full bg-secondary border-4 border-white shadow-sm z-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white">check</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Pune Plant</p>
+<p class="text-body-sm text-on-surface-variant">Departed: Oct 12, 08:20 AM</p>
+</div>
+<span class="text-label-sm text-on-surface-variant/70">ON-TIME</span>
+</div>
+</div>
+<!-- Step 2: Idle (Current Focus) -->
+<div class="relative">
+<div class="absolute -left-[27px] top-1 w-5 h-5 rounded-full bg-error border-4 border-white shadow-sm z-10 flex items-center justify-center animate-pulse">
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Kolhapur Junction</p>
+<p class="text-body-sm text-error font-semibold">IDLE: 04h 22m (Disruption)</p>
+</div>
+<span class="text-label-sm text-error">CRITICAL</span>
+</div>
+</div>
+<!-- Step 3: Pending -->
+<div class="relative opacity-50">
+<div class="absolute -left-[27px] top-1 w-5 h-5 rounded-full bg-outline-variant border-4 border-white shadow-sm z-10"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Belagavi Hub</p>
+<p class="text-body-sm text-on-surface-variant">Pending ETA: Oct 13, 04:00 PM</p>
+</div>
+</div>
+<!-- Step 4: Final DC -->
+<div class="relative opacity-50">
+<div class="absolute -left-[27px] top-1 w-5 h-5 rounded-full bg-outline-variant border-4 border-white shadow-sm z-10"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Chennai DC</p>
+<p class="text-body-sm text-on-surface-variant">Estimated: Oct 14, 02:30 AM</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="p-medium bg-surface-container-low border-t border-outline-variant/10">
+<div class="flex items-center gap-small mb-medium">
+<img alt="Carrier Contact" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOamzNka1HWPLx3jXnbBPl2-5ATXdcCCLDmsGRphmp-a8l8zKIFx9oe35QMZxHqAOCRq3K1fzpieTVUBUs3MVMAhgPJVovEfJawt_X6ZcbrjGtGHEZwhcGpySh9NocDWD8T_V4myKP0CuMI9ZE7Ze_RYpHoFdrH4WSuWNgE5K8xj-j_rozX_ndV8t7m6VC0oXF2Vs-ZnD1we_debcmT0cygbSXJQCxUW0LmCYoVia9RP_D_PsrhwojjR2JtNTOdHSmmv_Kqz1E5jA"/>
+<div>
+<p class="text-label-md text-on-surface font-semibold">Arjun Mehta</p>
+<p class="text-body-sm text-on-surface-variant">Lead Driver • ID: 9942</p>
+</div>
+<div class="ml-auto flex gap-base">
+<button class="p-2 bg-white rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px] text-secondary">call</span>
+</button>
+<button class="p-2 bg-white rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px] text-secondary">chat</span>
+</button>
+</div>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-3 rounded-xl font-label-md flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined">send_time_extension</span>
+                            Notify Carrier
+                        </button>
+</div>
+</div>
+</aside>
+<!-- Mini Dashboard KPI Widgets (Bottom Right) -->
+<div class="absolute bottom-large right-large z-10 flex gap-medium">
+<div class="bg-white/90 backdrop-blur-md p-medium rounded-xl border border-outline-variant/30 shadow-md w-40">
+<p class="text-label-sm uppercase text-on-surface-variant mb-1">Fleet Fuel</p>
+<div class="flex items-end gap-1">
+<span class="font-headline-md text-headline-md text-secondary">82%</span>
+<span class="material-symbols-outlined text-on-tertiary-container pb-1">trending_up</span>
+</div>
+</div>
+<div class="bg-white/90 backdrop-blur-md p-medium rounded-xl border border-outline-variant/30 shadow-md w-40">
+<p class="text-label-sm uppercase text-on-surface-variant mb-1">Route Temp</p>
+<div class="flex items-end gap-1">
+<span class="font-headline-md text-headline-md text-on-surface">24°C</span>
+<span class="material-symbols-outlined text-secondary pb-1">thermostat</span>
+</div>
+</div>
+</div>
+<!-- Shipment Pins on Map (Simulated) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+<div class="relative flex flex-col items-center">
+<div class="bg-error text-white px-3 py-1 rounded-full text-label-sm font-bold shadow-xl flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-[16px]">error</span>
+                        TRK-8842-PN
+                    </div>
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-2xl border-4 border-error/20">
+<div class="w-8 h-8 bg-error rounded-full animate-ping absolute opacity-20"></div>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+</div>
+</div>
+<!-- Other Minor Pins -->
+<div class="absolute top-[30%] left-[65%] z-10 opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center shadow-md border-2 border-white">
+<span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+</div>
+<div class="absolute top-[70%] left-[40%] z-10 opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center shadow-md border-2 border-white">
+<span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Micro-interactions for map interactivity
+        document.addEventListener('DOMContentLoaded', () => {
+            const mapContainer = document.querySelector('main');
+            
+            // Simple subtle hover effect for map pins
+            const pins = document.querySelectorAll('.absolute.z-10');
+            pins.forEach(pin => {
+                pin.addEventListener('mouseenter', () => {
+                    pin.classList.add('scale-110');
+                    pin.style.transition = 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                });
+                pin.addEventListener('mouseleave', () => {
+                    pin.classList.remove('scale-110');
+                });
+            });
+
+            // Handle Notify Carrier button interaction
+            const notifyBtn = document.querySelector('button:contains("Notify Carrier")');
+            if(notifyBtn) {
+                notifyBtn.addEventListener('click', () => {
+                    const originalContent = notifyBtn.innerHTML;
+                    notifyBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Sending...';
+                    notifyBtn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+                    
+                    setTimeout(() => {
+                        notifyBtn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Notified';
+                        notifyBtn.classList.remove('bg-secondary');
+                        notifyBtn.classList.add('bg-on-tertiary-container', 'text-white');
+                        
+                        setTimeout(() => {
+                            notifyBtn.innerHTML = originalContent;
+                            notifyBtn.classList.remove('bg-on-tertiary-container', 'text-white');
+                            notifyBtn.classList.add('bg-secondary');
+                        }, 2000);
+                    }, 1500);
+                });
+            }
+        });
+
+        // Polyfill for :contains selector in vanilla JS for the demo
+        window.addEventListener('load', () => {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                if(btn.textContent.includes('Notify Carrier')) {
+                    btn.addEventListener('click', function() {
+                         const span = this.querySelector('span');
+                         const originalText = this.lastChild.textContent;
+                         this.lastChild.textContent = ' Notifying...';
+                         setTimeout(() => {
+                            this.lastChild.textContent = ' Notification Sent';
+                            this.classList.add('bg-on-tertiary-container');
+                            setTimeout(() => {
+                                this.lastChild.textContent = originalText;
+                                this.classList.remove('bg-on-tertiary-container');
+                            }, 2000);
+                         }, 1000);
+                    });
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fitness App - Plans</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;700;750&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#341100",
+                    "surface-container-high": "#e2e7ff",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-variant": "#dae2fd",
+                    "tertiary-container": "#c05400",
+                    "on-primary-container": "#f7fff2",
+                    "surface-tint": "#006e2d",
+                    "on-secondary-fixed": "#00174b",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "secondary": "#0051d5",
+                    "primary": "#006b2c",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-surface": "#131b2e",
+                    "surface-dim": "#d2d9f4",
+                    "outline-variant": "#bdcaba",
+                    "on-secondary-container": "#fefcff",
+                    "background": "#faf8ff",
+                    "primary-fixed-dim": "#62df7d",
+                    "tertiary": "#994100",
+                    "primary-container": "#00873a",
+                    "tertiary-fixed-dim": "#ffb690",
+                    "on-surface-variant": "#3e4a3d",
+                    "secondary-container": "#316bf3",
+                    "primary-fixed": "#7ffc97",
+                    "surface-container-highest": "#dae2fd",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "surface-container": "#eaedff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-primary-fixed": "#002109",
+                    "error": "#ba1a1a",
+                    "outline": "#6e7b6c",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffdbca",
+                    "surface-container-low": "#f2f3ff",
+                    "surface": "#faf8ff",
+                    "inverse-surface": "#283044",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#005320",
+                    "on-background": "#131b2e",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#62df7d",
+                    "on-tertiary-fixed-variant": "#783200"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "gutter": "16px",
+                    "lg": "32px",
+                    "margin-desktop": "40px",
+                    "md": "24px",
+                    "margin-mobile": "16px",
+                    "sm": "16px",
+                    "xl": "48px",
+                    "xs": "8px"
+            },
+            "fontFamily": {
+                    "page-title": ["Inter"],
+                    "hero-title-mobile": ["Inter"],
+                    "hero-title": ["Inter"],
+                    "section-title": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "page-title": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "hero-title-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "750"}],
+                    "hero-title": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750"}],
+                    "section-title": ["22px", {"lineHeight": "30px", "fontWeight": "650"}],
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Subtle ambient shadow for high-end feel */
+        .ambient-shadow {
+            box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.02);
+        }
+        
+        /* Hide scrollbar for horizontal scrolling elements */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-surface text-on-surface font-body-md text-body-md antialiased pb-24 pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 bg-surface dark:bg-surface flex justify-between items-center px-margin-mobile h-14 w-full shadow-sm">
+<div class="flex items-center gap-sm">
+<img alt="User Profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A close-up, high-quality portrait photograph of a fit, healthy individual wearing athletic clothing. The lighting is bright and clean, emphasizing a modern, energetic lifestyle aesthetic typical of a premium fitness application. The background is a soft, blurred studio grey to keep focus entirely on the subject's determined expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbIGOo9dvE4Oc1__HcKyVskrWqpVnB3Pua1Dmi59ykY1MCzNWO4c2qvPgC_b0Q0TqqdZj9YAs285s-V7kM4zDeWOt20SFibpnprkZBdEnduX7jLVYtwKf8xgbOk4PDNMAOL6Y0Nq0rylpujYv_OO1-lEm6dV1olfR3y7gNp62dxXV7GQVe3QDBpbXbhybNIfaOnHe8QxKD2DCuBwL_WFJHbeohdPlQFZ1gJZhew8i06brk7OaOjCSY0JSn1ypdP3EU3uwZqHy6O_zl"/>
+</div>
+<h1 class="font-page-title text-page-title text-primary dark:text-primary-fixed-dim">Fitness App</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="px-margin-mobile flex flex-col gap-lg">
+<!-- Section: My Current Plan -->
+<section class="mt-xs">
+<div class="flex justify-between items-end mb-sm">
+<h2 class="font-section-title text-section-title text-on-surface">My Current Plan</h2>
+</div>
+<!-- Glassmorphism/Elevated Card -->
+<div class="bg-surface-container-lowest rounded-[16px] p-md ambient-shadow border-l-4 border-primary relative overflow-hidden">
+<!-- Decorative background subtle element -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full pointer-events-none"></div>
+<div class="flex justify-between items-start mb-md relative z-10">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider mb-xs block">Week 3 of 8</span>
+<h3 class="font-section-title text-section-title text-on-surface leading-tight">Advanced Core &amp; Stability</h3>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined filled text-[24px]">fitness_center</span>
+</div>
+</div>
+<!-- Progress Section -->
+<div class="space-y-xs relative z-10">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Progress</span>
+<span class="text-primary font-bold">38%</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[38%] transition-all duration-500 ease-out"></div>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant pt-xs">Next: Day 16 - Dynamic Planks</p>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<button class="w-full h-[44px] bg-primary text-on-primary font-label-sm text-label-sm rounded-[10px] flex items-center justify-center gap-xs hover:opacity-90 active:scale-[0.98] transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">search</span>
+            Browse New Plans
+        </button>
+<!-- Section: Plan Library Grid -->
+<section>
+<div class="flex justify-between items-end mb-sm">
+<h2 class="font-section-title text-section-title text-on-surface">Library</h2>
+<button class="font-label-sm text-label-sm text-primary hover:opacity-80">View All</button>
+</div>
+<div class="grid grid-cols-1 gap-md">
+<!-- Plan Card 1 -->
+<article class="bg-surface-container-lowest rounded-[16px] ambient-shadow overflow-hidden flex flex-col active:ring-2 active:ring-primary active:ring-inset transition-all">
+<div class="h-32 w-full relative">
+<img alt="30-Day Shred" class="w-full h-full object-cover" data-alt="A dynamic, high-contrast action shot of an athlete performing intense battle rope exercises in a modern, industrial-style gym. The lighting is dramatic, with cool blue ambient tones and sharp white spotlights highlighting the sweat and muscular exertion. The scene conveys high energy, power, and the demanding nature of a premium fitness shred program." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACbgTrXpFSv9qJJx3jGkAYMIIGDxi6lD0GpeyRmA4d1J_cADptsSsjV2xIG0as2ARjL10GzcnY0oszs167EU0rKGYHZuGzwgKBTE2hJWE8G2Ij08AMishmc9t8GcGCEwWB6ByOEiS3ZPRGfc8gumqeRMs1tLqnrgatc8XskeFfvUMWhHISI5OEyijy43Fen5REfa7mxLH-GnvS99tiCvOHZtIDrVaOOsSgBGVrMZDwPdNtLnzT2yUgddgVbH1SreDN_hZKdQ4pUcgQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 to-transparent flex items-end p-sm">
+<span class="bg-surface-container-lowest/20 backdrop-blur-md text-on-primary font-label-sm text-label-sm px-2 py-1 rounded-full border border-white/10">High Intensity</span>
+</div>
+</div>
+<div class="p-sm flex flex-col gap-xs">
+<h3 class="font-section-title text-section-title text-on-surface text-[18px] leading-snug">30-Day Total Body Shred</h3>
+<div class="flex gap-sm mt-xs">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                                4 Weeks
+                            </div>
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+                                Hard
+                            </div>
+</div>
+<div class="mt-sm pt-sm border-t border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img alt="Coach Alex" class="w-6 h-6 rounded-full object-cover" data-alt="A professional headshot of a female fitness coach with a bright, encouraging smile. She is wearing a sleek black athletic top. The background is a clean, bright white studio setting, ensuring her face is well-lit and welcoming, perfectly fitting the 'Professional Coach in Your Pocket' brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy_FSaglaj9ien-rn7mtm-6Qs7-heAAPSsmhwbm7ybmb4__B4iPGln4Dz9EiTxrFWS6ngFNxq3aTsuLL8BWRyy-VHZtkPmHqSN8k9m0n1D6U6jpOfF8awZ59ymy88Y6DAld48TaKS4G2GrTRxgFW9ID0DvwdcO_As5Sd2xkJrRmtO0HK7CLFoFwjyiqbckxpHnExcDAfakMpUBW26tG75wJma2nGJC-BIev0SodtqeJ9555oBuCSLckfGWKKBUKgJyifI491d8Hpp7"/>
+<span class="font-body-md text-body-md text-on-surface-variant text-[12px]">Coach Alex R.</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Plan Card 2 -->
+<article class="bg-surface-container-lowest rounded-[16px] ambient-shadow overflow-hidden flex flex-col active:ring-2 active:ring-primary active:ring-inset transition-all">
+<div class="h-32 w-full relative">
+<img alt="Marathon Prep" class="w-full h-full object-cover" data-alt="A cinematic, wide-angle shot of a runner moving along a scenic, misty coastal road at dawn. The color palette features soft, muted morning tones of cool blues and warm, glowing orange sunlight breaking through the clouds. The image evokes endurance, tranquility, and the long-term commitment required for marathon training within a premium athletic lifestyle context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4k_0Y0T3PGGaSmeqsfpYEquWMxabW_XbiFxx7--iPkbbpVBjRhVCMxCsk4vRhWTIwNdpBva5r3h3B67d_hUiJo4Lls1IC53eCMBFnvT8qh3ITHhqlpt5oYIflUrcTdO8WJ49U_8NgssB3TE3X5dNYfPS4STGBDv_YnIOyJ1bM8birdpg7qzBf1GtK0MpwT-hhnoPmK2S9rkdfEYK-yz9THhCQ6Xc0vnCVfgUvqLEXBVvseQxQL6PPLgJscd3mjQdneWjSR-VDNcnn"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 to-transparent flex items-end p-sm">
+<span class="bg-surface-container-lowest/20 backdrop-blur-md text-on-primary font-label-sm text-label-sm px-2 py-1 rounded-full border border-white/10">Endurance</span>
+</div>
+</div>
+<div class="p-sm flex flex-col gap-xs">
+<h3 class="font-section-title text-section-title text-on-surface text-[18px] leading-snug">Zero to Marathon Prep</h3>
+<div class="flex gap-sm mt-xs">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                                16 Weeks
+                            </div>
+<div class="flex items-center gap-1 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+                                Medium
+                            </div>
+</div>
+<div class="mt-sm pt-sm border-t border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img alt="Coach David" class="w-6 h-6 rounded-full object-cover" data-alt="A clean, modern portrait of a male athletic coach looking directly at the camera with a confident, assuring expression. He wears a branded, vibrant green performance shirt. The lighting is crisp and the background is a minimal, soft grey, emphasizing his authoritative yet accessible role as a digital fitness mentor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFXBpjAS3N6VTnodqDZnA7dCSJa5o-U7VamriK3d8ZXcrW9HM6DrXx1XEIBggjbGhwHe2FPIYhs3f7_Wn8Rw4CdaNHii2VwiOlqJuWrnFaGbaaMSvPJZdjeOgzBsuNssORIk9ZGEMqUlBk0mjJz6iR_NnW1agEMT-KO9NgoUbTUY8VGUaOXwdF8mwHvXb0ibwLV0-636T5Ldn6ESbOadpz3Xl59KmmR2u7wW_2dRRcXH4eRHu8hpmzcNXSQ4snlwBaWvFThkpEjVfM"/>
+<span class="font-body-md text-body-md text-on-surface-variant text-[12px]">Coach David M.</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-16 flex justify-around items-center bg-surface dark:bg-surface px-base shadow-[0_-4px_12px_rgba(15,23,42,0.04)] rounded-t-xl z-50">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container-low active:scale-90 transition-transform duration-200 w-16 h-full rounded-lg">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</button>
+<!-- Active Tab: Activity matches 'Plans/Library' intent -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim border-t-2 border-primary pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container-low active:scale-90 transition-transform duration-200 w-16 h-full rounded-lg">
+<span class="material-symbols-outlined filled">fitness_center</span>
+<span class="font-label-sm text-label-sm mt-1">Activity</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container-low active:scale-90 transition-transform duration-200 w-16 h-full rounded-lg">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-label-sm mt-1">Community</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container-low active:scale-90 transition-transform duration-200 w-16 h-full rounded-lg">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-sm text-label-sm mt-1">Progress</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container-low active:scale-90 transition-transform duration-200 w-16 h-full rounded-lg">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

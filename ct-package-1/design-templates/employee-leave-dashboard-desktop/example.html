@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WorkforceFlow - Leave Management Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-tint": "#4d44e3",
+                        "primary-container": "#4f46e5",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-container": "#94eae0",
+                        "on-secondary-fixed": "#00174b",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-container": "#fefcff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#316bf3",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#006c64",
+                        "surface-container": "#e5eeff",
+                        "secondary": "#0051d5",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#c3c0ff",
+                        "primary": "#3525cd",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#dad7ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-dim": "#cbdbf5",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-fixed": "#00201d",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "outline": "#777587",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "3xl": "64px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "margin-desktop": "32px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Sora"],
+                        "display-hero": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, .font-sora { font-family: 'Sora', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hero-gradient { background: linear-gradient(135deg, #3525cd 0%, #4f46e5 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-surface flex min-h-screen">
+<!-- Navigation Drawer (Shared Component Sidebar) -->
+<aside class="hidden md:flex flex-col h-full w-80 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant z-40 transition-all duration-300">
+<div class="flex items-center gap-sm p-lg">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="waterfall_chart">waterfall_chart</span>
+<span class="font-display-hero text-headline-md text-primary">WorkforceFlow</span>
+</div>
+<div class="p-md flex flex-col gap-sm">
+<div class="flex items-center gap-md p-md mb-md bg-surface-container-highest rounded-xl shadow-sm">
+<img alt="Alex Rivers" class="w-12 h-12 rounded-full object-cover" data-alt="A professional portrait of a male operations manager in his late 30s with short hair, wearing a navy blue blazer over a crisp white shirt. He has a friendly, confident expression and is positioned against a clean, modern office background with soft bokeh. The lighting is natural and bright, reinforcing a high-end corporate aesthetic with a palette of whites, blues, and greys." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7AyIzepbZN4B0Hx2L4IpIvorviMh9J40LllRSdUl5Cyi1RVvHy00HJBbyGHBkXN8zNp5LhVuz9NSRgQWu9tpsGYjFopQADa7qrqnSDutnY4jHluMTcjyp51zKLARgSSUbtSqRumUD99HTHgVBZvLY26Gc6U5Um-5fhfB_5h4CXgqjf5wnmmNaYXKG6zaqBbUsfmm2F2O06YgbqXTa8VeR8302_5awLzk33EbgOoW3hBjtvUhO2uKZ9SDHAA9zXdDnhvL7vaMDg_Q"/>
+<div>
+<p class="font-bold text-on-surface">Alex Rivers</p>
+<p class="text-xs text-on-surface-variant">Operations Manager</p>
+</div>
+</div>
+<!-- Nav Items -->
+<nav class="flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container font-bold rounded-lg transition-all active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-body-md">Request Leave</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-md">Calendar</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-body-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+<span class="font-body-md">Company Policies</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-body-md">Accrual History</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-md border-t border-outline-variant flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-error hover:bg-error-container/10 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-80 pb-3xl">
+<!-- Top App Bar -->
+<header class="h-16 flex justify-between items-center px-margin-desktop bg-surface shadow-sm sticky top-0 z-30">
+<h1 class="font-headline-md text-headline-md text-primary">Leave Dashboard</h1>
+<div class="flex items-center gap-md">
+<button class="p-sm hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">AR</div>
+</div>
+</header>
+<div class="p-margin-desktop flex flex-col gap-lg max-w-[1500px] mx-auto">
+<!-- 1. Hero Greeting & AI Card -->
+<section class="hero-gradient rounded-[24px] p-xl flex flex-col md:flex-row items-center justify-between gap-xl relative overflow-hidden shadow-lg">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<svg height="100%" preserveaspectratio="none" viewbox="0 0 100 100" width="100%">
+<path d="M0 100 C 20 0 50 0 100 100" fill="transparent" stroke="white" stroke-width="0.5"></path>
+<path d="M0 80 C 30 20 60 20 100 80" fill="transparent" stroke="white" stroke-width="0.5"></path>
+</svg>
+</div>
+<div class="relative z-10 flex flex-col gap-sm max-w-xl">
+<h2 class="font-headline-lg text-headline-lg text-white">Good morning, Alex.</h2>
+<p class="font-body-lg text-primary-fixed-dim/90">You have 24 vacation days remaining. Your team has no major deadlines next week—the perfect time for a recharge.</p>
+</div>
+<div class="relative z-10 glass-card p-lg rounded-xl shadow-xl border border-white/20 w-full md:w-80">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-md text-primary">AI Suggestion</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-lg">A 4-day long weekend is available from <span class="font-bold text-on-surface">Oct 12-15</span> with only 1 day of leave.</p>
+<button class="w-full bg-primary text-white py-sm rounded-lg font-label-md hover:bg-primary-container transition-all active:scale-95">Book Now</button>
+</div>
+</section>
+<!-- 2. Leave Balance Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg">
+<!-- Annual -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/30 flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined p-sm bg-primary/10 text-primary rounded-lg" data-icon="beach_access">beach_access</span>
+<span class="text-on-surface-variant font-label-sm">Annual</span>
+</div>
+<div>
+<span class="font-display-hero text-headline-md text-on-surface">14</span>
+<span class="text-on-surface-variant font-body-sm">/ 22 days</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 63%"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">Accruing 1.83 days/month</p>
+</div>
+<!-- Sick -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/30 flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined p-sm bg-error/10 text-error rounded-lg" data-icon="medical_services">medical_services</span>
+<span class="text-on-surface-variant font-label-sm">Sick</span>
+</div>
+<div>
+<span class="font-display-hero text-headline-md text-on-surface">06</span>
+<span class="text-on-surface-variant font-body-sm">/ 10 days</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 60%"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">Full balance restored in Jan</p>
+</div>
+<!-- Casual -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/30 flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined p-sm bg-secondary/10 text-secondary rounded-lg" data-icon="event_note">event_note</span>
+<span class="text-on-surface-variant font-label-sm">Casual</span>
+</div>
+<div>
+<span class="font-display-hero text-headline-md text-on-surface">04</span>
+<span class="text-on-surface-variant font-body-sm">/ 05 days</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 80%"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">Expires in 3 months</p>
+</div>
+<!-- Comp-off -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/30 flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined p-sm bg-on-tertiary-fixed-variant/10 text-on-tertiary-fixed-variant rounded-lg" data-icon="timer">timer</span>
+<span class="text-on-surface-variant font-label-sm">Comp-off</span>
+</div>
+<div>
+<span class="font-display-hero text-headline-md text-on-surface">02</span>
+<span class="text-on-surface-variant font-body-sm">/ 02 days</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-on-tertiary-fixed-variant h-full rounded-full" style="width: 100%"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">Earned from Q3 project</p>
+</div>
+</div>
+<!-- Dashboard Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-lg">
+<!-- 3. Upcoming Leave (Main Column) -->
+<div class="xl:col-span-2 flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-on-surface">Upcoming Leave</h3>
+<button class="text-primary font-label-md hover:underline">View All</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.05)] overflow-hidden border border-outline-variant/30">
+<div class="p-lg flex items-center justify-between border-b border-outline-variant/20 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-lg">
+<div class="bg-surface-container w-14 h-14 rounded-lg flex flex-col items-center justify-center text-on-surface-variant">
+<span class="text-[10px] font-bold uppercase">Oct</span>
+<span class="text-xl font-bold text-on-surface">12</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Mid-Autumn Festival Break</h4>
+<p class="text-on-surface-variant font-body-sm">Oct 12 - Oct 15 (4 Days) • <span class="text-secondary font-semibold">Approved</span></p>
+</div>
+</div>
+<div class="flex -space-x-2">
+<img alt="Team" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest" data-alt="Close up face of a professional female colleague smiling softly, she has long brown hair and wears a professional light grey blazer. Studio lighting, bright airy atmosphere, high-resolution portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJgMZ4LKJY2lxtVD8K_dLj45YwOhc-PZRMSu4BXExzZNrgxsa9IC5XMizZeSFyZmK0EFT6GwVqKB89EcC5oiFFES3HM7aVCgGhF25VXLoGhnyXk3IGP2IPJwG1T-qKIpQn30ituCIcIlM_cfC2C9TSpX250g2rVsspISpWDL4k3aRkHIrW_GBfJV5U63HA5kCm5XdhFTjmtK2YIrlLvg_5Atc1OPxa0GHZWmg838EQeloJKwi8MYHwDhAtsZK0VPDjVSGa582bNPI"/>
+<img alt="Team" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest" data-alt="Portrait of a young male professional with glasses, wearing a smart casual white shirt. He is looking towards the camera with a confident, pleasant expression in a modern office environment with blurred greenery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzvEw48qKWK22CtwTDFVNfEqEEx2tSybh2wMwt_Xb6y1XCxk9REQLqyVkn1R_G_EjUl4ElhCKtUgZNoTAWT2e0__mpN0_k30KT-gFWNxRkA1ph8Nchu--SFv9Sl_cvh0Zh1CXzr44XG0dc0NXlHau4WWG7lGfrqzAAdG0WYb_BAAyTiHrFL73C6sYVKqjk6FrgZcONEP8Q-Ip_zhTKQt3-JTiZBpL0MXfRvUrSMhFlCzQrapIGRYOeDORkmpMgcVtKQxOBJikIh9s"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-surface-container flex items-center justify-center text-[10px] font-bold">+2</div>
+</div>
+</div>
+<div class="p-lg flex items-center justify-between border-b border-outline-variant/20 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-lg">
+<div class="bg-surface-container w-14 h-14 rounded-lg flex flex-col items-center justify-center text-on-surface-variant">
+<span class="text-[10px] font-bold uppercase">Nov</span>
+<span class="text-xl font-bold text-on-surface">04</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Personal Errand</h4>
+<p class="text-on-surface-variant font-body-sm">Nov 04 (0.5 Day - Morning) • <span class="text-outline font-semibold">Pending</span></p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="p-lg text-center bg-surface-container-low/30">
+<button class="font-label-md text-primary hover:bg-primary/5 px-lg py-sm rounded-lg transition-all">Request New Leave</button>
+</div>
+</div>
+<!-- 5. Recent Activity -->
+<div class="mt-md">
+<h3 class="font-headline-md text-on-surface mb-md">Recent Activity</h3>
+<div class="flex flex-col gap-sm">
+<div class="bg-white p-md rounded-lg flex items-center gap-md border border-outline-variant/20 shadow-sm">
+<div class="w-2 h-10 bg-primary rounded-full"></div>
+<div class="flex-1">
+<p class="text-on-surface font-body-md"><span class="font-bold">Leave Approved:</span> Mid-Autumn Festival Break</p>
+<p class="text-on-surface-variant text-xs">Approved by Sarah Chen • 2 hours ago</p>
+</div>
+</div>
+<div class="bg-white p-md rounded-lg flex items-center gap-md border border-outline-variant/20 shadow-sm">
+<div class="w-2 h-10 bg-secondary-container rounded-full"></div>
+<div class="flex-1">
+<p class="text-on-surface font-body-md"><span class="font-bold">Accrual Update:</span> +1.83 Vacation Days added</p>
+<p class="text-on-surface-variant text-xs">System • Yesterday</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Team at a Glance (Side Column) -->
+<div class="flex flex-col gap-md">
+<h3 class="font-headline-md text-on-surface">Team at a Glance</h3>
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/30 flex flex-col gap-lg">
+<div class="flex flex-col gap-md">
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest">Out Today</p>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-md">
+<img alt="Member" class="w-10 h-10 rounded-full object-cover" data-alt="Close up portrait of a smiling woman with glasses, light brown curly hair, wearing a white sweater. She is sitting in a minimalist bright office space. High key lighting, modern clean feel, vibrant corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjQX1pzac7OYCqLKY3JOZN52nck8uEQpuMI6J4_Mhckfa4oV9QQZvv3QieIuiz4uPX-XHf6Fknwu9Al6RWQDm3zauLBIF1MjOAAEoGZaF1JQHJqP-_I0E2e4hbRnMNscZIHSchXQ9rbbYjSx7kwON46MXmi5geu1X7b6YC0J-aErslM5KFF0DUy2NAKlFTFc1ZLhRF5uN99cBp5dDIPSW47oOcK-2aaWNLKYx6J_ub1-9gQEmWx6rtOnm_9tgovzaVNDGvJO8yp3I"/>
+<div class="flex-1">
+<p class="font-bold text-on-surface text-sm">Sarah Chen</p>
+<p class="text-xs text-error font-semibold flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-error"></span> Sick Leave
+                                        </p>
+</div>
+<span class="text-xs text-on-surface-variant">Back tomorrow</span>
+</div>
+<div class="flex items-center gap-md">
+<img alt="Member" class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of a male professional in his 40s, wearing a dark navy polo shirt. He has a warm smile and is positioned against an architectural background with glass panels and soft daylight. Cinematic lighting, sharp focus, professional corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrrmGQaXNk8ePeVRENkvoP5aMjRazmqeMMxqo6vtdshvbHwcHAFiHv8JzHMfMDKr8FhvqdgMCdvWDwEM1Ov0JXH7S6HQaL0PDg21cNoV1hY3daNDmeMpg4VY9iuZku_jIXTkzY5RBcTLofmbJ8Nq9dbrdESEDYo0D9mmciCta-dlHkvQG59ZdFcADKsIKOwQ6Cn8_wWi3_AZxY33CyFMFDC3ZCXt2uU7CB3Z_SIPrkKUVJNDOWOURcFSuA0hiL6YTUmQAhDFAEBIQ"/>
+<div class="flex-1">
+<p class="font-bold text-on-surface text-sm">Marcus Vane</p>
+<p class="text-xs text-primary font-semibold flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Vacation
+                                        </p>
+</div>
+<span class="text-xs text-on-surface-variant">Back Oct 05</span>
+</div>
+</div>
+</div>
+<div class="h-px bg-outline-variant/30"></div>
+<div class="flex flex-col gap-md">
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest">Team Calendar (Oct)</p>
+<div class="grid grid-cols-7 gap-1">
+<div class="text-[10px] text-center font-bold text-on-surface-variant">S</div>
+<div class="text-[10px] text-center font-bold text-on-surface-variant">M</div>
+<div class="text-[10px] text-center font-bold text-on-surface-variant">T</div>
+<div class="text-[10px] text-center font-bold text-on-surface-variant">W</div>
+<div class="text-[10px] text-center font-bold text-on-surface-variant">T</div>
+<div class="text-[10px] text-center font-bold text-on-surface-variant">F</div>
+<div class="text-[10px] text-center font-bold text-on-surface-variant">S</div>
+<!-- Calendar Grid Mock -->
+<div class="h-8 flex items-center justify-center text-xs text-outline-variant">29</div>
+<div class="h-8 flex items-center justify-center text-xs text-outline-variant">30</div>
+<div class="h-8 flex items-center justify-center text-xs bg-surface-container-high rounded-md">1</div>
+<div class="h-8 flex items-center justify-center text-xs bg-surface-container-high rounded-md">2</div>
+<div class="h-8 flex items-center justify-center text-xs bg-primary/20 text-primary font-bold rounded-md ring-1 ring-primary/30">3</div>
+<div class="h-8 flex items-center justify-center text-xs bg-surface-container-high rounded-md">4</div>
+<div class="h-8 flex items-center justify-center text-xs bg-surface-container-high rounded-md">5</div>
+<div class="h-8 flex items-center justify-center text-xs bg-surface-container-high rounded-md">6</div>
+<div class="h-8 flex items-center justify-center text-xs bg-surface-container-high rounded-md">7</div>
+<div class="h-8 flex items-center justify-center text-xs bg-surface-container-high rounded-md">8</div>
+<div class="h-8 flex items-center justify-center text-xs bg-surface-container-high rounded-md">9</div>
+<div class="h-8 flex items-center justify-center text-xs bg-surface-container-high rounded-md">10</div>
+<div class="h-8 flex items-center justify-center text-xs bg-surface-container-high rounded-md">11</div>
+<div class="h-8 flex items-center justify-center text-xs bg-secondary-container text-white font-bold rounded-md ring-2 ring-white">12</div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-sm p-sm border border-outline rounded-lg text-on-surface font-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+                            Export Schedule
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Only for primary screen) -->
+<button class="fixed bottom-margin-desktop right-margin-desktop w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+<span class="absolute right-16 bg-on-background text-white px-md py-xs rounded-lg text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">New Request</span>
+</button>
+<script>
+        // Simple micro-interaction for balance cards
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('translate-y-[-4px]', 'transition-transform', 'duration-300');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('translate-y-[-4px]');
+            });
+        });
+    </script>
+</body></html>

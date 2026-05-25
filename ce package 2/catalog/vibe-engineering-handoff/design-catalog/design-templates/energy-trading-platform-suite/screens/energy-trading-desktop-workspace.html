@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VoltRisk - Load Forecasts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom scrollbar for data dense areas */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #c4c6ce; /* outline-variant approximation */
+            border-radius: 4px;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f2f0f3",
+                        "outline": "#75777e",
+                        "tertiary-fixed": "#ffdcc1",
+                        "on-secondary-container": "#fffbff",
+                        "error": "#ba1a1a",
+                        "background": "#fbf9fb",
+                        "surface-container-highest": "#e4e2e5",
+                        "on-surface": "#1b1b1e",
+                        "tertiary": "#0d0400",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#d6e3ff",
+                        "on-primary-fixed-variant": "#364764",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#0b1f3a",
+                        "on-surface-variant": "#44474d",
+                        "inverse-primary": "#b5c7ea",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "surface-dim": "#dbd9dc",
+                        "surface-tint": "#4d5f7d",
+                        "surface": "#fbf9fb",
+                        "on-primary-fixed": "#071c36",
+                        "on-primary-container": "#7587a7",
+                        "tertiary-container": "#321800",
+                        "inverse-surface": "#303033",
+                        "secondary-container": "#4069f2",
+                        "surface-container-high": "#e9e7ea",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-bright": "#fbf9fb",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-container": "#efedf0",
+                        "surface-container-low": "#f5f3f6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#b5c7ea",
+                        "secondary": "#1d4ed8",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001551",
+                        "primary": "#000615",
+                        "outline-variant": "#c4c6ce",
+                        "on-background": "#1b1b1e",
+                        "on-tertiary-container": "#a87e59",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e4e2e5",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "tertiary-fixed-dim": "#eebd94",
+                        "on-tertiary-fixed-variant": "#613f20"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "base": "4px",
+                        "stack-sm": "8px",
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "margin": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px"
+                    },
+                    fontFamily: {
+                        "page-title": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "hero-lg": ["Inter"],
+                        "data-tabular": ["IBM Plex Mono"],
+                        "body-lg": ["Inter"],
+                        "section-title": ["Inter"],
+                        "data-compact": ["IBM Plex Mono"]
+                    },
+                    fontSize: {
+                        "page-title": ["28px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "hero-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "data-tabular": ["14px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "section-title": ["22px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "data-compact": ["12px", { "lineHeight": "1", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body data-show-widget="true" class="bg-background text-on-surface font-body-md text-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar (JSON Component) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-64 p-stack-md z-40 bg-surface-container dark:bg-surface-container border-r border-outline-variant dark:border-outline pt-[88px]">
+<!-- Header (handled by TopNav in this layout mostly, but keeping JSON structure for SideNav brand if needed. Moved down via pt-[88px] to clear TopNav) -->
+<div class="mb-stack-lg px-stack-sm hidden">
+<h1 class="text-section-title font-page-title font-black text-primary dark:text-primary-fixed">VoltRisk</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Energy Trading Desk</p>
+</div>
+<button class="w-full mb-stack-md py-stack-sm px-gutter bg-primary text-on-primary rounded-lg text-label-sm font-label-sm flex justify-center items-center gap-stack-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+            New Trade
+        </button>
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col gap-base">
+<!-- Tab: Forecasts (ACTIVE) -->
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm bg-secondary-container text-on-secondary-container font-semibold rounded-lg scale-95 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span class="text-label-sm font-label-sm uppercase">Forecasts</span>
+</a>
+</li>
+<!-- Tab: Bids (INACTIVE) -->
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest transition-all scale-95 active:scale-90 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+<span class="text-label-sm font-label-sm uppercase">Bids</span>
+</a>
+</li>
+<!-- Tab: Prices -->
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest transition-all scale-95 active:scale-90 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-label-sm font-label-sm uppercase">Prices</span>
+</a>
+</li>
+<!-- Tab: Exposure -->
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest transition-all scale-95 active:scale-90 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="text-label-sm font-label-sm uppercase">Exposure</span>
+</a>
+</li>
+<!-- Tab: Accounts -->
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest transition-all scale-95 active:scale-90 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+<span class="text-label-sm font-label-sm uppercase">Accounts</span>
+</a>
+</li>
+<!-- Tab: Transactions -->
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest transition-all scale-95 active:scale-90 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+<span class="text-label-sm font-label-sm uppercase">Transactions</span>
+</a>
+</li>
+<!-- Tab: Risk -->
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest transition-all scale-95 active:scale-90 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">security</span>
+<span class="text-label-sm font-label-sm uppercase">Risk</span>
+</a>
+</li>
+<!-- Tab: Approvals -->
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest transition-all scale-95 active:scale-90 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span class="text-label-sm font-label-sm uppercase">Approvals</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto pt-stack-md border-t border-outline-variant">
+<ul class="flex flex-col gap-base">
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:bg-surface-container-high transition-all scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-label-sm font-label-sm uppercase">Settings</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- TopNavBar (JSON Component) -->
+<header class="flex justify-between items-center w-full px-margin h-16 fixed top-0 z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline flat no shadows">
+<div class="flex items-center gap-margin">
+<!-- Brand -->
+<div class="text-section-title font-page-title font-bold text-primary dark:text-primary-fixed w-48">
+                VoltRisk Master
+            </div>
+<!-- Search Bar (on_left) -->
+<div class="relative hidden lg:block w-96 text-label-sm font-label-sm">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-[10px] focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary text-on-surface placeholder:text-outline transition-all" placeholder="Search portfolios, nodes, or IDs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<!-- Trailing Icons -->
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full p-2 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full p-2 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<!-- Profile -->
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-sm font-label-sm border border-outline-variant cursor-pointer">
+                JD
+            </div>
+</div>
+</header>
+<!-- Main Content Wrapper -->
+<main class="flex-1 ml-64 mt-16 p-margin flex flex-col gap-margin h-[calc(100vh-64px)] overflow-hidden bg-background">
+<!-- Page Header -->
+<div class="flex justify-between items-end shrink-0">
+<div>
+<h2 class="text-page-title font-page-title text-on-surface">Load Forecasts &amp; Bids</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Real-time load predictions vs active market positions.</p>
+</div>
+<div class="flex gap-gutter">
+<button class="px-4 py-2 border border-outline-variant text-on-surface bg-surface-container-lowest rounded-lg text-label-sm font-label-sm uppercase hover:bg-surface-container-low transition-colors flex items-center gap-2 font-medium">
+<span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                    Export Report
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg text-label-sm font-label-sm uppercase hover:opacity-90 transition-opacity flex items-center gap-2 font-medium shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 18px;">add_circle</span>
+                    Create New Bid
+                </button>
+</div>
+</div>
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter shrink-0">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter flex flex-col gap-stack-sm relative overflow-hidden">
+<div class="text-label-sm font-label-sm text-on-surface-variant uppercase flex justify-between items-center">
+                    System Load (ERCOT)
+                    <span class="material-symbols-outlined text-outline text-[18px]">bolt</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-hero-lg font-hero-lg text-primary tracking-tight">72,405</span>
+<span class="text-label-sm font-label-sm text-outline font-data-tabular">MW</span>
+</div>
+<div class="flex items-center gap-1 mt-1 text-data-tabular font-data-tabular">
+<span class="text-[#16a34a] flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> 1.2%</span>
+<span class="text-on-surface-variant text-data-compact font-data-compact">vs prev hour</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter flex flex-col gap-stack-sm">
+<div class="text-label-sm font-label-sm text-on-surface-variant uppercase flex justify-between items-center">
+                    Active Bids
+                    <span class="material-symbols-outlined text-outline text-[18px]">gavel</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-hero-lg font-hero-lg text-primary tracking-tight">142</span>
+<span class="text-label-sm font-label-sm text-outline font-data-tabular">Blocks</span>
+</div>
+<div class="flex items-center gap-1 mt-1 text-data-tabular font-data-tabular">
+<span class="text-outline flex items-center"><span class="material-symbols-outlined text-[14px]">horizontal_rule</span> 0.0%</span>
+<span class="text-on-surface-variant text-data-compact font-data-compact">change</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter flex flex-col gap-stack-sm">
+<div class="text-label-sm font-label-sm text-on-surface-variant uppercase flex justify-between items-center">
+                    Total Exposure
+                    <span class="material-symbols-outlined text-outline text-[18px]">monitoring</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-hero-lg font-hero-lg text-primary tracking-tight font-data-tabular">$4.2M</span>
+</div>
+<div class="flex items-center gap-1 mt-1 text-data-tabular font-data-tabular">
+<span class="text-[#dc2626] flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> 5.4%</span>
+<span class="text-on-surface-variant text-data-compact font-data-compact">intraday risk</span>
+</div>
+</div>
+</div>
+<!-- Main Workspace (Table + Drawer) -->
+<div class="flex gap-gutter flex-1 min-h-0">
+<!-- Table Section -->
+<div class="flex-1 bg-surface-container-lowest rounded-xl border border-outline-variant flex flex-col overflow-hidden">
+<div class="px-gutter py-stack-md border-b border-outline-variant bg-[#F1F5F9] flex justify-between items-center shrink-0">
+<h3 class="text-body-md font-body-md font-semibold text-on-surface">Active Forecast Models</h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface border border-outline-variant rounded text-data-compact font-data-compact text-on-surface-variant cursor-pointer hover:bg-surface-container-low">Filter</span>
+</div>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-lowest border-b border-outline-variant z-10">
+<tr>
+<th class="px-gutter py-3 text-label-sm font-label-sm text-[#64748B] uppercase font-medium">Forecast ID</th>
+<th class="px-gutter py-3 text-label-sm font-label-sm text-[#64748B] uppercase font-medium">Region</th>
+<th class="px-gutter py-3 text-label-sm font-label-sm text-[#64748B] uppercase font-medium">Target Date</th>
+<th class="px-gutter py-3 text-label-sm font-label-sm text-[#64748B] uppercase font-medium text-right">Predicted Load (MW)</th>
+<th class="px-gutter py-3 text-label-sm font-label-sm text-[#64748B] uppercase font-medium text-center">Confidence</th>
+<th class="px-gutter py-3 text-label-sm font-label-sm text-[#64748B] uppercase font-medium">Status</th>
+</tr>
+</thead>
+<tbody class="text-data-tabular font-data-tabular">
+<!-- Row 1 (Active/Selected state mock) -->
+<tr class="bg-secondary/5 border-b border-outline-variant/50 hover:bg-surface-container-low cursor-pointer transition-colors">
+<td class="px-gutter py-4 font-medium text-secondary">FCST-882A</td>
+<td class="px-gutter py-4 text-on-surface">ERCOT-NORTH</td>
+<td class="px-gutter py-4 text-on-surface-variant">2023-10-27 14:00</td>
+<td class="px-gutter py-4 text-on-surface text-right">18,450.5</td>
+<td class="px-gutter py-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<div class="w-16 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-[#16a34a] h-full" style="width: 92%"></div>
+</div>
+<span class="text-data-compact font-data-compact text-outline">92%</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-2 py-1 rounded bg-[#16a34a]/10 text-[#16a34a] text-data-compact font-data-compact uppercase border border-[#16a34a]/20">Active</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container-low cursor-pointer transition-colors">
+<td class="px-gutter py-4 text-on-surface">FCST-882B</td>
+<td class="px-gutter py-4 text-on-surface">PJM-WEST</td>
+<td class="px-gutter py-4 text-on-surface-variant">2023-10-27 15:00</td>
+<td class="px-gutter py-4 text-on-surface text-right">32,100.0</td>
+<td class="px-gutter py-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<div class="w-16 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-[#eab308] h-full" style="width: 78%"></div>
+</div>
+<span class="text-data-compact font-data-compact text-outline">78%</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-2 py-1 rounded bg-[#eab308]/10 text-[#eab308] text-data-compact font-data-compact uppercase border border-[#eab308]/20">Review</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-surface/50 border-b border-outline-variant/50 hover:bg-surface-container-low cursor-pointer transition-colors">
+<td class="px-gutter py-4 text-on-surface">FCST-882C</td>
+<td class="px-gutter py-4 text-on-surface">CAISO-NP15</td>
+<td class="px-gutter py-4 text-on-surface-variant">2023-10-27 16:00</td>
+<td class="px-gutter py-4 text-on-surface text-right">12,420.2</td>
+<td class="px-gutter py-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<div class="w-16 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-[#16a34a] h-full" style="width: 88%"></div>
+</div>
+<span class="text-data-compact font-data-compact text-outline">88%</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-2 py-1 rounded bg-[#16a34a]/10 text-[#16a34a] text-data-compact font-data-compact uppercase border border-[#16a34a]/20">Active</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container-low cursor-pointer transition-colors text-outline">
+<td class="px-gutter py-4">FCST-881A</td>
+<td class="px-gutter py-4">MISO-IL</td>
+<td class="px-gutter py-4">2023-10-26 14:00</td>
+<td class="px-gutter py-4 text-right">24,500.0</td>
+<td class="px-gutter py-4 text-center">
+<div class="flex items-center justify-center gap-2 opacity-50">
+<div class="w-16 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-outline h-full" style="width: 95%"></div>
+</div>
+<span class="text-data-compact font-data-compact">95%</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-2 py-1 rounded bg-surface-variant text-on-surface-variant text-data-compact font-data-compact uppercase border border-outline-variant">Settled</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Detail Drawer (Right side, Open state) -->
+<div class="w-[400px] bg-surface-container-lowest rounded-xl border border-outline-variant flex flex-col shrink-0 overflow-hidden shadow-[0px_10px_15px_-3px_rgba(11,31,58,0.05)]">
+<!-- Drawer Header -->
+<div class="px-margin py-gutter border-b border-outline-variant flex justify-between items-center bg-[#F1F5F9]">
+<div>
+<h4 class="text-label-sm font-label-sm uppercase text-outline tracking-wider">Model Details</h4>
+<div class="text-section-title font-page-title font-bold text-on-surface mt-1 font-data-tabular">FCST-882A</div>
+</div>
+<button class="p-1 rounded hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Drawer Content Scrollable -->
+<div class="flex-1 overflow-y-auto p-margin flex flex-col gap-margin">
+<!-- Metadata Grid -->
+<div class="grid grid-cols-2 gap-y-stack-md gap-x-gutter">
+<div>
+<div class="text-label-sm font-label-sm text-outline uppercase mb-1">Region</div>
+<div class="text-body-md font-body-md font-medium text-on-surface">ERCOT-NORTH</div>
+</div>
+<div>
+<div class="text-label-sm font-label-sm text-outline uppercase mb-1">Target Horizon</div>
+<div class="text-data-tabular font-data-tabular text-on-surface">H-2 to H+4</div>
+</div>
+<div>
+<div class="text-label-sm font-label-sm text-outline uppercase mb-1">Algorithm</div>
+<div class="text-body-md font-body-md text-on-surface">Gradient Boost V4</div>
+</div>
+<div>
+<div class="text-label-sm font-label-sm text-outline uppercase mb-1">Last Updated</div>
+<div class="text-data-tabular font-data-tabular text-on-surface">10:42:05 AM</div>
+</div>
+</div>
+<hr class="border-outline-variant"/>
+<!-- Chart Section (Mock CSS Line Chart) -->
+<div class="flex flex-col gap-stack-sm">
+<div class="flex justify-between items-center">
+<h5 class="text-body-md font-body-md font-semibold text-on-surface">Load vs. Time Horizon</h5>
+<span class="text-data-compact font-data-compact text-outline uppercase bg-surface p-1 rounded">Real-time</span>
+</div>
+<div class="h-48 border border-outline-variant rounded-lg bg-surface relative overflow-hidden p-4 flex flex-col justify-end gap-1">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none opacity-20">
+<div class="w-full border-t border-outline border-dashed"></div>
+<div class="w-full border-t border-outline border-dashed"></div>
+<div class="w-full border-t border-outline border-dashed"></div>
+<div class="w-full border-t border-outline border-dashed"></div>
+</div>
+<!-- Mock Bars/Points -->
+<div class="flex justify-between items-end h-full z-10 px-2 gap-2 relative">
+<!-- A simple SVG to draw a line would be ideal, using flex heights to simulate bars for purely CSS approach to respect constraints safely -->
+<div class="w-full bg-[#b5c7ea] rounded-t-sm relative group cursor-crosshair" style="height: 40%">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-data-compact font-data-compact px-2 py-1 rounded">16k</div>
+</div>
+<div class="w-full bg-[#b5c7ea] rounded-t-sm relative group cursor-crosshair" style="height: 55%"></div>
+<div class="w-full bg-[#b5c7ea] rounded-t-sm relative group cursor-crosshair" style="height: 70%"></div>
+<div class="w-full bg-secondary rounded-t-sm relative group cursor-crosshair" style="height: 85%">
+<div class="absolute -top-2 left-1/2 w-2 h-2 bg-secondary rounded-full border-2 border-surface -translate-x-1/2"></div>
+</div>
+<div class="w-full bg-surface-tint opacity-30 rounded-t-sm relative" style="height: 75%"></div>
+<div class="w-full bg-surface-tint opacity-30 rounded-t-sm relative" style="height: 60%"></div>
+</div>
+<!-- X Axis Labels -->
+<div class="flex justify-between text-data-compact font-data-compact text-outline mt-2 px-2 z-10">
+<span>H-2</span>
+<span>H-1</span>
+<span>H</span>
+<span class="font-bold text-secondary">H+1</span>
+<span>H+2</span>
+<span>H+3</span>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="mt-auto pt-gutter flex gap-stack-sm">
+<button class="flex-1 py-2 bg-surface border border-outline-variant text-on-surface rounded-lg text-label-sm font-label-sm hover:bg-surface-container-low transition-colors text-center font-medium">
+                            Adjust Model
+                        </button>
+<button class="flex-1 py-2 bg-primary text-on-primary rounded-lg text-label-sm font-label-sm hover:opacity-90 transition-opacity text-center font-medium">
+                            Generate Bid
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

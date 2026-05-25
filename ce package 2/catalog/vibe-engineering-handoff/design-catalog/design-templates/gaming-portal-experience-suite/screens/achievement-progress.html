@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Achievement Detail - Starfield</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#25005a",
+                      "surface-tint": "#d2bbff",
+                      "primary-container": "#7c3aed",
+                      "on-primary": "#3f008e",
+                      "on-surface-variant": "#ccc3d8",
+                      "surface-container-highest": "#37333e",
+                      "surface-bright": "#3c3742",
+                      "surface-container-high": "#2c2833",
+                      "on-tertiary-fixed-variant": "#713700",
+                      "on-secondary": "#650031",
+                      "tertiary-container": "#a15100",
+                      "tertiary-fixed": "#ffdcc6",
+                      "error-container": "#93000a",
+                      "secondary-container": "#be0062",
+                      "outline-variant": "#4a4455",
+                      "on-tertiary-container": "#ffe0cd",
+                      "on-secondary-fixed": "#3f001c",
+                      "secondary-fixed": "#ffd9e2",
+                      "on-secondary-container": "#ffd0dc",
+                      "outline": "#958da1",
+                      "tertiary": "#ffb784",
+                      "inverse-surface": "#e8dfee",
+                      "on-surface": "#e8dfee",
+                      "on-primary-container": "#ede0ff",
+                      "surface-container-lowest": "#100d16",
+                      "secondary-fixed-dim": "#ffb1c7",
+                      "surface-container": "#221e28",
+                      "secondary": "#ffb1c7",
+                      "on-secondary-fixed-variant": "#8e0048",
+                      "inverse-primary": "#732ee4",
+                      "primary": "#d2bbff",
+                      "on-tertiary": "#4f2500",
+                      "surface-container-low": "#1d1a24",
+                      "surface": "#15121b",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "primary-fixed-dim": "#d2bbff",
+                      "on-error": "#690005",
+                      "primary-fixed": "#eaddff",
+                      "on-tertiary-fixed": "#301400",
+                      "error": "#ffb4ab",
+                      "on-error-container": "#ffdad6",
+                      "inverse-on-surface": "#332f39",
+                      "background": "#15121b",
+                      "tertiary-fixed-dim": "#ffb784",
+                      "surface-variant": "#37333e",
+                      "surface-dim": "#15121b",
+                      "on-background": "#e8dfee"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "margin-desktop": "32px",
+                      "lg": "32px",
+                      "md": "24px",
+                      "xl": "48px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "sm": "16px",
+                      "xs": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-hero": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "stats-numeric": [
+                              "IBM Plex Sans"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-hero": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "750"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "stats-numeric": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(44, 40, 51, 0.6); /* surface-container-high with opacity */
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-modal {
+            background: rgba(29, 26, 36, 0.8); /* surface-container-low with opacity */
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.15); /* Primary tinted shadow */
+        }
+
+        .inner-glow {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        /* Progress Bar Animation */
+        @keyframes fillProgress {
+            from { width: 0; }
+            to { width: 85%; }
+        }
+        .progress-fill {
+            animation: fillProgress 1.5s ease-out forwards;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation (Mobile App Bar Style) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-md shadow-primary-fixed-dim/10">
+<button aria-label="Go back" class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95 flex items-center justify-center p-2 -ml-2">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary truncate px-4">Starfield Achievements</h1>
+<div class="flex items-center gap-2">
+<button aria-label="Share" class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95 flex items-center justify-center p-2 -mr-2">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 mt-16 mb-24 px-margin-mobile py-lg overflow-y-auto">
+<!-- Hero / Progress Section -->
+<section class="glass-modal rounded-xl p-6 mb-8 inner-glow relative overflow-hidden">
+<!-- Abstract background accent inside card -->
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-[64px] pointer-events-none"></div>
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-24 h-24 rounded-2xl overflow-hidden mb-4 border-2 border-primary/30 shadow-[0_0_24px_rgba(124,58,237,0.3)]">
+<img alt="Starfield Game Icon" class="w-full h-full object-cover" data-alt="A highly detailed close-up of a futuristic space helmet visor reflecting a vast, starry galaxy. The lighting is dramatic, with deep cosmic blues and purples contrasting against the sleek, metallic texture of the helmet. The mood is epic and exploratory, fitting a premium gaming aesthetic. A subtle, modern glassmorphism overlay adds depth to the overall composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQPZXXLHge_GVjbbEGd_onzSYaGAakePkk-gPReF2iqe-J1ggejNe3fCJwXTgFrV89OaRxswLZPt42pDmMVsU8D2vERt_Ev5D4SONxIDSjcdKLUDgeNdGpSDQ1oreCbfIsjhvFIBMAVPXk20viKG-9VUF3uuyKUaIMToNi6jY9g3vxrnWpuUyp-JDI1Y-5bLrWZXoQATDFLAStfRPRV_aj3u05E-R5ouiewnc3sRN1Iec7NwZWkFArTXeyFhEOnDWtqqvmFE1OdDMa"/>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">Completion Rate</h2>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="font-display-hero text-display-hero text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">85%</span>
+<span class="font-body-md text-body-md text-on-surface-variant">42/50 unlocked</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden inner-glow">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary-container rounded-full progress-fill relative">
+<!-- Shimmer effect on progress bar -->
+<div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+<div class="w-full flex justify-between mt-2 font-label-caps text-label-caps text-on-surface-variant">
+<span>NOVICE</span>
+<span class="text-primary">LEGEND</span>
+</div>
+</div>
+</section>
+<!-- Unlocked Achievements Section -->
+<section class="mb-8">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Unlocks</h3>
+<span class="font-label-caps text-label-caps text-primary px-3 py-1 bg-primary-container/20 rounded-full border border-primary/30">LATEST</span>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Achievement Card 1 -->
+<div class="glass-panel rounded-lg p-4 flex gap-4 items-start active:scale-[0.98] transition-transform cursor-pointer group">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 border border-primary/20 group-hover:border-primary/50 transition-colors relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="rocket_launch" data-weight="fill" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-lg text-body-lg text-on-surface truncate group-hover:text-primary transition-colors">Into the Unknown</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mt-1">Complete your first grav jump outside the Alpha Centauri system.</p>
+<div class="flex items-center gap-2 mt-2 font-label-caps text-label-caps text-outline">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span>2d ago</span>
+<span class="w-1 h-1 rounded-full bg-outline mx-1"></span>
+<span class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[14px]" data-icon="emoji_events">emoji_events</span>
+                                50 G
+                            </span>
+</div>
+</div>
+</div>
+<!-- Achievement Card 2 -->
+<div class="glass-panel rounded-lg p-4 flex gap-4 items-start active:scale-[0.98] transition-transform cursor-pointer group">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 border border-primary/20 group-hover:border-primary/50 transition-colors relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="construction" data-weight="fill" style="font-variation-settings: 'FILL' 1;">construction</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-lg text-body-lg text-on-surface truncate group-hover:text-primary transition-colors">Chief Engineer</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mt-1">Modify 50 weapons or armor pieces at workbenches.</p>
+<div class="flex items-center gap-2 mt-2 font-label-caps text-label-caps text-outline">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span>5d ago</span>
+<span class="w-1 h-1 rounded-full bg-outline mx-1"></span>
+<span class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[14px]" data-icon="emoji_events">emoji_events</span>
+                                20 G
+                            </span>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-3 rounded-full border border-outline-variant text-on-surface-variant font-body-md text-body-md hover:bg-surface-container-high hover:text-on-surface transition-colors">
+                View All Unlocked (42)
+            </button>
+</section>
+<!-- Locked / Hidden Achievements Section -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Locked Achievements</h3>
+<div class="flex flex-col gap-4 opacity-75">
+<!-- Locked Achievement Card -->
+<div class="bg-surface-container-low rounded-lg p-4 flex gap-4 items-center border border-white/5 grayscale-[50%]">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 opacity-50">
+<span class="material-symbols-outlined text-outline text-3xl" data-icon="lock">lock</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-lg text-body-lg text-on-surface truncate">Stellar Explorer</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1 mt-1">Visit all 100 star systems.</p>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-3">
+<div class="h-full bg-outline-variant rounded-full" style="width: 65%;"></div>
+</div>
+<div class="text-right mt-1 font-stats-numeric text-stats-numeric text-outline-variant text-[12px]">65/100</div>
+</div>
+</div>
+<!-- Hidden Achievement Card -->
+<div class="bg-surface-container-low rounded-lg p-4 flex gap-4 items-center border border-dashed border-outline-variant/50 relative overflow-hidden">
+<!-- Subtle stripe pattern for hidden state -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #ffffff 10px, #ffffff 20px);"></div>
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline-variant text-3xl" data-icon="visibility_off">visibility_off</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-lg text-body-lg text-on-surface italic">Hidden Achievement</h4>
+<p class="font-body-md text-body-md text-outline-variant line-clamp-1 mt-1">Keep playing to discover this secret.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Contextual suppression overridden as this is an explicit instruction for mobile nav structure, though typically details hide nav. Adhering to prompt requirement "Uses bottom navigation") -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/80 backdrop-blur-xl pb-safe pt-2 px-2 shadow-[0_-4px_24px_rgba(0,0,0,0.5)] md:hidden border-t-0" style="padding-bottom: env(safe-area-inset-bottom, 16px);">
+<div class="flex justify-around items-center">
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="home">home</span>
+<span class="font-label-caps text-[10px]">Home</span>
+</a>
+<!-- Active Tab: Achievements (Intent matching "Achievements" detail view) -->
+<a class="flex flex-col items-center gap-1 p-2 text-primary font-bold" href="#">
+<div class="bg-primary-container/30 p-1.5 rounded-full mb-0.5 border border-primary/20">
+<span class="material-symbols-outlined text-2xl" data-icon="emoji_events" data-weight="fill" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<span class="font-label-caps text-[10px]">Trophies</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="sports_esports">sports_esports</span>
+<span class="font-label-caps text-[10px]">Library</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="person">person</span>
+<span class="font-label-caps text-[10px]">Profile</span>
+</a>
+</div>
+</nav>
+<style>
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</body></html>

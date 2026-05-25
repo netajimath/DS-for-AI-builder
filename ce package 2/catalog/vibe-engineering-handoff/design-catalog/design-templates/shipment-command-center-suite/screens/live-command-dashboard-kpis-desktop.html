@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Control Tower | Global Logistics Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-primary-container": "#7c839b",
+                        "background": "#f8f9ff",
+                        "on-background": "#0b1c30",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "surface-tint": "#565e74",
+                        "primary": "#000000",
+                        "secondary-container": "#4069f2",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed": "#9cf2e8",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "on-secondary-fixed": "#001551",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "inverse-surface": "#213145",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed": "#dce1ff",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-container": "#e5eeff",
+                        "secondary": "#1d4ed8",
+                        "outline": "#76777d",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-container": "#00201d",
+                        "on-surface-variant": "#45464d",
+                        "on-surface": "#0b1c30",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary-container": "#389189",
+                        "primary-fixed": "#dae2fd",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "primary-container": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "4px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "technical-label": ["IBM Plex Mono"],
+                        "technical-data": ["IBM Plex Mono"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "technical-label": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                        "technical-data": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-surface overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full h-16 flex items-center justify-between px-6 z-50 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Control Tower</h1>
+<div class="hidden md:flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded border border-outline-variant w-96">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none text-body-base focus:ring-0 w-full placeholder:text-on-surface-variant" placeholder="Track Shipment, Container, or Fleet ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help">help</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Professional portrait of a logistics operational manager in a clean, high-tech corporate office environment. The lighting is soft and natural, emphasizing a professional and authoritative atmosphere. The color palette is composed of muted blues and crisp whites, reflecting a modern and efficient digital control tower aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXaMvMWzdgKa7EZOqmW0fzY0WZlG8njUaInHrW9bWVs_-aJNSZxRA3dPTh8CglgemHxj7Lm2djRdLh7DOqhbGCTi_wW9RD2xbTPsVfnl35VVypjA9pMbsvL2OaPLZC4E941KRnYqzP--MFDdsBxb0yDDyo2iZI3PW-qoyJdzcrWf_owl3vjn4m-HQsljel3mOho2AWPYzf559-GfwdUn2XSB7o3OQP0_0xEbrmmxUufHUlngipLlg3THZsCNsjlmFO4TM5sVbPeQ0"/>
+<div class="hidden lg:block">
+<p class="font-body-base font-bold text-on-surface leading-none">A. Sharma</p>
+<p class="font-technical-label text-on-surface-variant">Ops Lead</p>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 flex flex-col z-40 py-4 bg-surface-container-low border-r border-outline-variant">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-lg" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Global Logistics</h2>
+<p class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Operational View</p>
+</div>
+</div>
+</div>
+<div class="flex-1 space-y-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-primary font-bold bg-secondary-container/10 border-r-4 border-secondary cursor-pointer transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-base">Command Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-normal hover:bg-surface-container-high transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-base">Shipment Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-normal hover:bg-surface-container-high transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-body-base">Map View</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-normal hover:bg-surface-container-high transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+<span class="font-body-base">Exceptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-normal hover:bg-surface-container-high transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-base">Reports</span>
+</a>
+</div>
+<div class="mt-auto px-3 pt-4 border-t border-outline-variant/30">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant font-normal hover:bg-surface-container-high transition-all mb-1" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-body-base">Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant font-normal hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-base">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-6 h-[calc(100vh-64px)] overflow-y-auto custom-scrollbar">
+<!-- KPI Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<!-- KPI 1: In Transit -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="font-technical-label text-on-surface-variant uppercase">In Transit</span>
+<span class="material-symbols-outlined text-secondary" data-icon="local_shipping">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display-lg text-display-lg text-on-surface">1,284</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[10px] text-on-tertiary-container bg-tertiary-fixed/30 px-1.5 py-0.5 rounded font-bold">+4.2%</span>
+<span class="font-technical-data text-[11px] text-on-surface-variant">vs last 24h</span>
+</div>
+</div>
+</div>
+<!-- KPI 2: At Risk -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-lg border-l-4 border-l-error">
+<div class="flex justify-between items-start mb-2">
+<span class="font-technical-label text-error uppercase">At Risk</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display-lg text-display-lg text-on-surface">67</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[10px] text-on-error-container bg-error-container px-1.5 py-0.5 rounded font-bold">+12%</span>
+<span class="font-technical-data text-[11px] text-on-surface-variant">Critical SLA alert</span>
+</div>
+</div>
+</div>
+<!-- KPI 3: Delayed -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="font-technical-label text-on-surface-variant uppercase">Delayed</span>
+<span class="material-symbols-outlined text-outline" data-icon="schedule">schedule</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display-lg text-display-lg text-on-surface">18</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[10px] text-on-tertiary-container bg-tertiary-fixed/30 px-1.5 py-0.5 rounded font-bold">-2.1%</span>
+<span class="font-technical-data text-[11px] text-on-surface-variant">Improving trend</span>
+</div>
+</div>
+</div>
+<!-- KPI 4: Revenue at Risk -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="font-technical-label text-on-surface-variant uppercase">Revenue at Risk</span>
+<span class="material-symbols-outlined text-secondary" data-icon="payments">payments</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display-lg text-display-lg text-on-surface">₹3.8Cr</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[10px] text-on-error-container bg-error-container px-1.5 py-0.5 rounded font-bold">CRITICAL</span>
+<span class="font-technical-data text-[11px] text-on-surface-variant">Pending delivery</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dashboard Content Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Panel: Critical SLA Windows -->
+<section class="col-span-12 xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Critical SLA Windows</h3>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-technical-label">12 ACTIVE</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="font-body-sm text-secondary font-bold hover:underline">View All Exceptions</button>
+<span class="material-symbols-outlined text-outline" data-icon="filter_list">filter_list</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container text-on-surface-variant font-technical-label text-[11px] uppercase">
+<tr>
+<th class="px-6 py-3 font-semibold">Shipment ID</th>
+<th class="px-6 py-3 font-semibold">Origin / Destination</th>
+<th class="px-6 py-3 font-semibold">Carrier</th>
+<th class="px-6 py-3 font-semibold">Status</th>
+<th class="px-6 py-3 font-semibold text-right">Time Remaining</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-technical-data text-secondary">#LOG-82394-IN</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-base font-bold text-on-surface">Mumbai Hub (BOM)</span>
+<span class="text-[11px] text-on-surface-variant">→ Delhi Central (DEL)</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-base">BlueDart Pro</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-error font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                                        STALLED
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-technical-data text-error font-bold">01h 14m</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-technical-data text-secondary">#LOG-77210-EN</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-base font-bold text-on-surface">Bangalore FC</span>
+<span class="text-[11px] text-on-surface-variant">→ Chennai Port</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-base">Delhivery X</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-secondary font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        IN-TRANSIT
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-technical-data text-on-surface-variant font-bold">03h 45m</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-technical-data text-secondary">#LOG-90032-EX</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-base font-bold text-on-surface">Pune Plant A</span>
+<span class="text-[11px] text-on-surface-variant">→ Hyderabad DC</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-base">Rivigo Prime</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-on-tertiary-container font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                                        LOADING
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-technical-data text-on-surface-variant font-bold">05h 22m</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-technical-data text-secondary">#LOG-66129-IN</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-base font-bold text-on-surface">Ahmedabad Hub</span>
+<span class="text-[11px] text-on-surface-variant">→ Kolkata Main</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-base">BlueDart Pro</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-error font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                                        EXCEPTION
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-technical-data text-error font-bold">00h 42m</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-technical-data text-secondary">#LOG-55091-MH</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-base font-bold text-on-surface">Jaipur DC</span>
+<span class="text-[11px] text-on-surface-variant">→ Indore Warehouse</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-base">Gati Ltd.</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-secondary font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        IN-TRANSIT
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-technical-data text-on-surface-variant font-bold">08h 15m</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-auto p-4 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="font-technical-label text-on-surface-variant text-[10px]">CRITICAL</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-technical-label text-on-surface-variant text-[10px]">NORMAL</span>
+</div>
+</div>
+<p class="font-body-sm text-on-surface-variant italic">Data updated 2 minutes ago</p>
+</div>
+</section>
+<!-- Right Panel: AI Recommendation & Route View -->
+<aside class="col-span-12 xl:col-span-4 space-y-6">
+<!-- AI Panel -->
+<div class="bg-primary-container text-on-primary-fixed border border-primary p-6 rounded-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-20 transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-6xl" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="neurology">neurology</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-white">AI Routing Insight</h3>
+</div>
+<p class="font-body-base text-on-primary-container mb-4 leading-relaxed">
+                        Anomalous traffic density detected on <span class="text-white font-bold">NH-48 corridor</span> near Vadodara. System predicts a 140-minute delay for heavy haulers.
+                    </p>
+<div class="bg-surface-container-lowest/10 p-4 rounded border border-white/20 mb-6">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed mt-1" data-icon="splitscreen">splitscreen</span>
+<div>
+<p class="font-body-base text-white font-bold">Recommendation</p>
+<p class="font-body-sm text-on-primary-container">Split SKUs at Bharuch terminal. Use LCV fleet for expedited last-mile via SH-6.</p>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-secondary text-white py-2.5 rounded font-bold text-body-base hover:bg-secondary-container transition-all">Apply Routing</button>
+<button class="px-4 py-2.5 rounded border border-white/30 text-white font-bold text-body-base hover:bg-white/10">Dismiss</button>
+</div>
+</div>
+<!-- Carrier Health mini-card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Carrier Health</h4>
+<span class="material-symbols-outlined text-outline" data-icon="more_vert">more_vert</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded bg-surface-container-low border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-white flex items-center justify-center font-bold text-secondary border border-outline-variant">BD</div>
+<div>
+<p class="font-body-base font-bold text-on-surface">BlueDart</p>
+<p class="font-technical-label text-on-surface-variant">98.2% OTD</p>
+</div>
+</div>
+<div class="h-1.5 w-16 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-container" style="width: 98%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded bg-surface-container-low border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-white flex items-center justify-center font-bold text-secondary border border-outline-variant">DL</div>
+<div>
+<p class="font-body-base font-bold text-on-surface">Delhivery</p>
+<p class="font-technical-label text-on-surface-variant">84.5% OTD</p>
+</div>
+</div>
+<div class="h-1.5 w-16 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 84%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded bg-surface-container-low border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-white flex items-center justify-center font-bold text-secondary border border-outline-variant">RG</div>
+<div>
+<p class="font-body-base font-bold text-on-surface">Rivigo</p>
+<p class="font-technical-label text-on-surface-variant">92.1% OTD</p>
+</div>
+</div>
+<div class="h-1.5 w-16 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 92%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Widget -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden h-64 relative">
+<img alt="Operational Map" class="w-full h-full object-cover" data-alt="A highly detailed dark-mode digital map of a major highway corridor, featuring illuminated polyline routes in vibrant teal and pulsing red exception markers. The aesthetic is purely operational, with a sophisticated tech-driven look, showing data-rich overlays and logistics nodes. The scene is lit with a cool, cinematic blue glow against a slate navy background." data-location="Mumbai" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVudy8Y0P4Kxv0KQOhcJCPaJyfqnk_gauY4vSTXZ84nmNYUBTmRHTE7VQRIuR1EZIwwGyO6dtXKntHxsaTJCNs8KL6Swxh4TnxsWuOUkoQMD-SNICXfI7TsjrcoGSFIrWv5IRzGv0jqNHdICMj_CqKYNEOm8L6-msBycHHMEkXqd6byRJr_AfW5ufQBErZzb8fOSYeQK6eQgF_NQgaubDN06-7OsqkpdCg1vxNXRfXMG6ZAI676SrWjK6mFq4kYCoK7ipFdhNMprU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/50 to-transparent flex items-end p-4">
+<div class="bg-surface-container-lowest/90 backdrop-blur p-3 rounded border border-outline-variant w-full">
+<div class="flex items-center justify-between mb-2">
+<span class="font-technical-label text-on-surface">NH-48 LIVE FEED</span>
+<span class="flex items-center gap-1 text-[10px] text-error font-bold"><span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span> CONGESTED</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Heavy congestion at Vapi Toll Plaza. Redirecting 4 units.</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for KPI card hover
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'all 0.2s ease-out';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Dynamic time update
+        setInterval(() => {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            // This is a placeholder for real-time status updates
+        }, 60000);
+    </script>
+</body></html>

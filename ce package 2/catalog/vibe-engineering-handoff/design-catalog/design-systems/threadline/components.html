@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ThreadLine — components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+ * ThreadLine — tokens.css
+ * Async team messaging. Channel-first, noise-reducing.
+ * Vibe Design System — vibe-design-system/v1
+ * "Less noise. More signal."
+ */
+:root {
+  --bg-page:       #FFFFFF;
+  --bg-surface:    #FFFFFF;
+  --bg-sunken:     #F8F8F8;
+  --bg-sidebar:    #1A0034;
+  --bg-sidebar-hover: rgba(255,255,255,.08);
+  --bg-sidebar-active: rgba(255,255,255,.14);
+  --bg-field:      #FFFFFF;
+  --text-primary:      #1D1C1D;
+  --text-secondary:    #616061;
+  --text-tertiary:     #9E9D9E;
+  --text-on-brand:     #FFFFFF;
+  --text-sidebar:      rgba(255,255,255,.72);
+  --text-sidebar-active: #FFFFFF;
+  --text-link:         var(--brand);
+  --border:            #DDDDDD;
+  --border-subtle:     #EBEBEB;
+  --border-divider:    #F3F3F3;
+  --border-focus:      var(--brand);
+  --brand:         #1D9E75;
+  --brand-hover:   #198b66;
+  --brand-pressed: #167b5b;
+  --brand-subtle:  #e3f3ee;
+  --text-on-brand: #1a1a1a;
+  --text-link:     var(--brand);
+  --border-focus:  var(--brand);
+  --focus-ring:    0 0 0 3px #77c4ac88;
+  --ok-fg:#007A5A; --ok-bg:#E8F5F1; --ok-bd:#007A5A;
+  --warn-fg:#ECB22E; --warn-bg:#FDF5E4; --warn-bd:#ECB22E;
+  --err-fg:#E01E5A; --err-bg:#FEE8EF; --err-bd:#E01E5A;
+  --crit-fg:#9B0000; --crit-bg:#FEE8EF; --crit-bd:#9B0000;
+  --info-fg:#1D9E75; --info-bg:#e8f5f1; --info-bd:#1D9E75;
+  --mention-bg: #FFF8E6;
+  --reaction-bg: #F3F3F3;
+  --font-display: Inter, system-ui, sans-serif;
+  --font-body:    Inter, system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px;
+  --space-20:20px; --space-24:24px; --space-32:32px; --space-48:48px;
+  --radius-control:4px; --radius-card:8px; --radius-overlay:12px; --radius-pill:9999px;
+  --shadow-ring: 0 0 0 1px var(--border);
+  --shadow-1:    0 1px 4px rgba(0,0,0,.08);
+  --shadow-2:    0 4px 12px rgba(0,0,0,.10);
+  --shadow-3:    0 12px 28px rgba(0,0,0,.14);
+  --motion-fast:80ms; --motion-standard:160ms; --ease:cubic-bezier(.2,0,0,1);
+}
+[data-theme="aubergine-dark"] {
+  --brand:#27B99A;--brand-hover:#22a287;--brand-pressed:#1e9078;
+  --brand-subtle:#e5f6f2;--text-on-brand:#1a1a1a;
+  --focus-ring:0 0 0 3px #7dd5c288;
+}
+[data-theme="ocean"] {
+  --brand:#0077B5;--brand-hover:#00689f;--brand-pressed:#005c8d;
+  --brand-subtle:#e0eef6;--text-on-brand:#ffffff;
+  --focus-ring:0 0 0 3px #66add288;
+}
+[data-theme="slate"] {
+  --brand:#3B4A6B;--brand-hover:#33415e;--brand-pressed:#2e3953;
+  --brand-subtle:#e7e9ed;--text-on-brand:#ffffff;
+  --focus-ring:0 0 0 3px #8992a688;
+}
+
+</style>
+</head>
+<body>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg-page);color:var(--text-primary);font-size:14px}
+.layout{display:flex;height:520px;border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-2)}
+/* Sidebar */
+.sidebar{width:240px;background:var(--bg-sidebar);flex:none;display:flex;flex-direction:column;overflow:hidden}
+.ws-header{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between}
+.ws-name{font-size:15px;font-weight:700;color:var(--text-sidebar-active);cursor:pointer}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);margin-left:auto}
+.sidebar-section{padding:18px 8px 4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.4);padding-left:12px}
+.ch-item{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer;border-radius:4px;margin:0 4px;color:var(--text-sidebar);font-size:14px}
+.ch-item:hover{background:var(--bg-sidebar-hover)}
+.ch-item.active{background:var(--bg-sidebar-active);color:var(--text-sidebar-active);font-weight:700;border-left:3px solid var(--brand);padding-left:9px}
+.ch-item.unread{color:var(--text-sidebar-active);font-weight:700}
+.ch-prefix{font-size:14px;opacity:.7}
+.unread-badge{margin-left:auto;background:rgba(255,255,255,.18);color:white;border-radius:9999px;font-size:10px;font-weight:700;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.huddle{background:rgba(255,255,255,.06);padding:8px 12px;display:flex;align-items:center;gap:8px;margin-top:auto;border-top:1px solid rgba(255,255,255,.08)}
+.huddle-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+/* Main panel */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.ch-header{padding:12px 20px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:8px}
+.ch-title{font-size:16px;font-weight:700}
+.ch-desc{font-size:12px;color:var(--text-secondary);margin-left:4px}
+.messages{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:0}
+.msg-row{display:flex;gap:10px;padding:4px 0;border-radius:4px}
+.msg-row:hover{background:var(--bg-sunken)}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex:none}
+.msg-body .sender{font-size:14px;font-weight:700;display:inline;margin-right:8px}
+.msg-body .ts{font-size:11px;color:var(--text-tertiary);vertical-align:middle}
+.msg-body .text{font-size:14px;line-height:1.5;margin-top:1px}
+.mention{background:var(--mention-bg);color:var(--brand);padding:0 3px;border-radius:2px;font-weight:500}
+.code-inline{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--bg-sunken);padding:1px 4px;border-radius:3px;color:var(--text-primary)}
+.reactions{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.reaction-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:9999px;background:var(--reaction-bg);font-size:12px;cursor:pointer;border:1px solid transparent}
+.reaction-pill.mine{background:var(--brand-subtle);border-color:var(--brand);color:var(--brand)}
+.thread-reply{margin-left:46px;border-left:2px solid var(--border-subtle);padding-left:12px;margin-top:2px;margin-bottom:4px}
+.reply-count{font-size:12px;font-weight:600;color:var(--brand);cursor:pointer}
+.code-block{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--bg-sunken);border:1px solid var(--border-subtle);border-radius:4px;padding:10px 12px;margin-top:4px;line-height:1.5;white-space:pre;overflow-x:auto}
+/* Composer */
+.composer{border-top:1px solid var(--border-subtle);padding:12px 16px}
+.composer-box{border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:text}
+.composer-placeholder{font-size:14px;color:var(--text-tertiary);flex:1}
+.send-btn{width:32px;height:32px;border-radius:var(--radius-control);background:var(--brand);color:var(--text-on-brand);border:none;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+</style>
+
+<div style="padding:20px;max-width:960px;margin:0 auto">
+  <div style="font-size:18px;font-weight:600;margin-bottom:3px">ThreadLine</div>
+  <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:20px">Aubergine sidebar · teal accent · "Less noise. More signal."</div>
+
+  <div class="layout">
+    <nav class="sidebar">
+      <div class="ws-header">
+        <span class="ws-name">Meridian Team</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="status-dot"></div>
+          <span style="font-size:11px;color:var(--text-sidebar-active)">Online</span>
+        </div>
+      </div>
+      <div class="sidebar-section">Channels</div>
+      <div class="ch-item active"><span class="ch-prefix">#</span>engineering</div>
+      <div class="ch-item unread"><span class="ch-prefix">#</span>design<span class="unread-badge">4</span></div>
+      <div class="ch-item"><span class="ch-prefix">#</span>general</div>
+      <div class="ch-item"><span class="ch-prefix">#</span>product</div>
+      <div class="ch-item unread"><span class="ch-prefix">#</span>releases<span class="unread-badge">2</span></div>
+      <div class="sidebar-section">Direct messages</div>
+      <div class="ch-item"><span style="width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block;margin-right:2px"></span>Sofia A.</div>
+      <div class="ch-item"><span style="width:8px;height:8px;border-radius:50%;background:var(--border);display:inline-block;margin-right:2px"></span>Marcus W.</div>
+      <div class="huddle"><div class="huddle-dot"></div><span style="font-size:12px;color:var(--text-sidebar)">Sofia in huddle</span></div>
+    </nav>
+    <div class="main">
+      <div class="ch-header">
+        <span style="font-size:16px;color:var(--text-secondary)">#</span>
+        <span class="ch-title">engineering</span>
+        <span class="ch-desc">· Platform and backend team · 12 members</span>
+      </div>
+      <div class="messages">
+        <div class="msg-row">
+          <div class="avatar" style="background:#6050DC">SA</div>
+          <div class="msg-body" style="flex:1">
+            <span class="sender">Sofia Andersen</span><span class="ts">10:14 AM</span>
+            <div class="text">Deploying the SLA webhook handler to staging now — should be up by <span class="mention">@here</span> in ~10 min. Let me know if you see anything weird in <span class="code-inline">#releases</span>.</div>
+            <div class="reactions">
+              <div class="reaction-pill mine">🚀 2</div>
+              <div class="reaction-pill">👀 3</div>
+              <div class="reaction-pill">✅ 1</div>
+            </div>
+          </div>
+        </div>
+        <div class="thread-reply">
+          <span class="reply-count">↩ 3 replies</span>
+          <span style="font-size:12px;color:var(--text-tertiary);margin-left:8px">Last reply 2 min ago</span>
+        </div>
+        <div class="msg-row" style="margin-top:8px">
+          <div class="avatar" style="background:#1D9E75">MW</div>
+          <div class="msg-body" style="flex:1">
+            <span class="sender">Marcus Webb</span><span class="ts">10:22 AM</span>
+            <div class="text">Nice. I'll watch the webhook log. Quick reminder — <span class="mention">@sofia-a</span> the <span class="code-inline">dispatch_webhook</span> timeout is still 3s:</div>
+            <div class="code-block">WEBHOOK_TIMEOUT_MS = 3000  # increase to 5000?
+dispatch_webhook("sla.breach", payload, timeout=WEBHOOK_TIMEOUT_MS)</div>
+          </div>
+        </div>
+      </div>
+      <div class="composer">
+        <div class="composer-box">
+          <span class="composer-placeholder">Message #engineering</span>
+          <div class="send-btn">➤</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

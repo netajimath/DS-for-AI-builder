@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Content Ops Command Center</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#650031",
+                      "on-background": "#e0e2ef",
+                      "surface-bright": "#363943",
+                      "primary-fixed-dim": "#d2bbff",
+                      "secondary-container": "#be0062",
+                      "on-primary-fixed": "#25005a",
+                      "on-tertiary-fixed": "#00174b",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "secondary": "#ffb1c7",
+                      "tertiary-container": "#185ce4",
+                      "inverse-on-surface": "#2d303a",
+                      "background": "#10131c",
+                      "on-secondary-container": "#ffd0dc",
+                      "secondary-fixed-dim": "#ffb1c7",
+                      "on-surface": "#e0e2ef",
+                      "inverse-surface": "#e0e2ef",
+                      "outline": "#958da1",
+                      "surface-dim": "#10131c",
+                      "surface-container-high": "#272a34",
+                      "tertiary-fixed-dim": "#b4c5ff",
+                      "on-secondary-fixed": "#3f001c",
+                      "surface-container": "#1c1f29",
+                      "primary": "#d2bbff",
+                      "tertiary-fixed": "#dbe1ff",
+                      "on-surface-variant": "#ccc3d8",
+                      "secondary-fixed": "#ffd9e2",
+                      "outline-variant": "#4a4455",
+                      "on-secondary-fixed-variant": "#8e0048",
+                      "on-error": "#690005",
+                      "on-primary-container": "#ede0ff",
+                      "surface-variant": "#31343f",
+                      "surface-tint": "#d2bbff",
+                      "error-container": "#93000a",
+                      "surface-container-lowest": "#0b0e17",
+                      "primary-fixed": "#eaddff",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-highest": "#31343f",
+                      "primary-container": "#7c3aed",
+                      "tertiary": "#b4c5ff",
+                      "surface": "#10131c",
+                      "on-primary": "#3f008e",
+                      "surface-container-low": "#181b25",
+                      "on-tertiary-fixed-variant": "#003ea8",
+                      "on-tertiary-container": "#e0e5ff",
+                      "on-tertiary": "#002a78",
+                      "inverse-primary": "#732ee4",
+                      "error": "#ffb4ab"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "hero-gap": "48px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                      "tabular-nums": ["Inter"],
+                      "display-hero": ["Plus Jakarta Sans"],
+                      "display-hero-mobile": ["Plus Jakarta Sans"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "label-caps": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "tabular-nums": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                      "display-hero": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                      "display-hero-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                      "headline-lg-mobile": ["32px", { "lineHeight": "38px", "fontWeight": "700" }],
+                      "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(43, 48, 62, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow:focus-within, .neon-glow:hover {
+            box-shadow: 0 0 24px -4px rgba(210, 187, 255, 0.3);
+            border-color: rgba(210, 187, 255, 0.5);
+        }
+        /* Scrollbar styling for a cleaner look */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #4a4455; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #958da1; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="bg-background text-on-background h-screen w-screen overflow-hidden flex flex-col font-body-md selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar (Shared Component JSON Implementation) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-unit h-16 bg-surface/10 dark:bg-surface/10 backdrop-blur-xl border-b border-outline-variant/20 shadow-none">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed tracking-tight">OTT</h1>
+<span class="text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps uppercase ml-4 border-l border-outline-variant/30 pl-4 hidden md:block">Ops Command Center</span>
+</div>
+<div class="flex items-center gap-6">
+<button aria-label="Notifications" class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200 text-on-surface-variant dark:text-on-surface-variant hover:text-primary relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-secondary-container rounded-full"></span>
+</button>
+<button aria-label="User profile switcher" class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant/50 hover:border-primary transition-colors hover:opacity-80 active:scale-95 duration-200">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A close-up, high-key portrait of a young woman with a neutral expression, serving as a clean, professional profile avatar. The lighting is soft and even, highlighting her features against a slightly blurred, dark studio background. The color palette is muted, focusing on natural skin tones that contrast gently with the deep shadows of the high-contrast dark UI environment. The mood is calm and focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtM475Xeo9zH0UDk9bubZ51aDHM456-aOd65hZ6eHgXTDSlUOWJdoHcJFeo7j4htaR7qrtUN-S6NnZg4Cmpt1GkM-N8Z67OF89GJjbh8i55B44H3KzPLvb_Wx_MDBnK_gMhZvkGgen90uzc5tOlSX8_nF1c01rc2x_0QyO81_hSgCMmUEolmkv3omzSSsdeAHISPd86CLfpFINBLdaFjadW3eyL59IFipKH14eDSMGzQoDCAheN9JJ20r_QfCIQwPz-k-99f17s4o"/>
+</button>
+</div>
+</header>
+<!-- Main Layout Container -->
+<div class="flex flex-1 mt-16 overflow-hidden relative">
+<!-- Background Atmospheric Glow -->
+<div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-1/4 -left-1/4 w-1/2 h-1/2 bg-primary-container/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-0 right-1/4 w-1/3 h-1/3 bg-secondary-container/10 rounded-full blur-[100px]"></div>
+</div>
+<!-- Left Side Navigation (Desktop Specific) -->
+<nav class="hidden md:flex flex-col w-64 bg-surface-container/30 border-r border-outline-variant/20 z-10 glass-panel h-full py-6">
+<div class="px-6 mb-8">
+<p class="font-label-caps text-label-caps text-outline uppercase tracking-widest">Workspace</p>
+</div>
+<ul class="flex-1 space-y-2 px-3">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT bg-primary-container/20 text-primary-fixed border border-primary/20 shadow-[inset_0_0_12px_rgba(210,187,255,0.1)] transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">video_library</span>
+<span class="font-body-md text-body-md font-medium">Content Library</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="font-body-md text-body-md">Live Operations</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">Audience &amp; Users</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+</li>
+</ul>
+<div class="px-6 mt-auto">
+<a class="flex items-center gap-3 text-outline hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Workspace (Center) -->
+<main class="flex-1 flex flex-col z-10 overflow-hidden relative">
+<div class="flex-1 overflow-y-auto p-6 md:p-8 pr-96 space-y-8"> <!-- pr-96 to make room for fixed right drawer -->
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Content Library</h2>
+<p class="font-body-lg text-body-lg text-outline mt-1">Manage, moderate, and deploy assets.</p>
+</div>
+<button class="flex items-center gap-2 bg-gradient-to-br from-primary to-primary-container text-on-primary px-4 py-2 rounded-DEFAULT font-tabular-nums text-tabular-nums hover:shadow-[0_0_16px_rgba(210,187,255,0.4)] transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        New Asset
+                    </button>
+</div>
+<!-- KPI Top Row (Bento Style Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- KPI 1 -->
+<div class="glass-panel rounded-xl p-5 flex flex-col justify-between neon-glow transition-all duration-300 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-error-container/20 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-error-container/30 transition-colors"></div>
+<div class="flex justify-between items-start z-10">
+<span class="font-label-caps text-label-caps text-outline uppercase">Metadata Issues</span>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div class="mt-4 z-10 flex items-baseline gap-2">
+<span class="font-display-hero-mobile text-display-hero-mobile text-on-surface">7</span>
+<span class="font-tabular-nums text-tabular-nums text-error flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> +2</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="glass-panel rounded-xl p-5 flex flex-col justify-between neon-glow transition-all duration-300 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-primary/20 transition-colors"></div>
+<div class="flex justify-between items-start z-10">
+<span class="font-label-caps text-label-caps text-outline uppercase">Live Events Today</span>
+<span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">sensors</span>
+</div>
+<div class="mt-4 z-10 flex items-baseline gap-2">
+<span class="font-display-hero-mobile text-display-hero-mobile text-on-surface">4</span>
+<span class="font-tabular-nums text-tabular-nums text-outline">Scheduled</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="glass-panel rounded-xl p-5 flex flex-col justify-between neon-glow transition-all duration-300 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-secondary/20 transition-colors"></div>
+<div class="flex justify-between items-start z-10">
+<span class="font-label-caps text-label-caps text-outline uppercase">Moderation Queue</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim">policy</span>
+</div>
+<div class="mt-4 z-10 flex items-baseline gap-2">
+<span class="font-display-hero-mobile text-display-hero-mobile text-on-surface">23</span>
+<span class="font-tabular-nums text-tabular-nums text-outline">Pending</span>
+</div>
+</div>
+</div>
+<!-- Content Library Table Container -->
+<div class="glass-panel rounded-xl border border-outline-variant/20 flex flex-col">
+<div class="p-4 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-low/50 rounded-t-xl">
+<div class="flex items-center gap-2 bg-surface-variant/30 px-3 py-1.5 rounded-full border border-outline-variant/30">
+<span class="material-symbols-outlined text-outline text-[18px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-tabular-nums font-tabular-nums text-on-surface placeholder-outline w-48 p-0" placeholder="Search title or ID..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded-DEFAULT font-tabular-nums text-tabular-nums text-outline hover:bg-surface-variant hover:text-on-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">filter_list</span> Filter
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container-lowest/50">
+<th class="py-3 px-4 font-label-caps text-label-caps text-outline uppercase tracking-wider font-semibold">Title</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-outline uppercase tracking-wider font-semibold">Type</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-outline uppercase tracking-wider font-semibold">Status</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-outline uppercase tracking-wider font-semibold">Updated</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-outline uppercase tracking-wider font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-tabular-nums text-tabular-nums">
+<!-- Active Row -->
+<tr class="border-b border-outline-variant/10 hover:bg-surface-variant/20 transition-colors bg-primary-container/5 cursor-pointer">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-14 bg-surface-container-high rounded overflow-hidden flex-shrink-0">
+<img alt="Desert Signal Thumbnail" class="w-full h-full object-cover" data-alt="A vertical thumbnail image showing an abstract, fluid-like landscape in vibrant deep purples, neon pinks, and cyan blues. The visual mimics a cinematic, sci-fi topographical map or a surreal desert dunescape at night under alien lighting. The dark, high-contrast aesthetic perfectly aligns with the UI's glassmorphic, premium entertainment theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ5Il9YapnbiXhMNdzoAS1dUpk9eq-xGVq3H82MK-741dKdUsrKb2grzAsNR_P6t5kOIB9zt-4ojs_PmoNYWwKI-yLDMW4fk-dB93JP5AP9q0Di8JF8UljaazFkj8QunF6NKtbzZY1ZJoTAInLn1i8BK2I_HwVP5M8pXjutmPiOXtqcF-ngK7kcYtDs_wj75q33fRuSaYHm6j55im8nwPAc-kKBF8aTllFUxhw3e5ikDPLZfew6LnD5AGaSJ5WQ9OgQv0qSDNVzJo"/>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Desert Signal</p>
+<p class="text-outline text-xs mt-0.5">ID: DS-992A</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">Series</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary-fixed-dim border border-secondary-container/50 text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                                            Pending Review
+                                        </span>
+</td>
+<td class="py-3 px-4 text-outline">2 mins ago</td>
+<td class="py-3 px-4 text-right">
+<button class="text-outline hover:text-primary transition-colors p-1"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="text-outline hover:text-on-surface transition-colors p-1 ml-1"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Regular Row -->
+<tr class="border-b border-outline-variant/10 hover:bg-surface-variant/20 transition-colors cursor-pointer">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-14 bg-surface-container-high rounded overflow-hidden flex-shrink-0 relative">
+<img alt="Neon Dreams Thumbnail" class="w-full h-full object-cover" data-alt="A moody, vertical cinematic poster featuring a retro arcade or cyber-city street scene heavily lit by magenta and cyan neon signs. The image is mostly dark, with the glowing elements providing high contrast, fitting the premium, deep-navy UI backdrop. The atmosphere is tense, energetic, and distinctly modern sci-fi." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE7Lt6MzGxzNfWcO4VoMfZxPr_Tf7gA_FLIVXUquqizUYqWKKiTxr4JeQvTVsYlRHCtaDqrUJUd-1gzra_tXH51J6IDI2VoTp31NRndBrPUQYFIKXYIvHy5gYOxseUytzhrxeN6l8kgHf-1SwK34bL2dkYuMFQwAxugr92Lop8Ly3KnOXho-urxXDItlwnfDb1D_wQArEkEhjd8uaA6LxHuPd03ULqGCrHxKLCPpsSIYdzGfRHBYB_9FCzxqzOc-oammRSO4ToemU"/>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Neon Dreams</p>
+<p class="text-outline text-xs mt-0.5">ID: ND-014B</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">Movie</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant border border-outline-variant/50 text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                                            Draft
+                                        </span>
+</td>
+<td class="py-3 px-4 text-outline">1 hr ago</td>
+<td class="py-3 px-4 text-right">
+<button class="text-outline hover:text-primary transition-colors p-1"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="text-outline hover:text-on-surface transition-colors p-1 ml-1"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Regular Row -->
+<tr class="hover:bg-surface-variant/20 transition-colors cursor-pointer">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-14 bg-surface-container-high rounded overflow-hidden flex-shrink-0 relative">
+<div class="absolute top-1 left-1 bg-error text-on-error text-[8px] font-bold px-1 rounded uppercase tracking-wider">Live</div>
+<img alt="Stadium Thumbnail" class="w-full h-full object-cover" data-alt="A vibrant, wide-angle view of a massive sports stadium at night, illuminated by brilliant floodlights that cut through the darkness. The field is a lush, artificial green, contrasting sharply with the deep shadows of the stands and the night sky. The image conveys high energy and live-action immediacy, suited for a premium sports broadcasting interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAGcxaGAEiWtUIxIAj8xBs2v2ZntTGg8CvTx3XpTbVQIFiL9dNBcxDsNtJsJ3gBVDM1V6xr0bxj0KOaxgiDB9eXNsCANrL682ekqFF9hw3NZEk3aYOsZlc7SZoBgctwq2HOU_DLQ4xlvyNnnH5HvXhmWPcfYxSYOp-cHZ-PgoiAoTnj4L9sqBz3nnADYfFfE7cWd-UeuLDwr9zq5FDCHks4z-eYvP1aaX__9lbiWWiz94Q5H3yYfmrLlYXfpY3SQaR8Fjx6sfdaDI"/>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Championship Finals</p>
+<p class="text-outline text-xs mt-0.5">ID: EV-882X</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">Event</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-error-container/20 text-error border border-error/50 text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+                                            Broadcasting
+                                        </span>
+</td>
+<td class="py-3 px-4 text-outline">Now</td>
+<td class="py-3 px-4 text-right">
+<button class="text-outline hover:text-primary transition-colors p-1"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="text-outline hover:text-on-surface transition-colors p-1 ml-1"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Detail Drawer (Fixed overlay on right edge) -->
+<aside class="fixed top-16 right-0 h-[calc(100vh-4rem)] w-96 bg-surface-container/90 backdrop-blur-3xl border-l border-outline-variant/30 shadow-[-16px_0_48px_rgba(0,0,0,0.5)] z-40 flex flex-col overflow-hidden transition-transform duration-300 transform translate-x-0">
+<!-- Drawer Header / Hero -->
+<div class="relative h-48 flex-shrink-0">
+<img alt="Desert Signal Hero" class="w-full h-full object-cover" data-alt="A wide, cinematic landscape view of a surreal, glowing desert environment at twilight. Deep purple and neon magenta hues dominate the scene, highlighting fluid, dune-like abstract structures that emit a faint intrinsic light. The composition is atmospheric and mysterious, designed to sit beautifully behind dark, glassmorphic UI overlays as a premium content banner." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJVnVHsDJHzn4MkpVwxfD1S4OyuFNjkF3g0MJ86hSY5s8pAny4OFNAi_49qNe7LBw6BTGSeeIPRcZXSxt42WCWSUkkCMb_xk9xrifgY3MVvJtMIeHNBrnA-9_HI5GlgoIx-nPTxo34ewzeMyzDKVX6yK7f_W7NrIxEmBQBNFOBHr-30YSOIx01TYskpM2ujCeCZk9f86jxFSAth3T7NRe4dSse9ORm_rS9d9OZosdiCuX-vwfI7YWRRurV2Ix0dENIDnk3muM2AdM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/50 to-transparent"></div>
+<div class="absolute bottom-4 left-6 right-6">
+<span class="inline-block px-2 py-0.5 bg-primary/20 text-primary-fixed text-[10px] font-label-caps uppercase tracking-widest rounded mb-2 border border-primary/30">Series Premiere</span>
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Desert Signal</h3>
+<p class="font-tabular-nums text-tabular-nums text-outline text-sm mt-1">S1:E1 "The Anomaly"</p>
+</div>
+<button class="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface/50 backdrop-blur border border-outline-variant/30 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Drawer Content (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<!-- Quick Actions -->
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-on-primary py-2 rounded-DEFAULT font-tabular-nums font-medium text-tabular-nums hover:opacity-90 transition-opacity">Approve</button>
+<button class="flex-1 bg-surface-variant text-on-surface border border-outline-variant/30 py-2 rounded-DEFAULT font-tabular-nums font-medium text-tabular-nums hover:bg-surface-bright transition-colors">Reject</button>
+</div>
+<!-- Metadata Quality Checklist -->
+<div>
+<h4 class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-4 border-b border-outline-variant/20 pb-2">Metadata Checklist</h4>
+<ul class="space-y-3 font-tabular-nums text-tabular-nums">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="text-on-surface font-medium">Title &amp; Synopsis Localization</p>
+<p class="text-outline text-xs mt-0.5">EN, ES, FR complete.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="text-on-surface font-medium">Artwork Assets</p>
+<p class="text-outline text-xs mt-0.5">Hero, Poster, 16:9 verified.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">error</span>
+<div>
+<p class="text-secondary-fixed-dim font-medium">Age Rating &amp; Warnings</p>
+<p class="text-outline text-xs mt-0.5">Missing explicit content flag.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="text-on-surface font-medium">Closed Captions</p>
+<p class="text-outline text-xs mt-0.5">VTT files synced.</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Approval Trail -->
+<div>
+<h4 class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-4 border-b border-outline-variant/20 pb-2">Approval Trail</h4>
+<div class="relative pl-3 space-y-6 before:absolute before:inset-y-0 before:left-[11px] before:w-px before:bg-outline-variant/30">
+<!-- Timeline Item -->
+<div class="relative pl-6">
+<span class="absolute left-[-5px] top-1 w-3 h-3 rounded-full bg-secondary border-2 border-surface-container"></span>
+<p class="font-tabular-nums text-tabular-nums text-on-surface font-medium">System Flag</p>
+<p class="font-body-md text-xs text-outline mt-0.5">Automated scan detected missing rating flag.</p>
+<p class="text-[10px] text-outline/70 mt-1 uppercase tracking-wider font-label-caps">Today, 14:02</p>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-6">
+<span class="absolute left-[-5px] top-1 w-3 h-3 rounded-full bg-outline-variant border-2 border-surface-container"></span>
+<p class="font-tabular-nums text-tabular-nums text-on-surface font-medium">Ingestion Complete</p>
+<p class="font-body-md text-xs text-outline mt-0.5">Source files transferred via API.</p>
+<p class="text-[10px] text-outline/70 mt-1 uppercase tracking-wider font-label-caps">Today, 13:45</p>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-6">
+<span class="absolute left-[-5px] top-1 w-3 h-3 rounded-full bg-outline-variant border-2 border-surface-container"></span>
+<p class="font-tabular-nums text-tabular-nums text-on-surface font-medium">Record Created</p>
+<p class="font-body-md text-xs text-outline mt-0.5">Initial metadata populated by Content Provider.</p>
+<p class="text-[10px] text-outline/70 mt-1 uppercase tracking-wider font-label-caps">Yesterday, 09:12</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

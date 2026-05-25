@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conversion Studio | Content Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(118, 119, 125, 0.2);
+        }
+        .inner-glow {
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5);
+        }
+        .cta-gradient {
+            background: linear-gradient(135deg, #151b2a 0%, #316bf3 100%);
+        }
+        .action-glow {
+            box-shadow: 0 4px 14px 0 rgba(0, 81, 213, 0.25);
+        }
+        /* Custom scrollbar for light UI */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f8f9ff; }
+        ::-webkit-scrollbar-thumb { background: #c6c6cc; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#151b2a",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#76777d",
+                        "primary": "#000000",
+                        "on-background": "#0b1c30",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed-dim": "#d2bbff",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#5a00c6",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#0051d5",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-container": "#fefcff",
+                        "on-tertiary-fixed": "#25005a",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#25005a",
+                        "surface": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline-variant": "#c6c6cc",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "surface-tint": "#585e6f",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#c0c6da",
+                        "on-primary-fixed-variant": "#404757",
+                        "on-surface": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#316bf3",
+                        "on-primary-container": "#7d8496",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#151b2a",
+                        "tertiary-fixed": "#eaddff",
+                        "background": "#f8f9ff",
+                        "on-surface-variant": "#45474c",
+                        "primary-fixed": "#dce2f6",
+                        "inverse-surface": "#213145",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "primary-fixed-dim": "#c0c6da",
+                        "on-secondary-fixed": "#00174b",
+                        "on-tertiary-container": "#9863ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 backdrop-blur-xl bg-surface/80 border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-extrabold text-on-surface">Conversion Studio</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-secondary border-b-2 border-secondary pb-1 font-label-md text-label-md" href="#">Workspaces</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="#">Teams</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Ready for review</span>
+</div>
+<button class="bg-primary-container text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md font-bold active:scale-95 transition-transform shadow-sm">
+                Publish
+            </button>
+<div class="flex items-center gap-3 ml-2 border-l border-outline-variant pl-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-secondary">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-secondary">account_circle</span>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="docked left-0 h-full w-64 flex flex-col py-6 px-4 bg-surface-container-lowest border-r border-outline-variant shadow-sm shrink-0">
+<div class="flex flex-col gap-1 mb-8">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-[20px]">edit_note</span>
+</div>
+<div>
+<p class="font-bold text-on-surface leading-tight">Editor</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Workspace</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<p class="text-label-sm font-label-sm text-on-surface-variant px-2 mb-2 uppercase tracking-tighter opacity-50">Page Sections</p>
+<div class="flex items-center gap-3 p-3 text-secondary font-bold border-r-2 border-secondary bg-surface-container transition-colors cursor-pointer rounded-l-md">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-body-md text-body-md">Hero Section</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer rounded-md">
+<span class="material-symbols-outlined">inbox</span>
+<span class="font-body-md text-body-md">Features Grid</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer rounded-md">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-body-md text-body-md">Pricing Table</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer rounded-md">
+<span class="material-symbols-outlined">schedule_send</span>
+<span class="font-body-md text-body-md">Conversion Stats</span>
+</div>
+</nav>
+<div class="mt-auto space-y-1 pt-6 border-t border-outline-variant/30">
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer rounded-md">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer rounded-md">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace (Canvas) -->
+<main class="flex-1 bg-surface-container-low p-8 overflow-y-auto relative">
+<div class="max-w-4xl mx-auto">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-4">
+<div class="flex gap-1">
+<button class="p-1 hover:bg-surface-variant rounded transition-colors"><span class="material-symbols-outlined text-[18px]">laptop</span></button>
+<button class="p-1 hover:bg-surface-variant rounded transition-colors opacity-40"><span class="material-symbols-outlined text-[18px]">tablet</span></button>
+<button class="p-1 hover:bg-surface-variant rounded transition-colors opacity-40"><span class="material-symbols-outlined text-[18px]">smartphone</span></button>
+</div>
+<span class="text-outline text-sm">1440 x 900 px</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1 text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[16px]">visibility</span> Preview</button>
+</div>
+</div>
+<!-- Live Preview Hero Section -->
+<section class="relative group rounded-2xl overflow-hidden shadow-xl border border-outline-variant/30 bg-surface-container-lowest p-16 min-h-[500px] flex flex-col items-center justify-center text-center">
+<!-- Inline Controls Overlay -->
+<div class="absolute inset-0 border-2 border-secondary border-dashed opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 rounded-2xl"></div>
+<div class="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+<button class="p-2 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm hover:bg-surface-container"><span class="material-symbols-outlined text-secondary">drag_indicator</span></button>
+<button class="p-2 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm hover:bg-surface-container"><span class="material-symbols-outlined text-secondary">add_circle</span></button>
+</div>
+<!-- Content -->
+<div class="relative z-0">
+<div class="inline-block px-4 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-label-sm font-label-sm mb-6">
+                            GROWTH ACCELERATOR v2.4
+                        </div>
+<h1 class="font-display-lg text-display-lg text-on-surface max-w-2xl mb-8 outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-4 focus:ring-offset-surface-container-lowest rounded" contenteditable="true">
+                            Scale Your Growth with Precision Data
+                        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mb-10 outline-none focus:ring-2 focus:ring-secondary rounded p-2" contenteditable="true">
+                            Automate your conversion funnels with AI-driven insights that identify high-value opportunities before your competitors do.
+                        </p>
+<div class="flex items-center justify-center gap-4">
+<button class="px-8 py-4 rounded-xl cta-gradient text-on-primary font-bold text-lg action-glow active:scale-95 transition-all">Start Converting</button>
+<button class="px-8 py-4 rounded-xl border-2 border-secondary text-secondary font-bold text-lg hover:bg-secondary/5 transition-all">View Demo</button>
+</div>
+</div>
+<!-- Background Abstract Graphic -->
+<div class="absolute inset-0 -z-10 overflow-hidden opacity-10">
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-secondary/30 rounded-full blur-[100px]"></div>
+<div class="absolute -bottom-20 -left-20 w-96 h-96 bg-surface-container-highest/50 rounded-full blur-[100px]"></div>
+</div>
+</section>
+<!-- Next Section Hint -->
+<div class="mt-12 opacity-30 flex flex-col items-center">
+<span class="material-symbols-outlined">expand_more</span>
+<div class="w-full h-32 bg-surface-container-high/40 rounded-xl mt-4 border border-dashed border-outline-variant"></div>
+</div>
+</div>
+</main>
+<!-- Right Panel (Properties & Asset Picker) -->
+<aside class="docked right-0 h-full w-80 bg-surface-container-lowest border-l border-outline-variant flex flex-col shrink-0 shadow-sm">
+<div class="p-6 border-b border-outline-variant">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary">tune</span>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Properties</h3>
+</div>
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="flex-1 py-1.5 text-label-sm font-label-sm bg-surface-container-lowest rounded shadow-sm text-on-surface font-bold border border-outline-variant/10">Content</button>
+<button class="flex-1 py-1.5 text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface">Design</button>
+<button class="flex-1 py-1.5 text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface">Logic</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<!-- Copy Editor -->
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant block mb-3 uppercase tracking-widest">Main Headline</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-4 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all h-32 resize-none">Scale Your Growth with Precision Data</textarea>
+<div class="flex justify-between items-center mt-2">
+<span class="text-[10px] text-outline">35 / 60 characters</span>
+<span class="text-[10px] text-secondary font-bold">SEO Optimal</span>
+</div>
+</div>
+<!-- Asset Picker -->
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant block mb-3 uppercase tracking-widest">Featured Asset</label>
+<div class="grid grid-cols-2 gap-3">
+<div class="relative aspect-video rounded-lg overflow-hidden border-2 border-secondary group cursor-pointer shadow-md">
+<img class="w-full h-full object-cover" data-alt="A high-tech digital visualization featuring vibrant neon blue and purple data streams flowing through a dark, grid-like virtual environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLhBfC-cPFKjNXrUymfEzKUFcJubgRgPR61-wh4929p4p74WB9VwNDW8zqHSDo4RyylNq05dnUjCuL5u_Tt3npV6WFLNuN2hkCLe6sn5n6FkRy4cJlehoirbxxyNxDd6-XfF5FYYMIj_IZdh59hNqvLc4B8r350bPmf0uaWhbSsBT2RXPEVlGVANH7n3pMi08ieDBg4rqlbXfgt4qeGv0QSo3PB9ljRJy1zZX0KBOIDL1OQoRdgvtE-EgtavC34FK4Q_9b4O8qc_M"/>
+<div class="absolute inset-0 bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary fill-1">check_circle</span>
+</div>
+</div>
+<div class="aspect-video rounded-lg overflow-hidden border border-outline-variant hover:border-secondary transition-all cursor-pointer group">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Abstract 3D architectural renders showing interconnected glass layers and metallic surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIJRe8EestAvewVsbJTkQwcrzERqeKlai5Mk_5JhiwhpmXvri7MzqDIsKrORpK4SiEotroJQ73nNuP3s_ygK7Rso6qFl4SOlSjZSWbuv6wJhgz-giXQXkh1XnzFYQQ6Q64oirolcrMdIqXq_jDF3kHbjN-9IrBOJHYvAkKZxEBdOk42VJW2Vj4FmG3C8k4e5M6sCN8vG_H4mIKsmtdnIzopLL8jc7p9smwxCJLno8RMOjVfETnGDCB-_MitYS6SIopOR_pei1KgzE"/>
+</div>
+</div>
+<button class="w-full mt-4 py-3 border-2 border-dashed border-outline-variant rounded-xl flex items-center justify-center gap-2 text-on-surface-variant hover:border-secondary hover:text-secondary hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">add_photo_alternate</span>
+<span class="text-label-md font-label-md">Browse Media Library</span>
+</button>
+</div>
+<!-- CTA Properties -->
+<div class="space-y-4">
+<label class="text-label-sm font-label-sm text-on-surface-variant block uppercase tracking-widest">Action Mapping</label>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex items-center justify-between hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">link</span>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Button Link</p>
+<p class="text-[10px] text-outline">/get-started-v2</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Panel Footer -->
+<div class="p-6 bg-surface-container-high border-t border-outline-variant">
+<button class="w-full py-4 bg-secondary-container text-on-secondary-container font-bold rounded-xl active:scale-95 transition-transform shadow-md">
+                    Save Changes
+                </button>
+</div>
+</aside>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('[contenteditable="true"]');
+            
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.closest('section').classList.add('ring-2', 'ring-secondary/10');
+                });
+                
+                input.addEventListener('blur', () => {
+                    input.closest('section').classList.remove('ring-2', 'ring-secondary/10');
+                    // Sync with property panel if they were the same
+                    if (input.tagName === 'H1') {
+                        document.querySelector('textarea').value = input.innerText;
+                    }
+                });
+            });
+
+            // Sync property textarea back to canvas
+            const headlineArea = document.querySelector('textarea');
+            const canvasHeadline = document.querySelector('h1[contenteditable="true"]');
+            
+            headlineArea.addEventListener('input', (e) => {
+                canvasHeadline.innerText = e.target.value;
+            });
+        });
+    </script>
+</body></html>

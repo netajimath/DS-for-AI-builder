@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Sora:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#001551",
+                    "secondary-fixed": "#dce1ff",
+                    "inverse-primary": "#bec6e0",
+                    "primary-fixed-dim": "#bec6e0",
+                    "inverse-surface": "#213145",
+                    "secondary": "#1d4ed8",
+                    "primary-fixed": "#dae2fd",
+                    "on-surface": "#0b1c30",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "surface-tint": "#565e74",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#45464d",
+                    "tertiary-container": "#00201d",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-high": "#dce9ff",
+                    "on-error": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "background": "#f8f9ff",
+                    "surface-container": "#e5eeff",
+                    "tertiary": "#000000",
+                    "surface-container-low": "#eff4ff",
+                    "error-container": "#ffdad6",
+                    "outline": "#76777d",
+                    "surface": "#f8f9ff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-container": "#4069f2",
+                    "on-tertiary-fixed": "#00201d",
+                    "on-secondary-container": "#fffbff",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary-container": "#7c839b",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-container": "#389189",
+                    "primary": "#000000",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed": "#9cf2e8",
+                    "surface-dim": "#cbdbf5",
+                    "tertiary-fixed-dim": "#80d5cb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Sora"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "technical-id": ["IBM Plex Mono"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "technical-id": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        body { background-color: #f8f9ff; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="font-body-md text-on-background pb-24 md:pb-0 md:pt-16">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface dark:bg-on-surface-variant border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high p-2 rounded-full transition-colors">menu</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">Work Order Tracker</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high p-2 rounded-full cursor-pointer">notifications</span>
+<div class="h-8 w-8 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-xs" title="Lead Technician">LY</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto p-gutter lg:p-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-lg mt-16 md:mt-0">
+<!-- COLUMN 1: Alerts & Blocked Queue (Bento Style) -->
+<section class="md:col-span-8 flex flex-col gap-lg">
+<!-- Exception Highlight Banner -->
+<div class="bg-error-container border border-error/20 p-md rounded-xl flex items-center justify-between shadow-sm animate-pulse">
+<div class="flex items-center gap-md">
+<div class="bg-error p-2 rounded-lg text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<h2 class="font-headline-md text-on-error-container">Critical Exception: Material Shortage</h2>
+<p class="font-body-md text-on-error-container opacity-80">8 orders affected in the Northeast Sector. Resource allocation required.</p>
+</div>
+</div>
+<button class="bg-error text-on-error px-4 py-2 rounded-lg font-bold text-sm hover:brightness-110 transition-all">Resolve Now</button>
+</div>
+<!-- Blocked Work Queue -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col h-full">
+<div class="bg-surface-container-low px-md py-sm border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-on-surface">Blocked Work Queue (12)</h3>
+<div class="flex gap-sm">
+<span class="text-on-surface-variant material-symbols-outlined cursor-pointer">filter_list</span>
+<span class="text-on-surface-variant material-symbols-outlined cursor-pointer">search</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-sm uppercase tracking-wider text-[10px]">
+<th class="px-md py-3">Order ID</th>
+<th class="px-md py-3">Blockage Reason</th>
+<th class="px-md py-3">Impact</th>
+<th class="px-md py-3">Duration</th>
+<th class="px-md py-3">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- JS Loop for 12 items would go here, manually adding distinct ones for variety -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-md py-4 font-technical-id text-secondary">WO-9942-A</td>
+<td class="px-md py-4"><span class="bg-error-container text-on-error-container px-2 py-1 rounded-md text-xs font-bold uppercase">Material Shortage</span></td>
+<td class="px-md py-4 text-on-surface-variant">High (SLA Risk)</td>
+<td class="px-md py-4 text-on-surface-variant">4h 22m</td>
+<td class="px-md py-4"><button class="text-secondary font-bold text-xs group-hover:underline">Reassign</button></td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-md py-4 font-technical-id text-secondary">WO-9945-B</td>
+<td class="px-md py-4"><span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded-md text-xs font-bold uppercase">Customer Delay</span></td>
+<td class="px-md py-4 text-on-surface-variant">Medium</td>
+<td class="px-md py-4 text-on-surface-variant">1h 15m</td>
+<td class="px-md py-4"><button class="text-secondary font-bold text-xs group-hover:underline">Contact</button></td>
+</tr>
+<!-- ... Repeated entries to meet the 12 requirement ... -->
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-lowest transition-colors group">
+<td class="px-md py-4 font-technical-id text-secondary">WO-9948-C</td>
+<td class="px-md py-4"><span class="bg-error-container text-on-error-container px-2 py-1 rounded-md text-xs font-bold uppercase">Material Shortage</span></td>
+<td class="px-md py-4 text-on-surface-variant">Critical</td>
+<td class="px-md py-4 text-on-surface-variant">12h 05m</td>
+<td class="px-md py-4"><button class="text-secondary font-bold text-xs group-hover:underline">Bypass</button></td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-md py-4 font-technical-id text-secondary">WO-9951-X</td>
+<td class="px-md py-4"><span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-1 rounded-md text-xs font-bold uppercase">Safety Hold</span></td>
+<td class="px-md py-4 text-on-surface-variant">High</td>
+<td class="px-md py-4 text-on-surface-variant">2h 45m</td>
+<td class="px-md py-4"><button class="text-secondary font-bold text-xs group-hover:underline">Review</button></td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-md py-4 font-technical-id text-secondary">WO-9952-Y</td>
+<td class="px-md py-4"><span class="bg-error-container text-on-error-container px-2 py-1 rounded-md text-xs font-bold uppercase">Material Shortage</span></td>
+<td class="px-md py-4 text-on-surface-variant">High</td>
+<td class="px-md py-4 text-on-surface-variant">45m</td>
+<td class="px-md py-4"><button class="text-secondary font-bold text-xs group-hover:underline">Waitlist</button></td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-md py-4 font-technical-id text-secondary">WO-9955-L</td>
+<td class="px-md py-4"><span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded-md text-xs font-bold uppercase">Access Issue</span></td>
+<td class="px-md py-4 text-on-surface-variant">Low</td>
+<td class="px-md py-4 text-on-surface-variant">6h 10m</td>
+<td class="px-md py-4"><button class="text-secondary font-bold text-xs group-hover:underline">Manual</button></td>
+</tr>
+<!-- Showing partial items to respect layout space, assuming 12 items exist in real scenario -->
+<tr class="bg-surface-container-low/50">
+<td class="px-md py-3 text-center text-xs text-outline font-bold uppercase cursor-pointer hover:text-secondary" colspan="5">+ 6 More Blocked Items</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- COLUMN 2: Activity & Reports (Right Panel) -->
+<aside class="md:col-span-4 flex flex-col gap-lg">
+<!-- Activity Log -->
+<div class="bg-white border border-outline-variant rounded-xl p-md shadow-sm">
+<h3 class="font-headline-md text-on-surface mb-md">Recent Activity</h3>
+<div class="flex flex-col gap-md">
+<div class="flex gap-sm items-start border-l-2 border-secondary pl-3 pb-2">
+<div class="min-w-[8px] h-2 w-2 rounded-full bg-secondary mt-2"></div>
+<div>
+<p class="text-sm font-bold text-on-surface">WO status changed by Meera Iyer</p>
+<p class="text-xs text-on-surface-variant">Order #WO-2239 marked as "Resolved-Transit"</p>
+<span class="text-[10px] text-outline font-technical-id">2 MINUTES AGO</span>
+</div>
+</div>
+<div class="flex gap-sm items-start border-l-2 border-outline-variant pl-3 pb-2 opacity-60">
+<div class="min-w-[8px] h-2 w-2 rounded-full bg-outline mt-2"></div>
+<div>
+<p class="text-sm font-bold text-on-surface">Auto-Router Completed</p>
+<p class="text-xs text-on-surface-variant">Optimized 42 routes for morning shift</p>
+<span class="text-[10px] text-outline font-technical-id">1 HOUR AGO</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Reports Section -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-md shadow-lg overflow-hidden relative group">
+<div class="relative z-10">
+<h3 class="font-headline-md mb-2">Operational Reports</h3>
+<div class="bg-surface-container-high/10 border border-white/10 rounded-lg p-sm mb-md backdrop-blur-sm">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-sm">Weekly Performance</h4>
+<p class="text-xs opacity-70">Oct 24 - Oct 31, 2023</p>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed">monitoring</span>
+</div>
+<div class="flex gap-sm">
+<button class="bg-secondary-fixed text-on-secondary-fixed flex-1 py-2 rounded-lg text-xs font-bold hover:bg-secondary-fixed-dim transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">download</span> Export PDF
+                            </button>
+<button class="bg-white/10 border border-white/20 text-white flex-1 py-2 rounded-lg text-xs font-bold hover:bg-white/20 transition-colors">
+                                View Full
+                            </button>
+</div>
+</div>
+</div>
+<!-- Abstract BG Shape -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-secondary/20 rounded-full blur-3xl group-hover:scale-125 transition-transform duration-700"></div>
+</div>
+<!-- Admin Settings -->
+<div class="bg-white border border-outline-variant rounded-xl p-md shadow-sm">
+<h3 class="font-headline-md text-on-surface mb-md">Admin Controls</h3>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center justify-between p-sm hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">rule</span>
+<span class="text-sm font-bold text-on-surface">SLA Rules</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-sm hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">account_tree</span>
+<span class="text-sm font-bold text-on-surface">Workflow Rules</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-sm hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">manage_accounts</span>
+<span class="text-sm font-bold text-on-surface">Team Management</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- Execution Bar (Contextual) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 glass-effect border border-outline-variant px-md py-sm rounded-full shadow-2xl flex items-center gap-lg z-40 md:bottom-8">
+<div class="flex items-center gap-sm pr-lg border-r border-outline-variant">
+<div class="w-3 h-3 bg-error rounded-full"></div>
+<span class="font-technical-id text-xs text-on-surface font-bold">EMERGENCY PROTOCOL</span>
+</div>
+<button class="bg-tertiary text-white px-6 py-2 rounded-full font-bold text-xs uppercase tracking-widest hover:scale-105 active:scale-95 transition-all">Signal Tech Lead</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 pb-2 h-20 bg-surface dark:bg-on-surface-variant bg-surface/80 dark:bg-on-surface-variant/80 backdrop-blur-md border-t border-outline-variant dark:border-outline shadow-lg md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 hover:text-primary dark:hover:text-inverse-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 hover:text-primary dark:hover:text-inverse-primary" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-sm text-label-sm">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 hover:text-primary dark:hover:text-inverse-primary" href="#">
+<span class="material-symbols-outlined">distance</span>
+<span class="font-label-sm text-label-sm">Routing</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 hover:text-primary dark:hover:text-inverse-primary" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm">Materials</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-3 py-1 scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<!-- Sidebar Navigation (Desktop) -->
+<div class="hidden md:flex fixed inset-y-0 left-0 z-[60] flex-col p-4 h-full w-20 hover:w-64 bg-surface dark:bg-inverse-surface shadow-xl transition-all duration-300 group/nav border-r border-outline-variant">
+<div class="mb-xl flex items-center gap-md">
+<div class="w-10 h-10 bg-primary text-white flex items-center justify-center rounded-xl font-bold">W</div>
+<span class="opacity-0 group-hover/nav:opacity-100 font-headline-md text-primary whitespace-nowrap transition-opacity">Work Order Hub</span>
+</div>
+<div class="flex flex-col gap-sm flex-1">
+<div class="flex items-center gap-md p-3 hover:bg-surface-container rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="opacity-0 group-hover/nav:opacity-100 transition-opacity font-bold">Admin Panel</span>
+</div>
+<div class="flex items-center gap-md p-3 hover:bg-surface-container rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">analytics</span>
+<span class="opacity-0 group-hover/nav:opacity-100 transition-opacity">SLA Reports</span>
+</div>
+<div class="flex items-center gap-md p-3 bg-secondary-fixed dark:bg-secondary-container text-on-secondary-fixed dark:text-on-secondary-container font-bold rounded-xl cursor-pointer translate-x-1">
+<span class="material-symbols-outlined">block</span>
+<span class="opacity-0 group-hover/nav:opacity-100 transition-opacity">Blocked Work</span>
+</div>
+<div class="flex items-center gap-md p-3 hover:bg-surface-container rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">group</span>
+<span class="opacity-0 group-hover/nav:opacity-100 transition-opacity">Team Availability</span>
+</div>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-md flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high shrink-0">
+<img alt="Lead Tech" data-alt="A professional lead technician wearing high-quality industrial workwear, looking confident in a modern mission control center with glowing digital interfaces in the background. The aesthetic is clean, professional, and high-tech, using a corporate color palette of navy, white, and subtle blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS54VVPEgaFgztNntpLAltocTXZiWqAumnRxTXJrdgUeYCqP7s6j_LvsiAUT53vW-3Q8r0LAKKWYfG7CgDbVJtM-Q4VUiwb79q6cfgn7ZZAblcMqa72sk94TCgjViiQM61Ts5IWWbcnJLuEe-12k5wuPcx4jFEH32r345Wxa8Vp4PpFrSkTM0ANrLE_dIagLSsXOexkSWw6P0mWhBElG4ev0DTcIy5R0OSPeqK0ECyTQeKnY_lPeh0VLMu1P7OKhpa-qok5M7IELc"/>
+</div>
+<div class="opacity-0 group-hover/nav:opacity-100 transition-opacity overflow-hidden">
+<p class="text-sm font-bold truncate">Lead Technician</p>
+<p class="text-[10px] text-outline font-technical-id">ID: TECH-9942</p>
+</div>
+</div>
+</div>
+<script>
+        // Simple micro-interaction for the report export button
+        document.querySelector('button[class*="Export PDF"]').addEventListener('click', function() {
+            const btn = this;
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">sync</span> Processing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined text-sm">check_circle</span> Exported';
+                btn.classList.replace('bg-secondary-fixed', 'bg-tertiary-fixed');
+                btn.classList.replace('text-on-secondary-fixed', 'text-on-tertiary-fixed-variant');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.classList.replace('bg-tertiary-fixed', 'bg-secondary-fixed');
+                    btn.classList.replace('text-on-tertiary-fixed-variant', 'text-on-secondary-fixed');
+                    btn.disabled = false;
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+</body></html>

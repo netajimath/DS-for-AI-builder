@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sterling Wealth - Dashboard</title>
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#eac166",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "outline-variant": "#c4c6ce",
+                        "primary-fixed-dim": "#b5c7ea",
+                        "surface-container-low": "#f2f4f6",
+                        "on-background": "#191c1e",
+                        "surface-variant": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#d6e3ff",
+                        "on-primary-fixed": "#071c36",
+                        "tertiary-fixed-dim": "#62df7d",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "on-primary-container": "#7587a7",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#005320",
+                        "inverse-primary": "#b5c7ea",
+                        "tertiary-container": "#00250b",
+                        "tertiary": "#000801",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "primary": "#000615",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary-fixed-variant": "#364764",
+                        "on-surface-variant": "#44474d",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-container": "#009b44",
+                        "surface-tint": "#4d5f7d",
+                        "on-tertiary-fixed": "#002109",
+                        "tertiary-fixed": "#7ffc97",
+                        "secondary-fixed": "#ffdf9c",
+                        "outline": "#75777e",
+                        "secondary-container": "#ffd577",
+                        "secondary": "#785a00",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#0b1f3a",
+                        "on-secondary-fixed": "#251a00",
+                        "on-secondary-container": "#795a01",
+                        "background": "#f7f9fb"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "margin-desktop": "40px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "margin-mobile": "16px",
+                        "xs": "4px"
+                    },
+                    fontFamily: {
+                        "headline-lg-mobile": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "numeric-data": ["Inter"],
+                        "headline-sm": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "numeric-data": ["16px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    },
+                    boxShadow: {
+                        'level1': '0px 4px 20px rgba(11, 31, 58, 0.04)',
+                        'level2': '0px 8px 30px rgba(11, 31, 58, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased min-h-screen">
+<!-- TopNavBar Component -->
+<nav class="bg-surface-container-lowest dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim font-headline-sm text-headline-sm dark:text-on-surface docked full-width top-0 border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none z-50 relative">
+<div class="flex justify-between items-center w-full px-margin-desktop h-20 max-w-container-max mx-auto">
+<!-- Left: Logo & Search -->
+<div class="flex items-center gap-xl">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+                    Sterling Wealth
+                </div>
+<div class="relative hidden lg:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full bg-surface-container text-on-surface rounded-full py-2 pl-10 pr-4 border-none focus:ring-1 focus:ring-secondary-fixed-dim text-body-sm font-body-sm placeholder-outline transition-shadow" placeholder="Search portfolio..." type="text"/>
+</div>
+</div>
+<!-- Center: Navigation -->
+<ul class="hidden md:flex items-center gap-lg h-full">
+<!-- Active Nav Item -->
+<li class="h-full flex items-center cursor-pointer transition-opacity active:opacity-80">
+<a class="h-full flex items-center text-primary dark:text-secondary-fixed border-b-2 border-secondary-fixed pb-1" href="#">
+                        Dashboard
+                    </a>
+</li>
+<!-- Inactive Nav Items -->
+<li class="h-full flex items-center cursor-pointer transition-opacity active:opacity-80">
+<a class="h-full flex items-center text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors pt-[2px]" href="#">
+                        Accounts
+                    </a>
+</li>
+<li class="h-full flex items-center cursor-pointer transition-opacity active:opacity-80">
+<a class="h-full flex items-center text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors pt-[2px]" href="#">
+                        Performance
+                    </a>
+</li>
+<li class="h-full flex items-center cursor-pointer transition-opacity active:opacity-80">
+<a class="h-full flex items-center text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors pt-[2px]" href="#">
+                        Documents
+                    </a>
+</li>
+</ul>
+<!-- Right: Actions -->
+<div class="flex items-center gap-md">
+<button class="hidden lg:flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded font-label-md text-label-md uppercase tracking-wider hover:bg-primary-container transition-colors cursor-pointer transition-opacity active:opacity-80">
+                    Secure Message
+                </button>
+<div class="flex items-center gap-sm">
+<!-- Notifications with Sticky Badge -->
+<button class="relative p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container cursor-pointer transition-opacity active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+<!-- Sticky Badge -->
+<span class="absolute top-1 right-1 flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container cursor-pointer transition-opacity active:opacity-80">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container cursor-pointer transition-opacity active:opacity-80 overflow-hidden">
+<img alt="Profile" class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a mature executive in a navy blue suit against a neutral studio background, conveying authority and trust. Soft, flattering high-key lighting creates a premium, polished look suitable for a private banking interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMCTctotK_8g87vzDO1CVs1NhurHmCM7_CFq8Eku1Yfn9M67eZbA5xgf__p7q8KSbnMxlMOIQYtlYDcJtOSyRHZQ61-wg8x4emw819t7f8x5xZWS8R2fbzEkbUl6UyXcPEOKyrL8ZYyg22hWCkWgmVp_MiSgJPQpbwTYr6YKa4zC_YJe8G9KnZsB-8AuCAMyU1QEjAL4urawpKI1PNqT_BSX_NUMYZUq4q0wrKmKHTll16J3jBakVVZ7FL9bTC0yHiUO8wj5q1Fak"/>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="max-w-container-max mx-auto px-margin-desktop py-xxl">
+<!-- Grid Container -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Hero / Header Summary (Spans all 12 columns) -->
+<div class="col-span-12 flex flex-col md:flex-row justify-between items-end mb-lg border-b border-outline-variant pb-lg">
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface-variant mb-xs">Total Net Worth</h1>
+<div class="flex items-baseline gap-md">
+<span class="font-display-lg text-display-lg text-primary tracking-tight">₹18.42 Cr</span>
+<div class="flex items-center bg-tertiary-fixed-dim/10 px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-container mr-1">trending_up</span>
+<span class="font-label-md text-label-md text-on-tertiary-container">+8.6% YTD</span>
+</div>
+</div>
+</div>
+<div class="flex gap-sm mt-md md:mt-0">
+<button class="flex items-center gap-2 border border-outline-variant text-primary px-4 py-2 rounded bg-surface-container-lowest hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span class="font-label-md text-label-md">Export</span>
+</button>
+<button class="flex items-center gap-2 border border-secondary text-secondary px-4 py-2 rounded bg-transparent hover:bg-secondary-fixed/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span class="font-label-md text-label-md">Customize</span>
+</button>
+</div>
+</div>
+<!-- Left Main Content (8 Columns) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter">
+<!-- KPI Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-level1 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Unrealized Gain</span>
+<span class="material-symbols-outlined text-outline">show_chart</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-primary">₹1.58 Cr</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Across all linked accounts</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-level1 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Cash Available</span>
+<span class="material-symbols-outlined text-outline">account_balance</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-primary">₹42.5 L</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Pending deployment</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-level1 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Risk Score</span>
+<span class="material-symbols-outlined text-outline">security</span>
+</div>
+<div>
+<div class="flex items-end gap-2">
+<span class="font-headline-lg text-headline-lg text-primary">62</span>
+<span class="font-body-md text-body-md text-on-surface-variant pb-1">/ 100</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2 overflow-hidden flex">
+<div class="bg-secondary h-full rounded-full" style="width: 62%;"></div>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1 text-right">Balanced Growth</div>
+</div>
+</div>
+</div>
+<!-- Main Charts Row -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter">
+<!-- Asset Allocation Card -->
+<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant shadow-level1">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-lg">Asset Allocation</h2>
+<!-- Donut Chart Placeholder -->
+<div class="relative w-48 h-48 mx-auto mb-lg flex items-center justify-center">
+<!-- SVG Donut Representation -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#000615" stroke-dasharray="140 251" stroke-width="15"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#785a00" stroke-dasharray="60 251" stroke-dashoffset="-140" stroke-width="15"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#c4c6ce" stroke-dasharray="51 251" stroke-dashoffset="-200" stroke-width="15"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-label-md text-label-md text-on-surface-variant">Equities</span>
+<span class="font-headline-md text-headline-md text-primary">55%</span>
+</div>
+</div>
+<!-- Data Table (Zebra) -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-on-surface-variant">
+<th class="font-label-md text-label-md py-2 font-normal">Asset Class</th>
+<th class="font-label-md text-label-md py-2 text-right font-normal">Actual</th>
+<th class="font-label-md text-label-md py-2 text-right font-normal">Target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-primary/5">
+<td class="font-body-sm text-body-sm py-2 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div> Equities
+                                        </td>
+<td class="font-numeric-data text-numeric-data py-2 text-right">55%</td>
+<td class="font-numeric-data text-numeric-data py-2 text-right text-on-surface-variant">60%</td>
+</tr>
+<tr>
+<td class="font-body-sm text-body-sm py-2 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div> Fixed Income
+                                        </td>
+<td class="font-numeric-data text-numeric-data py-2 text-right">24%</td>
+<td class="font-numeric-data text-numeric-data py-2 text-right text-on-surface-variant">20%</td>
+</tr>
+<tr class="bg-primary/5 border-b border-outline-variant/50">
+<td class="font-body-sm text-body-sm py-2 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div> Alternatives
+                                        </td>
+<td class="font-numeric-data text-numeric-data py-2 text-right">21%</td>
+<td class="font-numeric-data text-numeric-data py-2 text-right text-on-surface-variant">20%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Performance Chart Card -->
+<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant shadow-level1 flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-headline-sm text-headline-sm text-primary">Performance Preview</h2>
+<!-- Benchmark Toggle -->
+<div class="flex bg-surface-container rounded p-1">
+<button class="px-3 py-1 text-xs font-label-md bg-surface-container-lowest shadow rounded text-primary">YTD</button>
+<button class="px-3 py-1 text-xs font-label-md text-on-surface-variant hover:text-primary">1Y</button>
+<button class="px-3 py-1 text-xs font-label-md text-on-surface-variant hover:text-primary">3Y</button>
+</div>
+</div>
+<!-- Line Chart Visual Area -->
+<div class="flex-grow relative border-b border-l border-outline-variant/30 min-h-[200px] mt-md">
+<!-- Abstract SVG Line Chart -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Grid Lines -->
+<line stroke="#e0e3e5" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="25" y2="25"></line>
+<line stroke="#e0e3e5" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="50" y2="50"></line>
+<line stroke="#e0e3e5" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="75" y2="75"></line>
+<!-- Portfolio Line -->
+<polyline fill="none" points="0,80 20,75 40,60 60,65 80,40 100,20" stroke="#000615" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+<!-- Benchmark Line (SENSEX) -->
+<polyline fill="none" points="0,85 20,80 40,70 60,68 80,55 100,45" stroke="#c4c6ce" stroke-dasharray="4 4" stroke-width="1.5" vector-effect="non-scaling-stroke"></polyline>
+</svg>
+</div>
+<!-- Chart Legend -->
+<div class="flex gap-md mt-md">
+<div class="flex items-center gap-2">
+<div class="w-3 h-1 bg-primary"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">Portfolio</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-1 border-t border-dashed border-outline-variant"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">BSE SENSEX</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column - Advisor Insights (4 Columns) -->
+<div class="col-span-12 lg:col-span-4">
+<div class="bg-surface-container/30 rounded-2xl p-lg border border-outline-variant/50 sticky top-28">
+<div class="flex items-center gap-2 mb-lg">
+<span class="material-symbols-outlined text-secondary text-[24px]">lightbulb</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Advisor Insights</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xl">
+                        Based on recent market movements, your dedicated advisor has prepared the following recommendations to optimize your portfolio structure.
+                    </p>
+<!-- Insight Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-level1 mb-md">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-sm text-[16px] text-primary font-semibold">Strategic Rebalancing</h3>
+<span class="bg-error-container/50 text-on-error-container text-[10px] px-2 py-0.5 rounded font-label-md uppercase">Action Required</span>
+</div>
+<p class="font-body-sm text-[13px] text-on-surface-variant mb-md leading-relaxed">
+                            Equities are currently over-weighted by 5% against your target allocation. Recommend shifting ₹92 L to Fixed Income to maintain your defined risk profile.
+                        </p>
+<button class="w-full border border-secondary text-secondary py-2 rounded font-label-md text-label-md uppercase hover:bg-secondary/5 transition-colors">
+                            Review Proposal
+                        </button>
+</div>
+<!-- Insight Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-level1">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-sm text-[16px] text-primary font-semibold">Tax-Loss Harvesting</h3>
+<span class="bg-tertiary-fixed-dim/20 text-on-tertiary-container text-[10px] px-2 py-0.5 rounded font-label-md uppercase">Opportunity</span>
+</div>
+<p class="font-body-sm text-[13px] text-on-surface-variant mb-md leading-relaxed">
+                            Identified ₹12.4 L in unrealized losses within the Alternatives segment that can be realized to offset recent capital gains, improving post-tax returns.
+                        </p>
+<button class="w-full text-primary py-2 rounded font-label-md text-label-md uppercase hover:bg-surface-container transition-colors">
+                            View Details
+                        </button>
+</div>
+<div class="mt-xl pt-lg border-t border-outline-variant/50 text-center">
+<button class="flex items-center justify-center gap-2 w-full text-secondary font-label-md text-label-md uppercase hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                            Schedule Review Call
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

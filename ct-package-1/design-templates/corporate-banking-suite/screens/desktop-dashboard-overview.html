@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Institutional Banking Portal - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#071c36",
+                    "primary": "#000615",
+                    "error-container": "#ffdad6",
+                    "secondary": "#1d4ed8",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-fixed-variant": "#004e61",
+                    "outline": "#75777e",
+                    "on-primary-fixed-variant": "#364764",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary-container": "#4069f2",
+                    "secondary-fixed": "#dce1ff",
+                    "tertiary-fixed": "#b7eaff",
+                    "tertiary-container": "#00222c",
+                    "on-background": "#191c1e",
+                    "primary-fixed-dim": "#b5c7ea",
+                    "on-tertiary-container": "#0c92b3",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-tint": "#4d5f7d",
+                    "on-surface-variant": "#44474d",
+                    "primary-fixed": "#d6e3ff",
+                    "surface": "#f7f9fb",
+                    "on-tertiary-fixed": "#001f28",
+                    "primary-container": "#0b1f3a",
+                    "outline-variant": "#c4c6ce",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "on-primary-container": "#7587a7",
+                    "on-primary": "#ffffff",
+                    "background": "#f7f9fb",
+                    "inverse-surface": "#2d3133",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "on-secondary-fixed": "#001551",
+                    "inverse-primary": "#b5c7ea",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary-fixed-dim": "#6cd3f7",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary": "#00070a",
+                    "surface-bright": "#f7f9fb",
+                    "on-surface": "#191c1e",
+                    "surface-variant": "#e0e3e5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "base": "4px",
+                    "margin": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "JetBrains Mono"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "JetBrains Mono"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "11px",
+                            {
+                                    "lineHeight": "14px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "13px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style></head>
+<body data-show-widget="true" class="bg-background text-on-background antialiased flex">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen fixed left-0 top-0 pt-16 pb-md bg-surface-container-lowest text-primary docked left-0 h-full w-64 border-r border-outline-variant flat no shadows z-40">
+<div class="px-lg pb-md mb-md border-b border-surface-variant flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-headline-sm">CP</div>
+<div>
+<div class="text-headline-sm font-headline-sm font-black text-primary">Corporate Portal</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Global Treasury</div>
+</div>
+</div>
+<div class="px-md mb-md">
+<button class="w-full bg-secondary text-on-secondary py-sm px-md rounded-lg text-label-md font-label-md font-bold hover:bg-secondary-container hover:text-on-secondary-container transition-colors shadow-sm flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+                New Payment
+            </button>
+</div>
+<ul class="flex-1 overflow-y-auto px-sm space-y-xs">
+<li>
+<a class="bg-secondary-container text-on-secondary-container rounded-lg font-bold cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+                    Accounts
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+                    Transactions
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                    Bulk Payments
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                    Payroll
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+                    Treasury
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg flex justify-between w-full" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined" data-icon="rule">rule</span>
+                        Approvals
+                    </div>
+<span class="bg-error text-on-error text-[10px] font-bold px-2 py-0.5 rounded-full">12</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg flex justify-between w-full" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined" data-icon="gpp_maybe">gpp_maybe</span>
+                        Risk
+                    </div>
+<span class="bg-error text-on-error text-[10px] font-bold px-2 py-0.5 rounded-full">2</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+                    Reports
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                    Audit Trails
+                </a>
+</li>
+</ul>
+<div class="px-sm mt-auto pt-md border-t border-surface-variant">
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+                Support
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform duration-200 cursor-pointer flex items-center gap-md px-md py-sm text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface text-primary flex justify-between items-center w-full px-lg h-16 docked full-width top-0 z-50 border-b border-outline-variant flat no shadows sticky top-0">
+<div class="flex items-center gap-md">
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full cursor-pointer active:opacity-80 transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="text-headline-md font-headline-md font-bold text-secondary hidden md:block">Institutional Banking Portal</div>
+</div>
+<div class="flex-1 max-w-md mx-lg hidden sm:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-full py-1.5 pl-10 pr-4 text-body-md font-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors" placeholder="Search transactions, accounts, batches..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full cursor-pointer active:opacity-80 transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full cursor-pointer active:opacity-80 transition-colors hidden sm:block">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full cursor-pointer active:opacity-80 transition-colors hidden sm:block">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-sm hidden sm:block"></div>
+<button class="text-label-md font-label-md font-medium text-primary hover:bg-surface-container-low py-1.5 px-3 rounded-lg flex items-center gap-2 transition-colors border border-outline-variant">
+                    Workspace Select
+                    <span class="material-symbols-outlined text-[16px]" data-icon="expand_more">expand_more</span>
+</button>
+<div class="ml-sm w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden cursor-pointer">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0bCXm61PikrKcTgHudZxjSM2wHGGkiDnVt00hwRQ3N1olgOjPcLVH7VWH1xOHHCzKXdniNbCHyl0PSBzaJQZBJEojWorggNkFrs1wWCUXMuSdMEh-Umqi3zbrJGXaFYInKWanLk82NOvHsKHzIEoqAWh6Sua-EqCSYHhwFVHaGHe0_1PUolyUCdAo04n55WXiiNyal8TFdvtXRTK5FcPHBqm8apEeLCdyNmcD5-d-MNZlX6Wb-NOCXSfhQpd7qgl2KC_QenNalA"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-md md:p-lg lg:p-xl max-w-[1440px] mx-auto w-full">
+<div class="mb-lg flex justify-between items-end">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-primary">Dashboard</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Overview of global treasury operations and pending actions.</p>
+</div>
+<div class="hidden sm:flex gap-md">
+<button class="border border-outline-variant bg-surface-container-lowest text-primary py-1.5 px-4 rounded-lg text-label-md font-label-md hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                        Export Report
+                    </button>
+<button class="bg-primary text-on-primary py-1.5 px-4 rounded-lg text-label-md font-label-md font-medium shadow-sm hover:opacity-90 transition-opacity">
+                        View Analytics
+                    </button>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md mb-xl">
+<!-- Liquidity -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] p-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Total Liquidity</div>
+<div class="p-1.5 bg-secondary-container/20 text-secondary rounded-lg">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-primary">$4.2M</div>
+<div class="flex items-center gap-1 mt-1 text-label-sm font-label-sm">
+<span class="text-secondary flex items-center"><span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> +2.4%</span>
+<span class="text-on-surface-variant">vs last month</span>
+</div>
+</div>
+</div>
+<!-- Approvals -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] p-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Pending Approvals</div>
+<div class="p-1.5 bg-surface-container-high text-primary rounded-lg relative">
+<span class="material-symbols-outlined text-[20px]" data-icon="rule">rule</span>
+<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface-container-lowest"></span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-primary">12</div>
+<div class="flex items-center gap-1 mt-1 text-label-sm font-label-sm text-on-surface-variant">
+<span>Requires attention today</span>
+</div>
+</div>
+</div>
+<!-- Risk Alerts -->
+<div class="bg-error-container border border-error/20 rounded-[16px] p-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute -right-4 -top-4 text-error/10">
+<span class="material-symbols-outlined text-[100px]" data-icon="warning">warning</span>
+</div>
+<div class="flex justify-between items-start mb-md relative z-10">
+<div class="text-label-sm font-label-sm text-on-error-container uppercase tracking-wider">Risk Alerts</div>
+<div class="p-1.5 bg-error text-on-error rounded-lg">
+<span class="material-symbols-outlined text-[20px]" data-icon="gpp_maybe">gpp_maybe</span>
+</div>
+</div>
+<div class="relative z-10">
+<div class="text-headline-lg font-headline-lg text-on-error-container">2</div>
+<div class="flex items-center gap-1 mt-1 text-label-sm font-label-sm text-on-error-container/80 font-bold">
+<span>High severity detected</span>
+</div>
+</div>
+</div>
+<!-- Yield -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] p-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Active Treasury Yield</div>
+<div class="p-1.5 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-lg">
+<span class="material-symbols-outlined text-[20px]" data-icon="monitoring">monitoring</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-primary">4.2%</div>
+<div class="flex items-center gap-1 mt-1 text-label-sm font-label-sm">
+<span class="text-secondary flex items-center"><span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> +0.1%</span>
+<span class="text-on-surface-variant">vs last week</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Main Data Table Section -->
+<div class="lg:col-span-2 space-y-lg">
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant shadow-sm overflow-hidden flex flex-col h-full">
+<div class="bg-surface p-md border-b border-outline-variant flex justify-between items-center">
+<h2 class="text-headline-sm font-headline-sm text-primary">Recent Bulk Payments</h2>
+<button class="text-secondary text-label-md font-label-md font-medium hover:underline flex items-center gap-1">
+                                View All
+                                <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Batch ID</th>
+<th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Beneficiary Count</th>
+<th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium text-right">Amount</th>
+<th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Status</th>
+<th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-medium text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant">
+<tr class="hover:bg-surface/50 transition-colors">
+<td class="py-md px-md text-label-md font-label-md text-primary font-medium">BCH-8832-US</td>
+<td class="py-md px-md text-body-md font-body-md text-on-surface-variant">450</td>
+<td class="py-md px-md text-label-md font-label-md text-primary text-right font-medium">$1,250,000.00</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary-container/20 text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1 animate-pulse"></span>
+                                                Processing
+                                            </span>
+</td>
+<td class="py-md px-md text-right">
+<button class="text-on-surface-variant hover:text-primary p-1 rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface/50 transition-colors">
+<td class="py-md px-md text-label-md font-label-md text-primary font-medium">BCH-8831-EU</td>
+<td class="py-md px-md text-body-md font-body-md text-on-surface-variant">125</td>
+<td class="py-md px-md text-label-md font-label-md text-primary text-right font-medium">€420,500.00</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#10B981]/10 text-[#059669]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] mr-1"></span>
+                                                Cleared
+                                            </span>
+</td>
+<td class="py-md px-md text-right">
+<button class="text-on-surface-variant hover:text-primary p-1 rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface/50 transition-colors">
+<td class="py-md px-md text-label-md font-label-md text-primary font-medium">BCH-8830-UK</td>
+<td class="py-md px-md text-body-md font-body-md text-on-surface-variant">89</td>
+<td class="py-md px-md text-label-md font-label-md text-primary text-right font-medium">£185,200.00</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#10B981]/10 text-[#059669]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] mr-1"></span>
+                                                Cleared
+                                            </span>
+</td>
+<td class="py-md px-md text-right">
+<button class="text-on-surface-variant hover:text-primary p-1 rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface/50 transition-colors">
+<td class="py-md px-md text-label-md font-label-md text-primary font-medium">BCH-8829-US</td>
+<td class="py-md px-md text-body-md font-body-md text-on-surface-variant">1,200</td>
+<td class="py-md px-md text-label-md font-label-md text-primary text-right font-medium">$3,450,000.00</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#10B981]/10 text-[#059669]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] mr-1"></span>
+                                                Cleared
+                                            </span>
+</td>
+<td class="py-md px-md text-right">
+<button class="text-on-surface-variant hover:text-primary p-1 rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Panel -->
+<div class="space-y-lg">
+<!-- High Priority Approvals -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant shadow-sm overflow-hidden">
+<div class="bg-error-container/30 p-md border-b border-outline-variant flex justify-between items-center">
+<h2 class="text-headline-sm font-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="notification_important">notification_important</span>
+                                Priority Approvals
+                            </h2>
+<span class="bg-error text-on-error text-label-sm font-label-sm px-2 py-0.5 rounded-full font-bold">2 Pending</span>
+</div>
+<div class="p-md space-y-md">
+<!-- Approval Item 1 -->
+<div class="border border-outline-variant rounded-lg p-md hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<div class="text-label-md font-label-md text-primary font-bold">Payroll Batch #902</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Due in 2h</div>
+</div>
+<div class="text-body-md font-body-md text-on-surface-variant mb-3">Global staff payroll for Q3. Requires dual authorization.</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md font-label-md text-primary font-bold">$2.8M</div>
+<button class="bg-secondary text-on-secondary text-label-sm font-label-sm px-3 py-1.5 rounded-lg font-medium opacity-0 group-hover:opacity-100 transition-opacity">Review</button>
+</div>
+</div>
+<!-- Approval Item 2 -->
+<div class="border border-outline-variant rounded-lg p-md hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<div class="text-label-md font-label-md text-primary font-bold">Treasury Transfer #TX712</div>
+<div class="text-label-sm font-label-sm text-error font-medium">Overdue</div>
+</div>
+<div class="text-body-md font-body-md text-on-surface-variant mb-3">Liquidity sweep to European subsidiary accounts.</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md font-label-md text-primary font-bold">€1.5M</div>
+<button class="bg-secondary text-on-secondary text-label-sm font-label-sm px-3 py-1.5 rounded-lg font-medium opacity-0 group-hover:opacity-100 transition-opacity">Review</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

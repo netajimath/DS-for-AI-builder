@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>API Console Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;450&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed": "#00174b",
+                        "secondary-container": "#316bf3",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary": "#004f63",
+                        "on-background": "#0b1c30",
+                        "primary": "#3525cd",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed": "#b7eaff",
+                        "on-surface-variant": "#464555",
+                        "secondary": "#0051d5",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#006982",
+                        "outline": "#777587",
+                        "on-surface": "#0b1c30",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-primary-container": "#dad7ff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "inverse-surface": "#213145",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-container": "#a2e5ff",
+                        "surface-container": "#e5eeff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "surface-tint": "#4d44e3",
+                        "primary-container": "#4f46e5",
+                        "on-tertiary-fixed": "#001f28",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "inverse-primary": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-bright": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "container-max": "1440px",
+                        "xl": "32px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "code-sm": ["IBM Plex Mono"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "code-md": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "code-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "450" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .code-bg { @apply bg-[#0F172A] text-white; }
+            .border-subtle { @apply border-[#E2E8F0]; }
+            .scrollbar-hide::-webkit-scrollbar { display: none; }
+            .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-[#F8FAFC] text-on-surface font-body-md h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-inverse-surface docked full-width top-0 border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center h-16 px-lg w-full sticky z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">DevConsole</span>
+<div class="hidden md:flex ml-lg gap-md">
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 font-body-md text-body-md hover:bg-surface-container-low dark:hover:bg-surface-dim transition-colors scale-95 active:scale-90" href="#">Docs</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md hover:bg-surface-container-low dark:hover:bg-surface-dim transition-colors scale-95 active:scale-90 pb-1 border-b-2 border-transparent" href="#">Support</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md hover:bg-surface-container-low dark:hover:bg-surface-dim transition-colors scale-95 active:scale-90 pb-1 border-b-2 border-transparent" href="#">Community</a>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="relative mr-md">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 18px;">search</span>
+<input class="pl-8 pr-3 py-1 bg-surface-container-low border border-outline-variant rounded-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all w-64" placeholder="Search..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold ml-2 cursor-pointer">
+                D
+            </div>
+</div>
+</nav>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flat no shadows flex flex-col h-full py-md px-sm w-64 flex-shrink-0 relative z-40 transition-transform translate-x-1 duration-200">
+<div class="px-sm mb-md flex items-center gap-sm">
+<div class="w-10 h-10 rounded-md bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">api</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed truncate">Project Alpha</div>
+<div class="text-label-md text-on-surface-variant">Production v2.4.0</div>
+</div>
+</div>
+<button class="mx-sm mb-lg bg-primary-container text-on-primary font-label-md text-label-md py-2 px-4 rounded hover:bg-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span>
+                New Request
+            </button>
+<nav class="flex-1 overflow-y-auto scrollbar-hide space-y-1 px-sm">
+<a class="flex items-center gap-3 px-3 py-2 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg font-bold font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">terminal</span>
+                    API Console
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">receipt_long</span>
+                    Logs
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">rocket_launch</span>
+                    Deployments
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">vpn_key</span>
+                    API Keys
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">settings_input_component</span>
+                    Environment
+                </a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-sm px-sm space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">rate_review</span>
+                    Feedback
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">settings</span>
+                    Settings
+                </a>
+</div>
+</aside>
+<!-- Main Workspace Area -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Request Pane -->
+<section class="flex-1 flex flex-col border-r border-subtle bg-[#FFFFFF] min-w-[400px]">
+<!-- URL Bar -->
+<div class="p-md border-b border-subtle flex items-center gap-sm bg-[#F8FAFC]">
+<select class="bg-surface-container-low border border-subtle rounded text-label-md font-bold px-2 py-1.5 focus:outline-none focus:border-primary text-[#0F172A] w-24 cursor-pointer appearance-none relative">
+<option>GET</option>
+<option>POST</option>
+<option>PUT</option>
+<option>DELETE</option>
+</select>
+<div class="flex-1 flex relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-label-md opacity-70">https://api.projectalpha.com/v1/</span>
+<input class="w-full pl-[210px] pr-3 py-1.5 border border-subtle rounded font-code-md text-code-md focus:border-primary focus:ring-1 focus:ring-primary outline-none text-[#0F172A]" type="text" value="users/profile"/>
+</div>
+<button class="bg-primary-container text-white px-lg py-1.5 rounded font-label-md font-bold hover:bg-[#4338ca] transition-colors">
+                        Send
+                    </button>
+</div>
+<!-- Tabs -->
+<div class="flex border-b border-subtle px-md bg-[#FFFFFF]">
+<button class="px-4 py-3 text-primary border-b-2 border-primary font-label-md font-bold text-label-md">Params</button>
+<button class="px-4 py-3 text-on-surface-variant border-b-2 border-transparent hover:text-primary font-label-md text-label-md">Headers <span class="bg-surface-container-low text-xs px-1.5 rounded ml-1">4</span></button>
+<button class="px-4 py-3 text-on-surface-variant border-b-2 border-transparent hover:text-primary font-label-md text-label-md">Body</button>
+<button class="px-4 py-3 text-on-surface-variant border-b-2 border-transparent hover:text-primary font-label-md text-label-md">Auth</button>
+</div>
+<!-- Tab Content (Params) -->
+<div class="flex-1 overflow-y-auto p-md bg-[#FFFFFF]">
+<div class="space-y-sm">
+<!-- Header Row -->
+<div class="flex gap-sm text-on-surface-variant font-label-md uppercase text-[10px] tracking-wider mb-2">
+<div class="w-8"></div>
+<div class="flex-1">Key</div>
+<div class="flex-1">Value</div>
+<div class="w-8"></div>
+</div>
+<!-- Param Row 1 -->
+<div class="flex items-center gap-sm group">
+<input checked="" class="w-4 h-4 rounded-sm border-subtle text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+<input class="flex-1 px-3 py-1.5 border border-subtle rounded font-code-md text-code-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="include_metrics"/>
+<input class="flex-1 px-3 py-1.5 border border-subtle rounded font-code-md text-code-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="true"/>
+<button class="w-8 h-8 flex items-center justify-center text-outline-variant hover:text-error transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" style="font-size: 18px;">delete</span>
+</button>
+</div>
+<!-- Param Row 2 -->
+<div class="flex items-center gap-sm group">
+<input checked="" class="w-4 h-4 rounded-sm border-subtle text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+<input class="flex-1 px-3 py-1.5 border border-subtle rounded font-code-md text-code-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="limit"/>
+<input class="flex-1 px-3 py-1.5 border border-subtle rounded font-code-md text-code-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="50"/>
+<button class="w-8 h-8 flex items-center justify-center text-outline-variant hover:text-error transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" style="font-size: 18px;">delete</span>
+</button>
+</div>
+<!-- New Param Row -->
+<div class="flex items-center gap-sm mt-4">
+<div class="w-4 h-4 border border-dashed border-outline-variant rounded-sm"></div>
+<input class="flex-1 px-3 py-1.5 border border-dashed border-subtle bg-surface/50 rounded font-code-md text-code-md focus:border-primary focus:ring-1 focus:ring-primary outline-none focus:bg-white focus:border-solid" placeholder="New Key" type="text"/>
+<input class="flex-1 px-3 py-1.5 border border-dashed border-subtle bg-surface/50 rounded font-code-md text-code-md focus:border-primary focus:ring-1 focus:ring-primary outline-none focus:bg-white focus:border-solid" placeholder="Value" type="text"/>
+<div class="w-8"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Response Pane -->
+<section class="flex-1 flex flex-col bg-[#F8FAFC] min-w-[400px]">
+<!-- Response Header -->
+<div class="p-md border-b border-subtle flex items-center justify-between bg-[#FFFFFF]">
+<div class="flex items-center gap-lg">
+<div class="flex flex-col">
+<span class="text-label-md text-on-surface-variant mb-0.5">Status</span>
+<span class="font-code-md font-bold text-tertiary-container flex items-center gap-1">
+                                200 OK
+                                <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-md text-on-surface-variant mb-0.5">Time</span>
+<span class="font-code-md text-[#0F172A]">124 ms</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-md text-on-surface-variant mb-0.5">Size</span>
+<span class="font-code-md text-[#0F172A]">2.4 KB</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded border border-subtle bg-white">
+<span class="material-symbols-outlined" style="font-size: 18px;">content_copy</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded border border-subtle bg-white">
+<span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+</button>
+</div>
+</div>
+<!-- Response Tabs -->
+<div class="flex border-b border-subtle px-md bg-[#FFFFFF]">
+<button class="px-4 py-2 text-primary border-b-2 border-primary font-label-md font-bold text-label-md">Body</button>
+<button class="px-4 py-2 text-on-surface-variant border-b-2 border-transparent hover:text-primary font-label-md text-label-md">Headers <span class="bg-surface-container-low text-xs px-1.5 rounded ml-1">12</span></button>
+</div>
+<!-- Code Editor View -->
+<div class="flex-1 overflow-auto code-bg p-4 font-code-md text-code-md relative group">
+<div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-label-md text-[#94A3B8] bg-[#1E293B] px-2 py-1 rounded">JSON</span>
+</div>
+<pre class="m-0 leading-relaxed"><span class="text-[#94A3B8]">1</span> <span class="text-[#E2E8F0]">{</span>
+<span class="text-[#94A3B8]">2</span>   <span class="text-[#38BDF8]">"status"</span><span class="text-[#E2E8F0]">:</span> <span class="text-[#A3E635]">"success"</span><span class="text-[#E2E8F0]">,</span>
+<span class="text-[#94A3B8]">3</span>   <span class="text-[#38BDF8]">"data"</span><span class="text-[#E2E8F0]">: {</span>
+<span class="text-[#94A3B8]">4</span>     <span class="text-[#38BDF8]">"user_id"</span><span class="text-[#E2E8F0]">:</span> <span class="text-[#FBBF24]">"usr_98xkl29b"</span><span class="text-[#E2E8F0]">,</span>
+<span class="text-[#94A3B8]">5</span>     <span class="text-[#38BDF8]">"profile"</span><span class="text-[#E2E8F0]">: {</span>
+<span class="text-[#94A3B8]">6</span>       <span class="text-[#38BDF8]">"username"</span><span class="text-[#E2E8F0]">:</span> <span class="text-[#A3E635]">"dev_admin"</span><span class="text-[#E2E8F0]">,</span>
+<span class="text-[#94A3B8]">7</span>       <span class="text-[#38BDF8]">"role"</span><span class="text-[#E2E8F0]">:</span> <span class="text-[#A3E635]">"super_admin"</span><span class="text-[#E2E8F0]">,</span>
+<span class="text-[#94A3B8]">8</span>       <span class="text-[#38BDF8]">"last_login"</span><span class="text-[#E2E8F0]">:</span> <span class="text-[#A3E635]">"2023-10-24T14:32:00Z"</span>
+<span class="text-[#94A3B8]">9</span>     <span class="text-[#E2E8F0]">},</span>
+<span class="text-[#94A3B8]">10</span>    <span class="text-[#38BDF8]">"metrics"</span><span class="text-[#E2E8F0]">: {</span>
+<span class="text-[#94A3B8]">11</span>      <span class="text-[#38BDF8]">"api_calls_today"</span><span class="text-[#E2E8F0]">:</span> <span class="text-[#F472B6]">4208</span><span class="text-[#E2E8F0]">,</span>
+<span class="text-[#94A3B8]">12</span>      <span class="text-[#38BDF8]">"quota_remaining"</span><span class="text-[#E2E8F0]">:</span> <span class="text-[#F472B6]">95792</span><span class="text-[#E2E8F0]">,</span>
+<span class="text-[#94A3B8]">13</span>      <span class="text-[#38BDF8]">"active_keys"</span><span class="text-[#E2E8F0]">: [</span><span class="text-[#A3E635]">"key_live_alpha"</span><span class="text-[#E2E8F0]">,</span> <span class="text-[#A3E635]">"key_test_beta"</span><span class="text-[#E2E8F0]">]</span>
+<span class="text-[#94A3B8]">14</span>    <span class="text-[#E2E8F0]">}</span>
+<span class="text-[#94A3B8]">15</span>  <span class="text-[#E2E8F0]">},</span>
+<span class="text-[#94A3B8]">16</span>  <span class="text-[#38BDF8]">"meta"</span><span class="text-[#E2E8F0]">: {</span>
+<span class="text-[#94A3B8]">17</span>    <span class="text-[#38BDF8]">"request_id"</span><span class="text-[#E2E8F0]">:</span> <span class="text-[#A3E635]">"req_01HJX5Y2Q"</span><span class="text-[#E2E8F0]">,</span>
+<span class="text-[#94A3B8]">18</span>    <span class="text-[#38BDF8]">"version"</span><span class="text-[#E2E8F0]">:</span> <span class="text-[#A3E635]">"v2.4.0"</span>
+<span class="text-[#94A3B8]">19</span>  <span class="text-[#E2E8F0]">}</span>
+<span class="text-[#94A3B8]">20</span><span class="text-[#E2E8F0]">}</span></pre>
+</div>
+</section>
+</main>
+</div>
+</body></html>

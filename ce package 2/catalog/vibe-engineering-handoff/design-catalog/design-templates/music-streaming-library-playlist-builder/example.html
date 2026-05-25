@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neon Noir - Library &amp; Playlist Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;780&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for horizontal scrolling zones */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#004e5a",
+                    "inverse-primary": "#6d3bd7",
+                    "on-error": "#690005",
+                    "on-background": "#e0e2ef",
+                    "on-primary-fixed-variant": "#5516be",
+                    "on-secondary": "#640039",
+                    "inverse-surface": "#e0e2ef",
+                    "on-primary": "#3c0091",
+                    "tertiary-fixed": "#a2eeff",
+                    "outline": "#958ea0",
+                    "surface-container-low": "#181b25",
+                    "surface": "#10131c",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#363943",
+                    "surface-container-lowest": "#0b0e17",
+                    "on-primary-fixed": "#23005c",
+                    "inverse-on-surface": "#2d303a",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "on-tertiary": "#00363e",
+                    "surface-container": "#1c1f29",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#e9ddff",
+                    "surface-container-highest": "#31343f",
+                    "secondary-container": "#aa0266",
+                    "on-surface-variant": "#cbc3d7",
+                    "primary-container": "#a078ff",
+                    "tertiary-fixed-dim": "#2fd9f4",
+                    "on-secondary-container": "#ffbad3",
+                    "outline-variant": "#494454",
+                    "surface-dim": "#10131c",
+                    "on-surface": "#e0e2ef",
+                    "secondary-fixed": "#ffd9e4",
+                    "tertiary": "#2fd9f4",
+                    "primary-fixed-dim": "#d0bcff",
+                    "background": "#10131c",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "on-secondary-fixed": "#3e0022",
+                    "secondary": "#ffb0cd",
+                    "primary": "#d0bcff",
+                    "on-primary-container": "#340080",
+                    "tertiary-container": "#009fb4",
+                    "surface-tint": "#d0bcff",
+                    "surface-container-high": "#272a34",
+                    "on-tertiary-container": "#002f36",
+                    "on-tertiary-fixed": "#001f25",
+                    "surface-variant": "#31343f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "xl": "80px",
+                    "xs": "8px",
+                    "base": "4px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-hero": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "780"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "780"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-hero": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "780"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface/60 backdrop-blur-xl dark:bg-surface-container/60 docked full-width top-0 border-b border-white/10 flat no shadows flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50 transition-transform">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex items-center justify-center text-on-surface font-label-sm">
+                AR
+            </div>
+<h1 class="font-display-hero text-headline-md-mobile tracking-tighter text-primary dark:text-primary-fixed-dim">NEON NOIR</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-white/5 transition-colors rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile flex flex-col gap-lg">
+<!-- Library Chips -->
+<section class="flex gap-xs overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile pb-2">
+<button class="px-4 py-2 rounded-full bg-white/10 border border-white/10 flex items-center justify-center">
+<span class="font-label-md text-tertiary">Playlists</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-white/5 border border-white/5 flex items-center justify-center">
+<span class="font-label-md text-on-surface-variant">Liked Songs</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-white/5 border border-white/5 flex items-center justify-center">
+<span class="font-label-md text-on-surface-variant">Albums</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-white/5 border border-white/5 flex items-center justify-center">
+<span class="font-label-md text-on-surface-variant">Artists</span>
+</button>
+</section>
+<!-- Featured Playlist Editor: Late Night Drive -->
+<section class="flex flex-col gap-sm relative">
+<!-- Accent Glow behind card -->
+<div class="absolute -inset-4 bg-gradient-to-br from-primary-container/20 to-secondary-container/10 blur-3xl -z-10 rounded-full"></div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-container group">
+<img alt="Blurred expressway at night" class="w-full h-full object-cover mix-blend-overlay opacity-80 transition-transform duration-700 group-hover:scale-105" data-alt="A blurred, long-exposure photograph of an urban expressway at night. The streaks of car headlights and taillights form vibrant ribbons of crimson red and electric white against a deep, moody indigo sky. The overall aesthetic is cinematic and evocative of a 'neon noir' atmosphere. The lighting is low-key, heavily emphasizing the glowing light trails to create a sense of rapid motion and late-night introspection within a highly atmospheric, dark-mode environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmZOyRlsOkQ7KPIDGRyAvuJ9nFGjFu9G598OSyAOoNyszR-zSEUT9SaT8HQ5DH502Rcjxct1t5k3DLle2inqjgolKmyb59e5oA2djc94s3DvWuPRWBVYAo3rO0H4wzKktP2r1i9ePQolsuXPmkrvfRH_Kxwl88AYBdyWhvv2_ajrX-80SfnKk_buAj8QuM-Tg8LhJOd6_ZEDNQv2j-NTrvZ9KcTvQdh8D-vmCjGOJ3fcKpDJBaq2hkvcNaQVqhnRUeJiDewQ6U86I"/>
+<!-- Glass overlay for editor -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent flex flex-col justify-end p-md border border-white/10 rounded-xl">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary-fixed-dim drop-shadow-md">Late Night Drive</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">12 tracks • 45 min</p>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-surface/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Search / Add Tracks -->
+<section class="flex flex-col gap-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Add to playlist</h3>
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="w-full h-14 pl-12 pr-4 rounded-xl bg-surface-container border border-transparent focus:border-primary/50 focus:ring-1 focus:ring-primary/50 text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/50 transition-all outline-none" placeholder="Search for songs or artists" type="text"/>
+</div>
+</section>
+<!-- Smart Suggestions -->
+<section class="flex flex-col gap-sm">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-on-surface">Because you liked Riven K</h3>
+<button class="text-primary font-label-sm text-label-sm uppercase tracking-widest">Refresh</button>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Track Item 1 -->
+<div class="flex items-center gap-4 p-2 rounded-lg hover:bg-white/5 transition-colors group border border-transparent hover:border-white/5">
+<div class="w-12 h-12 rounded bg-surface-variant overflow-hidden relative flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A dark, abstract macro shot of shimmering metallic textures. The surface ripples with sleek, fluid-like waves illuminated by a singular, cool cyan light source. The mood is highly futuristic and slick, evoking a premium, electronic music album cover within a deeply atmospheric, low-key lighting setup characteristic of a modern, neon noir visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhK__Jik17WzNlHMY2iwujAwINxOB5zm6vwUjfdqNJ3zJCz2zJf0GkfB58DIhl9LCWrZyPfEgA5HETi41GhSrtEnQvRPK9q50Nn9ZTS-KA1ijAg53AlkiQ1oBIrFO7zdxdhf2iGSs8PnHHvOsaMYAG8dqHMFDQ5oubqujmrG40qFsPrXHQk-Jglxtba4tWPvRdLPVTsIXBNR72oCQTVFT5PyNDiODdBlF_z0-KAGNOQpD3zh7H5jnoYcNon4rWZZHUNy3Vc7D4-YA"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">play_arrow</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-md text-label-md text-on-surface truncate">Neon Echoes</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Synthwave Collective</p>
+</div>
+<button class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<!-- Track Item 2 -->
+<div class="flex items-center gap-4 p-2 rounded-lg hover:bg-white/5 transition-colors group border border-transparent hover:border-white/5">
+<div class="w-12 h-12 rounded bg-surface-variant overflow-hidden relative flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A vibrant, abstract gradient mesh blending deep violet and electric pink hues. The colors blend seamlessly, creating a soft, ethereal cloud-like texture against a pitch-black background. This sleek, modern visual implies a highly produced, emotional electronic track, fitting perfectly within a premium, moody dark-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGTr4TDcxbBLO-b6MKVcoiqILB24WZpUd60nrvUnOn7ddHKydRFsMso3JdysnJfvmO-Vfs2gdIKlfC2laIFGSqJhN6FHyeDEY9EuRqkdIEfohbXMKAHKgldNM6BZDwo-fyxvKkoBqTueCaRxsFpc9RNIx7MuTW-xEB1oQf8-YUEVi2iVtJdH4wf7BecEM_XM4025aZDnKhN48DlT7BxARzOlIg0iClfe9wZ_qaZgWJT2I0M-Lp-3CjmhSv6DHgwCv_tRdHJaRYKzY"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">play_arrow</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-md text-label-md text-on-surface truncate">Midnight Pulse</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Riven K, Lorn</p>
+</div>
+<button class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<!-- Track Item 3 -->
+<div class="flex items-center gap-4 p-2 rounded-lg hover:bg-white/5 transition-colors group border border-transparent hover:border-white/5">
+<div class="w-12 h-12 rounded bg-surface-variant overflow-hidden relative flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A geometric, abstract visualization featuring sharp, glowing magenta lines crisscrossing over a dark, textured gray background. The stark contrast between the vivid neon lines and the deep shadows creates a sense of high-energy and tension. The overall look is sharp, clean, and highly evocative of a modern cyberpunk or intense electronic music landscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEFrvnKmRwMpXeuYaoFluxsBv6VJGeHy1Ug5NiOaza5eAE-VBPrvKWBkyA5Jpf-X3m-idXq6V1Z8MvGTQKs4WqymUBZmSmxZGEkI8fR-y6rsNn4cUBlaz9wfCdZdMrcZKabIorPhMQEXHA5QNN8_4pSZzJmq9NOEjBd9rPBlHWT1ByjgkhF2Sp1eWlToXX78-LoOy-SURuvL8sO1c2O3O-KpXlp9WmALMQCt7098Iecwt6T5bYoDVzsh2oX3TBsKPQYTN9aoljRXE"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">play_arrow</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-md text-label-md text-on-surface truncate">Static Overdrive</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Vogel</p>
+</div>
+<button class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom spacing for sticky FAB -->
+<div class="h-16"></div>
+</main>
+<!-- Sticky FAB: Save Playlist -->
+<div class="fixed bottom-24 left-0 w-full px-margin-mobile flex justify-center z-40 pointer-events-none">
+<button class="pointer-events-auto w-full md:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-inverse-primary to-primary-container text-white font-label-md text-label-md shadow-[0_0_20px_rgba(109,59,215,0.4)] hover:shadow-[0_0_30px_rgba(109,59,215,0.6)] hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">save</span>
+            Save Playlist
+        </button>
+</div>
+<!-- BottomNavBar -->
+<nav class="bg-surface/80 backdrop-blur-2xl dark:bg-surface-container-lowest/80 docked full-width bottom-0 rounded-t-xl border-t border-white/10 shadow-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 duration-200">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 duration-200">search</span>
+<span class="font-label-sm text-label-sm mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim drop-shadow-[0_0_8px_rgba(208,188,255,0.6)] scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined fill">library_music</span>
+<span class="font-label-sm text-label-sm mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 duration-200">group</span>
+<span class="font-label-sm text-label-sm mt-1">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 duration-200">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

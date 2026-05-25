@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Change &amp; Problem Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#316bf3",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "inverse-primary": "#bec6e0",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "surface-tint": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#028fb0",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#00174b",
+                        "secondary-fixed": "#dbe1ff",
+                        "inverse-surface": "#213145",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-fixed": "#b7eaff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "background": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#7c839b",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "surface-variant": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#000000",
+                        "outline": "#76777d",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f8f9ff",
+                        "primary-container": "#131b2e",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "tertiary-container": "#001f28",
+                        "on-secondary-container": "#fefcff",
+                        "on-tertiary-fixed": "#001f28",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#0051d5",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xl": "48px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "technical-data": ["IBM Plex Mono"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "id-label": ["IBM Plex Mono"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "technical-data": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "id-label": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for dense interfaces */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c6c6cd;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #76777d;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body data-show-widget="true" class="bg-surface text-on-surface h-screen w-full flex overflow-hidden selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- SideNavBar (Shared Component) -->
+<nav class="w-[280px] h-screen bg-primary-container flex flex-col py-md px-sm flex-shrink-0 shadow-sm z-20">
+<!-- Header -->
+<div class="px-sm mb-lg flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-primary">SOI Platform</h1>
+<p class="font-id-label text-id-label text-on-primary-container">Enterprise Admin</p>
+</div>
+</div>
+<!-- System Health CTA -->
+<div class="px-sm mb-lg">
+<div class="bg-inverse-surface/30 border border-on-primary-container/20 rounded-lg p-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[16px]">monitor_heart</span>
+<span class="font-id-label text-id-label text-on-primary">System Health: 99.9%</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-xs flex-1">
+<a class="flex items-center gap-md px-sm py-sm rounded-lg font-id-label text-id-label text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Command Center
+            </a>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg font-id-label text-id-label text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+                Incidents
+            </a>
+<!-- ACTIVE TAB: Semantic Match to Page Intent -->
+<a class="flex items-center gap-md px-sm py-sm rounded-lg font-id-label text-id-label bg-secondary-container text-on-secondary-container font-bold scale-95 active:scale-90 shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">alt_route</span>
+                Change &amp; Problem
+            </a>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg font-id-label text-id-label text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+                Self-Service
+            </a>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg font-id-label text-id-label text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Reporting
+            </a>
+</div>
+<!-- Footer Links -->
+<div class="flex flex-col gap-xs mt-auto pt-md border-t border-on-primary-container/20">
+<a class="flex items-center gap-md px-sm py-sm rounded-lg font-id-label text-id-label text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+                Admin
+            </a>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg font-id-label text-id-label text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Workspace Area -->
+<div class="flex-1 flex overflow-hidden relative">
+<!-- Left Pane: Pending Changes & Problems -->
+<aside class="w-[320px] bg-surface-container-lowest border-r border-outline-variant flex flex-col flex-shrink-0 z-10">
+<div class="p-gutter border-b border-outline-variant bg-surface flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Queue</h2>
+<button class="p-xs hover:bg-surface-variant rounded text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Section Header -->
+<div class="px-gutter py-sm bg-surface-container flex items-center justify-between">
+<span class="font-id-label text-id-label text-on-surface-variant uppercase">Emergency Changes</span>
+<span class="font-technical-data text-technical-data text-on-surface-variant">2</span>
+</div>
+<!-- Active Item -->
+<div class="p-gutter border-l-4 border-error bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors border-b border-outline-variant">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-technical-data text-technical-data font-bold text-on-surface">CHG-2026-33041</span>
+<span class="bg-error-container text-on-error-container font-id-label text-id-label px-2 py-0.5 rounded-sm">CRITICAL</span>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface mb-xs">Core Router Firmware Upgrade</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">Emergency patch for CVE-2026-9901</p>
+<div class="mt-sm flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="font-technical-data text-technical-data text-[11px]">T-2H 15M</span>
+</div>
+</div>
+<!-- Inactive Item -->
+<div class="p-gutter border-l-4 border-transparent hover:bg-surface-container cursor-pointer transition-colors border-b border-outline-variant">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-technical-data text-technical-data font-bold text-on-surface">CHG-2026-33042</span>
+<span class="bg-surface-variant text-on-surface-variant font-id-label text-id-label px-2 py-0.5 rounded-sm">PENDING</span>
+</div>
+<h3 class="font-body-md text-body-md text-on-surface mb-xs">Database Failover Test</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">Scheduled routine maintenance</p>
+</div>
+<!-- Section Header -->
+<div class="px-gutter py-sm bg-surface-container flex items-center justify-between mt-base">
+<span class="font-id-label text-id-label text-on-surface-variant uppercase">Active Problems</span>
+<span class="font-technical-data text-technical-data text-on-surface-variant">1</span>
+</div>
+<div class="p-gutter border-l-4 border-transparent hover:bg-surface-container cursor-pointer transition-colors border-b border-outline-variant">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-technical-data text-technical-data font-bold text-on-surface">PRB-1002</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed font-id-label text-id-label px-2 py-0.5 rounded-sm">INVESTIGATING</span>
+</div>
+<h3 class="font-body-md text-body-md text-on-surface mb-xs">Intermittent Gateway Timeouts</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">Affecting US-East region API calls</p>
+</div>
+</div>
+</aside>
+<!-- Center Workspace: Details -->
+<main class="flex-1 flex flex-col bg-surface overflow-hidden">
+<!-- Workspace Header -->
+<header class="p-gutter lg:p-margin-desktop bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between flex-shrink-0">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="bg-error text-on-error font-id-label text-id-label px-2 py-1 rounded">EMERGENCY</span>
+<span class="font-technical-data text-technical-data text-on-surface-variant">CHG-2026-33041</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Core Router Firmware Upgrade</h2>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm rounded border border-outline text-on-surface font-body-md text-body-md font-medium hover:bg-surface-container transition-colors">Reject</button>
+<button class="px-md py-sm rounded bg-secondary text-on-secondary font-body-md text-body-md font-medium hover:bg-secondary/90 shadow-sm transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                        Authorize Execution
+                    </button>
+</div>
+</header>
+<!-- Workspace Content (Bento Layout) -->
+<div class="flex-1 overflow-y-auto p-gutter lg:p-margin-desktop grid grid-cols-12 gap-gutter lg:gap-lg content-start">
+<!-- Risk & Window Panel (Span 8) -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-gutter lg:gap-lg">
+<!-- Execution Matrix -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter">
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant pb-sm mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">tune</span>
+                            Execution Parameters
+                        </h3>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="bg-surface rounded p-sm border border-outline-variant/50">
+<span class="font-id-label text-id-label text-on-surface-variant block mb-xs">RISK ASSESSMENT</span>
+<div class="flex items-center gap-sm">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="font-technical-data text-technical-data text-error font-bold">HIGH RISK (Score: 88)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mt-xs">Potential impact to core routing infrastructure during failover.</p>
+</div>
+<div class="bg-surface rounded p-sm border border-outline-variant/50">
+<span class="font-id-label text-id-label text-on-surface-variant block mb-xs">PLANNED WINDOW (UTC)</span>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">calendar_clock</span>
+<span class="font-technical-data text-technical-data text-on-surface">2026-10-27 02:00 - 04:00</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Duration: 2 Hours</p>
+</div>
+</div>
+</div>
+<!-- Justification & Implementation -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Change Synopsis</h3>
+<div class="space-y-md">
+<div>
+<h4 class="font-id-label text-id-label text-on-surface-variant mb-xs">TECHNICAL JUSTIFICATION</h4>
+<p class="font-body-md text-body-md text-on-surface bg-surface p-sm rounded border border-outline-variant/30 font-technical-data">Vendor-issued critical patch for zero-day vulnerability (CVE-2026-9901) affecting packet filtering logic. Exploit allows arbitrary code execution. Immediate mitigation required.</p>
+</div>
+<div>
+<h4 class="font-id-label text-id-label text-on-surface-variant mb-xs">BACKOUT PLAN</h4>
+<p class="font-body-md text-body-md text-on-surface bg-surface p-sm rounded border border-outline-variant/30">1. Halt upgrade script.<br/>2. Reboot target router to secondary boot bank containing v12.4.1 image.<br/>3. Verify BGP session re-establishment.</p>
+</div>
+</div>
+</div>
+<!-- Related Problems Data Table -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-gutter border-b border-outline-variant bg-surface flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant">link</span>
+                                Related Problems
+                            </h3>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface border-b border-outline-variant font-id-label text-id-label text-on-surface-variant">
+<th class="p-sm font-medium">Record ID</th>
+<th class="p-sm font-medium">Description</th>
+<th class="p-sm font-medium">Status</th>
+</tr>
+</thead>
+<tbody class="font-technical-data text-technical-data text-on-surface">
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="p-sm text-secondary">PRB-1002</td>
+<td class="p-sm font-body-sm text-body-sm">Intermittent Gateway Timeouts</td>
+<td class="p-sm"><span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-sm text-[11px]">INVESTIGATING</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="p-sm text-secondary">INC-88901</td>
+<td class="p-sm font-body-sm text-body-sm">BGP Flapping on Edge-04</td>
+<td class="p-sm"><span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-sm text-[11px]">RESOLVED</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Approval Chain & AI Insights Panel (Span 4) -->
+<div class="col-span-12 xl:col-span-4 flex flex-col gap-gutter lg:gap-lg">
+<!-- AI Insight Card (Glow effect constraint applied via subtle border/bg) -->
+<div class="bg-surface-container-lowest rounded-lg border-2 border-tertiary-fixed-dim/50 shadow-sm p-gutter relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-secondary-container to-tertiary-fixed-dim"></div>
+<div class="flex items-center gap-sm mb-sm text-tertiary-fixed-dim">
+<span class="material-symbols-outlined">auto_awesome</span>
+<h3 class="font-id-label text-id-label font-bold tracking-widest text-on-surface">SOI INTELLIGENCE</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-sm">Historical success rate for this firmware family is <strong>98.2%</strong>. Similar upgrades took avg 14 mins.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Confidence Score: High</p>
+</div>
+<!-- Approval Chain Timeline -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-lg">Approval Chain</h3>
+<div class="relative pl-sm">
+<!-- Vertical Line -->
+<div class="absolute left-[15px] top-2 bottom-6 w-0.5 bg-outline-variant/50"></div>
+<!-- Step 1: Complete -->
+<div class="relative flex gap-md mb-lg">
+<div class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-on-secondary relative z-10 flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Technical Review</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Approved by NetOps Lead</p>
+<span class="font-technical-data text-technical-data text-on-surface-variant text-[11px] block mt-xs">2026-10-26 14:30 UTC</span>
+</div>
+</div>
+<!-- Step 2: Complete -->
+<div class="relative flex gap-md mb-lg">
+<div class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-on-secondary relative z-10 flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Security Assessment</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Approved by SecSec Automation</p>
+<span class="font-technical-data text-technical-data text-on-surface-variant text-[11px] block mt-xs">2026-10-26 14:35 UTC</span>
+</div>
+</div>
+<!-- Step 3: Current -->
+<div class="relative flex gap-md mb-lg">
+<div class="w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-secondary flex items-center justify-center relative z-10 flex-shrink-0 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<div class="bg-surface-container rounded p-sm border border-outline-variant/30 flex-1 relative -top-2">
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">CAB Authorization</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Emergency CAB convening required.</p>
+<button class="w-full py-1.5 rounded bg-secondary text-on-secondary font-body-sm text-body-sm font-medium hover:bg-secondary/90 transition-colors">Provide Sign-off</button>
+</div>
+</div>
+<!-- Step 4: Pending -->
+<div class="relative flex gap-md">
+<div class="w-6 h-6 rounded-full bg-surface border border-outline-variant flex items-center justify-center relative z-10 flex-shrink-0 mt-0.5">
+</div>
+<div class="opacity-50">
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Execution Phase</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pending CAB Approval</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Drawer: Active Bridge (Command Panel Style) -->
+<aside class="w-[340px] bg-primary-container text-on-primary border-l border-primary-fixed-dim/20 flex flex-col flex-shrink-0 z-10 hidden lg:flex shadow-[-4px_0_15px_rgba(0,0,0,0.1)]">
+<div class="p-gutter border-b border-primary-fixed-dim/20 bg-primary-fixed-variant/50 flex items-center gap-sm">
+<div class="relative">
+<span class="material-symbols-outlined text-error animate-pulse">sensors</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full shadow-[0_0_8px_#ba1a1a]"></span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold">Active Bridge</h2>
+<span class="ml-auto bg-error-container text-on-error-container font-id-label text-id-label px-2 py-0.5 rounded-sm">CRIT-1</span>
+</div>
+<div class="flex-1 overflow-y-auto p-sm flex flex-col gap-sm custom-scrollbar-dark">
+<!-- Feed Item -->
+<div class="bg-inverse-surface/50 border border-primary-fixed-dim/10 rounded p-sm">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-technical-data text-technical-data text-primary-fixed-dim text-[11px]">14:42:01 UTC</span>
+<span class="font-id-label text-id-label text-error">SYSTEM ALARM</span>
+</div>
+<p class="font-technical-data text-technical-data text-on-primary text-[12px] leading-tight mb-xs">
+                        Multiple ping timeouts to Edge-Router-East. BGP peering state transitioned to ACTIVE.
+                    </p>
+<div class="flex gap-xs mt-sm">
+<button class="bg-surface-tint/20 hover:bg-surface-tint/40 text-on-primary font-id-label text-id-label px-2 py-1 rounded transition-colors border border-primary-fixed-dim/20">Acknowledge</button>
+</div>
+</div>
+<!-- Feed Item -->
+<div class="bg-inverse-surface/50 border border-primary-fixed-dim/10 rounded p-sm">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-technical-data text-technical-data text-primary-fixed-dim text-[11px]">14:41:15 UTC</span>
+<span class="font-id-label text-id-label text-tertiary-fixed-dim">USER LOG</span>
+</div>
+<p class="font-body-sm text-body-sm text-primary-fixed">
+<strong>SysAdmin-JS</strong> escalated PRB-1002 urgency to Critical based on impacted session count (45k+).
+                    </p>
+</div>
+<!-- Feed Item -->
+<div class="bg-inverse-surface/50 border border-primary-fixed-dim/10 rounded p-sm">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-technical-data text-technical-data text-primary-fixed-dim text-[11px]">14:38:50 UTC</span>
+<span class="font-id-label text-id-label text-tertiary-fixed-dim">AUTO-REMEDIATION</span>
+</div>
+<p class="font-technical-data text-technical-data text-[12px] leading-tight text-on-primary mb-xs">
+                        Attempting automated traffic reroute via Path-B.
+                    </p>
+<div class="w-full bg-primary-fixed-dim/20 rounded-full h-1 mt-xs overflow-hidden">
+<div class="bg-tertiary-fixed-dim h-1 rounded-full w-[65%]"></div>
+</div>
+</div>
+</div>
+<!-- Bridge Input -->
+<div class="p-sm border-t border-primary-fixed-dim/20 bg-primary-fixed-variant/20">
+<div class="flex items-center gap-xs bg-inverse-surface rounded border border-primary-fixed-dim/30 focus-within:border-secondary p-xs">
+<input class="bg-transparent border-none text-on-primary font-body-sm text-body-sm w-full focus:ring-0 placeholder:text-primary-fixed-dim/50 p-1" placeholder="Post to bridge..." type="text"/>
+<button class="p-1 text-primary-fixed-dim hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</body></html>

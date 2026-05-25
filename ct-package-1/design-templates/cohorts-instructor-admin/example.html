@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Instructor Admin - Cohort Overview</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration (Verbatim) -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#0f0069",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-secondary-fixed": "#00174b",
+                      "error-container": "#ffdad6",
+                      "primary-container": "#4f46e5",
+                      "background": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#3525cd",
+                      "surface-container-high": "#dce9ff",
+                      "surface": "#f8f9ff",
+                      "on-tertiary-fixed": "#002109",
+                      "error": "#ba1a1a",
+                      "surface-variant": "#d3e4fe",
+                      "outline": "#777587",
+                      "on-background": "#0b1c30",
+                      "on-secondary-container": "#fefcff",
+                      "tertiary-fixed": "#7ffc97",
+                      "on-primary-container": "#dad7ff",
+                      "tertiary": "#005522",
+                      "on-surface-variant": "#464555",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-tint": "#4d44e3",
+                      "secondary-container": "#316bf3",
+                      "inverse-primary": "#c3c0ff",
+                      "outline-variant": "#c7c4d8",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "surface-dim": "#cbdbf5",
+                      "on-tertiary-container": "#78f591",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "on-surface": "#0b1c30",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-tertiary-fixed-variant": "#005320",
+                      "secondary": "#0051d5",
+                      "surface-container-low": "#eff4ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "primary-fixed": "#e2dfff",
+                      "surface-container": "#e5eeff",
+                      "tertiary-fixed-dim": "#62df7d",
+                      "secondary-fixed": "#dbe1ff",
+                      "on-error-container": "#93000a",
+                      "tertiary-container": "#00702f",
+                      "on-secondary-fixed-variant": "#003ea8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "stack-xs": "4px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "margin-desktop": "32px",
+                      "stack-xl": "64px",
+                      "stack-lg": "32px",
+                      "container-max": "1280px",
+                      "unit": "8px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface shadow-[0px_4px_12px_rgba(0,0,0,0.05)] z-40">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-surface-variant">
+<img alt="Instructor Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate instructor, looking confident and approachable, set against a bright, clean, modern light-mode background. The color palette emphasizes clean whites, professional indigos, and crisp detailing. High-quality corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB6BGuCagkCvUMKlVdBtZjJKsWTqgiRUElnsRs5e6jFoZT5A1TywE1KMqRo_Gtze7njhDSVXWkW6xTenpDvXn2BBXuZ3sM25QEl06NKqJbgi0MLcvOP0YJ_524KM6CHWmMtPyzXGGXS_Vrp9SCibHOuh4dxbf96Otja6osqsDqIBV0lbpi1WPA2bGa7k2-Tp-yVBTw1NFHqQmYI6x2QsvZbb1pGD6SGVnj7rpdzZxTF9TsVFwABssIElldsaTp1OClyV0UxS9KipM"/>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-primary">Learning Canvas</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg pb-stack-xl md:pb-stack-lg">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-stack-md mb-stack-lg">
+<div>
+<p class="font-label-md text-label-md text-secondary mb-stack-xs uppercase tracking-wider">Cohort Overview</p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-background">Product Design Foundation</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-stack-xs">Bengaluru • May 2026</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-full hover:bg-on-primary-fixed-variant transition-colors shadow-sm self-start md:self-auto">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                Export Report
+            </button>
+</div>
+<!-- KPI Chips -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-stack-sm md:gap-gutter mb-stack-lg">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0px_4px_12px_rgba(0,0,0,0.02)] border border-surface-container hover:shadow-[0px_8px_24px_rgba(0,0,0,0.06)] transition-all duration-300">
+<div class="flex items-center gap-2 mb-stack-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-label-sm text-label-sm">Active Learners</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-background">42</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0px_4px_12px_rgba(0,0,0,0.02)] border border-surface-container hover:shadow-[0px_8px_24px_rgba(0,0,0,0.06)] transition-all duration-300">
+<div class="flex items-center gap-2 mb-stack-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span class="font-label-sm text-label-sm">Avg. Progress</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-secondary">68%</div>
+</div>
+<!-- KPI 3 -->
+<div class="col-span-2 md:col-span-1 bg-error-container rounded-xl p-stack-md shadow-[0px_4px_12px_rgba(0,0,0,0.02)] border border-error/20 hover:shadow-[0px_8px_24px_rgba(0,0,0,0.06)] transition-all duration-300 relative overflow-hidden">
+<div class="absolute -right-4 -top-4 text-error opacity-10">
+<span class="material-symbols-outlined text-[100px] filled">warning</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-stack-xs text-on-error-container">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-label-sm text-label-sm">At-Risk Learners</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-error-container">6</div>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: At-Risk Highlight -->
+<div class="lg:col-span-4 flex flex-col gap-stack-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-background">Requires Attention</h2>
+<span class="font-label-sm text-label-sm text-error bg-error-container px-2 py-1 rounded-full">High Priority</span>
+</div>
+<!-- At-Risk Card: Sana Khan -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-sm border-l-4 border-error hover:-translate-y-1 transition-transform duration-200">
+<div class="flex items-center gap-3 mb-stack-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-variant shrink-0">
+<img alt="Sana Khan" class="w-full h-full object-cover" data-alt="A professional headshot of a female learner, looking slightly concerned but focused. Bright, clear, light-mode aesthetic with soft lighting, emphasizing a clean corporate learning environment. Colors are predominantly neutral with crisp skin tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgPLo_VigIEVsvQHAdZHlq4L1lmJFaLnnU-MYJ6WZek9FPWJOMqviDSmJT9bPn9BPa3MwhecWjMfwi1s2OposnHdeEgK6mxVrdvbOWZrDbGKMjHXgRJGMxX-2pp9DMxZGqItO_peG5MHncdsk7tpc3IuE9nc-iogOiEZI4vyIBTqhShsyl7WSp5CO2X2MIuYt6uOnhIDBXdrCIjJob8g95IGwgNAAiqix0qdYfrgSTslsISRJrlMUXmHNkn3DFiZF9KiDeYeP6i5A"/>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-background">Sana Khan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Last active: 8 days ago</p>
+</div>
+</div>
+<div class="mb-stack-sm">
+<div class="flex justify-between text-label-sm mb-1">
+<span class="text-on-surface-variant">Course Progress</span>
+<span class="text-error font-semibold">12%</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 12%"></div>
+</div>
+</div>
+<button class="w-full py-2 flex items-center justify-center gap-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+                        Send Intervention Email
+                    </button>
+</div>
+<!-- At-Risk Card: Priya Shetty -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-sm border-l-4 border-error hover:-translate-y-1 transition-transform duration-200">
+<div class="flex items-center gap-3 mb-stack-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-variant shrink-0">
+<img alt="Priya Shetty" class="w-full h-full object-cover" data-alt="A professional headshot of a female learner in a modern corporate setting. The image uses a light-mode aesthetic with bright, soft lighting, clean background, and clear focus. The overall tone is professional and engaging." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmLR9c5Z7-UuBwQ8-0m7-4O-nvA_EUCaClyZBSKngym7TdEzhxR0gmdSp5MjjNW9DOYSq3ei6yLNDV47OSWckFyVv49g59A6pbSWJUlYZazFH_jsX3-eWjp3XsqiAxNypK7pmj7WYI1TjZl4vlc_fFB7waDhKIkBLeXnPegqewhAkpWtnSf6OvIt9hhPVoyokhKx3VmSY6bNHp0WH5zTnLKwlhCwDmkz32FCxW3pMRXiAaT8iquHnfbp6nlzmhX6AEHFFmPTNW8Nk"/>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-background">Priya Shetty</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Failed recent quiz</p>
+</div>
+</div>
+<div class="mb-stack-sm">
+<div class="flex justify-between text-label-sm mb-1">
+<span class="text-on-surface-variant">Course Progress</span>
+<span class="text-error font-semibold">45%</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<button class="w-full py-2 flex items-center justify-center gap-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                        Schedule 1:1
+                    </button>
+</div>
+</div>
+<!-- Right Column: Learner Roster -->
+<div class="lg:col-span-8 flex flex-col gap-stack-sm">
+<!-- Toolbar -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-2">
+<h2 class="font-headline-md text-headline-md text-on-background">Learner Roster</h2>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<div class="relative flex-grow sm:flex-grow-0">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full sm:w-64 pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search learners..." type="text"/>
+</div>
+<button class="p-2 border border-outline-variant rounded-lg bg-surface-container-lowest hover:bg-surface-container transition-colors text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Roster List -->
+<div class="flex flex-col gap-2">
+<!-- Roster Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0px_2px_8px_rgba(0,0,0,0.04)] border border-surface-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-md text-label-md shrink-0">
+                                AR
+                            </div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-background">Amit Rao</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">amit.rao@example.com</p>
+</div>
+</div>
+<div class="w-full sm:w-48 flex-shrink-0">
+<div class="flex justify-between text-label-sm mb-1">
+<span class="text-on-surface-variant">Progress</span>
+<span class="text-primary font-semibold">92%</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<button class="hidden sm:flex p-2 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors" title="Send Reminder">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<!-- Roster Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0px_2px_8px_rgba(0,0,0,0.04)] border border-surface-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-md text-label-md shrink-0">
+                                NG
+                            </div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-background">Neha Gupta</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">neha.g@example.com</p>
+</div>
+</div>
+<div class="w-full sm:w-48 flex-shrink-0">
+<div class="flex justify-between text-label-sm mb-1">
+<span class="text-on-surface-variant">Progress</span>
+<span class="text-primary font-semibold">75%</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<button class="hidden sm:flex p-2 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors" title="Send Reminder">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<!-- Roster Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0px_2px_8px_rgba(0,0,0,0.04)] border border-surface-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-md text-label-md shrink-0">
+                                VS
+                            </div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-background">Vikram Singh</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">vikram.s@example.com</p>
+</div>
+</div>
+<div class="w-full sm:w-48 flex-shrink-0">
+<div class="flex justify-between text-label-sm mb-1">
+<span class="text-on-surface-variant">Progress</span>
+<span class="text-primary font-semibold">60%</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 60%"></div>
+</div>
+</div>
+<button class="hidden sm:flex p-2 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors" title="Send Reminder">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<!-- Pagination / View More -->
+<div class="mt-4 flex justify-center">
+<button class="text-primary font-label-md text-label-md hover:underline decoration-2 underline-offset-4">View All 42 Learners</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface dark:bg-surface-container shadow-[0px_-4px_12px_rgba(0,0,0,0.05)] rounded-t-xl border-t-0">
+<!-- Home -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<!-- Catalog -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">search</span>
+<span class="font-label-sm text-label-sm">Catalog</span>
+</button>
+<!-- Learn -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">play_circle</span>
+<span class="font-label-sm text-label-sm">Learn</span>
+</button>
+<!-- Quiz -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">quiz</span>
+<span class="font-label-sm text-label-sm">Quiz</span>
+</button>
+<!-- More (Active for Admin context) -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-on-primary-container bg-primary-container dark:bg-primary-container rounded-xl px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1 filled">menu</span>
+<span class="font-label-sm text-label-sm">More</span>
+</button>
+</nav>
+</body></html>

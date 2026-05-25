@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="theme-color" content="#FFFFFF"/>
+<title>Reports — Nexus Analyst</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#CE2D4F;--p-on:#FFFFFF;--p-soft:rgba(206,45,79,.10);--p-soft2:rgba(206,45,79,.06);
+  --bg:#F4F6F9;--surf:#FFFFFF;--surf2:#EEF1F6;--surf3:#E4E8F0;
+  --fg:#1A1D23;--fg2:#5A6070;--muted:#9CA3AF;
+  --border:#DDE2EC;--border2:#E8EBF4;
+  --ok:#059669;--warn:#D97706;--err:#DC2626;--info:#2563EB;
+  --r:10px;--r-sm:6px;--r-full:9999px;
+  --shadow:0 1px 4px rgba(26,29,35,.08);
+  --shadow-md:0 4px 16px rgba(26,29,35,.10);
+}
+html,body{width:100%;min-height:100vh}
+body{font-family:'Open Sans',sans-serif;background:var(--bg);color:var(--fg);font-size:13px;line-height:1.5}
+.icon{font-family:'Material Symbols Outlined';font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;line-height:1;user-select:none;vertical-align:middle;display:inline-block}
+.icon-fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.icon-sm{font-size:18px}.icon-lg{font-size:26px}
+
+/* Status bar */
+.status-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 6px;font-size:11px;font-weight:700;color:#1A1D23;position:sticky;top:0;background:var(--surf);z-index:100;border-bottom:1px solid var(--border)}
+.sb-icons{display:flex;align-items:center;gap:4px}
+
+/* Top bar */
+.top-bar{background:var(--surf);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:44px;z-index:90}
+.top-bar.primary{background:var(--p);border-bottom:none}
+.top-bar.dark{background:#1E2230;border-bottom:1px solid rgba(255,255,255,.08)}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--surf);border-top:1.5px solid var(--border);padding:6px 0 20px;display:flex;justify-content:space-around;z-index:100}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px;cursor:pointer;font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;min-width:56px}
+.bn-item.active{color:var(--p)}
+.bn-item.active .icon{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+
+/* Cards */
+.card{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-p{padding:14px}
+
+/* Badges / status */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:700;white-space:nowrap}
+.badge-p{background:var(--p-soft);color:var(--p)}
+.badge-ok{background:#DCFCE7;color:#166534}
+.badge-warn{background:#FEF3C7;color:#92400E}
+.badge-err{background:#FEE2E2;color:#991B1B}
+.badge-info{background:#DBEAFE;color:#1E40AF}
+.badge-gray{background:var(--surf2);color:var(--fg2)}
+.badge-dark{background:#1E2230;color:#fff}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:var(--r-sm);font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:'Open Sans',sans-serif;transition:opacity .15s}
+.btn:active{opacity:.85}
+.btn-primary{background:var(--p);color:var(--p-on)}
+.btn-secondary{background:transparent;color:var(--fg);border:1.5px solid var(--border)}
+.btn-ghost{background:transparent;color:var(--fg2);border:none}
+.btn-danger{background:#FEE2E2;color:#DC2626;border:1px solid #FECACA}
+
+/* Input */
+.input{width:100%;background:var(--surf);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:11px 14px;font-size:13px;color:var(--fg);font-family:'Open Sans',sans-serif;outline:none;transition:border .15s}
+.input:focus{border-color:var(--p)}
+.input::placeholder{color:var(--muted)}
+
+/* Metric card */
+.metric{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.metric-val{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px;font-family:'Open Sans',sans-serif}
+.metric-label{font-size:11px;font-weight:600;color:var(--fg2);text-transform:uppercase;letter-spacing:.05em}
+.metric-delta{font-size:11px;font-weight:600;margin-top:4px;display:flex;align-items:center;gap:3px}
+
+/* Section header */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.sec-title{font-size:13px;font-weight:700;color:var(--fg)}
+.sec-link{font-size:12px;color:var(--p);font-weight:600}
+
+/* List row */
+.list-row{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--surf);border-bottom:1px solid var(--border2);cursor:pointer;transition:background .1s}
+.list-row:active{background:var(--surf2)}
+.list-row:last-child{border-bottom:none}
+
+/* Priority dot */
+.prio{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.prio-critical{background:#CE2D4F}
+.prio-high{background:#DC2626}
+.prio-medium{background:#D97706}
+.prio-low{background:#059669}
+
+/* Progress bar */
+.progress{height:5px;background:var(--surf3);border-radius:9999px;overflow:hidden}
+.progress-fill{height:100%;border-radius:9999px;background:var(--p)}
+
+/* Tab bar */
+.tab-bar{display:flex;background:var(--surf);border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tab{flex-shrink:0;padding:10px 16px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;position:relative;white-space:nowrap}
+.tab.active{color:var(--p)}
+.tab.active::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--p)}
+
+/* Avatar */
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--p-soft);color:var(--p);flex-shrink:0}
+</style>
+</head><body style="background:#F4F6F9;min-height:100vh">
+<div class="status-bar" style="">
+  <span style="font-weight:800;letter-spacing:.02em">9:41</span>
+  <div class="sb-icons">
+    <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
+      <rect x="0" y="4" width="3" height="7" rx="1" opacity=".4"/>
+      <rect x="4.5" y="2.5" width="3" height="8.5" rx="1" opacity=".7"/>
+      <rect x="9" y="0.5" width="3" height="10.5" rx="1"/>
+      <rect x="13.5" y="0.5" width="1.5" height="10.5" rx="1"/>
+    </svg>
+    <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor" style="margin-left:4px">
+      <path d="M7.5 2.5C9.8 2.5 11.9 3.4 13.4 5L14.8 3.5C12.9 1.3 10.3 0 7.5 0S2.1 1.3.2 3.5L1.6 5C3.1 3.4 5.2 2.5 7.5 2.5Z" opacity=".4"/>
+      <path d="M7.5 5.5C9 5.5 10.4 6.1 11.4 7.2L12.8 5.7C11.4 4.2 9.6 3.2 7.5 3.2S3.6 4.2 2.2 5.7L3.6 7.2C4.6 6.1 6 5.5 7.5 5.5Z" opacity=".7"/>
+      <circle cx="7.5" cy="9.5" r="1.5"/>
+    </svg>
+    <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor" style="margin-left:4px">
+      <rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" stroke-opacity=".35" fill="none"/>
+      <rect x="2" y="2" width="16" height="8" rx="2"/>
+      <path d="M23 4.5V7.5C23.8 7.2 24.5 6.4 24.5 6S23.8 4.8 23 4.5Z" opacity=".4"/>
+    </svg>
+  </div>
+</div>
+<div class="top-bar" style=";top:44px">
+  
+  <div style="flex:1;">
+    <div style="font-size:16px;font-weight:800;">Reports & Analytics</div>
+    
+  </div>
+  <div style="display:flex;gap:8px;align-items:center"><span class="icon icon-sm" style="cursor:pointer;color:#5A6070">file_download</span></div>
+</div>
+<div class="tab-bar">
+  <div class="tab  active">ITSM</div><div class="tab">ITAM</div><div class="tab">ITOM</div><div class="tab">Executive</div>
+</div>
+<div style="overflow-y:auto;padding-bottom:90px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px">
+    <div class="metric"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><span class="metric-label">Open incidents</span><div style="width:32px;height:32px;border-radius:8px;background:rgba(206,45,79,.10);display:flex;align-items:center;justify-content:center"><span class="icon icon-sm" style="color:#CE2D4F">confirmation_number</span></div></div><div class="metric-val" style="color:#CE2D4F">284</div></div>
+    <div class="metric"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><span class="metric-label">Resolved MTD</span><div style="width:32px;height:32px;border-radius:8px;background:#DCFCE7;display:flex;align-items:center;justify-content:center"><span class="icon icon-sm" style="color:#059669">check_circle</span></div></div><div class="metric-val" style="color:#059669">1,204</div></div>
+    <div class="metric"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><span class="metric-label">Avg resolution</span><div style="width:32px;height:32px;border-radius:8px;background:#DBEAFE;display:flex;align-items:center;justify-content:center"><span class="icon icon-sm" style="color:#2563EB">timer</span></div></div><div class="metric-val" style="color:#2563EB">4h 22m</div></div>
+    <div class="metric"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><span class="metric-label">CSAT score</span><div style="width:32px;height:32px;border-radius:8px;background:#DCFCE7;display:flex;align-items:center;justify-content:center"><span class="icon icon-sm" style="color:#059669">sentiment_satisfied</span></div></div><div class="metric-val" style="color:#059669">4.7</div></div>
+  </div>
+  <!-- SLA report -->
+  <div style="margin:0 14px 14px;background:#FFFFFF;border:1px solid #DDE2EC;border-radius:10px;padding:14px">
+    <div style="font-size:12px;font-weight:700;margin-bottom:12px">SLA compliance — May 2026</div>
+    <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><div><span style="font-size:12px;font-weight:600">P1 Critical</span><span style="font-size:11px;color:#9CA3AF;margin-left:6px">12 tickets</span></div><span style="font-size:13px;font-weight:800;color:#CE2D4F">78%</span></div><div class="progress" style="height:8px"><div class="progress-fill" style="width:78%;background:#CE2D4F"></div></div></div><div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><div><span style="font-size:12px;font-weight:600">P2 High</span><span style="font-size:11px;color:#9CA3AF;margin-left:6px">48 tickets</span></div><span style="font-size:13px;font-weight:800;color:#D97706">84%</span></div><div class="progress" style="height:8px"><div class="progress-fill" style="width:84%;background:#D97706"></div></div></div><div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><div><span style="font-size:12px;font-weight:600">P3 Medium</span><span style="font-size:11px;color:#9CA3AF;margin-left:6px">284 tickets</span></div><span style="font-size:13px;font-weight:800;color:#059669">91%</span></div><div class="progress" style="height:8px"><div class="progress-fill" style="width:91%;background:#059669"></div></div></div><div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><div><span style="font-size:12px;font-weight:600">P4 Low</span><span style="font-size:11px;color:#9CA3AF;margin-left:6px">860 tickets</span></div><span style="font-size:13px;font-weight:800;color:#059669">96%</span></div><div class="progress" style="height:8px"><div class="progress-fill" style="width:96%;background:#059669"></div></div></div>
+  </div>
+  <!-- Top categories -->
+  <div style="margin:0 14px 14px;background:#FFFFFF;border:1px solid #DDE2EC;border-radius:10px;overflow:hidden">
+    <div style="padding:12px 14px;border-bottom:1px solid #DDE2EC;font-size:12px;font-weight:700">Incidents by category</div>
+    <div style="padding:10px 14px;border-bottom:1px solid #E8EBF4;display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;font-weight:600">Infrastructure</span><span style="font-size:12px;font-weight:700">84</span></div><div class="progress"><div class="progress-fill" style="width:54%"></div></div></div></div><div style="padding:10px 14px;border-bottom:1px solid #E8EBF4;display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;font-weight:600">Network</span><span style="font-size:12px;font-weight:700">48</span></div><div class="progress"><div class="progress-fill" style="width:31%"></div></div></div></div><div style="padding:10px 14px;border-bottom:1px solid #E8EBF4;display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;font-weight:600">Application</span><span style="font-size:12px;font-weight:700">36</span></div><div class="progress"><div class="progress-fill" style="width:23%"></div></div></div></div><div style="padding:10px 14px;border-bottom:1px solid #E8EBF4;display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;font-weight:600">Security</span><span style="font-size:12px;font-weight:700">28</span></div><div class="progress"><div class="progress-fill" style="width:18%"></div></div></div></div><div style="padding:10px 14px;border-bottom:1px solid #E8EBF4;display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;font-weight:600">Hardware</span><span style="font-size:12px;font-weight:700">24</span></div><div class="progress"><div class="progress-fill" style="width:15%"></div></div></div></div><div style="padding:10px 14px;border-bottom:1px solid #E8EBF4;display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;font-weight:600">Access</span><span style="font-size:12px;font-weight:700">64</span></div><div class="progress"><div class="progress-fill" style="width:41%"></div></div></div></div>
+  </div>
+  <div style="display:flex;gap:8px;overflow-x:auto;padding:0 14px 14px;scrollbar-width:none">
+    <div style="flex-shrink:0;background:#FFFFFF;border:1px solid #DDE2EC;border-radius:10px;padding:14px;min-width:160px;cursor:pointer"><span class="icon icon-sm" style="color:#CE2D4F">description</span><div style="font-size:13px;font-weight:700;margin-top:6px">Monthly ITSM</div><div style="font-size:11px;color:#9CA3AF">May 2026 · PDF</div><div style="margin-top:8px;font-size:11px;color:#CE2D4F;font-weight:600">Download →</div></div><div style="flex-shrink:0;background:#FFFFFF;border:1px solid #DDE2EC;border-radius:10px;padding:14px;min-width:160px;cursor:pointer"><span class="icon icon-sm" style="color:#CE2D4F">bar_chart</span><div style="font-size:13px;font-weight:700;margin-top:6px">SLA Report</div><div style="font-size:11px;color:#9CA3AF">Q1 2026 · PDF</div><div style="margin-top:8px;font-size:11px;color:#CE2D4F;font-weight:600">Download →</div></div><div style="flex-shrink:0;background:#FFFFFF;border:1px solid #DDE2EC;border-radius:10px;padding:14px;min-width:160px;cursor:pointer"><span class="icon icon-sm" style="color:#CE2D4F">inventory_2</span><div style="font-size:13px;font-weight:700;margin-top:6px">Asset Audit</div><div style="font-size:11px;color:#9CA3AF">May 2026 · XLSX</div><div style="margin-top:8px;font-size:11px;color:#CE2D4F;font-weight:600">Download →</div></div><div style="flex-shrink:0;background:#FFFFFF;border:1px solid #DDE2EC;border-radius:10px;padding:14px;min-width:160px;cursor:pointer"><span class="icon icon-sm" style="color:#CE2D4F">monitor_heart</span><div style="font-size:13px;font-weight:700;margin-top:6px">ITOM Health</div><div style="font-size:11px;color:#9CA3AF">Weekly · PDF</div><div style="margin-top:8px;font-size:11px;color:#CE2D4F;font-weight:600">Download →</div></div>
+  </div>
+</div>
+<nav class="bottom-nav"><div class="bn-item" onclick="navTo('home')" style="cursor:pointer"><span class="icon">home</span><span>Home</span></div><div class="bn-item" onclick="navTo('itsm')" style="cursor:pointer"><span class="icon">support_agent</span><span>ITSM</span></div><div class="bn-item" onclick="navTo('itam')" style="cursor:pointer"><span class="icon">devices</span><span>ITAM</span></div><div class="bn-item" onclick="navTo('itom')" style="cursor:pointer"><span class="icon">monitor_heart</span><span>ITOM</span></div><div class="bn-item  active" onclick="navTo('more')" style="cursor:pointer"><span class="icon icon-fill">more_horiz</span><span>More</span></div></nav>
+<script>
+const routes = {
+  home: '03-home.html',
+  itsm: '04-itsm-dashboard.html',
+  itam: '08-itam-dashboard.html',
+  itom: '12-itom-dashboard.html',
+  more: '16-my-tasks.html'
+};
+function navTo(key) { location.href = routes[key] || '#'; }
+</script>
+
+</body></html>

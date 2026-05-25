@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>StayHaven — components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page:#FDFAF6; --bg-surface:#FFFFFF; --bg-sunken:#F4EDE4;
+      --text-primary:#1A1410; --text-secondary-alt:#6B5C52; --text-secondary:#6B5C52; --text-tertiary:#9E8C84;
+      --border:#E5DDD6; --border-subtle:#EEE7E0;
+      --brand:#C4633A; --text-on-brand:#FFFFFF; --brand-hover:#B0572F;
+      --brand-subtle:#FAF0EB;
+      --success:#2E7D4F; --warn:#B45309; --danger:#C0392B;
+      --ok-fg:#2E7D4F; --ok-bg:#D1FAE5; --ok-bd:#2E7D4F;
+      --warn-fg:#B45309; --warn-bg:#FEF3C7; --warn-bd:#D97706;
+      --err-fg:#C0392B; --err-bg:#FEE2E2; --err-bd:#C0392B;
+      --font-display:'Playfair Display',Georgia,serif;
+      --font-body:Inter,-apple-system,sans-serif;
+      --radius-control:8px; --radius-card:12px; --radius-overlay:20px; --radius-pill:9999px;
+      --shadow-1:0 2px 12px rgba(26,20,16,.07);
+      --shadow-2:0 8px 24px rgba(26,20,16,.10);
+      --focus-ring:0 0 0 3px rgba(196,99,58,.30);
+      --motion-fast:150ms; --motion-standard:220ms; --ease:cubic-bezier(.2,0,0,1);
+      --sp-8:8px; --sp-12:12px; --sp-16:16px; --sp-24:24px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font-body);background:var(--bg-page);color:var(--text-primary);padding:32px;font-size:14px}
+    .wrap{max-width:1040px;margin:0 auto}
+    h1{font-family:var(--font-display);font-size:28px;font-weight:700;margin-bottom:4px}
+    .sub{color:var(--text-tertiary);font-size:12px;margin-bottom:40px}
+    section{margin-bottom:48px}
+    h2{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;
+       color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:6px;margin-bottom:20px}
+    .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+
+    /* ── Listing card ── */
+    .listing-card{width:280px;background:var(--bg-surface);border-radius:var(--radius-card);
+      box-shadow:var(--shadow-1);overflow:hidden;cursor:pointer;
+      transition:box-shadow var(--motion-standard) var(--ease)}
+    .listing-card:hover{box-shadow:var(--shadow-2)}
+    .listing-img{width:100%;padding-top:75%;position:relative;background:var(--bg-sunken);overflow:hidden}
+    .listing-img-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      font-size:40px;color:var(--border)}
+    .listing-heart{position:absolute;top:10px;right:10px;width:32px;height:32px;
+      border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;
+      justify-content:center;cursor:pointer;font-size:16px}
+    .listing-host-badge{position:absolute;bottom:10px;left:10px;background:rgba(255,255,255,.92);
+      border-radius:var(--radius-pill);padding:3px 8px 3px 4px;display:flex;align-items:center;gap:5px;
+      font-size:11px;font-weight:500;color:var(--text-primary)}
+    .host-avatar{width:20px;height:20px;border-radius:50%;background:var(--brand);
+      color:white;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600}
+    .listing-body{padding:12px 14px 14px}
+    .listing-name{font-family:var(--font-display);font-size:16px;font-weight:600;
+      color:var(--text-primary);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .listing-loc{font-size:12px;color:var(--text-secondary);margin-bottom:8px}
+    .listing-footer{display:flex;align-items:baseline;justify-content:space-between}
+    .listing-price{font-size:14px;font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums}
+    .listing-price span{font-size:12px;font-weight:400;color:var(--text-secondary)}
+    .listing-rating{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-secondary)}
+    .star{color:var(--warn)}
+
+    /* ── Search bar ── */
+    .search-bar{display:inline-flex;align-items:center;background:var(--bg-surface);
+      border:1px solid var(--border);border-radius:var(--radius-pill);
+      box-shadow:var(--shadow-1);overflow:hidden}
+    .search-seg{padding:10px 18px;border-right:1px solid var(--border-subtle);cursor:pointer}
+    .search-seg:hover{background:var(--bg-sunken)}
+    .search-seg:last-child{border:none;padding-right:8px}
+    .search-seg .seg-label{font-size:10px;font-weight:600;color:var(--text-primary);display:block}
+    .search-seg .seg-val{font-size:12px;color:var(--text-secondary)}
+    .search-btn{width:40px;height:40px;border-radius:50%;background:var(--brand);
+      color:white;display:flex;align-items:center;justify-content:center;
+      cursor:pointer;border:none;font-size:16px;margin-right:4px}
+
+    /* ── Price breakdown ── */
+    .price-card{background:var(--bg-surface);border:1px solid var(--border);
+      border-radius:var(--radius-card);padding:20px;max-width:320px;box-shadow:var(--shadow-1)}
+    .price-headline{font-family:var(--font-display);font-size:18px;font-weight:600;margin-bottom:16px}
+    .price-row{display:flex;justify-content:space-between;padding:6px 0;
+      font-size:13px;border-bottom:1px solid var(--border-subtle)}
+    .price-row:last-of-type{border:none}
+    .price-row.total{font-weight:600;font-size:14px;padding-top:10px;
+      border-top:1px solid var(--border) !important}
+    .price-val{font-variant-numeric:tabular-nums}
+
+    /* ── Availability calendar ── */
+    .cal-wrap{background:var(--bg-surface);border:1px solid var(--border);
+      border-radius:var(--radius-card);padding:16px;display:inline-block}
+    .cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .cal-title{font-family:var(--font-display);font-size:14px;font-weight:600}
+    .cal-nav{background:none;border:none;cursor:pointer;color:var(--text-secondary);font-size:16px;padding:2px 6px}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,36px);gap:2px}
+    .cal-day-name{text-align:center;font-size:10px;font-weight:600;
+      color:var(--text-tertiary);padding:4px 0;text-transform:uppercase}
+    .cal-day{width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+      border-radius:50%;font-size:12px;cursor:pointer;transition:background var(--motion-fast)}
+    .cal-day:hover{background:var(--brand-subtle)}
+    .cal-day.selected{background:var(--brand);color:var(--text-on-brand);font-weight:600}
+    .cal-day.range{background:var(--brand-subtle);border-radius:0}
+    .cal-day.booked{color:var(--text-tertiary);cursor:not-allowed;text-decoration:line-through}
+    .cal-day.empty{cursor:default}
+
+    /* ── Review card ── */
+    .review-card{background:var(--bg-surface);border:1px solid var(--border-subtle);
+      border-radius:var(--radius-card);padding:16px;max-width:300px}
+    .review-header{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+    .reviewer-avatar{width:36px;height:36px;border-radius:50%;background:var(--bg-sunken);
+      color:var(--text-secondary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+    .reviewer-name{font-size:13px;font-weight:500}
+    .review-date{font-size:11px;color:var(--text-tertiary)}
+    .review-stars{display:flex;gap:2px;margin-bottom:8px}
+    .review-dot{width:10px;height:10px;border-radius:50%;background:var(--warn)}
+    .review-dot.empty{background:var(--border)}
+    .review-body{font-size:13px;line-height:1.55;color:var(--text-secondary)}
+
+    /* ── Badges ── */
+    .badge{display:inline-flex;align-items:center;height:22px;padding:0 9px;
+      border-radius:var(--radius-pill);font-size:11px;font-weight:600;border:1px solid}
+    .badge.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+    .badge.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+    .badge.err{background:var(--err-bg);color:var(--err-fg);border-color:var(--err-bd)}
+    .badge.accent{background:var(--brand-subtle);color:var(--brand);border-color:var(--brand)}
+
+    /* ── Buttons ── */
+    .btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 20px;
+      border-radius:var(--radius-card);border:1px solid transparent;font-family:var(--font-body);
+      font-size:14px;font-weight:600;cursor:pointer;transition:background var(--motion-fast)}
+    .btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+    .btn.primary{background:var(--brand);color:var(--text-on-brand)}
+    .btn.primary:hover{background:var(--brand-hover)}
+    .btn.secondary{background:var(--bg-surface);color:var(--text-primary);border-color:var(--border)}
+    .btn.secondary:hover{background:var(--bg-sunken)}
+    .btn.ghost{background:transparent;color:var(--text-secondary)}
+    .btn.ghost:hover{background:var(--bg-sunken)}
+  </style>
+<style>
+/*
+ * StayHaven — tokens.css
+ * Warm terracotta property rental marketplace.
+ * Vibe Design System — vibe-design-system/v1
+ * "Find your perfect stay, anywhere."
+ */
+
+:root {
+  /* ── Backgrounds ─────────────────────────────────────────── */
+  --bg-page:    #FDFAF6;
+  --bg-surface: #FFFFFF;
+  --bg-sunken:  #F4EDE4;
+  --bg-field:   #FFFFFF;
+
+  /* ── Text ────────────────────────────────────────────────── */
+  --text-primary:   #1A1410;
+  --text-secondary: #6B5C52;
+  --text-tertiary:  #9E8C84;
+  --text-on-brand:  #FFFFFF;
+  --text-link:      var(--brand);
+
+  /* ── Border ──────────────────────────────────────────────── */
+  --border:         #E5DDD6;
+  --border-subtle:  #EEE7E0;
+  --border-divider: #F0EAE4;
+  --border-focus:   var(--brand);
+
+  /* ── Brand — terracotta ──────────────────────────────────── */
+  --brand:         #C4633A;
+  --brand-hover:   #B0572F;
+  --brand-pressed: #9C4B25;
+  --brand-subtle:  #FAF0EB;
+
+  /* ── Status ──────────────────────────────────────────────── */
+  --ok-fg: #2E7D4F; --ok-bg: #D1FAE5; --ok-bd: #2E7D4F;
+  --warn-fg: #B45309; --warn-bg: #FEF3C7; --warn-bd: #D97706;
+  --err-fg: #C0392B; --err-bg: #FEE2E2; --err-bd: #C0392B;
+  --crit-fg: #7F1D1D; --crit-bg: #FEE2E2; --crit-bd: #7F1D1D;
+  --info-fg: #1E5F8E; --info-bg: #DBEAFE; --info-bd: #1E5F8E;
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body:    Inter, -apple-system, system-ui, sans-serif;
+  --font-mono:    ui-monospace, 'SF Mono', monospace;
+
+  /* ── Spacing ─────────────────────────────────────────────── */
+  --space-4:  4px;  --space-8:  8px;  --space-12: 12px;
+  --space-16: 16px; --space-20: 20px; --space-24: 24px;
+  --space-32: 32px; --space-40: 40px; --space-48: 48px;
+  --space-64: 64px; --space-96: 96px;
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --radius-control: 8px;
+  --radius-card:    12px;
+  --radius-overlay: 20px;
+  --radius-pill:    9999px;
+
+  /* ── Elevation ───────────────────────────────────────────── */
+  --shadow-ring: 0 0 0 1px var(--border);
+  --shadow-1:    0 2px 12px rgba(26,20,16,.07);
+  --shadow-2:    0 8px 24px rgba(26,20,16,.10);
+  --shadow-3:    0 20px 48px rgba(26,20,16,.14);
+
+  /* ── Focus ───────────────────────────────────────────────── */
+  --focus-ring: 0 0 0 3px rgba(196,99,58,.30);
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --motion-fast:     150ms;
+  --motion-standard: 220ms;
+  --motion-enter:    280ms;
+  --motion-exit:     180ms;
+  --ease:            cubic-bezier(.2,0,0,1);
+  --ease-enter:      cubic-bezier(.16,1,.3,1);
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>StayHaven</h1>
+  <p class="sub">Warm terracotta marketplace · Find your perfect stay, anywhere.</p>
+
+  <section>
+    <h2>Search bar</h2>
+    <div class="search-bar">
+      <div class="search-seg">
+        <span class="seg-label">Where</span>
+        <span class="seg-val">Anywhere</span>
+      </div>
+      <div class="search-seg">
+        <span class="seg-label">Check in</span>
+        <span class="seg-val">Add dates</span>
+      </div>
+      <div class="search-seg">
+        <span class="seg-label">Check out</span>
+        <span class="seg-val">Add dates</span>
+      </div>
+      <div class="search-seg">
+        <span class="seg-label">Guests</span>
+        <span class="seg-val">Add guests</span>
+      </div>
+      <button class="search-btn" aria-label="Search">&#x2315;</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Listing cards</h2>
+    <div class="row">
+      <div class="listing-card">
+        <div class="listing-img">
+          <div class="listing-img-inner">🏡</div>
+          <div class="listing-heart">♡</div>
+          <div class="listing-host-badge">
+            <div class="host-avatar">SR</div>
+            Superhost
+          </div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-name">The Stone Cottage</div>
+          <div class="listing-loc">Cotswolds, Oxfordshire</div>
+          <div class="listing-footer">
+            <div class="listing-price">£182 <span>/ night</span></div>
+            <div class="listing-rating"><span class="star">●</span> 4.97 · 214</div>
+          </div>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-img" style="background:#e8f4e8">
+          <div class="listing-img-inner">🌿</div>
+          <div class="listing-heart" style="color:var(--brand)">♥</div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-name">Forest Treehouse Retreat</div>
+          <div class="listing-loc">Black Forest, Germany</div>
+          <div class="listing-footer">
+            <div class="listing-price">€134 <span>/ night</span></div>
+            <div class="listing-rating"><span class="star">●</span> 4.91 · 87</div>
+          </div>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-img" style="background:#e8f0f8">
+          <div class="listing-img-inner">🏔️</div>
+          <div class="listing-heart">♡</div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-name">Alpine Studio</div>
+          <div class="listing-loc">Interlaken, Switzerland</div>
+          <div class="listing-footer">
+            <div class="listing-price">CHF 210 <span>/ night</span></div>
+            <div class="listing-rating"><span class="star">●</span> 5.0 · 43</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Availability calendar</h2>
+    <div class="cal-wrap">
+      <div class="cal-header">
+        <button class="cal-nav">‹</button>
+        <span class="cal-title">June 2026</span>
+        <button class="cal-nav">›</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-day-name">Su</div><div class="cal-day-name">Mo</div>
+        <div class="cal-day-name">Tu</div><div class="cal-day-name">We</div>
+        <div class="cal-day-name">Th</div><div class="cal-day-name">Fr</div>
+        <div class="cal-day-name">Sa</div>
+        <div class="cal-day empty"></div><div class="cal-day">1</div>
+        <div class="cal-day">2</div><div class="cal-day">3</div>
+        <div class="cal-day">4</div><div class="cal-day">5</div>
+        <div class="cal-day">6</div><div class="cal-day">7</div>
+        <div class="cal-day">8</div><div class="cal-day">9</div>
+        <div class="cal-day booked">10</div><div class="cal-day booked">11</div>
+        <div class="cal-day booked">12</div><div class="cal-day">13</div>
+        <div class="cal-day selected">14</div><div class="cal-day range">15</div>
+        <div class="cal-day range">16</div><div class="cal-day range">17</div>
+        <div class="cal-day selected">18</div><div class="cal-day">19</div>
+        <div class="cal-day">20</div><div class="cal-day">21</div>
+        <div class="cal-day">22</div><div class="cal-day">23</div>
+        <div class="cal-day">24</div><div class="cal-day">25</div>
+        <div class="cal-day">26</div><div class="cal-day">27</div>
+        <div class="cal-day">28</div><div class="cal-day">29</div>
+        <div class="cal-day">30</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Price breakdown & reviews</h2>
+    <div class="row" style="align-items:flex-start">
+      <div class="price-card">
+        <div class="price-headline">£182 / night</div>
+        <div class="price-row"><span>£182 × 4 nights</span><span class="price-val">£728</span></div>
+        <div class="price-row"><span>Cleaning fee</span><span class="price-val">£45</span></div>
+        <div class="price-row"><span>Service fee</span><span class="price-val">£104</span></div>
+        <div class="price-row"><span style="color:var(--text-tertiary)">Taxes</span><span class="price-val" style="color:var(--text-tertiary)">£87</span></div>
+        <div class="price-row total"><span>Total</span><span class="price-val">£964</span></div>
+        <button class="btn primary" style="width:100%;justify-content:center;margin-top:14px">Book your stay</button>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="reviewer-avatar">JL</div>
+          <div><div class="reviewer-name">Jess L.</div><div class="review-date">May 2026</div></div>
+        </div>
+        <div class="review-stars">
+          <div class="review-dot"></div><div class="review-dot"></div>
+          <div class="review-dot"></div><div class="review-dot"></div>
+          <div class="review-dot"></div>
+        </div>
+        <div class="review-body">"Absolutely magical. The fireplace, the silence, the way morning light hits the stone walls — we've already booked again."</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Badges & buttons</h2>
+    <div class="row" style="margin-bottom:12px">
+      <span class="badge ok">Confirmed</span>
+      <span class="badge warn">Pending</span>
+      <span class="badge err">Cancelled</span>
+      <span class="badge accent">Superhost</span>
+    </div>
+    <div class="row">
+      <button class="btn primary">Book your stay</button>
+      <button class="btn secondary">Message host</button>
+      <button class="btn ghost">Share</button>
+    </div>
+  </section>
+</div>
+</body>
+</html>

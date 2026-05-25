@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creative Studio - Campaign Records</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#00524c",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "outline": "#777587",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-background": "#191c1e",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-bright": "#f7f9fb",
+                        "outline-variant": "#c7c4d8",
+                        "inverse-primary": "#c3c0ff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "inverse-surface": "#2d3133",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#006c64",
+                        "on-primary-container": "#dad7ff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "primary-container": "#4f46e5",
+                        "on-surface-variant": "#464555",
+                        "primary": "#3525cd",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-tint": "#4d44e3",
+                        "primary-fixed": "#e2dfff",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "secondary": "#0051d5",
+                        "on-tertiary-container": "#94eae0",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-container": "#eceef0",
+                        "secondary-container": "#316bf3",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "section-title": ["Inter"],
+                        "hero-mobile": ["Inter"],
+                        "body": ["Inter"],
+                        "panel-title": ["Inter"],
+                        "page-title": ["Inter"],
+                        "hero": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "section-title": ["22px", { "lineHeight": "1.4", "fontWeight": "650" }],
+                        "hero-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "750" }],
+                        "body": ["14px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "panel-title": ["16px", { "lineHeight": "1.5", "fontWeight": "600" }],
+                        "page-title": ["28px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "hero": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom scrollbar for a cleaner SaaS look */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background-color: #c7c4d8; border-radius: 20px; border: 3px solid transparent; background-clip: content-box; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #777587; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body text-body antialiased min-h-screen flex flex-col">
+<!-- TopNavBar Component -->
+<nav class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center w-full px-margin-desktop py-base h-16 docked full-width top-0 z-50 fixed">
+<div class="font-page-title text-page-title font-bold text-primary dark:text-primary-fixed-dim">
+            Creative Studio
+        </div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg font-body text-body focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search workspace..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors duration-200 p-2 rounded-full cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a young creative professional in a modern, brightly lit office environment. The person is smiling slightly, wearing smart-casual corporate attire. The lighting is soft and flattering, emphasizing a clean, light-mode aesthetic consistent with a high-end SaaS product interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtVrF2p22xRycQoQ0TkxPh8h28a-M59hbR6Hg4jnmA2alN_XwXPcahgCgGe6iRWh3lFX0W7CrBz0r1EwIO0Vja5LkfWmX1HLuOshR5oWQ4RK_AuLv5hnUPSngudfEc_myTVIb8RS3q-YRrAVFFIvNl6X5lKtS3eshzT4Rw8ZkM1WffA6qcAy2qtp6_gV8rY52sudAptor_ypI7issefzTuTTlYPty82LCeDtVzSqzWsbODi9E6_GLMD9wv6erAqdtsOihTsxJJA"/>
+</div>
+</nav>
+<!-- Main Layout Wrapper -->
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full w-[280px] z-40 bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm flex flex-col gap-base pt-20 pb-4 hidden md:flex">
+<div class="px-6 mb-4">
+<div class="font-panel-title text-panel-title text-on-surface font-semibold truncate">Creative Studio</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mt-1">Production Environment</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-2 overflow-y-auto">
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant font-medium px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container transition-all duration-200 cursor-pointer active:translate-x-1 rounded-r-lg border-l-[3px] border-transparent font-panel-title text-panel-title" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span> Dashboard
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant font-medium px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container transition-all duration-200 cursor-pointer active:translate-x-1 rounded-r-lg border-l-[3px] border-transparent font-panel-title text-panel-title" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span> Asset Generation
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant font-medium px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container transition-all duration-200 cursor-pointer active:translate-x-1 rounded-r-lg border-l-[3px] border-transparent font-panel-title text-panel-title" href="#">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span> Campaign Ideation
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant font-medium px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container transition-all duration-200 cursor-pointer active:translate-x-1 rounded-r-lg border-l-[3px] border-transparent font-panel-title text-panel-title" href="#">
+<span class="material-symbols-outlined text-[20px]">rule</span> Variant Review
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant font-medium px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container transition-all duration-200 cursor-pointer active:translate-x-1 rounded-r-lg border-l-[3px] border-transparent font-panel-title text-panel-title" href="#">
+<span class="material-symbols-outlined text-[20px]">send_and_archive</span> Creative Handoff
+                </a>
+<!-- Active Item -->
+<a class="flex items-center gap-4 bg-surface-container-low dark:bg-surface-container text-primary dark:text-primary-fixed-dim font-semibold border-l-[3px] border-primary px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container transition-all duration-200 cursor-pointer active:translate-x-1 rounded-r-lg font-panel-title text-panel-title" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">database</span> Records
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant font-medium px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container transition-all duration-200 cursor-pointer active:translate-x-1 rounded-r-lg border-l-[3px] border-transparent font-panel-title text-panel-title" href="#">
+<span class="material-symbols-outlined text-[20px]">account_tree</span> Workflows
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant font-medium px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container transition-all duration-200 cursor-pointer active:translate-x-1 rounded-r-lg border-l-[3px] border-transparent font-panel-title text-panel-title" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span> Tasks
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant font-medium px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container transition-all duration-200 cursor-pointer active:translate-x-1 rounded-r-lg border-l-[3px] border-transparent font-panel-title text-panel-title" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span> Approvals
+                </a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-[280px] w-full max-w-container-max mx-auto p-gutter transition-all duration-300">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h1 class="font-page-title text-page-title text-on-surface tracking-tight mb-1">Campaign Records</h1>
+<p class="font-body text-body text-on-surface-variant">Manage and track all production assets and handoff statuses across active campaigns.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-panel-title text-panel-title text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">filter_list</span> Filter
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-panel-title text-panel-title hover:bg-primary/90 transition-colors shadow-sm flex items-center gap-2 active:scale-[0.98]">
+<span class="material-symbols-outlined text-[18px]">add</span> New Campaign
+                    </button>
+</div>
+</header>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] overflow-hidden flex flex-col">
+<!-- Table Toolbar -->
+<div class="p-4 border-b border-outline-variant flex items-center justify-between bg-surface-bright/50">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-xs">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-md font-body text-body focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search campaign name or ID..." type="text"/>
+</div>
+<!-- Bulk Actions (Simulated active state when items selected) -->
+<div class="flex items-center gap-3 border-l border-outline-variant pl-4 opacity-100 transition-opacity">
+<span class="font-panel-title text-panel-title text-primary bg-primary/10 px-2 py-0.5 rounded-md text-sm">2 Selected</span>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-md transition-colors" title="Update Status">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-error hover:bg-error/5 rounded-md transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-md transition-colors" title="Table View Settings">
+<span class="material-symbols-outlined text-[20px]">view_column</span>
+</button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low/30 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<th class="p-4 w-12 text-center align-middle">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary/50 cursor-pointer w-4 h-4" type="checkbox"/>
+</th>
+<th class="p-4 font-semibold cursor-pointer hover:text-on-surface transition-colors">Campaign Name <span class="material-symbols-outlined text-[14px] align-middle ml-1">arrow_downward</span></th>
+<th class="p-4 font-semibold">Status</th>
+<th class="p-4 font-semibold">Total Assets</th>
+<th class="p-4 font-semibold">Last Modified</th>
+<th class="p-4 font-semibold">Owner</th>
+<th class="p-4 font-semibold text-right">Handoff Status</th>
+</tr>
+</thead>
+<tbody class="font-body text-body text-on-surface divide-y divide-outline-variant/40">
+<!-- Row 1 (Active, Selected) -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group bg-primary/5">
+<td class="p-4 text-center align-middle">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary/50 cursor-pointer w-4 h-4" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="font-panel-title text-panel-title text-on-surface">Q3 Summer Performance Launch</div>
+<div class="text-on-surface-variant text-xs mt-0.5 font-mono">CMP-2023-089</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm border border-tertiary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Active
+                                    </span>
+</td>
+<td class="p-4 font-medium">124 <span class="text-on-surface-variant text-xs font-normal">files</span></td>
+<td class="p-4 text-on-surface-variant">2 hrs ago</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs border border-outline-variant shadow-sm">JD</div>
+<span>Jane Doe</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="inline-flex items-center justify-end gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-highest/50 text-primary hover:bg-primary hover:text-on-primary font-panel-title text-panel-title transition-all duration-200 border border-transparent hover:shadow-sm group/btn" onclick="toggleDrawer()">
+                                        Pending <span class="material-symbols-outlined text-[18px] group-hover/btn:translate-x-0.5 transition-transform">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Blocked, Selected) -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group bg-primary/5">
+<td class="p-4 text-center align-middle">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary/50 cursor-pointer w-4 h-4" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="font-panel-title text-panel-title text-on-surface">Holiday Evergreen Retargeting</div>
+<div class="text-on-surface-variant text-xs mt-0.5 font-mono">CMP-2023-092</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/20 text-error font-label-sm text-label-sm border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Blocked
+                                    </span>
+</td>
+<td class="p-4 font-medium">45 <span class="text-on-surface-variant text-xs font-normal">files</span></td>
+<td class="p-4 text-on-surface-variant">Yesterday</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-xs border border-outline-variant shadow-sm">AM</div>
+<span>Alex Mercer</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="inline-flex items-center justify-end gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant font-panel-title text-panel-title opacity-50 cursor-not-allowed">
+                                        Halted <span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Completed) -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4 text-center align-middle">
+<input class="rounded border-outline-variant text-primary focus:ring-primary/50 cursor-pointer w-4 h-4" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="font-panel-title text-panel-title text-on-surface opacity-80">Q2 Brand Awareness V2</div>
+<div class="text-on-surface-variant text-xs mt-0.5 font-mono opacity-80">CMP-2023-045</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/50">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span> Completed
+                                    </span>
+</td>
+<td class="p-4 font-medium opacity-80">312 <span class="text-on-surface-variant text-xs font-normal">files</span></td>
+<td class="p-4 text-on-surface-variant opacity-80">Oct 12, 2023</td>
+<td class="p-4 opacity-80">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs border border-outline-variant shadow-sm">JD</div>
+<span>Jane Doe</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<span class="inline-flex items-center justify-end gap-1.5 px-3 py-1.5 text-tertiary font-panel-title text-panel-title">
+                                        Exported <span class="material-symbols-outlined text-[18px]">check_circle</span>
+</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-outline-variant flex items-center justify-between text-on-surface-variant font-body text-body bg-surface-bright/50">
+<span class="text-sm">Showing <span class="font-medium text-on-surface">1-3</span> of <span class="font-medium text-on-surface">248</span> records</span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-md border border-outline-variant bg-surface-container-lowest text-outline opacity-50 cursor-not-allowed shadow-sm">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="p-1.5 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low hover:border-primary/30 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Details Drawer Overlay -->
+<div class="fixed inset-0 bg-on-surface/30 backdrop-blur-[2px] z-[55] hidden opacity-0 transition-opacity duration-300" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<!-- Handoff Details Drawer -->
+<aside class="fixed inset-y-0 right-0 w-full max-w-[440px] bg-surface shadow-[0px_12px_40px_rgba(0,0,0,0.15)] z-[60] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-outline-variant" id="handoff-drawer">
+<!-- Drawer Header -->
+<div class="px-6 py-5 border-b border-outline-variant flex items-start justify-between bg-surface-container-lowest relative overflow-hidden">
+<!-- Decorative gradient accent -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-tertiary-fixed"></div>
+<div class="pr-8">
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold tracking-wider uppercase bg-primary/10 text-primary border border-primary/20">
+                        Workflow
+                    </span>
+<span class="font-mono text-xs text-on-surface-variant">CMP-2023-089</span>
+</div>
+<h2 class="font-section-title text-section-title text-on-surface leading-tight">Creative Handoff</h2>
+<p class="font-body text-body text-on-surface-variant mt-1">Q3 Summer Performance Launch</p>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high p-2 rounded-full transition-colors bg-surface-container-low border border-outline-variant/50" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Drawer Content (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<!-- Progress Module -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm">
+<div class="flex items-end justify-between mb-3">
+<div>
+<h3 class="font-panel-title text-panel-title text-on-surface">Handoff Readiness</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">2 of 3 requirements met</p>
+</div>
+<span class="font-section-title text-section-title text-primary">66%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2.5 overflow-hidden border border-outline-variant/30">
+<div class="bg-primary h-full rounded-full w-[66%] relative overflow-hidden">
+<!-- Shimmer effect -->
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+</div>
+<!-- Checklist Module -->
+<div>
+<h3 class="font-panel-title text-panel-title text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">fact_check</span>
+                    Required Approvals
+                </h3>
+<div class="space-y-3">
+<!-- Checklist Item 1 (Done) -->
+<label class="flex items-start gap-3 p-4 rounded-xl border border-outline-variant bg-surface-container-lowest cursor-pointer hover:border-primary/40 transition-colors shadow-sm group">
+<div class="relative flex items-start justify-center mt-0.5">
+<input checked="" class="peer appearance-none w-5 h-5 border border-outline-variant rounded bg-surface-container-lowest checked:bg-primary checked:border-primary transition-all" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-on-primary text-[16px] opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<div class="font-panel-title text-panel-title text-on-surface group-hover:text-primary transition-colors">Brand Compliance Check</div>
+<span class="text-xs font-medium text-tertiary bg-tertiary/10 px-2 py-0.5 rounded">Approved</span>
+</div>
+<div class="font-body text-body text-on-surface-variant text-sm mt-1">Verified against 2023 Q3 brand guidelines by Design Lead.</div>
+</div>
+</label>
+<!-- Checklist Item 2 (Done) -->
+<label class="flex items-start gap-3 p-4 rounded-xl border border-outline-variant bg-surface-container-lowest cursor-pointer hover:border-primary/40 transition-colors shadow-sm group">
+<div class="relative flex items-start justify-center mt-0.5">
+<input checked="" class="peer appearance-none w-5 h-5 border border-outline-variant rounded bg-surface-container-lowest checked:bg-primary checked:border-primary transition-all" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-on-primary text-[16px] opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<div class="font-panel-title text-panel-title text-on-surface group-hover:text-primary transition-colors">Legal &amp; Compliance Review</div>
+<span class="text-xs font-medium text-tertiary bg-tertiary/10 px-2 py-0.5 rounded">Approved</span>
+</div>
+<div class="font-body text-body text-on-surface-variant text-sm mt-1">Promo disclaimers and regional compliance verified.</div>
+</div>
+</label>
+<!-- Checklist Item 3 (Pending - Active State) -->
+<label class="flex items-start gap-3 p-4 rounded-xl border-2 border-primary bg-primary/5 cursor-pointer hover:bg-primary/10 transition-colors shadow-md relative overflow-hidden">
+<div class="absolute left-0 top-0 w-1 h-full bg-primary"></div>
+<div class="relative flex items-start justify-center mt-0.5">
+<input class="peer appearance-none w-5 h-5 border-2 border-primary/50 rounded bg-surface-container-lowest checked:bg-primary checked:border-primary transition-all" type="checkbox"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<div class="font-panel-title text-panel-title text-on-surface font-bold">Final File Formats Generated</div>
+<span class="text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Action Req</span>
+</div>
+<div class="font-body text-body text-on-surface-variant text-sm mt-1">Missing rendered .MP4 assets for Instagram Stories placement.</div>
+<button class="mt-3 text-sm font-semibold text-primary hover:text-primary-fixed-dim flex items-center gap-1 transition-colors">
+                                Trigger Rendering <span class="material-symbols-outlined text-[16px]">arrow_right_alt</span>
+</button>
+</div>
+</label>
+</div>
+</div>
+<!-- Asset Summary Module -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-4 border-b border-outline-variant/50 pb-2">Package Contents Summary</h4>
+<div class="grid grid-cols-2 gap-y-4 gap-x-6 font-body text-body">
+<div>
+<div class="text-on-surface-variant text-sm mb-1 flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">photo_library</span> Total Assets</div>
+<div class="font-section-title text-section-title text-on-surface">124</div>
+</div>
+<div>
+<div class="text-on-surface-variant text-sm mb-1 flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">hard_drive_2</span> Total Size</div>
+<div class="font-section-title text-section-title text-on-surface">2.4 GB</div>
+</div>
+<div class="col-span-2 pt-2">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 80 Images (JPG/PNG)
+                        </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant mt-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 44 Video (MP4) - <em class="text-error">2 Pending</em>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="p-6 border-t border-outline-variant bg-surface-container-lowest shadow-[0px_-8px_30px_rgba(0,0,0,0.04)]">
+<button class="w-full py-3.5 px-4 bg-surface-container-high text-on-surface-variant rounded-xl font-panel-title text-panel-title transition-all flex items-center justify-center gap-2 cursor-not-allowed opacity-80 border border-outline-variant/50 relative overflow-hidden group">
+<span class="material-symbols-outlined">rocket_launch</span>
+                Export to Ad Manager
+                <!-- Tooltip simulation for disabled state -->
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                    Complete requirements to export
+                </div>
+</button>
+<p class="text-center text-xs text-on-surface-variant mt-3 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span> All checklist items must be resolved prior to export.
+            </p>
+</div>
+</aside>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('handoff-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            
+            if (drawer.classList.contains('translate-x-full')) {
+                // Open drawer
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                // Small timeout to allow display:block to apply before changing opacity for transition
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    overlay.classList.add('opacity-100');
+                }, 10);
+            } else {
+                // Close drawer
+                drawer.classList.add('translate-x-full');
+                overlay.classList.remove('opacity-100');
+                overlay.classList.add('opacity-0');
+                // Wait for transition to finish before hiding
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300); 
+            }
+        }
+        
+        // Add shimmer keyframe for progress bar
+        document.head.insertAdjacentHTML("beforeend", `<style>@keyframes shimmer { 100% { transform: translateX(100%); } }::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>`)
+    </script>
+</body></html>

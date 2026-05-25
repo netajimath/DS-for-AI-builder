@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Team Calendar - WorkforceFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#dad7ff",
+                        "tertiary-container": "#006c64",
+                        "surface-tint": "#4d44e3",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#00174b",
+                        "primary": "#3525cd",
+                        "secondary": "#0051d5",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-container": "#94eae0",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-container": "#316bf3",
+                        "on-surface-variant": "#464555",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-container": "#fefcff",
+                        "secondary-fixed": "#dbe1ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary": "#00524c",
+                        "background": "#f8f9ff",
+                        "primary-container": "#4f46e5",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#0f0069",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "inverse-primary": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "outline": "#777587",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#213145"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "2xl": "48px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "display-hero": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-hero": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top AppBar -->
+<header class="bg-surface shadow-sm docked full-width top-0 z-40 fixed">
+<div class="flex justify-between items-center w-full px-margin-mobile h-16">
+<div class="flex items-center gap-md">
+<img alt="Employee Profile Photo" class="w-10 h-10 rounded-full border-2 border-surface-container-high" data-alt="A high-quality professional corporate headshot of a friendly operations manager with a warm smile. The background is a blurred modern office space with soft daylighting and indigo blue accents. The visual style is clean, sharp, and high-fidelity, following a premium professional photography aesthetic with natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfFspmmnDJEUSmJC_bKu7Ov8suTkw5BALmOqh3OITyhj8l3R_rTGxquUn3L2P3T9qBeP2T3k5einhFqI1F6ZqyLsVcsdLYkANECCMLblnc1FAWTtVoIKUwb9W6ifb2ZqzZCWosFbY-lR2XFdYKAU-ivhwa25hCdg1aN6ebFxEnZi5rdguPtsUHwrM9wB48drvHQ894tRQto5ISxtWEhXWop5bcon5RQt0D-ST98K6JCi3Nxxqo-q90hvaXlYZDyFOCrNjiCiX6yOU"/>
+<span class="font-display-hero text-headline-md text-primary">WorkforceFlow</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile max-w-md mx-auto">
+<!-- Capacity Forecast Header -->
+<section class="mb-lg p-md bg-gradient-to-br from-primary-container to-secondary-container rounded-xl shadow-md text-on-primary-container">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h2 class="font-headline-md text-headline-md-mobile text-white mb-xs">Experience Design</h2>
+<p class="font-label-sm text-label-sm opacity-90">Capacity Forecast: <span class="font-bold">78%</span></p>
+</div>
+<div class="bg-white/20 backdrop-blur-sm p-xs rounded-lg">
+<span class="material-symbols-outlined text-white" data-icon="analytics">analytics</span>
+</div>
+</div>
+<!-- Simple Heatmap Bar -->
+<div class="w-full bg-white/10 h-2 rounded-full overflow-hidden mb-xs">
+<div class="bg-white h-full" style="width: 78%"></div>
+</div>
+<p class="font-body-sm text-body-sm text-white/80">Active Projects: 4 | Team Size: 12</p>
+</section>
+<!-- Coverage Warning -->
+<div class="mb-lg p-md bg-error-container rounded-xl flex gap-md items-center border-l-4 border-error">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-error-container">Coverage Gap Detected</p>
+<p class="font-body-sm text-body-sm text-on-error-container/80">UX Review on June 12 needs backup coverage due to overlapping leave.</p>
+</div>
+</div>
+<!-- Month Selector & Calendar -->
+<section class="mb-lg bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="flex items-center justify-between p-md border-b border-outline-variant/30">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface">June 2026</h3>
+<div class="flex gap-sm">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-low"><span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-low"><span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+<!-- Calendar Grid -->
+<div class="p-md">
+<div class="grid grid-cols-7 mb-sm text-center">
+<span class="font-label-sm text-label-sm text-outline uppercase">Mon</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Tue</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Wed</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Thu</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Fri</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Sat</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Sun</span>
+</div>
+<div class="grid grid-cols-7 gap-y-2 text-center">
+<!-- Week 1 (Partial) -->
+<div class="h-10 flex items-center justify-center text-outline-variant font-body-md text-body-md opacity-40">25</div>
+<div class="h-10 flex items-center justify-center text-outline-variant font-body-md text-body-md opacity-40">26</div>
+<div class="h-10 flex items-center justify-center text-outline-variant font-body-md text-body-md opacity-40">27</div>
+<div class="h-10 flex items-center justify-center text-outline-variant font-body-md text-body-md opacity-40">28</div>
+<div class="h-10 flex items-center justify-center text-outline-variant font-body-md text-body-md opacity-40">29</div>
+<div class="h-10 flex items-center justify-center text-outline-variant font-body-md text-body-md opacity-40">30</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">1</div>
+<!-- Week 2 -->
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">2</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">3</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">4</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md relative">
+                        5
+                        <span class="absolute bottom-1 flex gap-[2px]"><span class="w-1 h-1 rounded-full bg-secondary"></span></span>
+</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">6</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">7</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">8</div>
+<!-- Week 3 (June 12 Alert) -->
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">9</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">10</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md relative">
+                        11
+                        <span class="absolute bottom-1 flex gap-[2px]"><span class="w-1 h-1 rounded-full bg-tertiary"></span></span>
+</div>
+<div class="h-10 flex flex-col items-center justify-center font-body-md text-body-md bg-error/10 rounded-lg border border-error/20 relative">
+                        12
+                        <span class="absolute -top-1 -right-1 flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-error"></span>
+</span>
+</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">13</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">14</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">15</div>
+<!-- Week 4 (June 17 Holiday) -->
+<div class="h-10 flex items-center justify-center font-body-md text-body-md relative">
+                        16
+                        <span class="absolute bottom-1 flex gap-[2px]"><span class="w-1 h-1 rounded-full bg-secondary"></span></span>
+</div>
+<div class="h-10 flex items-center justify-center font-bold text-body-md bg-surface-container-high rounded-lg text-primary relative" title="Holiday">
+                        17
+                        <span class="absolute -top-1 right-0 material-symbols-outlined text-[10px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">18</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">19</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">20</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">21</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">22</div>
+<!-- Week 5 (Leave Overlaps) -->
+<div class="h-10 flex items-center justify-center font-body-md text-body-md relative">
+                        23
+                        <span class="absolute bottom-1 flex gap-xs">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+</span>
+</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md bg-secondary/5 border-b-2 border-secondary relative">
+                        24
+                        <span class="absolute bottom-1 flex gap-xs">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+</span>
+</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">25</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">26</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">27</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">28</div>
+<div class="h-10 flex items-center justify-center font-body-md text-body-md">29</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="px-md pb-md flex flex-wrap gap-md border-t border-outline-variant/20 pt-sm">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Annual</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sick</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Parental</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[12px] text-primary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Holiday</span>
+</div>
+</div>
+</section>
+<!-- People on Leave Today -->
+<section class="mb-lg">
+<h4 class="font-label-md text-label-md text-on-surface mb-md">On Leave Today (June 24)</h4>
+<div class="space-y-sm">
+<!-- Person 1 -->
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-md">
+<img class="w-8 h-8 rounded-full" data-alt="A close-up professional headshot of Aisha, a young female designer with a confident smile. She has dark curly hair and is wearing a modern professional outfit. The image is bright with high-key lighting and a soft-focus office background, matching the clean corporate aesthetic of the workforce app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcADrXPNYxP1_Mj2960XiM2byWSr9vrRaMLfiuenJnx87lnU_yVQQ2ww1lDa5KUCNelSYgT8WoujlJwC_Ftwu-e5jBN9CDALATZilL4CkaNuiZc8IHrCTY_EvbRw8IVt8cjBDRYJWUpy2GraoUyU4EsEChxv5-_IgI7mZpNcahsELE-95YLAeyWx5rj4JyuTErOdS7EADeptzO51FuPkWdozg3SkTh4ZeVUnpZCe-vaEfE6UgCWhPyvq6HAkpBRUc2zBuQie78QnA"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Aisha Qadir</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Annual Leave</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="mail">mail</span>
+</div>
+<!-- Person 2 -->
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-md">
+<img class="w-8 h-8 rounded-full" data-alt="A professional corporate headshot of Karthik, a middle-aged male executive with glasses and a friendly, approachable expression. The lighting is soft and neutral, and the background features blurred architectural office elements in shades of cool blue and white. The overall style is high-definition and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzDbfCkxCiYBWsHkZEZO9okWDuiBtY9xSb6y19B6Mmvj14pe4B0jMt4R1yczQubj7RLhyEEEG85UNMJIJLXF3Wn_2tpRizfJ4mBoLCiNz5Z63XHTXybAISWznpPNiGHea73cC2GPg_3CWlG3MFlE5I9OWAK8a56K5ksQpTC5B8JWsIApokNRQjauDPEXZm8_MCTxz1CJKwj3niet9vLClPvy492riF9WbDMNFDcmou7rnRiUu9XizCEW6PdIgQPUQmuDguVQA9lZA"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Karthik Raja</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sick Leave</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="mail">mail</span>
+</div>
+<!-- Person 3 -->
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-md">
+<img class="w-8 h-8 rounded-full" data-alt="A high-quality professional portrait of Meera, a female professional with a sharp and focused gaze. She is dressed in business casual attire. The image uses a minimal aesthetic with bright, natural light and a clean workspace background, reflecting the corporate efficiency of a modern HR platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0sZ8kgy6pGDJcEHYI_94DQW_fss1vtfAVbFYJiT_Q356Eax7N-d2_gWQk6HQKxfBcDigJmVHZT_84cZLcUJMyviAzc9xPbYLr3WlxeH2wbwQGWh1uLW1heQuznl_GPSp0i9LFxul01r2W6LE7eB7gyA8aQRMwSh-HTjIpFi0McX-xzdwsaVu1e5vCmj2A1eJkrydPSxBGSWFtWZ3AXCSw2C1w2e4bdR2h73Fc7hKnIgfcG4--uHwj846ZrHugovDvm8r3e2B7Ds0"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Meera Watson</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Parental Leave</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="mail">mail</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs py-sm pb-safe bg-surface shadow-[0_-4px_12px_rgba(15,23,42,0.05)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 active:scale-90">
+<span class="material-symbols-outlined mb-xs" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 active:scale-90">
+<span class="material-symbols-outlined mb-xs" data-icon="add_circle">add_circle</span>
+<span class="font-label-sm text-label-sm">Request</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-all duration-200 active:scale-90">
+<span class="material-symbols-outlined mb-xs" data-icon="calendar_today" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label-sm text-label-sm">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 active:scale-90">
+<span class="material-symbols-outlined mb-xs" data-icon="fact_check">fact_check</span>
+<span class="font-label-sm text-label-sm">Approvals</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 active:scale-90">
+<span class="material-symbols-outlined mb-xs" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-sm text-label-sm">More</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for calendar days
+        document.querySelectorAll('.grid-cols-7 > div').forEach(day => {
+            day.addEventListener('click', function() {
+                // Remove active styling from others
+                document.querySelectorAll('.grid-cols-7 > div').forEach(d => {
+                    d.classList.remove('ring-2', 'ring-primary', 'ring-inset');
+                });
+                
+                // Add active styling if it's a valid date
+                if(this.textContent.trim() !== "" && !this.classList.contains('opacity-40')) {
+                    this.classList.add('ring-2', 'ring-primary', 'ring-inset');
+                }
+            });
+        });
+    </script>
+</body></html>

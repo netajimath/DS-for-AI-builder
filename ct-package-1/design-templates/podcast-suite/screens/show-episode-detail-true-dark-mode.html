@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Signal &amp; Noise - SonicPulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#050816",
+                        "surface": "#0B1026",
+                        "surface-container": "#0B1026",
+                        "surface-container-low": "rgba(11, 16, 38, 0.6)",
+                        "surface-container-high": "rgba(11, 16, 38, 0.8)",
+                        "surface-container-highest": "#0B1026",
+                        "surface-container-lowest": "#050816",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC",
+                        "on-surface-variant": "#CBD5E1",
+                        "primary": "#7C3AED",
+                        "primary-container": "#7C3AED",
+                        "on-primary": "#F8FAFC",
+                        "on-primary-container": "#F8FAFC",
+                        "secondary": "#DB2777",
+                        "secondary-container": "#DB2777",
+                        "on-secondary": "#F8FAFC",
+                        "on-secondary-container": "#F8FAFC",
+                        "outline": "rgba(255,255,255,0.1)",
+                        "outline-variant": "rgba(255,255,255,0.05)",
+                        "muted": "#94a3b8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "40px",
+                        "container-max": "1280px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .glass-panel {
+            background-color: theme('colors.surface-container-low');
+            backdrop-filter: blur(12px);
+            border: 1px solid theme('colors.outline');
+        }
+        .text-gradient {
+            background: linear-gradient(to right, theme('colors.primary'), theme('colors.secondary'));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gradient {
+            background: linear-gradient(to right, theme('colors.primary'), theme('colors.secondary'));
+        }
+        .hover-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="antialiased overflow-x-hidden min-h-screen pb-32 md:pb-0 bg-background text-on-background">
+<!-- Top Navigation (Mobile) / Suppressed SideNav for deep-link intent -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 bg-background/80 backdrop-blur-xl md:hidden shadow-sm border-b border-outline">
+<a class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+            SonicPulse
+        </a>
+<div class="flex items-center gap-4 text-primary">
+<button class="material-symbols-outlined scale-95 active:scale-90 transition-transform">search</button>
+<button class="material-symbols-outlined scale-95 active:scale-90 transition-transform">more_vert</button>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full w-64 flex-col p-6 z-40 bg-surface/95 backdrop-blur-2xl border-r border-outline shadow-2xl">
+<div class="mb-12">
+<a class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2 mb-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+                SonicPulse
+            </a>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Premium Audio</p>
+</div>
+<div class="flex-1 space-y-2">
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-white/5 hover:text-on-surface transition-all rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+<a class="text-on-surface bg-primary/20 rounded-xl px-4 py-3 flex items-center gap-3 font-label-md text-label-md border border-primary/30" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">explore</span>
+                Discover
+            </a>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-white/5 hover:text-on-surface transition-all rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">library_music</span>
+                Library
+            </a>
+</div>
+<div class="mt-auto space-y-4">
+<button class="w-full py-3 rounded-full btn-gradient text-white font-label-md text-label-md font-bold hover:opacity-90 transition-opacity">
+                Upgrade to Pro
+            </button>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-white/5 hover:text-on-surface transition-all rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="pt-24 md:pt-12 px-margin-mobile md:px-margin-desktop md:ml-64 max-w-container-max mx-auto pb-32">
+<!-- Breadcrumb / Back Navigation -->
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm mb-8">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                Back to Discover
+            </a>
+<span>•</span>
+<span>Podcasts</span>
+<span>•</span>
+<span class="text-on-surface">Technology</span>
+</div>
+<!-- Hero Section: Show Header -->
+<div class="relative glass-panel rounded-3xl p-6 md:p-12 mb-12 flex flex-col md:flex-row gap-8 items-start md:items-end overflow-hidden group">
+<!-- Background Glow Effect -->
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/20 rounded-full blur-[80px] pointer-events-none"></div>
+<div class="w-48 h-48 md:w-64 md:h-64 rounded-2xl overflow-hidden shrink-0 shadow-2xl relative z-10 border border-outline">
+<img alt="Signal &amp; Noise Cover Art" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A stylized, neon-lit digital artwork of soundwaves intersecting with circuit board patterns. Deep midnight blues and vibrant sonic purples dominate the palette. The aesthetic is modern, tech-focused, and premium, evoking a sense of deep focus and high-energy analytical thinking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzxVeSlgLZNjtYGxqBaw2lWPk3Dagvwoa6DlFMLMQVJ4JrSAjTiGcvM1-fqkg1pKwswD9PhFjTv0dEoYsMqXQolvc9x4Losurr9_q-dj_QwKQ9yBSPGWme0C6K0gxGgC9YWhvOn_d47XMpCtd-McOW4oYpMgHcHem2y9LuglILmUPELUOdvTV8Mrtu3TVm2dHz5_n_mIKeZYxEYB2gRB8oAxFMciN0lZnwM1Rjwlnb4OwLWOjq0pebWb8QFLYk4dGFx4KA_atdRKo"/>
+</div>
+<div class="flex-1 relative z-10 w-full">
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-primary text-white px-3 py-1 rounded-full font-label-sm text-label-sm font-bold uppercase tracking-wider">
+                        Podcast
+                    </span>
+<span class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">star</span>
+                        4.9 (12k Ratings)
+                    </span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-[72px] md:leading-[80px] font-bold text-on-surface mb-2 tracking-tight">Signal &amp; Noise</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant mb-6">Hosted by Maya Rao</p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mb-8 line-clamp-2 md:line-clamp-none">
+                    Decoding the complex intersections of technology, society, and the human experience. Maya Rao dives deep with industry pioneers to separate the true signals from the distracting noise of our modern world.
+                </p>
+<div class="flex flex-wrap items-center gap-4 w-full">
+<button class="flex-1 md:flex-none btn-gradient text-white px-8 py-4 rounded-full font-label-md text-label-md font-bold flex items-center justify-center gap-2 hover-lift">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                        Latest Episode
+                    </button>
+<button class="flex-1 md:flex-none bg-transparent border border-outline px-8 py-4 rounded-full font-label-md text-label-md text-on-surface hover:bg-white/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                        Follow (245k)
+                    </button>
+<button class="p-4 rounded-full border border-outline text-on-surface hover:bg-white/5 transition-colors hidden md:flex items-center justify-center">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="p-4 rounded-full border border-outline text-on-surface hover:bg-white/5 transition-colors hidden md:flex items-center justify-center">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Episodes List -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Episodes</h2>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined">sort</span>
+</button>
+</div>
+</div>
+<!-- Episode Card 1 (New/Unplayed) -->
+<div class="glass-panel rounded-2xl p-6 hover:bg-surface-container-high transition-colors cursor-pointer group flex flex-col md:flex-row gap-6">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 hidden md:block border border-outline">
+<img alt="Episode Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A small thumbnail showing stylized soundwaves intersecting with circuit board patterns. Deep midnight blues and vibrant sonic purples." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPCwQ5fXJGwEMenizwludi9QU2ycT3NvaOpPNe-i_WQgNw-gLjBhRxNFyGlZdMZLy1gyl622NLXOYKBTQQlZ3jEbdbCCFd_0gFkhkudu912wgIsQDE7JK3j1K8027dl8PW0TN5EtyBUWvzzZOMUYXFGRIaYyS0pMzkmTkLWKASnp4DVbS05CvTrESl5IEJ2Ug7Hx6Lb-YIsdgNsjNyB2YGON2BEQ9SfsPydnZJXcUdYrDq7lzxc0vXXRr3lNfJmO7lBDzNqi46lgs"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(219,39,119,0.8)]"></span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">New</span>
+<span class="text-muted font-label-sm text-label-sm">• Oct 24</span>
+<span class="text-muted font-label-sm text-label-sm">• 48 min</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 group-hover:text-primary transition-colors">The Architecture of Artificial Empathy</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-4">We explore how engineers are attempting to code emotional intelligence into the next generation of conversational AI, and the profound ethical implications of machines that can "feel" your frustration.</p>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="text-muted hover:text-primary transition-colors flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                                Save
+                            </button>
+<button class="text-muted hover:text-primary transition-colors flex items-center gap-1 font-label-sm text-label-sm ml-auto">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                                142MB
+                            </button>
+</div>
+</div>
+</div>
+<!-- Episode Card 2 (Downloaded) -->
+<div class="glass-panel rounded-2xl p-6 hover:bg-surface-container-high transition-colors cursor-pointer group flex flex-col md:flex-row gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary text-[16px]">download_done</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Downloaded</span>
+<span class="text-muted font-label-sm text-label-sm">• Oct 17</span>
+<span class="text-muted font-label-sm text-label-sm">• 52 min</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 group-hover:text-primary transition-colors">Quantifying the Quiet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-4">A deep dive into the audio engineers and urban planners working to create pockets of absolute silence in the world's most chaotic megacities.</p>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full border border-outline text-on-surface flex items-center justify-center hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+<button class="text-muted hover:text-primary transition-colors flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                                Save
+                            </button>
+</div>
+</div>
+</div>
+<!-- Episode Card 3 (Played) -->
+<div class="glass-panel rounded-2xl p-6 hover:bg-surface-container-high transition-colors cursor-pointer group flex flex-col md:flex-row gap-6 opacity-60">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-muted text-[16px]">check_circle</span>
+<span class="font-label-sm text-label-sm text-muted uppercase tracking-wider font-bold">Played</span>
+<span class="text-muted font-label-sm text-label-sm">• Oct 10</span>
+<span class="text-muted font-label-sm text-label-sm">• 45 min</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">The Silicon Supply Chain</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-4">Tracing the journey of a single microchip from raw sand to the device currently sitting in your pocket.</p>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full border border-outline text-on-surface flex items-center justify-center hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">replay</span>
+</button>
+</div>
+</div>
+</div>
+<button class="w-full py-4 glass-panel rounded-xl font-label-md text-label-md text-primary hover:bg-surface-container-high transition-colors">
+                    Load More Episodes
+                </button>
+</div>
+<!-- Right Column: Sidebar -->
+<div class="space-y-8">
+<!-- Host Profile Bento Box -->
+<div class="glass-panel rounded-3xl p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">About the Host</h3>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary">
+<img alt="Maya Rao" class="w-full h-full object-cover" data-alt="A professional portrait of Maya Rao, an authoritative yet approachable woman with dark hair, set against a dark, moody studio background with subtle cool blue rim lighting. She is wearing modern, minimalist clothing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXzdO5oeTP-wW1GNGZ24q2_NnD_gFkxVkZTAYpG0ctwBrRbskLHx6Gk48dzL3aE9PXMaW_dzw9JvBFPqNg8ZeDdLvCo0HvFU8BprKW38xh1tpDlZJ5NzVqHmm_1P5zMx8m7V13oseJx18yOy-2FoUOWMvqPay0gj1WQb7T9gG-JLi5Dmy0D8spgUq_Vp81o8z-2SBL7o_dmEJZTPy9ORC7gwZ18UR0xf4xWHd_FD3qpPPdVf5b4dV1amlGb4s5MWI29I-I-zgSlF0"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Maya Rao</p>
+<p class="font-label-sm text-label-sm text-muted">Tech Journalist &amp; Author</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">
+                        Former lead editor at Wired, Maya brings a critical eye to the tech industry, focusing on the human impact of rapid innovation.
+                    </p>
+<button class="w-full py-2 border border-outline rounded-full font-label-sm text-label-sm text-on-surface hover:bg-white/5 transition-colors">
+                        View Profile
+                    </button>
+</div>
+<!-- Related Shows -->
+<div class="glass-panel rounded-3xl p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Listeners Also Follow</h3>
+<div class="space-y-4">
+<!-- Related 1 -->
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-outline">
+<img alt="Retro Tech Podcast" class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="A retro-futuristic synthwave graphic featuring a glowing grid and a stylized sunset over a digital landscape. Deep purples, neon pinks, and cyan blues create a highly stylized 80s tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGiFTYTe3gOXAtlJwfY9m6vbNMn6zvs24LPvtnQrVRnXmz2U1iJQMApx_WidoUxu_Ye9QyKNoFhLwvpoT3nJFfv3CqTVGH5aV07iyA-Uipo1nZxAf5jCGSIcw3vZRbxRUzP0w_BvVwowJLxA_Z5o9lNRjMNqeR7PoWKWQHQZUNnFEUROyeREhB-hzb0E6WhapyndfQrrObrkCuCAYXE-d3ZXRltvdTolB1MPjO_tx_YpS9uZhI0kYnfp3pa1iJaRHwoJXdN1NfMEg"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate group-hover:text-primary transition-colors">Future Shock</p>
+<p class="font-label-sm text-label-sm text-muted truncate">Daily Tech News</p>
+</div>
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+</button>
+</div>
+<!-- Related 2 -->
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-outline">
+<img alt="Hardware Engineering Podcast" class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="A close-up abstract view of complex motherboard circuitry, lit with a cool, sterile blue and sharp white highlights, emphasizing microscopic precision and high-tech hardware engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsQCW_U74vGpjvUDy3eR7rKfFwLb_wIA4E3sW1Sw2PMQb-SH-Vk-au_qihDAnh4-HJeM6hc2mYYyuqRoY-oPw9DyI-MGNIjqNYjdXbBEcWRaoRtUCppLPIlOw5Lu7ieisDhXiwZeXr4HwqzdbXCueGDUnV3KA2fDzFyPyxmxZw2IdzX_lrIWQ-G5YkOKjMVt_tsMlG4EYllRyl6uQ4fUq6rlUR4smf16F630I7AesS3u03_vraGA3KNjcAG7iXn5-OKjW55ns9_H8"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate group-hover:text-primary transition-colors">The Bare Metal</p>
+<p class="font-label-sm text-label-sm text-muted truncate">Hardware Engineering</p>
+</div>
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-[60] flex justify-around items-center h-24 px-8 pb-safe bg-surface/80 backdrop-blur-3xl rounded-t-3xl border-t border-outline shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+<a class="text-on-surface-variant flex flex-col items-center justify-center p-2 hover:text-secondary transition-colors scale-110 active:scale-125 duration-300" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">play_circle</span>
+<span class="font-label-sm text-label-sm">Player</span>
+</a>
+<a class="text-on-surface-variant flex flex-col items-center justify-center p-2 hover:text-secondary transition-colors scale-110 active:scale-125 duration-300" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">queue_music</span>
+<span class="font-label-sm text-label-sm">Queue</span>
+</a>
+<a class="text-on-surface-variant flex flex-col items-center justify-center p-2 hover:text-secondary transition-colors scale-110 active:scale-125 duration-300" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">notes</span>
+<span class="font-label-sm text-label-sm">Lyrics</span>
+</a>
+<a class="text-on-surface-variant flex flex-col items-center justify-center p-2 hover:text-secondary transition-colors scale-110 active:scale-125 duration-300" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">share</span>
+<span class="font-label-sm text-label-sm">Share</span>
+</a>
+</nav>
+<!-- Persistent Bottom Player (Desktop) -->
+<div class="hidden md:flex fixed bottom-0 left-0 w-full h-24 bg-surface/90 backdrop-blur-xl border-t border-outline z-50 items-center justify-between px-margin-desktop pl-[280px]">
+<div class="flex items-center gap-4 w-1/3">
+<div class="w-14 h-14 rounded-md overflow-hidden shrink-0 border border-outline">
+<img alt="Currently Playing" class="w-full h-full object-cover" data-alt="Small thumbnail of the Signal &amp; Noise cover art featuring neon soundwaves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIpXulv1LOWYrvTxTSnufxJTTYXrIrrPUdDOQtai-Mbi56stRQMuVg8Sct4qyPEMe_YMFAhleCPYzYH_NtcPhOcrjLFbsY4ck-aH1h2lXdASg7-opA6yVRr7nv3nSWhCXvIAYjplROKGYC82oInDKE2F_hwpHxLiD-FsqMrR9TA8ZHkIT-ceLN77EkZyA8eiiGgVE4LCP-Coqq0tMpwB-IMRQM5pkucQRvT5Inxkj9YstXw2qLufAikfTwJYFGmrYopErrFBRF6Pw"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">The Architecture of Artificial Empathy</p>
+<p class="font-label-sm text-label-sm text-muted truncate">Signal &amp; Noise</p>
+</div>
+<button class="text-secondary hover:text-primary transition-colors ml-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="flex flex-col items-center w-1/3 max-w-md">
+<div class="flex items-center gap-6 mb-2">
+<button class="text-on-surface-variant hover:text-white transition-colors"><span class="material-symbols-outlined">shuffle</span></button>
+<button class="text-on-surface-variant hover:text-white transition-colors"><span class="material-symbols-outlined">skip_previous</span></button>
+<button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:scale-105 transition-transform shadow-[0_0_15px_rgba(124,58,237,0.5)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="text-on-surface-variant hover:text-white transition-colors"><span class="material-symbols-outlined">skip_next</span></button>
+<button class="text-on-surface-variant hover:text-white transition-colors"><span class="material-symbols-outlined">repeat</span></button>
+</div>
+<div class="w-full flex items-center gap-2 font-label-sm text-label-sm text-muted">
+<span>12:04</span>
+<div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full w-1/4 bg-primary rounded-full relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full"></div>
+</div>
+</div>
+<span>48:00</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-4 w-1/3">
+<button class="text-on-surface-variant hover:text-white transition-colors"><span class="material-symbols-outlined text-[20px]">mic</span></button>
+<button class="text-on-surface-variant hover:text-white transition-colors"><span class="material-symbols-outlined text-[20px]">queue_music</span></button>
+<div class="flex items-center gap-2 w-24">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">volume_up</span>
+<div class="flex-1 h-1 bg-white/10 rounded-full">
+<div class="h-full w-2/3 bg-on-surface-variant rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

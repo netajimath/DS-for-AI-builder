@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contract Review Workbench - Tablet</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Source+Serif+4:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "surface-bright": "#f7f9fb",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#7671ff",
+                        "tertiary-container": "#0f0069",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container": "#eceef0",
+                        "on-secondary-fixed": "#001551",
+                        "surface-dim": "#d8dadc",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "background": "#f7f9fb",
+                        "secondary-fixed": "#dce1ff",
+                        "on-tertiary-fixed": "#0f0069",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline": "#76777d",
+                        "tertiary-fixed-dim": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#3323cc",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "surface": "#f7f9fb",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed": "#131b2e",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-container": "#4069f2",
+                        "secondary": "#1d4ed8",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-high": "#e6e8ea",
+                        "on-background": "#191c1e",
+                        "primary": "#000000",
+                        "error": "#ba1a1a",
+                        "primary-container": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "inverse-surface": "#2d3133",
+                        "tertiary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#e2dfff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "sm": "8px",
+                        "base": "8px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "panel-gap": "2px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"],
+                        "mono-ui": ["JetBrains Mono"],
+                        "doc-heading": ["Source Serif 4"],
+                        "h1": ["Inter"],
+                        "ui-body-md": ["Inter"],
+                        "doc-text": ["Source Serif 4"],
+                        "ui-body-lg": ["Inter"],
+                        "ui-label-sm": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "mono-ui": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "doc-heading": ["20px", { "lineHeight": "30px", "fontWeight": "700" }],
+                        "h1": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "ui-body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "doc-text": ["17px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "ui-body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "ui-label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "h2": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .ai-highlight {
+            box-shadow: inset 0 0 0 1px rgba(79, 70, 229, 0.5); /* Review Indigo inner glow */
+            background: linear-gradient(to bottom, #ffffff, rgba(79, 70, 229, 0.05));
+        }
+        .redline-add {
+            color: #16A34A;
+            background-color: rgba(22, 163, 74, 0.1);
+        }
+        .redline-delete {
+            color: #DC2626;
+            background-color: rgba(220, 38, 38, 0.1);
+            text-decoration: line-through;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-md h-16 z-50 bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-lg">
+<span class="font-h2 text-h2 font-bold text-primary dark:text-surface-bright">LexWorkbench</span>
+<!-- Search hidden on tablet to save space, assuming it's under a button or simplified -->
+</div>
+<nav class="hidden md:flex gap-md h-full">
+<div class="flex items-center h-full px-sm cursor-pointer text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors">
+<span class="font-ui-body-md text-ui-body-md">Workspaces</span>
+</div>
+<div class="flex items-center h-full px-sm cursor-pointer text-secondary dark:text-secondary-fixed-dim border-b-2 border-secondary font-bold pb-1 hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors">
+<span class="font-ui-body-md text-ui-body-md">Documents</span>
+</div>
+<div class="flex items-center h-full px-sm cursor-pointer text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors">
+<span class="font-ui-body-md text-ui-body-md">Playbooks</span>
+</div>
+<div class="flex items-center h-full px-sm cursor-pointer text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors">
+<span class="font-ui-body-md text-ui-body-md">Insights</span>
+</div>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="p-xs text-on-surface-variant hover:text-secondary transition-colors cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-secondary transition-colors cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-secondary transition-colors cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<img alt="Legal Professional Profile" class="w-8 h-8 rounded-full border border-outline-variant ml-sm" data-alt="A close-up headshot of a professional individual in a corporate setting, looking focused. High-key lighting, modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZXdrOJb59WynNJT8e6tcjNA3JECOSlO5AiFo7_7Be4t6xR4E7Us1HggqEHjCqsdPVWW6b3-qT1RwC_m3l-4NDw1d_1E3nFYflCzkGuBHgxkT9rCuxvUJ32W4EKbzJAbyHXuk3d4zzlo8QePXn8g-V9f-UTQgm6SNDp_yjuGchVJfyegP_pQpAz89zJRX6lldR29FKYs93hbF2SAc6Lv1JaagfLhPTgI9zoP-SbXwoLT3zRud4pQuxD5hBrMlIgTFbRm1FCc_yRg"/>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden relative">
+<!-- Collapsed SideNav for Tablet (Rail) -->
+<aside class="w-[80px] bg-surface-container-low dark:bg-surface-container-highest border-r border-outline-variant dark:border-outline flex flex-col h-full py-md px-xs gap-sm z-40">
+<div class="flex flex-col items-center mb-md pb-md border-b border-outline-variant w-full">
+<span class="material-symbols-outlined text-secondary text-2xl mb-xs" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<nav class="flex flex-col gap-sm w-full">
+<button class="bg-secondary-fixed dark:bg-secondary-container text-on-secondary-fixed font-bold rounded-lg p-2 flex justify-center items-center cursor-pointer transition-transform active:scale-95 w-full aspect-square" title="Clausetree">
+<span class="material-symbols-outlined">account_tree</span>
+</button>
+<button class="text-on-surface-variant dark:text-surface-variant p-2 flex justify-center items-center hover:bg-surface-container-high dark:hover:bg-surface-dim transition-all cursor-pointer transition-transform active:scale-95 w-full aspect-square rounded-lg relative" title="Risks">
+<span class="material-symbols-outlined">warning</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-[#B91C1C] rounded-full"></span>
+</button>
+<button class="text-on-surface-variant dark:text-surface-variant p-2 flex justify-center items-center hover:bg-surface-container-high dark:hover:bg-surface-dim transition-all cursor-pointer transition-transform active:scale-95 w-full aspect-square rounded-lg" title="Playbook">
+<span class="material-symbols-outlined">menu_book</span>
+</button>
+<button class="text-on-surface-variant dark:text-surface-variant p-2 flex justify-center items-center hover:bg-surface-container-high dark:hover:bg-surface-dim transition-all cursor-pointer transition-transform active:scale-95 w-full aspect-square rounded-lg" title="History">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="text-on-surface-variant dark:text-surface-variant p-2 flex justify-center items-center hover:bg-surface-container-high dark:hover:bg-surface-dim transition-all cursor-pointer transition-transform active:scale-95 w-full aspect-square rounded-lg" title="Approvals">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+</button>
+</nav>
+<div class="mt-auto flex flex-col gap-sm w-full pt-sm border-t border-outline-variant">
+<button class="text-on-surface-variant dark:text-surface-variant p-2 flex justify-center items-center hover:bg-surface-container-high dark:hover:bg-surface-dim transition-all cursor-pointer transition-transform active:scale-95 w-full aspect-square rounded-lg" title="Archive">
+<span class="material-symbols-outlined">archive</span>
+</button>
+<button class="text-on-surface-variant dark:text-surface-variant p-2 flex justify-center items-center hover:bg-surface-container-high dark:hover:bg-surface-dim transition-all cursor-pointer transition-transform active:scale-95 w-full aspect-square rounded-lg" title="Settings">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</aside>
+<!-- Main Document Canvas -->
+<main class="flex-1 bg-[#F8FAFC] overflow-y-auto relative p-lg pb-32">
+<!-- Breadcrumb -->
+<div class="max-w-4xl mx-auto mb-lg flex items-center gap-sm text-[#0f172a]">
+<span class="font-ui-body-md text-ui-body-md text-[#64748b] cursor-pointer hover:underline">Documents</span>
+<span class="material-symbols-outlined text-sm text-[#94a3b8]">chevron_right</span>
+<span class="font-ui-body-md text-ui-body-md font-semibold">Master Services Agreement - Acme Corp</span>
+</div>
+<!-- Document Surface -->
+<article class="max-w-4xl mx-auto bg-surface-container-lowest border border-[#E2E8F0] shadow-sm rounded-lg p-xl md:p-[64px]">
+<h1 class="font-doc-heading text-doc-heading text-primary mb-xl text-center border-b border-outline-variant pb-md">MASTER SERVICES AGREEMENT</h1>
+<p class="font-doc-text text-doc-text text-on-surface mb-lg">
+                    This Master Services Agreement ("Agreement") is entered into as of October 24, 2023 ("Effective Date") by and between LexWorkbench Inc., a Delaware corporation ("Provider"), and Acme Corp, a California corporation ("Client").
+                </p>
+<h2 class="font-doc-heading text-[18px] font-bold text-primary mt-xl mb-md">4. CONFIDENTIALITY</h2>
+<p class="font-doc-text text-doc-text text-on-surface mb-md">
+                    4.1 <strong>Definition.</strong> "Confidential Information" means all non-public information disclosed by a party ("Discloser") to the other party ("Recipient"), whether orally or in writing, that is designated as confidential or that reasonably should be understood to be confidential given the nature of the information and the circumstances of disclosure.
+                </p>
+<!-- AI Highlighted Section -->
+<div class="ai-highlight p-md rounded-DEFAULT mb-md relative group cursor-pointer" onclick="toggleSlideOver()">
+<div class="absolute -left-3 top-1/2 -translate-y-1/2 w-1 h-8 bg-[#4F46E5] rounded-r-sm"></div>
+<span class="absolute top-2 right-2 material-symbols-outlined text-[#4F46E5] text-sm opacity-50 group-hover:opacity-100 transition-opacity">auto_awesome</span>
+<p class="font-doc-text text-doc-text text-on-surface">
+                        4.2 <strong>Obligations.</strong> The Recipient will: (a) protect Discloser’s Confidential Information with the same degree of care it uses to protect its own confidential information of similar nature, but in no event with less than reasonable care; and (b) not use any Confidential Information of Discloser for any purpose outside the scope of this Agreement. <span class="redline-add">Recipient agrees to notify Discloser immediately of any unauthorized access or disclosure of Confidential Information.</span>
+</p>
+</div>
+<p class="font-doc-text text-doc-text text-on-surface mb-md">
+<span class="redline-delete">4.3 Exclusions. Confidential Information does not include information that: (a) is or becomes generally known to the public without breach of any obligation owed to Discloser.</span>
+</p>
+<h2 class="font-doc-heading text-[18px] font-bold text-primary mt-xl mb-md">5. INDEMNIFICATION</h2>
+<!-- High Risk Section -->
+<div class="border-l-[4px] border-[#B91C1C] pl-md py-sm bg-error-container/10 mb-md relative cursor-pointer" onclick="toggleSlideOver()">
+<span class="absolute top-sm -left-[24px] material-symbols-outlined text-[#B91C1C] text-md bg-surface-container-lowest rounded-full">warning</span>
+<p class="font-doc-text text-doc-text text-on-surface">
+                        5.1 Provider shall defend Client against any claim, demand, suit, or proceeding made or brought against Client by a third party alleging that the Services infringe or misappropriate the intellectual property rights of a third party, and shall indemnify Client for any damages finally awarded against, and for reasonable attorney’s fees incurred by, Client in connection with any such claim. <span class="bg-[#B91C1C]/10 font-bold">This indemnification obligation is uncapped and survives termination of this Agreement indefinitely.</span>
+</p>
+</div>
+<p class="font-doc-text text-doc-text text-on-surface mb-[200px]">
+                    ... [End of Document Snippet] ...
+                </p>
+</article>
+</main>
+<!-- Slide-over Right Panel (Review Intelligence) -->
+<aside class="w-[360px] bg-surface border-l border-outline-variant shadow-[-4px_0_12px_rgba(15,23,42,0.08)] flex flex-col h-full absolute right-0 top-0 transform translate-x-full transition-transform duration-300 z-30" id="reviewPanel">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-h3 text-h3 text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-[#4F46E5]">auto_awesome</span>
+                    Review Intelligence
+                </h3>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container rounded-full transition-colors" onclick="toggleSlideOver()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-md">
+<!-- Risk Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 bottom-0 w-1 bg-[#B91C1C]"></div>
+<div class="flex items-center gap-sm mb-sm">
+<span class="material-symbols-outlined text-[#B91C1C] text-sm">warning</span>
+<span class="font-ui-label-sm text-ui-label-sm font-bold text-[#B91C1C] uppercase">High Risk</span>
+<span class="ml-auto font-mono-ui text-mono-ui text-on-surface-variant">Sec 5.1</span>
+</div>
+<h4 class="font-ui-body-lg text-ui-body-lg font-semibold mb-xs">Uncapped Indemnification</h4>
+<p class="font-ui-body-md text-ui-body-md text-on-surface-variant mb-md">
+                        Standard playbook requires liability cap for IP indemnification. Current clause poses significant financial risk.
+                    </p>
+<button class="w-full py-2 px-4 rounded font-ui-body-md font-medium border border-[#1e293b] text-[#1e293b] hover:bg-surface-container transition-colors flex justify-center items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">edit_document</span>
+                        Apply Playbook Fallback
+                    </button>
+</div>
+<!-- AI Insight Card -->
+<div class="bg-surface-container-lowest border-t-2 border-t-[#4F46E5] border-x border-b border-outline-variant rounded-b-lg p-md shadow-sm relative">
+<div class="flex items-center gap-sm mb-sm text-[#4F46E5]">
+<span class="material-symbols-outlined text-sm">lightbulb</span>
+<span class="font-ui-label-sm text-ui-label-sm font-bold uppercase">AI Suggestion</span>
+<span class="ml-auto font-mono-ui text-mono-ui bg-[#4F46E5]/10 px-2 py-1 rounded text-[#4F46E5]">94% Confidence</span>
+</div>
+<h4 class="font-ui-body-lg text-ui-body-lg font-semibold mb-xs">Missing Data Breach Notification Timeline</h4>
+<p class="font-ui-body-md text-ui-body-md text-on-surface-variant mb-md">
+                        Section 4.2 does not specify a timeframe for notifying the Discloser of unauthorized access. Standard practice is 48-72 hours.
+                    </p>
+<div class="bg-surface-container p-sm rounded text-sm font-doc-text italic text-on-surface-variant mb-md">
+                        "...Recipient agrees to notify Discloser <span class="redline-add">within 48 hours</span> of any unauthorized access..."
+                    </div>
+<button class="w-full py-2 px-4 rounded font-ui-body-md font-medium bg-[#4F46E5] text-white hover:bg-[#4338ca] transition-colors flex justify-center items-center gap-sm shadow-sm">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                        Accept Suggestion
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Sticky Bottom Action Bar -->
+<div class="absolute bottom-0 left-0 right-0 h-20 bg-surface-container-lowest border-t border-outline-variant shadow-[0_-4px_12px_rgba(15,23,42,0.05)] px-xl flex items-center justify-between z-20">
+<div class="flex items-center gap-md">
+<span class="font-ui-body-lg text-ui-body-lg font-semibold text-primary">Current Clause:</span>
+<span class="font-mono-ui text-mono-ui bg-surface-container px-2 py-1 rounded border border-outline-variant">Section 5.1</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="py-2 px-6 rounded font-ui-body-md font-medium border border-[#1e293b] text-[#1e293b] hover:bg-surface-container transition-colors">
+                    Propose Redline
+                </button>
+<button class="py-2 px-6 rounded font-ui-body-md font-medium border border-[#1e293b] text-[#1e293b] hover:bg-surface-container transition-colors">
+                    Request Approval
+                </button>
+<button class="py-2 px-8 rounded font-ui-body-md font-bold bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors shadow-sm">
+                    Accept Clause
+                </button>
+</div>
+</div>
+</div>
+<script>
+        function toggleSlideOver() {
+            const panel = document.getElementById('reviewPanel');
+            if (panel.classList.contains('translate-x-full')) {
+                panel.classList.remove('translate-x-full');
+            } else {
+                panel.classList.add('translate-x-full');
+            }
+        }
+    </script>
+</body></html>

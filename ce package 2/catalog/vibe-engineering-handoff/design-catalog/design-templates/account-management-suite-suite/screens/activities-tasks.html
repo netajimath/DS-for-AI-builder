@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Activities &amp; Tasks - SalesSuite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e6e8ea",
+                        "inverse-primary": "#b4c5ff",
+                        "surface": "#f7f9fb",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "inverse-on-surface": "#eff1f3",
+                        "primary": "#004ac6",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-container": "#e9f0ff",
+                        "on-secondary-container": "#5c647a",
+                        "surface-tint": "#0053db",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary": "#565e74",
+                        "tertiary-container": "#5e6e85",
+                        "background": "#f7f9fb",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-surface-variant": "#434655",
+                        "outline": "#737686",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-surface": "#191c1e",
+                        "outline-variant": "#c3c6d7",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#2563eb",
+                        "on-error": "#ffffff",
+                        "tertiary": "#46566c",
+                        "surface-container": "#eceef0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "space-12": "3rem",
+                        "margin-desktop": "2.5rem",
+                        "gutter": "1.5rem",
+                        "container-max": "1440px",
+                        "space-8": "2rem",
+                        "space-2": "0.5rem",
+                        "margin-mobile": "1rem",
+                        "space-4": "1rem",
+                        "space-6": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Hanken Grotesk", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Hanken Grotesk", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "display-lg": ["Hanken Grotesk", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "mono-label": ["JetBrains Mono", "monospace"],
+                        "headline-lg-mobile": ["Hanken Grotesk", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "mono-label": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    },
+                    "boxShadow": {
+                        "card": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Scrollbar for sleekness */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d8dadc;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c3c6d7;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-surface text-on-surface font-body-md antialiased overflow-hidden flex h-screen">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-surface dark:bg-surface-dim h-screen w-64 fixed left-0 top-0 hidden lg:flex flex-col border-r border-outline-variant dark:border-outline z-50">
+<div class="flex flex-col h-full py-space-6 px-space-4">
+<!-- Brand/Header -->
+<div class="flex items-center gap-3 mb-space-8 px-2">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-lg" data-weight="fill">hexagon</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary leading-tight">SalesSuite</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise Edition</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="mb-space-6 w-full bg-primary text-on-primary rounded-lg py-2.5 px-4 font-body-md font-medium flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors active:scale-95 shadow-card">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Record
+            </button>
+<!-- Main Navigation -->
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="business_center">business_center</span>
+<span class="font-body-md text-body-md">Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="monetization_on">monetization_on</span>
+<span class="font-body-md text-body-md">Opportunities</span>
+</a>
+<!-- Active State (Tasks) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed font-bold hover:bg-surface-container-high transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="checklist" data-weight="fill">checklist</span>
+<span class="font-body-md text-body-md">Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+</div>
+<!-- Footer Navigation -->
+<div class="mt-auto space-y-1 pt-space-4 border-t border-outline-variant/50">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+<!-- User Profile Snippet in Nav -->
+<div class="mt-4 flex items-center gap-3 px-2">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a corporate account manager wearing a dark grey suit jacket over a crisp white shirt. The background is a blurred modern office setting with cool, bright lighting. The style is hyper-realistic and polished, matching a corporate directory photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkGMd2axO89yiWinA5mDiAESEhjJkS9_unoqblbnG8dWxDIurfMy03gPKxIU3BGLD-CzgWHYMWyFLBK6FZqFVy87DGn0VKCU7iA5IeW5f0s5CUqUrjGGAYFPmgXAg_ZRPoxVx0eqj3X_XOaDgnlM1rKZ151QDnaIbzoChvHs3M33Zx8m8XUqHJKO1LzF_Gp5_yZUPdooatAm4t6oy3RbNywrEdYtPr-j7ziiiP2TqVo9IZWgM01Uo8k321awE7PeVykbMpP5BLZdY"/>
+<div class="overflow-hidden">
+<p class="font-label-sm text-label-sm font-semibold truncate text-on-surface">Alex Mercer</p>
+<p class="font-mono-label text-mono-label text-on-surface-variant truncate text-[10px]">alex@neologics.com</p>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden lg:ml-64 bg-surface-container-lowest">
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none flex justify-between items-center h-16 px-space-6 lg:ml-0">
+<!-- Mobile Menu Trigger & Brand (Hidden on Desktop) -->
+<div class="flex items-center gap-3 lg:hidden">
+<button class="p-2 -ml-2 text-on-surface-variant rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-md text-headline-md font-black text-primary dark:text-inverse-primary">SalesSuite</span>
+</div>
+<!-- Context Title (Desktop) -->
+<div class="hidden lg:flex items-center gap-4">
+<h2 class="font-title-md text-title-md text-on-surface">Tasks &amp; Activities</h2>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded font-mono-label text-mono-label text-[10px]">Today</span>
+</div>
+<!-- Search Bar (on_left configuration) -->
+<div class="hidden md:flex items-center relative mx-4 flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-sm">search</span>
+<input class="w-full h-10 pl-9 pr-4 rounded-lg border border-outline-variant bg-surface focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary transition-all font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70" placeholder="Search tasks, meetings, records..." type="text"/>
+<div class="absolute right-2 flex gap-1">
+<kbd class="hidden xl:inline-block px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container font-mono-label text-[10px] text-on-surface-variant">⌘</kbd>
+<kbd class="hidden xl:inline-block px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container font-mono-label text-[10px] text-on-surface-variant">K</kbd>
+</div>
+</div>
+<!-- Actions & Profile -->
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary cursor-pointer transition-opacity active:opacity-70 rounded-full hover:bg-surface-container-lowest relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary cursor-pointer transition-opacity active:opacity-70 rounded-full hover:bg-surface-container-lowest hidden sm:block">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-2 hidden sm:block"></div>
+<button class="w-8 h-8 rounded-full border border-outline-variant overflow-hidden cursor-pointer transition-opacity active:opacity-70">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate account manager wearing a dark grey suit jacket over a crisp white shirt. The background is a blurred modern office setting with cool, bright lighting. The style is hyper-realistic and polished, matching a corporate directory photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8Bs-qnmQsVw0-qRJMOeT6yhkBCTRRpZJJoc9YcsLFIaPLEg_b_oRtVXpYns0_lenTIqTG-TJEf-fcx0J4s5SY7SMZfZc42aDcEMlj1Dd7Y4AoU6ZdMgWHDXldTAQUbL3w-RqTKet4HpeBlNuoD21sOjnccGPGOhaei2w9LXmE5O-sL2z3KbZ0K1b1WZnAgfUr10Ipu-97YnjF4_mbYc2V408cgLjkFgTiYK3KXEnSDcTmBrmdKFeUcRTJcIymOIW8bCQ2e_Ug-ic"/>
+</button>
+</div>
+</header>
+<!-- Dashboard Content Area -->
+<div class="flex-1 overflow-auto bg-surface-container-low p-margin-mobile lg:p-margin-desktop">
+<div class="max-w-container-max mx-auto grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Main Task Column (Col Span 8) -->
+<div class="xl:col-span-8 space-y-6">
+<!-- KPI / Overview Row -->
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest p-space-4 rounded-lg shadow-card border border-outline-variant/40 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Due Today</span>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-display-lg text-display-lg text-on-surface">12</span>
+<span class="font-label-sm text-label-sm text-primary flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_downward</span> 2 from yesterday</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-4 rounded-lg shadow-card border border-outline-variant/40 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Overdue</span>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-display-lg text-display-lg text-error">3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Requires Action</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-4 rounded-lg shadow-card border border-outline-variant/40 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Productivity Score</span>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-display-lg text-display-lg text-on-surface">94<span class="text-xl text-on-surface-variant">%</span></span>
+<span class="font-label-sm text-label-sm text-green-600 flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> Top 10%</span>
+</div>
+</div>
+</div>
+<!-- Task List Module -->
+<div class="bg-surface-container-lowest rounded-lg shadow-card border border-outline-variant/40 overflow-hidden flex flex-col h-[600px]">
+<!-- Module Header -->
+<div class="px-space-6 py-4 border-b border-outline-variant/40 flex justify-between items-center bg-surface-bright">
+<div class="flex items-center gap-4">
+<h3 class="font-title-md text-title-md text-on-surface">Action Items</h3>
+<div class="flex bg-surface-container rounded-md p-1">
+<button class="px-3 py-1 text-sm font-medium rounded bg-surface-container-lowest shadow-sm text-on-surface">List</button>
+<button class="px-3 py-1 text-sm font-medium rounded text-on-surface-variant hover:text-on-surface">Board</button>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">sort</span>
+</button>
+<button class="ml-2 bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1.5 rounded flex items-center gap-1 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span> Task
+                                </button>
+</div>
+</div>
+<!-- Task List Content Area -->
+<div class="flex-1 overflow-y-auto p-0">
+<!-- Overdue Section -->
+<div class="bg-error-container/20 border-b border-outline-variant/20">
+<div class="px-space-6 py-2 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<h4 class="font-label-sm text-label-sm text-on-error-container uppercase tracking-wide">Overdue</h4>
+</div>
+<div class="divide-y divide-outline-variant/20">
+<!-- Overdue Task 1 -->
+<div class="group px-space-6 py-3 flex items-start gap-4 hover:bg-surface-container/50 transition-colors cursor-pointer">
+<div class="mt-0.5">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary bg-surface cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Review Renewal Contract - CyberDyne Systems</p>
+<span class="flex-shrink-0 bg-error/10 text-error font-mono-label text-[10px] px-1.5 py-0.5 rounded">Yesterday</span>
+</div>
+<div class="flex items-center gap-3 mt-1">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-[12px]">business</span> CyberDyne
+                                                </div>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-on-surface-variant font-label-sm text-[11px]">High Priority</span>
+</div>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Today Section -->
+<div>
+<div class="px-space-6 py-2 bg-surface flex items-center gap-2 border-b border-outline-variant/20 sticky top-0 z-10">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">Today</h4>
+<span class="bg-surface-container-high text-on-surface font-mono-label text-[10px] px-1.5 rounded-full">12</span>
+</div>
+<div class="divide-y divide-outline-variant/20">
+<!-- AI Suggested Task (Bento/Card style inline) -->
+<div class="p-4 mx-space-6 my-4 bg-primary/5 rounded-lg border-l-2 border-l-primary relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-4xl text-primary">auto_awesome</span>
+</div>
+<div class="flex items-start gap-3 relative z-10">
+<div class="mt-0.5 text-primary">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-surface font-semibold mb-1">Follow up with CTO of NeoLogics</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-3">AI Analysis suggests they are a high churn risk due to recent support ticket volume. Recommend immediate outreach.</p>
+<div class="flex gap-2">
+<button class="bg-white border border-outline-variant text-on-surface font-label-sm px-3 py-1 rounded shadow-sm hover:border-primary hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">mail</span> Draft Email
+                                                    </button>
+<button class="bg-surface-container text-on-surface-variant font-label-sm px-3 py-1 rounded hover:bg-surface-container-high transition-colors">
+                                                        Dismiss
+                                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Standard Task -->
+<div class="group px-space-6 py-3 flex items-start gap-4 hover:bg-surface-container/50 transition-colors cursor-pointer">
+<div class="mt-0.5">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary bg-surface cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Prep Q3 QBR Deck</p>
+<span class="flex-shrink-0 text-on-surface-variant font-mono-label text-[10px]">2:00 PM</span>
+</div>
+<div class="flex items-center gap-3 mt-1">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-[12px]">business</span> Initech
+                                                </div>
+<div class="flex -space-x-1">
+<img alt="Colleague" class="w-4 h-4 rounded-full border border-surface-container-lowest object-cover" data-alt="A portrait of a young professional woman with dark hair in a modern office, wearing a casual blazer." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLwm4nUxDzOL97NZTIFuTKgUIjkP8MxottlSEsDc6UKp8s0eC7reMyndW1at0ujoz7coYVwZ7QW85SL3dHFdacMaeP01S_n6uvIf8nDfxH_4uZ91YvD85YgpKg2DLuW7ih9H0sIvE1kMjln3n-nFfKwGwaeeS2_QX9A82sJ3ZBiUylIjqQGxgW1u-3b_Rb8Z2snvVtVhOAXiJ2aJxFYyTsDQpG7MuJ3R1Mf70-2wclX_uT4aO5DNIA9oRlGMs7InATg3E099pYfBE"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Standard Task -->
+<div class="group px-space-6 py-3 flex items-start gap-4 hover:bg-surface-container/50 transition-colors cursor-pointer">
+<div class="mt-0.5">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary bg-surface cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Approve Travel Expenses for London Trip</p>
+<span class="flex-shrink-0 text-on-surface-variant font-mono-label text-[10px]">EOD</span>
+</div>
+<div class="flex items-center gap-3 mt-1">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-[12px]">receipt_long</span> Internal
+                                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Completed Section (Collapsed state visualization) -->
+<div class="px-space-6 py-3 flex items-center justify-between bg-surface border-t border-outline-variant/20 border-b border-outline-variant/20 mt-4 cursor-pointer hover:bg-surface-container-low">
+<div class="flex items-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">Completed (4)</h4>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar / Secondary Actions (Col Span 4) -->
+<div class="xl:col-span-4 space-y-6">
+<!-- Meeting Calendar Mini-Module -->
+<div class="bg-surface-container-lowest rounded-lg shadow-card border border-outline-variant/40 overflow-hidden">
+<div class="px-space-4 py-3 border-b border-outline-variant/40 flex justify-between items-center bg-surface-bright">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span> Schedule
+                            </h3>
+<button class="text-primary hover:text-primary-container font-label-sm text-label-sm">View Calendar</button>
+</div>
+<div class="p-space-4 space-y-4">
+<!-- Timeline/Calendar Item -->
+<div class="flex gap-3 relative">
+<div class="flex flex-col items-center w-12 flex-shrink-0">
+<span class="font-mono-label text-mono-label text-on-surface-variant">09:00</span>
+<div class="w-px h-full bg-outline-variant/30 my-1"></div>
+</div>
+<div class="flex-1 bg-surface-container-low rounded p-3 border-l-2 border-outline-variant opacity-60">
+<p class="font-body-md text-body-md text-on-surface line-through decoration-on-surface-variant/50">Daily Standup</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Internal</p>
+</div>
+</div>
+<!-- Timeline/Calendar Item (Current/Next) -->
+<div class="flex gap-3 relative">
+<div class="flex flex-col items-center w-12 flex-shrink-0 relative">
+<span class="absolute w-2 h-2 bg-primary rounded-full -left-4 top-1"></span>
+<span class="font-mono-label text-mono-label text-primary font-bold">11:30</span>
+<div class="w-px h-full bg-primary/30 my-1"></div>
+</div>
+<div class="flex-1 bg-primary/5 rounded p-3 border-l-2 border-primary shadow-sm">
+<p class="font-body-md text-body-md text-on-surface font-semibold">Demo: Project Phoenix</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">videocam</span> Zoom
+                                    </p>
+<div class="mt-2 flex gap-2">
+<button class="bg-primary text-on-primary font-label-sm px-2 py-1 rounded w-full">Join</button>
+</div>
+</div>
+</div>
+<!-- Timeline/Calendar Item -->
+<div class="flex gap-3 relative">
+<div class="flex flex-col items-center w-12 flex-shrink-0">
+<span class="font-mono-label text-mono-label text-on-surface-variant">14:00</span>
+<!-- No trailing line for last item -->
+</div>
+<div class="flex-1 bg-surface-container-low rounded p-3 border-l-2 border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface">NeoLogics QBR Prep</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Working Session</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Log Interaction Form (Glassmorphism/Card) -->
+<div class="bg-surface-container-lowest rounded-lg shadow-card border border-outline-variant/40 overflow-hidden">
+<div class="px-space-4 py-3 border-b border-outline-variant/40 bg-surface-bright">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">edit_document</span> Log Interaction
+                            </h3>
+</div>
+<div class="p-space-4 bg-gradient-to-br from-surface-container-lowest to-surface-container-low">
+<form class="space-y-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Related Account/Contact</label>
+<div class="relative">
+<input class="w-full h-9 pl-3 pr-8 rounded border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface" placeholder="Search..." type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-2 text-on-surface-variant text-[18px]">search</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Type</label>
+<select class="w-full h-9 px-2 rounded border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface">
+<option>Call</option>
+<option>Email</option>
+<option>Meeting</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Outcome</label>
+<select class="w-full h-9 px-2 rounded border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface">
+<option>Connected</option>
+<option>Left Voicemail</option>
+<option>No Answer</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Notes</label>
+<textarea class="w-full p-2 rounded border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface resize-none" placeholder="Brief summary of interaction..." rows="3"></textarea>
+</div>
+<button class="w-full bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors rounded py-2 font-label-sm text-label-sm font-medium" type="button">
+                                    Save Activity
+                                </button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

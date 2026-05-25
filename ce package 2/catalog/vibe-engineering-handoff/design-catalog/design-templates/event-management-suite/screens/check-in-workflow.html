@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>EventPro - Mobile Check-in</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@450&amp;family=Inter:wght@400;600;700&amp;family=IBM+Plex+Sans:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#777587",
+                      "primary-fixed": "#e2dfff",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#d8dadc",
+                      "on-background": "#191c1e",
+                      "surface": "#f7f9fb",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#00201d",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary": "#00524c",
+                      "secondary-container": "#316bf3",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#00174b",
+                      "surface-container-low": "#f2f4f6",
+                      "on-primary-container": "#dad7ff",
+                      "primary-container": "#4f46e5",
+                      "surface-container-high": "#e6e8ea",
+                      "inverse-surface": "#2d3133",
+                      "tertiary-fixed-dim": "#80d5cb",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-surface": "#191c1e",
+                      "primary": "#3525cd",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "secondary-fixed": "#dbe1ff",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#4d44e3",
+                      "secondary": "#0051d5",
+                      "outline-variant": "#c7c4d8",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#0f0069",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#94eae0",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "tertiary-fixed": "#9cf2e8",
+                      "background": "#f7f9fb",
+                      "on-surface-variant": "#464555",
+                      "surface-bright": "#f7f9fb",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "tertiary-container": "#006c64",
+                      "surface-variant": "#e0e3e5",
+                      "on-secondary-container": "#fefcff",
+                      "inverse-primary": "#c3c0ff",
+                      "surface-container": "#eceef0",
+                      "success": "#0F766E",
+                      "success-bg": "rgba(15, 118, 110, 0.1)"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "xxl": "48px",
+                      "sm": "8px",
+                      "margin-mobile": "16px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "margin-desktop": "32px",
+                      "base": "4px",
+                      "safe": "env(safe-area-inset-bottom)"
+              },
+              "fontFamily": {
+                      "numeric-data": [
+                              "IBM Plex Mono"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "IBM Plex Sans"
+                      ],
+                      "label-md": [
+                              "IBM Plex Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "numeric-data": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "450"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .scanner-line {
+            animation: scan 2s infinite linear;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        
+        .bottom-sheet {
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .bottom-sheet.active {
+            transform: translateY(0);
+        }
+        
+        .backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background antialiased h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar (Transactional - Hidden Navigation Shell logically, but acts as a simple header) -->
+<header class="bg-surface border-b border-outline-variant flat no shadows flex justify-between items-center px-margin-mobile h-16 w-full z-10 shrink-0">
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150 text-on-surface-variant">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">Check-in</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150 text-on-surface-variant">
+<span class="material-symbols-outlined">help</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto pb-margin-mobile flex flex-col">
+<!-- Scanner Section -->
+<section class="bg-inverse-surface aspect-square w-full relative flex items-center justify-center overflow-hidden shrink-0">
+<!-- Simulated Camera View -->
+<img alt="Camera view of an event hall" class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="A blurred, low-light perspective from a mobile phone camera pointing towards a crowded event hall entrance. The scene features modern, cool-toned lighting with hints of corporate indigo and subtle neon signs in the background. The focus is soft, simulating an active camera waiting to scan a QR code. The overall mood is bustling and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLxrZcr0EcN-Dierp8ddt0-lthHjHs6C9ZmDqDTSutwL2xA-G5nyw_OBtHNjxNkPqPQ68lCwBTHdvx1_1tEIkBD-0XM4th1TvyD6e1I5yHL2CNYEWexJsZxvwcpo9IPvt17Hx0ChPOTAKcAdkQ-15moRr0vvJvhhvB9qitVvTbLYSP6X0hFYuGsZRRa9CBH7lMOOWxEKArRaXh-GGk3xCeXn9KxSJdwxGyGHtlD7KQv4rRbBgEBuYbr7I2WOFPAuUY3f1iGaDIacQ"/>
+<!-- Scanner Overlay -->
+<div class="relative w-64 h-64 border-2 border-primary-container/50 rounded-xl z-10 flex items-center justify-center" id="scanner-area">
+<!-- Corner markers -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-primary-container rounded-tl-xl"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-primary-container rounded-tr-xl"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary-container rounded-bl-xl"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary-container rounded-br-xl"></div>
+<!-- Scanning Line -->
+<div class="absolute left-0 right-0 h-[2px] bg-primary-container scanner-line shadow-[0_0_8px_2px_rgba(79,70,229,0.5)]"></div>
+<p class="text-on-primary text-body-sm font-body-sm mt-32 bg-inverse-surface/80 px-3 py-1 rounded-full backdrop-blur-sm">Align QR Code within frame</p>
+</div>
+<!-- Controls Overlay -->
+<div class="absolute bottom-4 left-0 w-full flex justify-center gap-md z-10 px-margin-mobile">
+<button class="bg-surface/20 hover:bg-surface/30 backdrop-blur-md w-12 h-12 rounded-full flex items-center justify-center text-on-primary transition-colors border border-on-primary/30">
+<span class="material-symbols-outlined">flash_on</span>
+</button>
+<button class="bg-surface/20 hover:bg-surface/30 backdrop-blur-md w-12 h-12 rounded-full flex items-center justify-center text-on-primary transition-colors border border-on-primary/30" id="sim-scan-btn">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+</button>
+</div>
+</section>
+<!-- Divider -->
+<div class="flex items-center px-margin-mobile py-md opacity-70">
+<div class="flex-1 h-px bg-outline-variant"></div>
+<span class="px-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Or</span>
+<div class="flex-1 h-px bg-outline-variant"></div>
+</div>
+<!-- Manual Entry Section -->
+<section class="px-margin-mobile flex-1 flex flex-col gap-md">
+<h2 class="text-headline-sm font-headline-sm text-on-surface font-semibold">Manual Entry</h2>
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md shadow-sm flex flex-col gap-sm">
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant ml-1" for="name">Attendee Name or Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg text-body-md font-body-md focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all outline-none" id="name" placeholder="Enter details to search..." type="text"/>
+</div>
+</div>
+<button class="mt-2 w-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest py-3 rounded-lg text-label-md font-label-md font-medium transition-colors flex items-center justify-center gap-2">
+                    Search Attendees
+                </button>
+</div>
+</section>
+</main>
+<!-- Success Bottom Sheet (Hidden by default) -->
+<!-- Backdrop -->
+<div class="fixed inset-0 bg-on-background/40 backdrop backdrop-blur-sm z-40" id="sheet-backdrop"></div>
+<!-- Sheet -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest rounded-t-3xl shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.1)] z-50 flex flex-col bottom-sheet max-h-[751px]" id="success-sheet">
+<!-- Handle -->
+<div class="w-full flex justify-center pt-3 pb-1">
+<div class="w-12 h-1.5 bg-outline-variant/50 rounded-full"></div>
+</div>
+<div class="p-lg flex flex-col gap-lg overflow-y-auto">
+<!-- Success Header -->
+<div class="flex flex-col items-center text-center gap-sm mt-sm">
+<div class="w-16 h-16 rounded-full bg-success-bg flex items-center justify-center text-success mb-2 relative">
+<span class="material-symbols-outlined text-[32px] absolute z-10" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<!-- Decorative ripple -->
+<div class="absolute inset-0 rounded-full border-2 border-success/30 animate-[ping_1.5s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
+</div>
+<h3 class="text-headline-md font-headline-md font-semibold text-on-surface">Valid Ticket Found</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Please confirm attendee details before check-in.</p>
+</div>
+<!-- Attendee Details Card -->
+<div class="bg-surface rounded-xl border border-outline-variant/50 p-md flex flex-col gap-md">
+<div class="flex items-start gap-md">
+<img alt="Attendee Avatar" class="w-14 h-14 rounded-full border-2 border-surface shadow-sm object-cover" data-alt="A professional headshot of a smiling woman with dark hair, wearing a dark blazer over a light blouse. The background is a soft, neutral grey. Lighting is even and flattering, typical of a corporate portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsRIsF5Oy22LKjRs3OiOiTUJJyUXqf10kz61nukQxX6-fI7pUYWnTX3-ubqCDZ9kpp_9w-bxy23ueWAxVo-b6wZLKRdZdHfx-G3avGywJpP-Vw5J8u3fblmWPSsjLT23QCtXqZm5rGlKf1YcR8RJ8pD0ceu5P6DUhpL010vGfI1P__rGcyHl_mJ1T1y4Al-YCw7FI4yG7L3hQKz1q1JRoxFXrWSrKVvLhoeVTW4jG_-ZWl7ykZiwARNlfyB1pJ61wqFH5FQm4OGf8"/>
+<div class="flex-1">
+<h4 class="text-headline-sm font-headline-sm font-bold text-on-surface">Sarah Jenkins</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">sarah.j@techflow.io</p>
+</div>
+</div>
+<div class="h-px bg-outline-variant/30 w-full my-1"></div>
+<div class="grid grid-cols-2 gap-y-md gap-x-sm">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Company</p>
+<p class="text-body-md font-body-md font-medium text-on-surface">TechFlow Inc.</p>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Ticket Type</p>
+<!-- Pill Status Indicator -->
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-success-bg text-success font-semibold border border-success/20">
+                            VIP Access
+                        </span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Dietary</p>
+<p class="text-body-md font-body-md text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">eco</span>
+                            Vegetarian
+                        </p>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Table</p>
+<p class="text-numeric-data font-numeric-data text-on-surface bg-surface-container-low inline-block px-2 py-0.5 rounded">T-14</p>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-sm mt-sm pb-safe">
+<button class="w-full bg-success hover:bg-success/90 text-on-primary py-4 rounded-xl text-headline-sm font-headline-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-md active:scale-[0.98]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+                    Confirm Check-in
+                </button>
+<button class="w-full bg-transparent text-on-surface-variant hover:bg-surface-container-low py-3 rounded-xl text-label-md font-label-md font-medium transition-colors" id="close-sheet-btn">
+                    Cancel
+                </button>
+</div>
+</div>
+</div>
+<!-- Logic -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const simScanBtn = document.getElementById('sim-scan-btn');
+            const sheet = document.getElementById('success-sheet');
+            const backdrop = document.getElementById('sheet-backdrop');
+            const closeBtn = document.getElementById('close-sheet-btn');
+            const scannerArea = document.getElementById('scanner-area');
+            
+            function openSheet() {
+                backdrop.classList.add('active');
+                sheet.classList.add('active');
+                // Flash effect on scanner
+                scannerArea.classList.add('bg-success/20');
+                setTimeout(() => scannerArea.classList.remove('bg-success/20'), 300);
+            }
+            
+            function closeSheet() {
+                backdrop.classList.remove('active');
+                sheet.classList.remove('active');
+            }
+            
+            simScanBtn.addEventListener('click', openSheet);
+            closeBtn.addEventListener('click', closeSheet);
+            backdrop.addEventListener('click', closeSheet);
+        });
+    </script>
+</body></html>

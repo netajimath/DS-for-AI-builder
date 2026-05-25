@@ -1,0 +1,58 @@
+/* design-systems/agent-ops-console/tokens.css
+ * Product-specific flexible token system for Agent OPS Console.
+ */
+:root {
+  --bg: #F5F3FF;
+  --surface: #ffffff;
+  --surface-2: color-mix(in oklab, var(--bg), white 55%);
+  --surface-inverse: #0F172A;
+  --fg: #0f172a;
+  --fg-2: #475569;
+  --muted: #64748b;
+  --border: #dbe3ef;
+  --border-soft: #eef2f7;
+  --brand-primary: #6D5DF5;
+  --brand-primary-deep: color-mix(in oklab, var(--brand-primary), black 18%);
+  --brand-primary-soft: color-mix(in oklab, var(--brand-primary), white 88%);
+  --brand-primary-on: #ffffff;
+  --brand-secondary: #06B6D4;
+  --brand-secondary-soft: color-mix(in oklab, var(--brand-secondary), white 86%);
+  --brand-surface-tint: #F5F3FF;
+  --user-brand-primary: var(--brand-primary);
+  --user-brand-secondary: var(--brand-secondary);
+  --accent: var(--user-brand-primary);
+  --accent-2: var(--user-brand-secondary);
+  --accent-on: var(--brand-primary-on);
+  --accent-soft: color-mix(in oklab, var(--accent), white 88%);
+  --accent-hover: color-mix(in oklab, var(--accent), black 10%);
+  --success: #16a34a;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+  --font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --text-xs: 12px; --text-sm: 13px; --text-base: 15px; --text-lg: 18px; --text-xl: 22px; --text-2xl: 30px; --text-3xl: 42px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-xl: 28px; --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.08);
+  --shadow-md: 0 18px 54px rgba(15,23,42,.14);
+  --focus: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 72%);
+  --motion-fast: 130ms; --motion-base: 220ms; --ease-standard: cubic-bezier(.2,0,0,1);
+  --container-max: 1280px; --gutter-desktop: 32px; --gutter-tablet: 24px; --gutter-phone: 16px;
+  --control-h: 40px; --card-pad: 20px; --grid-gap: 18px;
+}
+[data-color-family="green"] { --user-brand-primary:#16a34a; --user-brand-secondary:#14b8a6; }
+[data-color-family="blue"] { --user-brand-primary:#2563eb; --user-brand-secondary:#06b6d4; }
+[data-color-family="orange"] { --user-brand-primary:#f97316; --user-brand-secondary:#d97706; }
+[data-color-family="violet"] { --user-brand-primary:#7c3aed; --user-brand-secondary:#06b6d4; }
+[data-color-family="slate"] { --user-brand-primary:#334155; --user-brand-secondary:#2563eb; }
+[data-brand-theme="custom"] { --user-brand-primary: var(--custom-primary, var(--brand-primary)); --user-brand-secondary: var(--custom-secondary, var(--brand-secondary)); }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+

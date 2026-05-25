@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Podcast Show Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#b4c5ff",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-surface-variant": "#ccc3d8",
+                        "background": "#0d1228",
+                        "surface-bright": "#333850",
+                        "on-secondary-container": "#ffd0dc",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-variant": "#2f334b",
+                        "secondary": "#ffb1c7",
+                        "outline-variant": "#4a4455",
+                        "surface-container-low": "#151a31",
+                        "on-primary": "#3f008e",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#e0e5ff",
+                        "surface-container-highest": "#2f334b",
+                        "on-background": "#dde1ff",
+                        "surface-container": "#191e35",
+                        "surface-tint": "#d2bbff",
+                        "outline": "#958da1",
+                        "on-primary-container": "#ede0ff",
+                        "surface": "#0d1228",
+                        "surface-container-lowest": "#080d22",
+                        "secondary-container": "#be0062",
+                        "surface-dim": "#0d1228",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#00174b",
+                        "surface-container-high": "#242940",
+                        "secondary-fixed": "#ffd9e2",
+                        "inverse-on-surface": "#2a2f47",
+                        "on-primary-fixed": "#25005a",
+                        "on-secondary": "#650031",
+                        "primary-container": "#7c3aed",
+                        "on-secondary-fixed": "#3f001c",
+                        "on-surface": "#dde1ff",
+                        "inverse-surface": "#dde1ff",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "primary": "#d2bbff",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#002a78",
+                        "primary-fixed": "#eaddff",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#732ee4",
+                        "tertiary-container": "#185ce4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1.125rem",
+                        "3xl": "1.5rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "safe": "env(safe-area-inset-top)"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "display-lg": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar hiding for clean UI */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-background antialiased selection:bg-primary/30 min-h-screen">
+<!-- Header / Hero Artwork Section -->
+<header class="relative w-full h-[450px]">
+<!-- Hero Background Image with Prompt -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A cinematic, high-contrast digital illustration of abstract 3D geometric shapes and sound waves floating in a dark, atmospheric void. The scene is illuminated by striking neon sonic purple and pulse pink lights that reflect off glossy, dark glass surfaces, embodying a premium, modern audio tech aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC1sFQBtybAVVdKPAbnrI5F4Luv2rK9uH0ugK0mcuw5S_eWZ6lB8FUi6gSew06SECXr6o-GfaFMDW4WIMwanKnkXRkgY9eSo41CeMa7hgpGV00zKxvbUeQgnA-SII-poZp7a0eDfUZLpLASjS5NY_m7D2raTo-Z2UUPniKnPucyjy4JAYU7LIOMKY3AdmTra44xIrtQtp-QANYfaIP_OCvzocd8ZpEeiAKaoTMhSVl73frPqq2hFLG76u3iJZstwSfH9z8RFRpCPGg');"></div>
+<!-- Gradient Overlay to blend into background -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20"></div>
+<!-- Top Actions (Contextual, replacing global Nav for detail page) -->
+<div class="absolute top-0 w-full flex justify-between items-center px-margin-mobile py-4 mt-safe z-10">
+<button class="w-10 h-10 rounded-full bg-surface-container/40 backdrop-blur-xl border border-outline-variant/20 flex items-center justify-center text-on-surface hover:bg-surface-container/60 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container/40 backdrop-blur-xl border border-outline-variant/20 flex items-center justify-center text-on-surface hover:bg-surface-container/60 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<!-- Show Title & Meta -->
+<div class="absolute bottom-0 w-full px-margin-mobile pb-6 flex flex-col gap-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant/30 font-label-sm text-label-sm text-primary">Technology</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant/30 font-label-sm text-label-sm text-secondary">Design</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-transparent bg-clip-text bg-gradient-to-r from-white to-on-surface-variant">Signal &amp; Noise</h1>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+                Hosted by Maya Rao
+                <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</p>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="px-margin-mobile flex flex-col gap-8 pb-24">
+<!-- Action Row: Follow & Stats -->
+<div class="flex items-center justify-between gap-4">
+<button class="flex-1 py-3 rounded-full bg-gradient-to-r from-primary to-secondary text-on-primary font-label-md text-label-md shadow-[0_4px_24px_rgba(210,187,255,0.25)] hover:opacity-90 transition-opacity active:scale-[0.98]">
+                Follow Show
+            </button>
+<div class="flex items-center gap-6 px-4">
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="font-label-md text-label-md">4.8</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70">Rating</span>
+</div>
+<div class="w-px h-8 bg-outline-variant/20"></div>
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="font-label-md text-label-md">1.2M</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70">Followers</span>
+</div>
+</div>
+</div>
+<!-- Description -->
+<section>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3">
+                Exploring the invisible architectures that shape our digital lives. Maya Rao dives deep into systems design, artificial intelligence, and the human psychology driving modern technology. Join the conversation every Tuesday.
+            </p>
+<button class="mt-2 font-label-md text-label-md text-primary hover:text-primary-fixed transition-colors">Read more</button>
+</section>
+<!-- Premium Subscription Banner (Glassmorphism) -->
+<div class="relative overflow-hidden rounded-2xl bg-surface-container-high/50 backdrop-blur-xl border border-primary/20 p-5 flex items-center justify-between group">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-50"></div>
+<div class="relative z-10 flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-md text-label-md text-on-surface">Signal &amp; Noise Premium</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Unlock ad-free &amp; bonus episodes</span>
+</div>
+<button class="relative z-10 px-4 py-2 rounded-full bg-surface-bright text-on-surface font-label-sm text-label-sm border border-outline-variant/30 hover:bg-surface-variant transition-colors">
+                Subscribe
+            </button>
+</div>
+<!-- Latest Episode Highlight Card -->
+<section class="flex flex-col gap-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Latest Episode</h2>
+<div class="rounded-3xl bg-surface-container overflow-hidden border border-outline-variant/10 shadow-xl active:scale-[0.98] transition-transform">
+<div class="p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<!-- Mini Artwork -->
+<div class="w-16 h-16 rounded-xl bg-surface-bright overflow-hidden flex-shrink-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="A close-up abstract rendering of an artificial intelligence core, featuring glowing blue and purple circuitry patterns fading into a dark, sleek metallic background. The lighting is sharp and futuristic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAc0g_swffinFm01dOtgIrLOImcL05ts5LLwxqoTpaLazwVRuAL0HhP9t41z5_xdH8nv5MjpcAmviHhW-g6Vqc7Od7jyeICxvwoYvLC9Rr0uFlgqh4iKe5xLahTYOJxJfQabhlV_lXxsvZbS3QXaZifUDEBcQiZjQKAQ49BUhNrcDiv_SPSTOsEw9ns5HVP5S-TFo4r7hV-5awAyqkFPaHdyChEOS7x-HLsbfezuNfiGq_dAD1VucQ67EVmd2p6ItCbzOvIDa-i7oA');"></div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Ep 42 • Oct 24</span>
+<h3 class="font-label-md text-label-md text-on-surface leading-tight line-clamp-2">The AI Agents Quietly Rewriting Work</h3>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant/80 text-sm line-clamp-2">
+                        How autonomous agents are moving from novel experiments to core enterprise infrastructure, and what it means for your daily workflows.
+                    </p>
+<div class="flex items-center gap-4 mt-2">
+<button class="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="font-label-sm text-label-sm">Save</span>
+</button>
+<button class="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span class="font-label-sm text-label-sm">Download</span>
+</button>
+<button class="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors ml-auto">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- All Episodes List -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">All Episodes</h2>
+<button class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+                    Sort <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<!-- List Item 1 (Premium) -->
+<div class="flex flex-col py-4 border-b border-outline-variant/10 gap-3">
+<div class="flex gap-3">
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-secondary/20 text-secondary border border-secondary/30 uppercase tracking-widest">Bonus</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 17</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface line-clamp-2">Why Design Systems Fail at Scale</h4>
+<p class="font-body-md text-body-md text-on-surface-variant/70 text-sm line-clamp-2 mt-1">Exclusive deep dive into the organizational anti-patterns that destroy unified UI languages.</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">24 min</span>
+<button class="flex items-center gap-1 text-secondary font-label-sm text-label-sm hover:opacity-80">
+<span class="material-symbols-outlined text-[18px]">lock</span> Unlock Episode
+                    </button>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="flex flex-col py-4 border-b border-outline-variant/10 gap-3">
+<div class="flex gap-3">
+<div class="flex flex-col gap-1 flex-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 10</span>
+<h4 class="font-label-md text-label-md text-on-surface line-clamp-2">The End of the App Store Era</h4>
+<p class="font-body-md text-body-md text-on-surface-variant/70 text-sm line-clamp-2 mt-1">Regulatory shifts and web capabilities are converging. Are native apps dead?</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">48 min</span>
+<div class="flex gap-4 text-on-surface-variant">
+<button><span class="material-symbols-outlined text-[20px]">add_circle</span></button>
+<button><span class="material-symbols-outlined text-[20px]">download</span></button>
+<button><span class="material-symbols-outlined text-[20px]">play_circle</span></button>
+</div>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="flex flex-col py-4 border-b border-outline-variant/10 gap-3">
+<div class="flex gap-3">
+<div class="flex flex-col gap-1 flex-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 3</span>
+<h4 class="font-label-md text-label-md text-on-surface line-clamp-2">Spatial Computing Reality Check</h4>
+<p class="font-body-md text-body-md text-on-surface-variant/70 text-sm line-clamp-2 mt-1">Separating the marketing hype from the actual utility of modern AR/VR headsets in the workplace.</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">52 min</span>
+<div class="flex gap-4 text-on-surface-variant">
+<button><span class="material-symbols-outlined text-[20px]">add_circle</span></button>
+<button><span class="material-symbols-outlined text-[20px]">download</span></button>
+<button><span class="material-symbols-outlined text-[20px]">play_circle</span></button>
+</div>
+</div>
+</div>
+<button class="mt-4 py-3 w-full rounded-full border border-outline-variant/30 text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">
+                Load More Episodes
+            </button>
+</section>
+</main>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

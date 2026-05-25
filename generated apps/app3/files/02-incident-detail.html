@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>INC-10482 — Incident Detail — Nexus ITSM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Open Sans',sans-serif;background:#F4F6F9;color:#1A1D23;font-size:13px;line-height:1.5;display:flex}
+.icon{font-family:'Material Symbols Outlined';font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;font-size:20px;line-height:1;user-select:none;vertical-align:middle;display:inline-flex;align-items:center}
+.icon-fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.icon-sm{font-size:16px}.icon-md{font-size:20px}.icon-lg{font-size:24px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ── Sidebar ── */
+.sidebar{width:220px;min-width:220px;height:100vh;background:#1E2230;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;scrollbar-width:none}
+.sb-logo{display:flex;align-items:center;gap:10px;padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo-mark{width:36px;height:36px;border-radius:10px;background:#CE2D4F;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-logo-name{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.sb-logo-sub{font-size:10px;color:rgba(255,255,255,.45);margin-top:1px;font-weight:500}
+.sb-section{padding:16px 10px 4px;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.1em}
+.sb-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;margin:1px 8px;cursor:pointer;color:rgba(255,255,255,.55);font-size:12px;font-weight:500;transition:all .12s;text-decoration:none}
+.sb-item:hover{background:#252838;color:#fff}
+.sb-item.active{background:#CE2D4F;color:#fff;font-weight:700}
+.sb-item.active .icon{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+.sb-badge{margin-left:auto;padding:1px 6px;border-radius:9999px;font-size:10px;font-weight:700;background:rgba(255,255,255,.15);color:rgba(255,255,255,.8)}
+.sb-badge.urgent{background:#CE2D4F;color:#fff}
+.sb-footer{margin-top:auto;padding:12px 8px;border-top:1px solid rgba(255,255,255,.08)}
+
+/* ── Layout ── */
+.main-wrap{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh;overflow:hidden}
+.header{height:56px;background:#FFFFFF;border-bottom:1px solid #DDE2EC;display:flex;align-items:center;padding:0 24px;gap:14px;flex-shrink:0;z-index:50}
+.page-content{flex:1;overflow-y:auto;padding:24px;scrollbar-width:thin;scrollbar-color:#DDE2EC transparent}
+
+/* ── Components ── */
+.card{background:#FFFFFF;border:1px solid #DDE2EC;border-radius:10px;box-shadow:0 1px 3px rgba(26,29,35,.06)}
+.card-body{padding:16px}
+
+/* KPI */
+.kpi{background:#FFFFFF;border:1px solid #DDE2EC;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(26,29,35,.06);cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.kpi:hover{box-shadow:0 4px 12px rgba(26,29,35,.10);border-color:#CE2D4F30}
+.kpi-val{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:6px 0 3px;font-family:'Open Sans',sans-serif}
+.kpi-label{font-size:11px;font-weight:600;color:#5A6070;text-transform:uppercase;letter-spacing:.05em}
+.kpi-delta{font-size:11px;font-weight:600;margin-top:5px;display:flex;align-items:center;gap:3px}
+
+/* Section headers */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-title{font-size:14px;font-weight:700;color:#1A1D23}
+.sec-action{font-size:12px;color:#CE2D4F;font-weight:600;cursor:pointer}
+.sec-action:hover{text-decoration:underline}
+
+/* Tables */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#9CA3AF;background:#EEF1F6;border-bottom:1px solid #DDE2EC;white-space:nowrap}
+.data-table td{padding:10px 12px;border-bottom:1px solid #DDE2EC;font-size:12px;vertical-align:middle}
+.data-table tr{cursor:pointer;transition:background .1s}
+.data-table tr:hover td{background:#EEF1F6}
+.data-table tr:last-child td{border-bottom:none}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:700;white-space:nowrap}
+.badge-p{background:rgba(206,45,79,.14);color:#CE2D4F}
+.badge-ok{background:#DCFCE7;color:#166534}
+.badge-warn{background:#FEF3C7;color:#92400E}
+.badge-err{background:#FEE2E2;color:#991B1B}
+.badge-info{background:#DBEAFE;color:#1E40AF}
+.badge-gray{background:#EEF1F6;color:#5A6070}
+.badge-purple{background:#EDE9FE;color:#6D28D9}
+
+/* Priority dots */
+.prio-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.p1{background:#DC2626} .p2{background:#EA580C} .p3{background:#D97706} .p4{background:#2563EB}
+
+/* SLA bar */
+.sla-bar{height:4px;border-radius:9999px;background:#E4E8F0;overflow:hidden}
+.sla-fill{height:100%;border-radius:9999px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:'Open Sans',sans-serif;transition:all .15s;white-space:nowrap}
+.btn-primary{background:#CE2D4F;color:#fff}
+.btn-primary:hover{background:#A81F3C}
+.btn-secondary{background:#FFFFFF;color:#1A1D23;border:1.5px solid #DDE2EC}
+.btn-secondary:hover{background:#EEF1F6}
+.btn-ghost{background:transparent;color:#5A6070;border:none}
+.btn-ghost:hover{color:#1A1D23;background:#EEF1F6}
+.btn-sm{padding:5px 10px;font-size:11px;border-radius:6px}
+.btn-danger{background:#FEE2E2;color:#DC2626;border:1px solid #FECACA}
+
+/* Input / search */
+.search-box{display:flex;align-items:center;gap:8px;background:#F4F6F9;border:1.5px solid #DDE2EC;border-radius:8px;padding:7px 12px;transition:border .15s}
+.search-box:focus-within{border-color:#CE2D4F}
+.search-box input{background:transparent;border:none;outline:none;font-family:'Open Sans',sans-serif;font-size:13px;color:#1A1D23;width:100%}
+.search-box input::placeholder{color:#9CA3AF}
+
+/* Chip */
+.chip{display:inline-flex;align-items:center;padding:4px 12px;border-radius:9999px;border:1.5px solid #DDE2EC;font-size:11px;font-weight:600;cursor:pointer;transition:all .12s;color:#5A6070;background:#FFFFFF}
+.chip.active{border-color:#CE2D4F;color:#CE2D4F;background:rgba(206,45,79,.08)}
+.chip:hover{border-color:#CE2D4F30;color:#1A1D23}
+
+/* Divider */
+.divider{height:1px;background:#DDE2EC;margin:14px 0}
+
+/* Tag */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600}
+.tag-p1{background:#FEE2E2;color:#991B1B;border:1px solid #FECACA}
+.tag-p2{background:#FFF0E6;color:#9A3412;border:1px solid #FED7AA}
+.tag-p3{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A}
+.tag-p4{background:#DBEAFE;color:#1E40AF;border:1px solid #BFDBFE}
+
+/* Progress ring placeholder */
+.ring{width:44px;height:44px;border-radius:50%;border:3px solid #E4E8F0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+</style>
+</head><body>
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-mark"><span class="icon icon-fill" style="font-size:20px;color:#fff">confirmation_number</span></div>
+    <div><div class="sb-logo-name">Nexus ITSM</div><div class="sb-logo-sub">Enterprise Platform</div></div>
+  </div>
+  <div class="sb-section">Main Menu</div>
+  <a href="01-itsm-dashboard.html" class="sb-item"><span class="icon icon-sm">dashboard</span>Dashboard</a><a href="02-incident-detail.html" class="sb-item active"><span class="icon icon-sm">confirmation_number</span>Incidents<span class="sb-badge urgent">7</span></a><a href="03-service-request-detail.html" class="sb-item"><span class="icon icon-sm">help_center</span>Service Requests</a><a href="04-change-request-detail.html" class="sb-item"><span class="icon icon-sm">alt_route</span>Change Requests</a><a href="05-problem-detail.html" class="sb-item"><span class="icon icon-sm">bug_report</span>Problem Records</a><a href="06-sla-risk-view.html" class="sb-item"><span class="icon icon-sm">schedule</span>SLA Risk Queue<span class="sb-badge urgent">18</span></a><a href="07-my-tickets.html" class="sb-item"><span class="icon icon-sm">assignment_ind</span>My Tickets</a><a href="08-team-queue.html" class="sb-item"><span class="icon icon-sm">group</span>Team Queue</a><a href="09-knowledge-base.html" class="sb-item"><span class="icon icon-sm">menu_book</span>Knowledge Base</a><a href="10-notifications.html" class="sb-item"><span class="icon icon-sm">notifications</span>Notifications<span class="sb-badge">4</span></a><a href="11-search-filters.html" class="sb-item"><span class="icon icon-sm">manage_search</span>Search</a><a href="12-reports.html" class="sb-item"><span class="icon icon-sm">bar_chart</span>Reports</a>
+  <div class="sb-footer">
+    <a href="07-my-tickets.html" class="sb-item"><span class="icon icon-sm">person</span>Ananya Rao<span style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:#059669;display:inline-block"></span></a>
+    <a href="#" class="sb-item"><span class="icon icon-sm">settings</span>Settings</a>
+  </div>
+</aside>
+<div class="main-wrap">
+<header class="header">
+  <div style="flex:1;min-width:0">
+    <div style="font-size:17px;font-weight:800;letter-spacing:-.01em">Incident Detail</div>
+    <div style="font-size:11px;color:#5A6070">INC-10482 · VPN not connecting for finance users</div>
+  </div>
+  <div class="search-box" style="width:280px"><span class="icon icon-sm" style="color:#9CA3AF;flex-shrink:0">search</span><input placeholder="Search tickets, users, assets…" onclick="location.href='11-search-filters.html'"/></div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <button class="btn btn-danger btn-sm"><span class="icon icon-sm">arrow_upward</span>Escalate</button><button class="btn btn-secondary btn-sm">Reassign</button><button class="btn btn-primary btn-sm"><span class="icon icon-sm">check_circle</span>Resolve</button>
+    <div onclick="location.href='10-notifications.html'" style="width:36px;height:36px;border-radius:50%;background:#EEF1F6;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative">
+      <span class="icon icon-sm">notifications</span>
+      <div style="position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#CE2D4F;border:2px solid #FFFFFF"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;background:#EEF1F6;cursor:pointer;border:1px solid #DDE2EC">
+      <div style="width:28px;height:28px;border-radius:50%;background:rgba(206,45,79,.14);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#CE2D4F">AR</div>
+      <div><div style="font-size:11px;font-weight:700">Ananya Rao</div><div style="font-size:10px;color:#9CA3AF">ITSM Analyst</div></div>
+      <span class="icon icon-sm" style="color:#9CA3AF">expand_more</span>
+    </div>
+    <a href="01-itsm-dashboard.html" class="btn btn-primary"><span class="icon icon-sm">add</span>Create Ticket</a>
+  </div>
+</header>
+<div class="page-content">
+
+<!-- Breach banner -->
+<div style="background:#FEF2F2;border:1px solid #FECACA;border-left:4px solid #DC2626;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:20px">
+  <span class="icon icon-md" style="color:#DC2626;flex-shrink:0">timer_off</span>
+  <div><div style="font-size:13px;font-weight:700;color:#991B1B">SLA At Risk — 22 minutes remaining</div><div style="font-size:12px;color:#991B1B">No resolution update in the last 30 minutes. Auto-escalation triggered.</div></div>
+  <button class="btn btn-sm" style="background:#991B1B;color:#fff;margin-left:auto">Add SLA Justification</button>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 320px;gap:20px">
+  <!-- Left: main detail -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <!-- Summary card -->
+    <div class="card card-body">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px">
+        <div><div style="font-size:20px;font-weight:800;margin-bottom:6px">VPN not connecting for finance users</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag tag-p1">P1 Critical</span><span class="badge badge-info">In Progress</span><span class="badge badge-gray">Incident</span><span class="mono" style="font-size:11px;color:#9CA3AF">INC-10482</span></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px">
+        <div style="background:#F4F6F9;border-radius:8px;padding:12px"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Priority</div><div style="font-size:13px;font-weight:700">P1 Critical</div></div><div style="background:#F4F6F9;border-radius:8px;padding:12px"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Impact</div><div style="font-size:13px;font-weight:700">Multiple users</div></div><div style="background:#F4F6F9;border-radius:8px;padding:12px"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Urgency</div><div style="font-size:13px;font-weight:700">High</div></div><div style="background:#F4F6F9;border-radius:8px;padding:12px"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Service</div><div style="font-size:13px;font-weight:700">Corporate VPN</div></div>
+      </div>
+      <div style="font-size:13px;color:#5A6070;line-height:1.65;padding:12px;background:#EEF1F6;border-radius:8px;border:1px solid #DDE2EC">
+        <strong>Description:</strong> Finance team users in Bangalore are unable to connect to the corporate VPN since 08:45 IST. Approximately 45 users affected. Users receive "Authentication failed" or "Connection timeout" errors. The issue started after last night's maintenance window. VPN gateway node 2 is showing high load.
+      </div>
+    </div>
+
+    <!-- Detail fields -->
+    <div class="card card-body">
+      <div class="sec-hdr"><span class="sec-title">Ticket Information</span><button class="btn btn-ghost btn-sm"><span class="icon icon-sm">edit</span>Edit</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+        <div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-right:20px"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Requester</div><div style="font-size:13px;font-weight:600">Rahul Mehta</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-left:20px;border-left:1px solid #DDE2EC"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Department</div><div style="font-size:13px;font-weight:600">Finance — Bangalore</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-right:20px"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Location</div><div style="font-size:13px;font-weight:600">Bangalore, India</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-left:20px;border-left:1px solid #DDE2EC"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Affected Service</div><div style="font-size:13px;font-weight:600">Corporate VPN</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-right:20px"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Assigned Group</div><div style="font-size:13px;font-weight:600">Network Support</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-left:20px;border-left:1px solid #DDE2EC"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Assigned Analyst</div><div style="font-size:13px;font-weight:600">Ananya Rao</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-right:20px"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Assignment Date</div><div style="font-size:13px;font-weight:600">Today 08:52 IST</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-left:20px;border-left:1px solid #DDE2EC"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Category</div><div style="font-size:13px;font-weight:600">Network · VPN</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-right:20px"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Subcategory</div><div style="font-size:13px;font-weight:600">Authentication failure</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-left:20px;border-left:1px solid #DDE2EC"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Impact</div><div style="font-size:13px;font-weight:600">45+ users affected</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-right:20px"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Urgency</div><div style="font-size:13px;font-weight:600">High</div></div><div style="padding:10px 0;border-bottom:1px solid #DDE2EC;padding-left:20px;border-left:1px solid #DDE2EC"><div style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Opened</div><div style="font-size:13px;font-weight:600">Today 08:48 IST</div></div>
+      </div>
+    </div>
+
+    <!-- AI Recommendation -->
+    <div style="background:linear-gradient(135deg,#2563EB10,#7C3AED08);border:1px solid #2563EB30;border-radius:10px;padding:16px">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:10px;background:#2563EB20;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="icon icon-sm" style="color:#2563EB">auto_awesome</span></div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:700;margin-bottom:4px">AI Recommendation — 89% confidence</div>
+          <div style="font-size:12px;color:#5A6070;margin-bottom:10px">INC-10482 matches 8 previous VPN outage patterns. Suggested action: <strong>Restart VPN gateway node 2</strong> and flush authentication cache. Notify Network Support with priority flag.</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <div style="background:#FFFFFF;border:1px solid #DDE2EC;border-radius:8px;padding:8px 12px;font-size:11px;cursor:pointer;transition:border .12s" onmouseover="this.style.borderColor='#CE2D4F'" onmouseout="this.style.borderColor='#DDE2EC'">View similar INC-10391</div><div style="background:#FFFFFF;border:1px solid #DDE2EC;border-radius:8px;padding:8px 12px;font-size:11px;cursor:pointer;transition:border .12s" onmouseover="this.style.borderColor='#CE2D4F'" onmouseout="this.style.borderColor='#DDE2EC'">Troubleshooting VPN guide</div><div style="background:#FFFFFF;border:1px solid #DDE2EC;border-radius:8px;padding:8px 12px;font-size:11px;cursor:pointer;transition:border .12s" onmouseover="this.style.borderColor='#CE2D4F'" onmouseout="this.style.borderColor='#DDE2EC'">Notify Network Support</div><div style="background:#FFFFFF;border:1px solid #DDE2EC;border-radius:8px;padding:8px 12px;font-size:11px;cursor:pointer;transition:border .12s" onmouseover="this.style.borderColor='#CE2D4F'" onmouseout="this.style.borderColor='#DDE2EC'">Apply suggested fix</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Timeline -->
+    <div class="card card-body">
+      <div class="sec-hdr"><span class="sec-title">Activity Timeline</span>
+        <div style="display:flex;gap:6px">
+          <div class="chip  active">All</div><div class="chip">Work Notes</div><div class="chip">Comments</div><div class="chip">System</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #DDE2EC">
+          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+            <div style="width:32px;height:32px;border-radius:50%;background:#CE2D4F;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">AR</div>
+            <div style="width:1px;flex:1;background:#DDE2EC;margin-top:4px"></div>
+          </div>
+          <div style="flex:1;padding-bottom:4px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;font-weight:700">Ananya Rao</span><span class="mono" style="font-size:10px;color:#9CA3AF">09:42</span></div>
+            <div style="font-size:12px;color:#5A6070;line-height:1.55;background:rgba(206,45,79,.08);border-radius:6px;padding:8px 10px">Root cause narrowed to VPN gateway node 2 — high CPU utilisation at 94%. Initiated restart procedure per runbook KB-2201.</div>
+            <div style="margin-top:6px"><span class="badge badge-gray" style="font-size:10px">Work Note</span></div>
+          </div>
+        </div><div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #DDE2EC">
+          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+            <div style="width:32px;height:32px;border-radius:50%;background:#2563EB;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">MS</div>
+            <div style="width:1px;flex:1;background:#DDE2EC;margin-top:4px"></div>
+          </div>
+          <div style="flex:1;padding-bottom:4px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;font-weight:700">Marcus Silva</span><span class="mono" style="font-size:10px;color:#9CA3AF">09:28</span></div>
+            <div style="font-size:12px;color:#5A6070;line-height:1.55;background:#EFF6FF;border-radius:6px;padding:8px 10px">Escalated to Network Support L2. Auth logs pulled — seeing repeated Radius timeout errors for Bangalore subnet 10.12.x.x.</div>
+            <div style="margin-top:6px"><span class="badge badge-gray" style="font-size:10px">Work Note</span></div>
+          </div>
+        </div><div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #DDE2EC">
+          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+            <div style="width:32px;height:32px;border-radius:50%;background:#E5E7EB;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#5A6070;flex-shrink:0">🤖</div>
+            <div style="width:1px;flex:1;background:#DDE2EC;margin-top:4px"></div>
+          </div>
+          <div style="flex:1;padding-bottom:4px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;font-weight:700">Auto-escalation</span><span class="mono" style="font-size:10px;color:#9CA3AF">09:24</span></div>
+            <div style="font-size:12px;color:#5A6070;line-height:1.55;background:#EEF1F6;border-radius:6px;padding:8px 10px">SLA at-risk threshold crossed. Alert sent to Ananya Rao and Network Support manager.</div>
+            <div style="margin-top:6px"><span class="badge badge-gray" style="font-size:10px">System</span></div>
+          </div>
+        </div><div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #DDE2EC">
+          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+            <div style="width:32px;height:32px;border-radius:50%;background:#F3E8FF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#6D28D9;flex-shrink:0">RM</div>
+            <div style="width:1px;flex:1;background:#DDE2EC;margin-top:4px"></div>
+          </div>
+          <div style="flex:1;padding-bottom:4px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;font-weight:700">Rahul Mehta</span><span class="mono" style="font-size:10px;color:#9CA3AF">09:15</span></div>
+            <div style="font-size:12px;color:#5A6070;line-height:1.55;background:#F5F3FF;border-radius:6px;padding:8px 10px">Raised via self-service portal. All finance team users in Bangalore reporting VPN failures since 08:45.</div>
+            <div style="margin-top:6px"><span class="badge badge-gray" style="font-size:10px">Requester Comment</span></div>
+          </div>
+        </div><div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #DDE2EC">
+          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+            <div style="width:32px;height:32px;border-radius:50%;background:#E5E7EB;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#5A6070;flex-shrink:0">🤖</div>
+            <div style="width:1px;flex:1;background:#DDE2EC;margin-top:4px"></div>
+          </div>
+          <div style="flex:1;padding-bottom:4px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;font-weight:700">System</span><span class="mono" style="font-size:10px;color:#9CA3AF">08:52</span></div>
+            <div style="font-size:12px;color:#5A6070;line-height:1.55;background:#EEF1F6;border-radius:6px;padding:8px 10px">Ticket auto-assigned to Ananya Rao based on routing rules. Priority set to P1 Critical.</div>
+            <div style="margin-top:6px"><span class="badge badge-gray" style="font-size:10px">System</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Add note -->
+      <div style="margin-top:14px">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px">Add Work Note</div>
+        <textarea style="width:100%;border:1.5px solid #DDE2EC;border-radius:8px;padding:10px;font-family:'Open Sans',sans-serif;font-size:12px;resize:vertical;min-height:80px;outline:none;color:#1A1D23" placeholder="Document your investigation, actions taken, or next steps…"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px"><span class="icon icon-sm">attach_file</span>Attach</button><button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px"><span class="icon icon-sm">at</span>Mention</button><button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px"><span class="icon icon-sm">label</span>Tag</button>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-secondary btn-sm">Save Draft</button>
+            <button class="btn btn-primary btn-sm"><span class="icon icon-sm">send</span>Post Note</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <!-- SLA timer -->
+    <div class="card card-body" style="background:linear-gradient(135deg,#FEF2F2,#FFF);border-left:4px solid #DC2626">
+      <div style="font-size:11px;font-weight:700;color:#DC2626;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">SLA Timer</div>
+      <div style="font-size:32px;font-weight:900;color:#DC2626;letter-spacing:-.02em;font-family:'JetBrains Mono',monospace">22:14</div>
+      <div style="font-size:11px;color:#5A6070;margin-bottom:8px">minutes remaining until breach</div>
+      <div class="sla-bar" style="height:8px;margin-bottom:8px"><div class="sla-fill" style="width:12%;background:#DC2626"></div></div>
+      <div style="font-size:10px;color:#9CA3AF">Target: 4h response · Opened 09:48 · Breach at 10:10</div>
+    </div>
+    <!-- Quick actions -->
+    <div class="card card-body">
+      <div style="font-size:11px;font-weight:700;color:#5A6070;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Quick Actions</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="btn btn-secondary btn-sm" style="justify-content:flex-start;width:100%;gap:8px"><span class="icon icon-sm" style="color:#CE2D4F">assignment_ind</span>Assign to me</button><button class="btn btn-secondary btn-sm" style="justify-content:flex-start;width:100%;gap:8px"><span class="icon icon-sm" style="color:#CE2D4F">swap_horiz</span>Reassign ticket</button><button class="btn btn-secondary btn-sm" style="justify-content:flex-start;width:100%;gap:8px"><span class="icon icon-sm" style="color:#CE2D4F">link</span>Link related ticket</button><button class="btn btn-secondary btn-sm" style="justify-content:flex-start;width:100%;gap:8px"><span class="icon icon-sm" style="color:#CE2D4F">bug_report</span>Create problem record</button><button class="btn btn-secondary btn-sm" style="justify-content:flex-start;width:100%;gap:8px"><span class="icon icon-sm" style="color:#CE2D4F">alt_route</span>Create change request</button><button class="btn btn-secondary btn-sm" style="justify-content:flex-start;width:100%;gap:8px"><span class="icon icon-sm" style="color:#CE2D4F">mark_email_read</span>Notify requester</button><button class="btn btn-secondary btn-sm" style="justify-content:flex-start;width:100%;gap:8px"><span class="icon icon-sm" style="color:#CE2D4F">mark_as_unread</span>Send status update</button><button class="btn btn-secondary btn-sm" style="justify-content:flex-start;width:100%;gap:8px"><span class="icon icon-sm" style="color:#CE2D4F">close</span>Mark as duplicate</button>
+      </div>
+    </div>
+    <!-- Related items -->
+    <div class="card card-body">
+      <div class="sec-hdr"><span style="font-size:12px;font-weight:700">Related Items</span><button class="btn btn-ghost btn-sm"><span class="icon icon-sm">add</span></button></div>
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #DDE2EC;cursor:pointer" onclick="location.href='02-incident-detail.html'"><span class="icon icon-sm" style="color:#059669">confirmation_number</span><div style="flex:1;min-width:0"><div class="mono" style="font-size:10px;color:#CE2D4F">INC-10391</div><div style="font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">VPN failure last week</div></div><span class="badge badge-gray">Resolved</span></div><div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #DDE2EC;cursor:pointer" onclick="location.href='02-incident-detail.html'"><span class="icon icon-sm" style="color:#059669">confirmation_number</span><div style="flex:1;min-width:0"><div class="mono" style="font-size:10px;color:#CE2D4F">INC-10284</div><div style="font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Auth timeout Bangalore</div></div><span class="badge badge-gray">Resolved</span></div><div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #DDE2EC;cursor:pointer" onclick="location.href='02-incident-detail.html'"><span class="icon icon-sm" style="color:#D97706">bug_report</span><div style="flex:1;min-width:0"><div class="mono" style="font-size:10px;color:#CE2D4F">PRB-9012</div><div style="font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">DB timeout errors</div></div><span class="badge badge-gray">Root Cause Analysis</span></div><div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #DDE2EC;cursor:pointer" onclick="location.href='02-incident-detail.html'"><span class="icon icon-sm" style="color:#2563EB">menu_book</span><div style="flex:1;min-width:0"><div class="mono" style="font-size:10px;color:#CE2D4F">KB-2201</div><div style="font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">VPN Troubleshooting Guide</div></div><span class="badge badge-gray">Article</span></div>
+    </div>
+    <!-- Affected assets -->
+    <div class="card card-body">
+      <div style="font-size:12px;font-weight:700;margin-bottom:10px">Affected Assets</div>
+      <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #DDE2EC"><span class="icon icon-sm" style="color:#2563EB">dns</span><div><div style="font-size:12px;font-weight:600">VPN-GW-02</div><div style="font-size:10px;color:#9CA3AF">Gateway node 2 · AWS</div></div><span class="badge badge-warn">High Load</span></div><div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #DDE2EC"><span class="icon icon-sm" style="color:#2563EB">dns</span><div><div style="font-size:12px;font-weight:600">RADIUS-01</div><div style="font-size:10px;color:#9CA3AF">Auth server · London DC</div></div><span class="badge badge-ok">Active</span></div><div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #DDE2EC"><span class="icon icon-sm" style="color:#2563EB">dns</span><div><div style="font-size:12px;font-weight:600">VPN-GW-01</div><div style="font-size:10px;color:#9CA3AF">Gateway node 1 · AWS</div></div><span class="badge badge-ok">Active</span></div>
+    </div>
+  </div>
+</div>
+</div></div></body></html>

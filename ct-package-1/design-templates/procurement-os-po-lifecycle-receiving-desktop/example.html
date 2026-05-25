@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PO Lifecycle &amp; Receiving - Procurement OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#283044",
+                        "on-surface": "#131b2e",
+                        "surface-tint": "#4d44e3",
+                        "primary-container": "#4f46e5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "outline": "#777587",
+                        "on-tertiary-container": "#a2e5ff",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#001f28",
+                        "surface": "#faf8ff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "secondary-container": "#316bf3",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "outline-variant": "#c7c4d8",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-low": "#f2f3ff",
+                        "on-background": "#131b2e",
+                        "error": "#ba1a1a",
+                        "background": "#faf8ff",
+                        "on-primary-container": "#dad7ff",
+                        "secondary": "#0051d5",
+                        "surface-variant": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-container-high": "#e2e7ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "surface-container-highest": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#006982",
+                        "surface-dim": "#d2d9f4",
+                        "tertiary-fixed": "#b7eaff",
+                        "surface-container": "#eaedff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed": "#00174b",
+                        "tertiary": "#004f63",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "primary": "#3525cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "grid_columns": "12"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-mono": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-ai {
+            backdrop-filter: blur(12px);
+            background-color: rgba(250, 248, 255, 0.7); /* surface with opacity */
+            border: 1px solid rgba(139, 92, 246, 0.2); /* violet/indigo proxy for AI */
+        }
+        .ai-text {
+            color: #6d28d9; /* Deep violet for AI accents */
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar Shared Component -->
+<header class="bg-surface border-b border-outline-variant docked full-width top-0 sticky z-50 flex justify-between items-center px-margin-mobile h-16 w-full max-w-full">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                AW
+            </div>
+<h1 class="text-body-lg font-body-lg font-bold text-on-surface">Apex Manufacturing</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<!-- Determining Active: User is on PO Lifecycle, so "POs" is active -->
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-low transition-colors px-2 py-1 rounded" href="#">Home</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-low transition-colors px-2 py-1 rounded" href="#">Approvals</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-low transition-colors px-2 py-1 rounded" href="#">RFQs</a>
+<a class="text-primary font-label-caps text-label-caps opacity-80 scale-95 transition-all duration-150 px-2 py-1 rounded border-b-2 border-primary" href="#">POs</a>
+</nav>
+</div>
+<div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow p-margin-mobile md:p-margin-desktop w-full max-w-[1440px] mx-auto flex flex-col gap-gutter">
+<!-- Page Header & Tabs -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-outline-variant pb-4">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-background">PO Lifecycle &amp; Receiving</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Manage purchase orders, receiving logs, and invoice exceptions.</p>
+</div>
+<div class="flex gap-2 bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-2 bg-surface shadow-[0_4px_10px_rgba(0,0,0,0.05)] rounded text-primary font-label-caps text-label-caps">All POs</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface rounded font-label-caps text-label-caps transition-colors">Receiving</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface rounded font-label-caps text-label-caps transition-colors flex items-center gap-2">
+                    Invoice Matching
+                    <span class="bg-error text-on-error px-1.5 py-0.5 rounded-full text-[10px]">1</span>
+</button>
+</div>
+</div>
+<!-- 12-Column Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<!-- Left/Main Column: Data Table -->
+<div class="md:col-span-8 flex flex-col gap-6">
+<!-- Quick Filters -->
+<div class="flex gap-4 items-center">
+<div class="relative flex-grow max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-lg text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search POs, vendors, or items..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-3 py-2 border border-outline-variant rounded-lg text-body-sm font-body-sm hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filters
+                    </button>
+</div>
+<!-- PO Table Card -->
+<div class="bg-surface rounded-xl border border-surface-dim shadow-[0_4px_10px_rgba(0,0,0,0.03)] overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-dim bg-surface-container-low">
+<th class="p-4 text-label-caps font-label-caps text-on-surface-variant">PO Number</th>
+<th class="p-4 text-label-caps font-label-caps text-on-surface-variant">Vendor</th>
+<th class="p-4 text-label-caps font-label-caps text-on-surface-variant">Amount</th>
+<th class="p-4 text-label-caps font-label-caps text-on-surface-variant">Status</th>
+<th class="p-4 text-label-caps font-label-caps text-on-surface-variant">Delivery Date</th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm">
+<tr class="border-b border-surface-dim hover:bg-surface-container-lowest transition-colors cursor-pointer group">
+<td class="p-4 font-data-mono text-data-mono text-primary font-medium">PO-2026-04582</td>
+<td class="p-4 text-on-surface">Nvidia Corp.</td>
+<td class="p-4 font-data-mono text-data-mono text-on-surface">$124,500.00</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-secondary-container text-on-primary-fixed text-label-caps font-label-caps">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+                                        In Transit
+                                    </span>
+</td>
+<td class="p-4 text-on-surface-variant group-hover:text-on-surface">Oct 24, 2026</td>
+</tr>
+<tr class="border-b border-surface-dim hover:bg-surface-container-lowest transition-colors bg-surface-container-low cursor-pointer group relative">
+<td class="p-4 font-data-mono text-data-mono text-primary font-medium">PO-2026-04492</td>
+<td class="p-4 text-on-surface">Global Foundry Solutions</td>
+<td class="p-4 font-data-mono text-data-mono text-on-surface">$45,210.50</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-error-container text-on-error-container text-label-caps font-label-caps">
+<span class="material-symbols-outlined text-[14px]">error</span>
+                                        Exception
+                                    </span>
+</td>
+<td class="p-4 text-on-surface-variant group-hover:text-on-surface">Oct 22, 2026</td>
+</tr>
+<tr class="border-b border-surface-dim hover:bg-surface-container-lowest transition-colors cursor-pointer group">
+<td class="p-4 font-data-mono text-data-mono text-primary font-medium">PO-2026-04480</td>
+<td class="p-4 text-on-surface">Cisco Systems</td>
+<td class="p-4 font-data-mono text-data-mono text-on-surface">$12,800.00</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-surface-container-highest text-on-surface text-label-caps font-label-caps">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                        Received
+                                    </span>
+</td>
+<td class="p-4 text-on-surface-variant group-hover:text-on-surface">Oct 20, 2026</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer group bg-surface-container-low">
+<td class="p-4 font-data-mono text-data-mono text-primary font-medium">PO-2026-04475</td>
+<td class="p-4 text-on-surface">Dell Technologies</td>
+<td class="p-4 font-data-mono text-data-mono text-on-surface">$8,450.00</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-surface-container-highest text-on-surface text-label-caps font-label-caps">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                        Received
+                                    </span>
+</td>
+<td class="p-4 text-on-surface-variant group-hover:text-on-surface">Oct 19, 2026</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 border-t border-surface-dim flex justify-between items-center text-body-sm text-on-surface-variant">
+<span>Showing 1-4 of 142 POs</span>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-surface-container-low rounded"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-1 hover:bg-surface-container-low rounded"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Contextual Panels -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<!-- AI Exception Resolution Panel -->
+<div class="glass-ai rounded-xl p-6 shadow-sm flex flex-col gap-4 relative overflow-hidden">
+<!-- Decorative subtle glow -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary opacity-10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center gap-2 text-primary font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[16px] ai-text">smart_toy</span>
+<span class="ai-text">AI Exception Insight</span>
+</div>
+<div>
+<h3 class="text-body-lg font-body-lg font-bold text-on-background">Invoice Mismatch: PO-2026-04492</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Global Foundry Solutions</p>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-md font-headline-md text-error">6.2%</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">price variance detected</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3 border border-surface-dim">
+<p class="text-body-sm font-body-sm text-on-surface">
+                            Invoice #INV-9982 lists item <span class="font-data-mono text-data-mono">WAFER-300MM</span> at $480.00/unit. PO authorized $450.00/unit.
+                        </p>
+<div class="mt-3 text-body-sm font-body-sm text-on-surface-variant flex gap-2 items-start border-t border-surface-dim pt-3">
+<span class="material-symbols-outlined text-[16px] text-tertiary mt-0.5">info</span>
+<p>Historical data indicates a global silicon shortage triggered a mid-contract price adjustment clause. Vendor notification was sent on Oct 15th but pending buyer acknowledgment.</p>
+</div>
+</div>
+<div class="flex gap-2 mt-2">
+<button class="flex-1 py-2 px-4 bg-primary text-on-primary rounded-lg text-body-sm font-body-sm font-medium hover:bg-primary-container transition-colors shadow-sm">
+                            Auto-Approve Variance
+                        </button>
+<button class="py-2 px-4 border border-outline-variant text-on-surface rounded-lg text-body-sm font-body-sm hover:bg-surface-container-low transition-colors">
+                            Dispute
+                        </button>
+</div>
+</div>
+<!-- PO Lifecycle Timeline -->
+<div class="bg-surface rounded-xl border border-surface-dim p-6 shadow-[0_4px_10px_rgba(0,0,0,0.03)]">
+<h3 class="text-body-lg font-body-lg font-bold text-on-background mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">timeline</span>
+                        Lifecycle: PO-2026-04582
+                    </h3>
+<div class="relative pl-6 border-l-2 border-surface-dim flex flex-col gap-6">
+<!-- Timeline Item 1: Complete -->
+<div class="relative">
+<div class="absolute -left-[31px] bg-surface border-2 border-primary w-4 h-4 rounded-full"></div>
+<div class="absolute -left-[27px] top-[4px] bg-primary w-2 h-2 rounded-full"></div>
+<div class="text-body-sm font-body-sm font-medium text-on-surface">PO Issued</div>
+<div class="text-label-caps font-label-caps text-on-surface-variant mt-1">Oct 10, 2026 • 09:15 AM</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Approved by S. Connor. Sent to Nvidia Corp.</div>
+</div>
+<!-- Timeline Item 2: Complete -->
+<div class="relative">
+<div class="absolute -left-[31px] bg-surface border-2 border-primary w-4 h-4 rounded-full"></div>
+<div class="absolute -left-[27px] top-[4px] bg-primary w-2 h-2 rounded-full"></div>
+<div class="text-body-sm font-body-sm font-medium text-on-surface">Vendor Acknowledged</div>
+<div class="text-label-caps font-label-caps text-on-surface-variant mt-1">Oct 11, 2026 • 14:30 PM</div>
+</div>
+<!-- Timeline Item 3: Current -->
+<div class="relative">
+<div class="absolute -left-[31px] bg-surface border-2 border-secondary w-4 h-4 rounded-full flex items-center justify-center">
+<div class="bg-secondary w-2 h-2 rounded-full animate-pulse"></div>
+</div>
+<div class="text-body-sm font-body-sm font-bold text-secondary">In Transit</div>
+<div class="text-label-caps font-label-caps text-secondary mt-1">Oct 18, 2026 • 08:00 AM</div>
+<div class="mt-2 bg-surface-container-low p-3 rounded border border-surface-dim">
+<div class="flex items-center gap-2 text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-[16px]">flight_takeoff</span>
+<span>Carrier: FedEx Freight (Tracking: <a class="text-primary hover:underline font-data-mono" href="#">FX-99281</a>)</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 4: Pending -->
+<div class="relative opacity-50">
+<div class="absolute -left-[31px] bg-surface border-2 border-outline-variant w-4 h-4 rounded-full"></div>
+<div class="text-body-sm font-body-sm font-medium text-on-surface-variant">Expected Receipt</div>
+<div class="text-label-caps font-label-caps text-on-surface-variant mt-1">Oct 24, 2026 (Est.)</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Shared Component (Mobile Only) -->
+<!-- Rule applied: Mobile hidden, BottomNavBar used on mobile -->
+<nav class="md:hidden bg-surface border-t border-outline-variant docked full-width bottom-0 fixed z-50 rounded-t-xl shadow-lg bg-surface/80 backdrop-blur-md flex justify-around items-center px-2 pb-safe h-16 w-full left-0">
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-all p-2 rounded w-16" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span>Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-all p-2 rounded w-16" href="#">
+<span class="material-symbols-outlined mb-1">rule</span>
+<span>Approvals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-all p-2 rounded w-16" href="#">
+<span class="material-symbols-outlined mb-1">request_quote</span>
+<span>RFQs</span>
+</a>
+<!-- Active Tab on Mobile -->
+<a class="flex flex-col items-center justify-center text-primary font-bold font-label-caps text-label-caps scale-90 transition-transform duration-200 p-2 rounded w-16" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span>POs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-all p-2 rounded w-16" href="#">
+<span class="material-symbols-outlined mb-1">menu</span>
+<span>More</span>
+</a>
+</nav>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

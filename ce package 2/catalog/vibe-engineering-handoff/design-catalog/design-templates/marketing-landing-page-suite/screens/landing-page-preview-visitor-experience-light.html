@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conversion Studio | AI Workflow Automation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .cta-gradient {
+            background: linear-gradient(135deg, #0051d5 0%, #316bf3 100%);
+        }
+        .surface-glow {
+            box-shadow: 0 4px 20px -4px rgba(0, 81, 213, 0.08);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(49, 107, 243, 0.08), transparent),
+                        radial-gradient(circle at bottom left, rgba(0, 81, 213, 0.05), transparent);
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#151b2a",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#76777d",
+                        "primary": "#000000",
+                        "on-background": "#0b1c30",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed-dim": "#d2bbff",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#5a00c6",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#0051d5",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-container": "#fefcff",
+                        "on-tertiary-fixed": "#25005a",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#25005a",
+                        "surface": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline-variant": "#c6c6cc",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "surface-tint": "#585e6f",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#c0c6da",
+                        "on-primary-fixed-variant": "#404757",
+                        "on-surface": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#316bf3",
+                        "on-primary-container": "#7d8496",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#151b2a",
+                        "tertiary-fixed": "#eaddff",
+                        "background": "#f8f9ff",
+                        "on-surface-variant": "#45474c",
+                        "primary-fixed": "#dce2f6",
+                        "inverse-surface": "#213145",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "primary-fixed-dim": "#c0c6da",
+                        "on-secondary-fixed": "#00174b",
+                        "on-tertiary-container": "#9863ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xl": "48px",
+                        "stack-xs": "4px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "stack-lg": "24px",
+                        "margin-desktop": "40px",
+                        "container-max": "1280px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px",
+                        "base_unit": "4px",
+                        "section-gap-mobile": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="menu">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Conversion Studio</h1>
+</div>
+<button class="cta-gradient px-5 py-2 rounded-[10px] font-label-md text-label-md text-white active:scale-95 duration-150 shadow-lg shadow-secondary-container/20">
+        Publish
+    </button>
+</nav>
+<main class="pt-16 pb-24 hero-gradient">
+<!-- Hero Section -->
+<section class="px-5 pt-12 pb-16 flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high border border-outline-variant/50 rounded-full mb-6">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Now in Public Beta</span>
+</div>
+<h2 class="font-display-lg text-4xl mb-6 text-on-surface">
+        Reduce operational delays with AI-powered workflow <span class="text-secondary">automation</span>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-8">
+        Eliminate manual bottlenecks and scale your marketing operations with high-precision AI agents that work 24/7.
+    </p>
+<div class="flex flex-col w-full gap-4">
+<button class="cta-gradient w-full py-4 rounded-[10px] font-headline-md text-headline-md text-white shadow-xl shadow-secondary-container/30">
+            Book a demo
+        </button>
+<button class="w-full py-4 rounded-[10px] border-2 border-outline-variant font-headline-md text-headline-md text-on-surface hover:bg-surface-container transition-colors">
+            View Templates
+        </button>
+</div>
+</section>
+<!-- Social Proof Badge -->
+<section class="px-5 py-8 border-y border-outline-variant/30 bg-surface-container-low/50">
+<div class="flex flex-col items-center gap-6">
+<p class="font-label-md text-label-md text-outline uppercase tracking-[0.1em]">Trusted by 120+ enterprise teams</p>
+<div class="flex flex-wrap justify-center gap-8 opacity-40 grayscale">
+<span class="material-symbols-outlined text-4xl" data-icon="rocket_launch">rocket_launch</span>
+<span class="material-symbols-outlined text-4xl" data-icon="shield">shield</span>
+<span class="material-symbols-outlined text-4xl" data-icon="cloud_done">cloud_done</span>
+<span class="material-symbols-outlined text-4xl" data-icon="hub">hub</span>
+</div>
+</div>
+</section>
+<!-- Value Props (Impact Cards) -->
+<section class="px-5 py-section-gap-mobile grid grid-cols-1 gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-2xl surface-glow border border-outline-variant/50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 blur-3xl transition-all group-hover:bg-secondary/10"></div>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl" data-icon="speed">speed</span>
+</div>
+<span class="font-display-lg text-4xl text-secondary">38%</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Faster Resolution</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Intelligent routing and automated response systems that handle complex queries in milliseconds.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-2xl surface-glow border border-outline-variant/50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 blur-3xl transition-all group-hover:bg-secondary/10"></div>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl" data-icon="work_history">work_history</span>
+</div>
+<span class="font-display-lg text-4xl text-secondary">24%</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Lower Manual Effort</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Remove repetitive tasks from your team's plate so they can focus on high-impact strategic work.</p>
+</div>
+</section>
+<!-- Product Preview Image -->
+<section class="px-5 mb-section-gap-mobile">
+<div class="rounded-2xl overflow-hidden border border-outline-variant/30 shadow-2xl">
+<img alt="AI Workflow Dashboard" class="w-full object-cover" data-alt="A highly detailed, professional software interface of a modern AI workflow automation dashboard displayed on a sleek tablet. The interface features a dark mode theme with Growth Navy backgrounds and vibrant Conversion Blue accents. There are complex node-based flowcharts, glowing data visualization charts, and futuristic AI agent status indicators. The lighting is cinematic, with a soft cool-toned glow reflecting off the glass screen in a high-end, minimalist office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX55R18vRzliV52eYccF5BNcfbpAZhwwhjlkP8CWuJRCKgdAkjOSUAjZkwIlBXMqYqmyfU10OtjObEpF7jQ8vZvTwfsRDDzT68oib6GS8UA9Ge11GtOWxJ4cQYGcQe7JBJVoFHTOf2tvRwDTlrYqYQs-DltA6wvAgJJaIKKkz9BPjSs9jdKvjhVDf_-7EdKosAbrW6i0d140JyqZJXR4emZIdCerwuKM47HPNlXJd1kCpl0umL0s_DMRJlv74pTX2qnCBK76rZgWM"/>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="px-5 py-section-gap-mobile bg-surface-container-low">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-4">Pricing Plans</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Select the engine for your growth</p>
+</div>
+<div class="flex flex-col gap-8">
+<!-- Starter -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/50">
+<h4 class="font-label-md text-label-md text-outline mb-2 uppercase">Starter</h4>
+<div class="flex items-baseline gap-1 mb-6">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">$49</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">5 AI Agents</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">1,000 tasks/mo</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-xl border border-outline text-on-surface font-label-md hover:bg-surface-container transition-colors">Get Started</button>
+</div>
+<!-- Growth (Featured) -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border-2 border-secondary relative shadow-xl shadow-secondary/5">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-secondary text-white px-4 py-1 rounded-full font-label-sm shadow-md">MOST POPULAR</div>
+<h4 class="font-label-md text-label-md text-secondary mb-2 uppercase">Growth</h4>
+<div class="flex items-baseline gap-1 mb-6">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">$199</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Unlimited AI Agents</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Priority support</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Custom integrations</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-xl cta-gradient text-white font-label-md shadow-lg shadow-secondary-container/20">Upgrade Now</button>
+</div>
+<!-- Enterprise -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/50">
+<h4 class="font-label-md text-label-md text-outline mb-2 uppercase">Enterprise</h4>
+<div class="flex items-baseline gap-1 mb-6">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Custom</span>
+</div>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">SLA Guarantees</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">On-premise deployment</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-xl border border-outline text-on-surface font-label-md hover:bg-surface-container transition-colors">Contact Sales</button>
+</div>
+</div>
+</section>
+<!-- FAQ Accordion -->
+<section class="px-5 py-section-gap-mobile">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-8 text-center">Frequently Asked</h2>
+<div class="space-y-4">
+<div class="faq-item group">
+<button class="w-full flex justify-between items-center p-5 bg-surface-container rounded-xl border border-outline-variant/30 transition-all hover:bg-surface-container-high" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<span class="font-label-md text-label-md text-on-surface text-left">How secure is my automation data?</span>
+<span class="material-symbols-outlined arrow transition-transform duration-300" data-icon="expand_more">expand_more</span>
+</button>
+<div class="hidden p-5 bg-surface-container-lowest rounded-b-xl border-x border-b border-outline-variant/30 text-on-surface-variant font-body-md">
+                We use SOC2 Type II compliant infrastructure with end-to-end encryption for all data transit and storage.
+            </div>
+</div>
+<div class="faq-item">
+<button class="w-full flex justify-between items-center p-5 bg-surface-container rounded-xl border border-outline-variant/30 transition-all hover:bg-surface-container-high" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<span class="font-label-md text-label-md text-on-surface text-left">Can it integrate with Slack?</span>
+<span class="material-symbols-outlined arrow transition-transform duration-300" data-icon="expand_more">expand_more</span>
+</button>
+<div class="hidden p-5 bg-surface-container-lowest rounded-b-xl border-x border-b border-outline-variant/30 text-on-surface-variant font-body-md">
+                Yes, we have deep integrations with Slack, Discord, Microsoft Teams, and over 200 other enterprise tools.
+            </div>
+</div>
+</div>
+</section>
+<!-- Lead Capture Form -->
+<section class="px-5 py-section-gap-mobile mb-20">
+<div class="bg-surface-container-high p-8 rounded-3xl border border-secondary/10 shadow-2xl relative overflow-hidden">
+<div class="absolute -bottom-10 -left-10 w-40 h-40 bg-secondary/5 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-4">Request a Demo</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">See how our AI agents can transform your specific workflow.</p>
+<form class="space-y-5" onsubmit="event.preventDefault(); alert('Demo request submitted!')">
+<div>
+<label class="block font-label-sm text-label-sm text-outline mb-2">Work Email</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-[10px] py-4 px-4 text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none" placeholder="name@company.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-outline mb-2">Estimated Monthly Tasks</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-[10px] py-4 px-4 text-on-surface focus:border-secondary transition-all outline-none appearance-none">
+<option>1,000 - 5,000</option>
+<option>5,000 - 25,000</option>
+<option>25,000+</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-outline" data-icon="unfold_more">unfold_more</span>
+</div>
+</div>
+<button class="cta-gradient w-full py-4 rounded-[10px] font-headline-md text-headline-md text-white mt-4 shadow-lg shadow-secondary/20" type="submit">
+                    Submit Request
+                </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant rounded-t-xl shadow-lg">
+<div class="flex flex-col items-center justify-center bg-secondary-container text-white rounded-full px-4 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+<span class="font-label-sm text-label-sm">Preview</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="edit_square">edit_square</span>
+<span class="font-label-sm text-label-sm">Edit</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm">Leads</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-label-sm text-label-sm">Stats</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-sm text-label-sm">More</span>
+</div>
+</nav>
+<script>
+    // Simple parallax effect for hero background
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero-gradient');
+        hero.style.backgroundPositionY = -(scrolled * 0.1) + 'px';
+    });
+</script>
+</body></html>

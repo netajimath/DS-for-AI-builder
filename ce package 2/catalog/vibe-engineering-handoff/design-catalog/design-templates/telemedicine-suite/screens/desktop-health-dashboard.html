@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Telemedicine — Health Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+              "background": "#f8fafc",
+              "surface": "#ffffff",
+              "surface-dim": "#dde3ea",
+              "surface-bright": "#ffffff",
+              "surface-container": "#eceef0",
+              "surface-container-low": "#f2f4f6",
+              "surface-container-high": "#e6e8ea",
+              "surface-container-highest": "#e0e3e5",
+              "surface-container-lowest": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "surface-tint": "#4d5f7d",
+              "outline": "#75777e",
+              "outline-variant": "#c4c6ce",
+              "on-background": "#191c1e",
+              "on-surface": "#191c1e",
+              "on-surface-variant": "#44474d",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-error": "#ffffff",
+              "on-primary-container": "#7587a7",
+              "on-secondary-container": "#fffbff",
+              "on-tertiary-container": "#0c92b3",
+              "on-primary-fixed": "#071c36",
+              "on-secondary-fixed": "#001551",
+              "on-tertiary-fixed": "#001f28",
+              "on-primary-fixed-variant": "#364764",
+              "on-secondary-fixed-variant": "#0039b5",
+              "on-tertiary-fixed-variant": "#004e61",
+              "on-error-container": "#93000a",
+              "inverse-primary": "#b5c7ea",
+              "inverse-surface": "#2d3133",
+              "inverse-on-surface": "#eff1f3",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "secondary": "#1d4ed8",
+              "secondary-fixed": "#dce1ff",
+              "secondary-fixed-dim": "#b7c4ff",
+              "secondary-container": "#4069f2",
+              "tertiary": "#00070a",
+              "tertiary-container": "#00222c",
+              "tertiary-fixed": "#b7eaff",
+              "tertiary-fixed-dim": "#6cd3f7",
+              "primary": "#0891b2",
+              "primary-container": "#0e7490",
+              "primary-fixed": "#0891b2",
+              "primary-fixed-dim": "#0891b2"
+
+      },
+      spacing: {
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "32px",
+              "gutter": "24px",
+              "base": "4px",
+              "margin-desktop": "32px",
+              "margin-mobile": "16px"
+
+      },
+      borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+
+      },
+      fontFamily: {
+              "body-lg": [
+                            "Inter"
+              ],
+              "body-md": [
+                            "Inter"
+              ],
+              "body-sm": [
+                            "Inter"
+              ],
+              "headline-lg": [
+                            "Inter"
+              ],
+              "headline-md": [
+                            "Inter"
+              ],
+              "headline-sm": [
+                            "Inter"
+              ],
+              "display-lg": [
+                            "Inter"
+              ],
+              "label-md": [
+                            "JetBrains Mono"
+              ],
+              "label-sm": [
+                            "JetBrains Mono"
+              ]
+
+      },
+      fontSize: {
+              "display-lg": [
+                            "40px",
+                            {
+                                          "lineHeight": "48px",
+                                          "letterSpacing": "-0.02em",
+                                          "fontWeight": "700"
+                            }
+              ],
+              "headline-lg": [
+                            "28px",
+                            {
+                                          "lineHeight": "36px",
+                                          "letterSpacing": "-0.01em",
+                                          "fontWeight": "700"
+                            }
+              ],
+              "headline-md": [
+                            "22px",
+                            {
+                                          "lineHeight": "28px",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "headline-sm": [
+                            "18px",
+                            {
+                                          "lineHeight": "24px",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "body-lg": [
+                            "16px",
+                            {
+                                          "lineHeight": "24px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "body-md": [
+                            "14px",
+                            {
+                                          "lineHeight": "20px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "body-sm": [
+                            "13px",
+                            {
+                                          "lineHeight": "18px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "label-md": [
+                            "12px",
+                            {
+                                          "lineHeight": "16px",
+                                          "letterSpacing": "0.05em",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "label-sm": [
+                            "11px",
+                            {
+                                          "lineHeight": "16px",
+                                          "letterSpacing": "0.06em",
+                                          "fontWeight": "600"
+                            }
+              ]
+
+      }
+    }
+  }
+}
+</script>
+<style>
+body { font-family: 'Inter', sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head><nav class="bg-surface-container-lowest border-r border-outline-variant flex flex-col h-screen fixed left-0 top-0 w-64 z-50 py-lg">
+  <div class="px-md mb-lg flex items-center gap-md">
+    <div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold text-lg select-none">TC</div>
+    <div>
+      <div class="font-semibold text-headline-sm text-on-surface">TeleCare</div>
+      <div class="text-label-sm text-on-surface-variant">Virtual Care</div>
+    </div>
+  </div>
+  <div class="flex-1 overflow-y-auto px-sm flex flex-col gap-xs">
+    
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">home</span>
+  <span>Home</span>
+  
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">calendar_month</span>
+  <span>Appointments</span>
+  <span class="ml-auto text-xs font-bold bg-error text-on-error rounded-full w-5 h-5 flex items-center justify-center">1</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">medical_services</span>
+  <span>Doctors</span>
+  
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">medication</span>
+  <span>Prescriptions</span>
+  
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-semibold bg-primary/10 cursor-pointer" href="#">
+  <span class="material-symbols-outlined text-xl filled">favorite</span>
+  <span>Health record</span>
+  
+</a>
+  </div>
+</nav><div class="flex-1 flex flex-col min-h-screen ml-64">
+<header class="bg-surface border-b border-outline-variant sticky top-0 z-40 h-14 flex items-center justify-between px-gutter w-full ml-64" style="width:calc(100% - 16rem)">
+  <div>
+    <span class="font-semibold text-headline-sm text-on-surface">Health record</span>
+    <span class="text-body-sm text-on-surface-variant ml-2">Sofia Andersen · NHS: 123 456 7890</span>
+  </div>
+  <div class="flex items-center gap-sm">
+    
+    <button class="w-8 h-8 rounded-full hover:bg-surface-container transition-colors flex items-center justify-center text-on-surface-variant">
+      <span class="material-symbols-outlined text-xl">notifications</span>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm font-bold">SA</div>
+  </div>
+</header><main class="flex-1 p-gutter overflow-auto"><div class="grid grid-cols-4 gap-md mb-lg"><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm">
+  <div class="flex items-start justify-between">
+    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary">favorite</span>
+    </div>
+  </div>
+  <div>
+    <div class="font-label-md text-display-lg font-bold text-on-surface">118/76</div>
+    <div class="text-body-sm text-on-surface-variant mt-xs">Blood pressure</div>
+    <div class="flex items-center gap-xs mt-1 text-green-600">
+      <span class="material-symbols-outlined text-sm">trending_up</span>
+      <span class="text-label-sm">Normal</span>
+    </div>
+  </div>
+</div><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm">
+  <div class="flex items-start justify-between">
+    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary">monitor_heart</span>
+    </div>
+  </div>
+  <div>
+    <div class="font-label-md text-display-lg font-bold text-on-surface">68 bpm</div>
+    <div class="text-body-sm text-on-surface-variant mt-xs">Resting HR</div>
+    <div class="flex items-center gap-xs mt-1 text-green-600">
+      <span class="material-symbols-outlined text-sm">trending_up</span>
+      <span class="text-label-sm">Normal</span>
+    </div>
+  </div>
+</div><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm">
+  <div class="flex items-start justify-between">
+    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary">scale</span>
+    </div>
+  </div>
+  <div>
+    <div class="font-label-md text-display-lg font-bold text-on-surface">72.4 kg</div>
+    <div class="text-body-sm text-on-surface-variant mt-xs">Body weight</div>
+    <div class="flex items-center gap-xs mt-1 text-green-600">
+      <span class="material-symbols-outlined text-sm">trending_up</span>
+      <span class="text-label-sm">BMI 24.1</span>
+    </div>
+  </div>
+</div><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm">
+  <div class="flex items-start justify-between">
+    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary">bloodtype</span>
+    </div>
+  </div>
+  <div>
+    <div class="font-label-md text-display-lg font-bold text-on-surface">5.4%</div>
+    <div class="text-body-sm text-on-surface-variant mt-xs">HbA1c</div>
+    <div class="flex items-center gap-xs mt-1 text-green-600">
+      <span class="material-symbols-outlined text-sm">trending_up</span>
+      <span class="text-label-sm">Normal range</span>
+    </div>
+  </div>
+</div></div><div class="grid grid-cols-2 gap-lg"><div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden"><div class="px-md py-sm border-b border-outline-variant font-semibold text-headline-sm">Upcoming appointments</div><div class="px-md py-sm flex items-center justify-between border-b border-outline-variant"><div><div class="text-body-sm font-semibold">Dr. P. Patel</div><div class="text-label-sm text-on-surface-variant">Cardiology · Video</div></div><div class="flex items-center gap-sm"><span class="font-label-md text-label-md text-on-surface-variant">May 28, 14:00</span><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-green-100 text-green-800 border border-green-200 whitespace-nowrap">Confirmed</span></div></div><div class="px-md py-sm flex items-center justify-between border-b border-outline-variant"><div><div class="text-body-sm font-semibold">Dr. L. Chen</div><div class="text-label-sm text-on-surface-variant">GP · Video</div></div><div class="flex items-center gap-sm"><span class="font-label-md text-label-md text-on-surface-variant">Jun 10, 10:30</span><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-green-100 text-green-800 border border-green-200 whitespace-nowrap">Confirmed</span></div></div></div><div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden"><div class="px-md py-sm border-b border-outline-variant font-semibold text-headline-sm">Medical history</div><div class="px-md py-sm flex items-center justify-between border-b border-outline-variant"><div><div class="text-body-sm font-medium">Hypertension</div><div class="font-label-md text-label-md text-on-surface-variant">Since 2022</div></div><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-green-100 text-green-800 border border-green-200 whitespace-nowrap">Managed</span></div><div class="px-md py-sm flex items-center justify-between border-b border-outline-variant"><div><div class="text-body-sm font-medium">Pre-diabetes</div><div class="font-label-md text-label-md text-on-surface-variant">Since 2024</div></div><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap">Monitoring</span></div><div class="px-md py-sm flex items-center justify-between border-b border-outline-variant"><div><div class="text-body-sm font-medium">Seasonal allergies</div><div class="font-label-md text-label-md text-on-surface-variant">Since 2018</div></div><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-blue-100 text-blue-800 border border-blue-200 whitespace-nowrap">Active</span></div></div></div></main>
+</div><body data-show-widget="true" class="bg-background text-on-background antialiased flex">
+
+</body></html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit Management Suite - FY2026 Q2 Internal Controls Audit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#515f74",
+                        "inverse-on-surface": "#f1f0f4",
+                        "primary": "#022448",
+                        "background": "#faf9fc",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-surface-variant": "#43474e",
+                        "surface-container-low": "#f4f3f7",
+                        "primary-fixed": "#d5e3ff",
+                        "primary-container": "#1e3a5f",
+                        "tertiary-container": "#00413c",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "on-background": "#1a1c1e",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#002926",
+                        "on-primary-fixed": "#001c3b",
+                        "inverse-primary": "#adc8f5",
+                        "on-secondary-container": "#57657b",
+                        "surface-variant": "#e3e2e6",
+                        "surface-container": "#eeedf1",
+                        "surface-dim": "#dad9dd",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e9e7eb",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-primary-container": "#8aa4cf",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2f3033",
+                        "outline": "#74777f",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "on-tertiary-container": "#5bb1a8",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "surface-tint": "#455f87",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#d5e3fd",
+                        "secondary-fixed": "#d5e3fd",
+                        "surface-container-highest": "#e3e2e6",
+                        "surface-bright": "#faf9fc",
+                        "primary-fixed-dim": "#adc8f5",
+                        "on-surface": "#1a1c1e",
+                        "surface": "#faf9fc",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "outline-variant": "#c4c6cf",
+                        "on-primary-fixed-variant": "#2d486d",
+                        "on-tertiary": "#ffffff",
+                        "evidence-teal": "#14b8a6",
+                        "slate-blue": "#475569",
+                        "cool-gray": "#e2e8f0",
+                        "deep-navy": "#0f172a",
+                        "controlled-indigo": "#4f46e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-background dark:bg-background w-[240px] h-screen fixed left-0 top-0 hidden md:flex border-r border-outline-variant dark:border-outline-variant flex-col h-full py-lg px-md z-40">
+<div class="mb-xl flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-on-primary font-bold">A</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Audit Suite</h1>
+<p class="font-label-sm text-label-sm text-secondary">Enterprise GRC</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary w-full py-2 rounded font-label-md text-label-md mb-lg hover:opacity-90 transition-opacity">New Audit</button>
+<ul class="space-y-1 flex-grow">
+<!-- Dashboard (Active) -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-primary dark:text-primary-fixed font-bold border-r-4 border-primary dark:border-primary-fixed bg-surface-container-high dark:bg-surface-container-high hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+</li>
+<!-- Plan -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-body-md text-body-md">Plan</span>
+</a>
+</li>
+<!-- Evidence -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-body-md text-body-md">Evidence</span>
+</a>
+</li>
+<!-- Findings -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="font-body-md text-body-md">Findings</span>
+</a>
+</li>
+<!-- Remediation -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="font-body-md text-body-md">Remediation</span>
+</a>
+</li>
+<!-- Reports -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+</li>
+<!-- Trail -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md text-body-md">Trail</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto pt-lg border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<img alt="User profile" class="w-8 h-8 rounded-full bg-surface-variant object-cover" data-alt="A professional headshot of a corporate auditor, female, wearing glasses and a dark blazer. The lighting is bright and modern, set against a plain light gray background. The image has a serious, competent tone suitable for a corporate directory. The color palette emphasizes cool grays, deep navy, and subtle skin tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlLdukmmwAOpb4mhfW4yIb1J8fXYdt4MACMW-D5MtkMHqcs8OfpDvOPN2Z49awvPNbe7mR9hEjqvJQDgr9v-kXWDCDY2re28xd19HP2HYV5GJMMwO-1p817myH3-YW287Q2-EaD6iJX5KIai_NYXNELrKfrBcGiRMzJBTYqje6f7EyfYsYQSQaPB2D3iIFJOEEhDe8SqB26TAguz8e9RAbVjiKvaruLsmktRcjpHhCx7WOlo8GOxF1wRhlulIlVaxZKUOIbsC8lks"/>
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">J. Doe</p>
+<p class="font-label-sm text-label-sm text-secondary">Lead Auditor</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col ml-0 md:ml-[240px] h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant dark:border-outline-variant shadow-sm dark:shadow-none flex justify-between items-center w-full px-margin h-[64px] z-30 shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-primary dark:text-primary-fixed">Audit Management Suite</h2>
+<div class="h-4 w-px bg-outline-variant hidden md:block"></div>
+<span class="font-body-md text-body-md text-on-surface-variant hidden md:block cursor-pointer active:opacity-80 hover:text-primary dark:hover:text-primary-fixed transition-colors text-primary dark:text-primary-fixed font-semibold">FY2026 Q2 Internal Controls Audit</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Status Indicators -->
+<div class="hidden lg:flex items-center gap-3">
+<span class="px-2 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm border border-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                         At Risk
+                     </span>
+<span class="px-2 py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm border border-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sync</span>
+                         Fieldwork in Progress
+                     </span>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="p-1 hover:bg-surface-container rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-1 hover:bg-surface-container rounded-full transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<button class="p-1 hover:bg-surface-container rounded-full transition-colors"><span class="material-symbols-outlined">help</span></button>
+</div>
+</div>
+</header>
+<!-- Scrollable Workspace -->
+<main class="flex-1 overflow-y-auto p-margin bg-background">
+<div class="max-w-[1600px] mx-auto grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Left/Main Column (9 cols on large screens) -->
+<div class="xl:col-span-9 flex flex-col gap-lg">
+<!-- Summary Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Progress -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md shadow-sm">
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-2">Audit Progress</p>
+<div class="flex items-end justify-between">
+<h3 class="font-display-lg text-display-lg text-primary">64%</h3>
+<span class="material-symbols-outlined text-secondary mb-1">trending_up</span>
+</div>
+<div class="w-full bg-surface-variant h-1 mt-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[64%]"></div>
+</div>
+</div>
+<!-- Evidence -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md shadow-sm">
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-2">Evidence Collected</p>
+<div class="flex items-end justify-between">
+<h3 class="font-display-lg text-display-lg text-primary">128<span class="text-headline-sm text-outline">/196</span></h3>
+<span class="material-symbols-outlined text-secondary mb-1">inventory_2</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">65% Coverage</p>
+</div>
+<!-- Open Findings -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md shadow-sm">
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-2">Open Findings</p>
+<div class="flex items-end justify-between">
+<h3 class="font-display-lg text-display-lg text-error">14</h3>
+<span class="material-symbols-outlined text-error mb-1">error</span>
+</div>
+<p class="font-body-sm text-body-sm text-error mt-2">3 Critical, 11 High</p>
+</div>
+<!-- Overdue -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md shadow-sm">
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-2">Overdue Requests</p>
+<div class="flex items-end justify-between">
+<h3 class="font-display-lg text-display-lg text-primary">5</h3>
+<span class="material-symbols-outlined text-secondary mb-1">schedule</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Escalation required</p>
+</div>
+</section>
+<!-- Lifecycle Tracker -->
+<section class="bg-surface border border-outline-variant rounded-lg p-md shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Audit Lifecycle</h3>
+<div class="relative flex items-center justify-between mt-8 mb-4 px-4">
+<!-- Connecting Line -->
+<div class="absolute left-10 right-10 top-1/2 -translate-y-1/2 h-1 bg-surface-variant z-0"></div>
+<div class="absolute left-10 right-[60%] top-1/2 -translate-y-1/2 h-1 bg-primary z-0"></div>
+<!-- Steps -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center border-4 border-surface"><span class="material-symbols-outlined text-[16px]">check</span></div>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Planning</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center border-4 border-surface"><span class="material-symbols-outlined text-[16px]">check</span></div>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Walkthroughs</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center border-4 border-surface ring-2 ring-primary"><span class="material-symbols-outlined text-[16px]">edit</span></div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Fieldwork</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-secondary flex items-center justify-center border-4 border-surface"><span class="material-symbols-outlined text-[16px]">draw</span></div>
+<span class="font-label-sm text-label-sm text-secondary">Drafting</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-secondary flex items-center justify-center border-4 border-surface"><span class="material-symbols-outlined text-[16px]">publish</span></div>
+<span class="font-label-sm text-label-sm text-secondary">Report Issued</span>
+</div>
+</div>
+</section>
+<!-- Controls Table -->
+<section class="bg-surface border border-outline-variant rounded-lg shadow-sm overflow-hidden flex flex-col">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-headline-sm text-headline-sm text-primary">In-Scope Controls</h3>
+<button class="text-primary hover:bg-surface-container px-3 py-1 rounded font-label-md text-label-md transition-colors border border-outline-variant">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="p-xs px-3 font-label-md text-label-md text-slate-blue font-semibold uppercase tracking-wider">Control ID</th>
+<th class="p-xs px-3 font-label-md text-label-md text-slate-blue font-semibold uppercase tracking-wider">Description</th>
+<th class="p-xs px-3 font-label-md text-label-md text-slate-blue font-semibold uppercase tracking-wider">Owner</th>
+<th class="p-xs px-3 font-label-md text-label-md text-slate-blue font-semibold uppercase tracking-wider text-right">Testing Status</th>
+</tr>
+</thead>
+<tbody class="font-data-tabular text-data-tabular divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-xs px-3 font-semibold text-primary whitespace-nowrap">CTRL-AP-014</td>
+<td class="p-xs px-3 text-on-surface-variant truncate max-w-[250px]">Vendor master file changes require dual approval.</td>
+<td class="p-xs px-3 text-on-surface">M. Smith</td>
+<td class="p-xs px-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-evidence-teal/10 text-evidence-teal border border-evidence-teal/20">Verified</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-xs px-3 font-semibold text-primary whitespace-nowrap">CTRL-IT-042</td>
+<td class="p-xs px-3 text-on-surface-variant truncate max-w-[250px]">Quarterly logical access reviews for critical systems.</td>
+<td class="p-xs px-3 text-on-surface">A. Chen</td>
+<td class="p-xs px-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-blue/10 text-slate-blue border border-slate-blue/20">Pending Evidence</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-xs px-3 font-semibold text-primary whitespace-nowrap">CTRL-HR-005</td>
+<td class="p-xs px-3 text-on-surface-variant truncate max-w-[250px]">Termination checklist completion within 24 hours.</td>
+<td class="p-xs px-3 text-on-surface">D. Kim</td>
+<td class="p-xs px-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-error/10 text-error border border-error/20">Failed / Exception</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Findings Table -->
+<section class="bg-surface border border-outline-variant rounded-lg shadow-sm overflow-hidden flex flex-col">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-headline-sm text-headline-sm text-primary">Active Findings</h3>
+<button class="bg-primary text-on-primary hover:bg-primary/90 px-3 py-1 rounded font-label-md text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add</span> Log Finding
+                            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="p-xs px-3 font-label-md text-label-md text-slate-blue font-semibold uppercase tracking-wider">Finding Title</th>
+<th class="p-xs px-3 font-label-md text-label-md text-slate-blue font-semibold uppercase tracking-wider text-center">Severity</th>
+<th class="p-xs px-3 font-label-md text-label-md text-slate-blue font-semibold uppercase tracking-wider">Remediation Owner</th>
+<th class="p-xs px-3 font-label-md text-label-md text-slate-blue font-semibold uppercase tracking-wider text-right">Target Date</th>
+</tr>
+</thead>
+<tbody class="font-data-tabular text-data-tabular divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-xs px-3 text-on-surface font-medium">Inadequate segregation of duties in payment processing</td>
+<td class="p-xs px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-error text-on-error uppercase">Critical</span>
+</td>
+<td class="p-xs px-3 text-on-surface-variant">S. Rogers</td>
+<td class="p-xs px-3 text-right text-error font-medium">2025-11-15</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-xs px-3 text-on-surface font-medium">Missing documentation for system access requests</td>
+<td class="p-xs px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-orange-100 text-orange-800 border border-orange-200 uppercase">High</span>
+</td>
+<td class="p-xs px-3 text-on-surface-variant">A. Chen</td>
+<td class="p-xs px-3 text-right text-on-surface">2025-12-01</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Intelligence Panel (3 cols) -->
+<aside class="xl:col-span-3 flex flex-col gap-md">
+<!-- AI Insight Card -->
+<div class="bg-[#f8f9ff] border border-outline-variant border-l-2 border-l-controlled-indigo rounded-lg p-md shadow-sm">
+<div class="flex items-center gap-2 mb-3 text-controlled-indigo">
+<span class="material-symbols-outlined text-[20px] fill">auto_awesome</span>
+<h4 class="font-label-md text-label-md uppercase tracking-wider font-bold">Audit Intelligence Summary</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 leading-relaxed">
+                            Analysis indicates a high correlation between late vendor approvals and weekend processing times. Reviewing batch processing logs for Q2 is recommended to identify potential systematic bypasses.
+                        </p>
+<button class="text-controlled-indigo font-label-sm text-label-sm hover:underline flex items-center gap-1">
+                            Generate detailed report <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- Risk Signals -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md shadow-sm">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-3">Risk Signals</h4>
+<ul class="space-y-3">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-[18px] mt-0.5">trending_up</span>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Exception Rate Spike</p>
+<p class="font-label-sm text-label-sm text-secondary">HR terminations exceeding 48h SLA increased by 15%.</p>
+</div>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-orange-500 text-[18px] mt-0.5">warning</span>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Stale Evidence</p>
+<p class="font-label-sm text-label-sm text-secondary">3 IT controls rely on evidence older than 90 days.</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Recommended Actions -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md shadow-sm">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-3">Recommended Actions</h4>
+<div class="space-y-2">
+<button class="w-full text-left bg-surface-container-low hover:bg-surface-container p-2 rounded border border-outline-variant transition-colors flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Follow up on CTRL-IT-042</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">chevron_right</span>
+</button>
+<button class="w-full text-left bg-surface-container-low hover:bg-surface-container p-2 rounded border border-outline-variant transition-colors flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Escalate Critical Finding</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body></html>

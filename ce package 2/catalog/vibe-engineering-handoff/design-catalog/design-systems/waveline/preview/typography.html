@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waveline — Typography · waveline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+ * Waveline — tokens.css
+ * Electric-teal music streaming platform. Dark-first.
+ * Vibe Design System — vibe-design-system/v1
+ * "Every beat, your way."
+ */
+
+:root {
+  /* ── Backgrounds (dark-first) ────────────────────────────── */
+  --bg-page:    #0D0D14;
+  --bg-surface: #161621;
+  --bg-sunken:  #1E1E2D;
+  --bg-field:   #1E1E2D;
+
+  /* ── Text ────────────────────────────────────────────────── */
+  --text-primary:   #F0EEF8;
+  --text-secondary: #9490B0;
+  --text-tertiary:  #5E5A78;
+  --text-on-brand:  #0D0D14;
+  --text-link:      var(--brand);
+
+  /* ── Border ──────────────────────────────────────────────── */
+  --border:         #2A2A3D;
+  --border-subtle:  #22222F;
+  --border-divider: #1E1E2B;
+  --border-focus:   var(--brand);
+
+  /* ── Brand — electric teal ───────────────────────────────── */
+  --brand:         #00C4AA;
+  --brand-hover:   #00D4B8;
+  --brand-pressed: #00AE96;
+  --brand-subtle:  #0D2926;
+
+  /* ── Status (dark-safe) ──────────────────────────────────── */
+  --ok-fg: #22C55E; --ok-bg: #052E1A; --ok-bd: #22C55E;
+  --warn-fg: #F59E0B; --warn-bg: #2D1F00; --warn-bd: #F59E0B;
+  --err-fg: #F87171; --err-bg: #2D0A0A; --err-bd: #F87171;
+  --crit-fg: #FCA5A5; --crit-bg: #3D0000; --crit-bd: #FCA5A5;
+  --info-fg: #60A5FA; --info-bg: #0C1D3A; --info-bd: #60A5FA;
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
+  --font-body:    Inter, system-ui, sans-serif;
+  --font-mono:    ui-monospace, 'SF Mono', monospace;
+
+  /* ── Spacing ─────────────────────────────────────────────── */
+  --space-4:  4px;  --space-8:  8px;  --space-12: 12px;
+  --space-16: 16px; --space-20: 20px; --space-24: 24px;
+  --space-32: 32px; --space-40: 40px; --space-48: 48px;
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --radius-control: 6px;
+  --radius-card:    10px;
+  --radius-overlay: 16px;
+  --radius-pill:    9999px;
+
+  /* ── Elevation ───────────────────────────────────────────── */
+  --shadow-ring: 0 0 0 1px var(--border);
+  --shadow-1:    0 2px 10px rgba(0,0,0,.40);
+  --shadow-2:    0 8px 24px rgba(0,0,0,.50);
+  --shadow-3:    0 24px 56px rgba(0,0,0,.60);
+
+  /* ── Focus ───────────────────────────────────────────────── */
+  --focus-ring: 0 0 0 3px rgba(0,196,170,.35);
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --motion-fast:     120ms;
+  --motion-standard: 200ms;
+  --motion-enter:    250ms;
+  --motion-exit:     160ms;
+  --ease:            cubic-bezier(.2,0,0,1);
+  --ease-enter:      cubic-bezier(.16,1,.3,1);
+
+  /* ── Waveline-specific ───────────────────────────────────── */
+  --player-height: 72px;
+  --sidebar-width: 240px;
+}
+
+[data-theme="default"] {
+  --brand:         #00BFFF;
+  --brand-hover:   #00a8e0;
+  --brand-pressed: #0094c6;
+  --brand-subtle:  #e0f7ff;
+  --text-on-brand: #1a1a1a;
+  --focus-ring:    0 0 0 3px #66d8ff88;
+}
+[data-theme="teal"] {
+  --brand:         #009688;
+  --brand-hover:   #008477;
+  --brand-pressed: #00756a;
+  --brand-subtle:  #e0f2f0;
+  --text-on-brand: #ffffff;
+  --focus-ring:    0 0 0 3px #66c0b788;
+}
+[data-theme="indigo"] {
+  --brand:         #6F00FF;
+  --brand-hover:   #6100e0;
+  --brand-pressed: #5600c6;
+  --brand-subtle:  #ede0ff;
+  --text-on-brand: #ffffff;
+  --focus-ring:    0 0 0 3px #a866ff88;
+}
+[data-theme="warm"] {
+  --brand:         #FF00FF;
+  --brand-hover:   #e000e0;
+  --brand-pressed: #c600c6;
+  --brand-subtle:  #ffe0ff;
+  --text-on-brand: #ffffff;
+  --focus-ring:    0 0 0 3px #ff66ff88;
+}
+/* preview shell */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body,Inter,sans-serif);background:var(--bg-page);color:var(--text-primary);font-size:13px;padding:24px}
+.w{max-width:960px;margin:0 auto}
+h1{font-size:20px;font-weight:700;margin-bottom:4px}
+.slug{font-size:11px;color:var(--text-tertiary);font-family:var(--font-mono);margin-bottom:24px}
+.section{margin-bottom:28px}
+h2{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:5px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.mono{font-family:var(--font-mono,monospace)!important}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Waveline</h1><div class="slug">waveline · typography tokens</div><div class="section"><h2>Type scale</h2><div style="display:flex;flex-direction:column;gap:6px"></div></div><div class="section"><h2>Font weights</h2><div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:12px;padding:5px 0;border-bottom:1px solid var(--border-subtle)"><div class="mono" style="font-size:10px;color:var(--text-tertiary);min-width:100px">400</div><div style="font-size:16px;font-weight:400">Regular — 400</div></div><div style="display:flex;align-items:center;gap:12px;padding:5px 0;border-bottom:1px solid var(--border-subtle)"><div class="mono" style="font-size:10px;color:var(--text-tertiary);min-width:100px">500</div><div style="font-size:16px;font-weight:500">Medium — 500</div></div><div style="display:flex;align-items:center;gap:12px;padding:5px 0;border-bottom:1px solid var(--border-subtle)"><div class="mono" style="font-size:10px;color:var(--text-tertiary);min-width:100px">600</div><div style="font-size:16px;font-weight:600">Semibold — 600</div></div><div style="display:flex;align-items:center;gap:12px;padding:5px 0;border-bottom:1px solid var(--border-subtle)"><div class="mono" style="font-size:10px;color:var(--text-tertiary);min-width:100px">700</div><div style="font-size:16px;font-weight:700">Bold — 700</div></div></div></div><div class="section"><h2>Font families</h2><div class="row"><div style="flex:1;padding:14px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px"><div class="mono" style="font-size:9px;color:var(--text-tertiary);margin-bottom:6px">--font-body</div><div style="font-size:18px;font-weight:600;margin-bottom:3px">Inter</div><div style="font-size:13px;color:var(--text-secondary)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · !@#$%^&*()</div></div><div style="flex:1;padding:14px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px"><div class="mono" style="font-size:9px;color:var(--text-tertiary);margin-bottom:6px">--font-mono</div><div class="mono" style="font-size:18px;font-weight:600;margin-bottom:3px">JetBrains Mono</div><div class="mono" style="font-size:13px;color:var(--text-secondary)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · !@#$%^&*()</div></div></div></div><div class="section"><h2>Specimen</h2><div style="padding:20px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px"><div style="font-size:28px;font-weight:700;margin-bottom:4px">The quick brown fox</div><div style="font-size:18px;font-weight:500;color:var(--text-secondary);margin-bottom:12px">jumps over the lazy dog</div><div style="font-size:14px;line-height:1.7;color:var(--text-secondary);margin-bottom:12px">Typography is the art and technique of arranging type to make written language legible, readable, and appealing. The arrangement of type involves selecting typefaces, point sizes, line lengths, line-spacing, and letter-spacing.</div><div class="mono" style="font-size:12px;color:var(--brand)">REF-2026-WAVE-001 · 0x77617665</div></div></div>
+</div>
+</body>
+</html>

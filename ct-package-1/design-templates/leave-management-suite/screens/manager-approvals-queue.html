@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Approvals Queue - WorkforceFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#dad7ff",
+                        "tertiary-container": "#006c64",
+                        "surface-tint": "#4d44e3",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#00174b",
+                        "primary": "#3525cd",
+                        "secondary": "#0051d5",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-container": "#94eae0",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-container": "#316bf3",
+                        "on-surface-variant": "#464555",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-container": "#fefcff",
+                        "secondary-fixed": "#dbe1ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary": "#00524c",
+                        "background": "#f8f9ff",
+                        "primary-container": "#4f46e5",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "inverse-primary": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "outline": "#777587",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#213145"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "2xl": "48px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "display-hero": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-hero": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tab-active {
+            border-bottom: 3px solid #3525cd;
+            color: #3525cd;
+        }
+        .custom-shadow {
+            box-shadow: 0px 4px 12px rgba(15, 23, 42, 0.05);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="flex flex-col min-h-screen text-on-surface">
+<!-- Top App Bar -->
+<header class="bg-surface docked full-width top-0 shadow-sm flex justify-between items-center w-full px-margin-mobile h-16 sticky z-50">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high">
+<img alt="Rohan Verma" class="w-full h-full object-cover" data-alt="A professional portrait of a male manager with a friendly expression. He is wearing a modern business-casual outfit against a soft-focus office background. The lighting is warm and natural, reinforcing a light-mode, trustworthy corporate aesthetic with high-quality digital photography standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVReHD0ZsJKeWkMSP3sAHPBSX3xjxIBAbr_1iyaUO1sQnK-dYJpA9-Fe-7XhCbqrbDSXkgemfGe36JAGULXbPQPGqMlPSo-hGGCEIMQZNW_Pxa6seUvYybzlha7nFDeEhYZj_GLUFZOnbfMhVVLlMH74I5mPSe1c-lURjyw5SEJMxLcr1LymFXvT_mfhiBOu19Ugrw6Kjr_raxXNMQbL5lw8-AuBUZrCPeRige9n_Sha3NDBX1rpfu6h8wjtFem57e8wTfQaAj4kc"/>
+</div>
+<h1 class="font-display-hero text-headline-md text-primary">WorkforceFlow</h1>
+</div>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low transition-colors p-sm rounded-full" data-icon="notifications">notifications</button>
+</header>
+<!-- Content Canvas -->
+<main class="flex-grow px-margin-mobile pt-lg pb-3xl space-y-lg">
+<!-- Header & Tabs -->
+<div class="space-y-md">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">MANAGER OVERVIEW</p>
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface">Approvals Queue</h2>
+</div>
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-md py-xs rounded-full">3 Pending</span>
+</div>
+<!-- Tabbed Navigation -->
+<div class="flex border-b border-outline-variant">
+<button class="flex-1 py-md font-label-md text-label-md tab-active">Pending</button>
+<button class="flex-1 py-md font-label-md text-label-md text-on-surface-variant">History</button>
+</div>
+</div>
+<!-- Featured Approval Card: Aisha Menon -->
+<section class="bg-surface-container-lowest rounded-xl custom-shadow border border-surface-container border-opacity-50 overflow-hidden">
+<div class="p-md space-y-md">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg overflow-hidden">
+<img alt="Aisha Menon" class="w-full h-full object-cover" data-alt="A high-resolution headshot of a professional woman with a bright, engaged expression. She is set against a clean, minimalist background with subtle blue gradients. The visual style is polished and modern, utilizing soft studio lighting to emphasize a professional and accessible HR environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMOZ7Qe_s6bWoaJJn7ihazrrtdK--FJm9N2T9b4hfEKy9nzZneXlW5Y97spEvMGny8N-DuKrTN1eMdNX5IVgAd7vMMGlAK1CumFXu3rKOhwnE-yVB4gKKXEdLjPDH0Et0hVUFyYaB7Zs9bKVZVYbUzeZD9EV1yvCkiDkzAh4Zs7SBndQRlEfbaZZsG_vPZUjzNWDULPhC5FQxHwZ4kqWsrOptOKAKZSTmcvOpZaOCKpJKC9a1niDcfjO70VXEFXoW9Yd39cSMsnAg"/>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Aisha Menon</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Annual Leave • LR-2026-1024</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block font-headline-md text-headline-md-mobile text-primary">5 Days</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Oct 12 - Oct 16</p>
+</div>
+</div>
+<!-- Contextual Info Grid -->
+<div class="grid grid-cols-1 gap-sm bg-surface-container-low rounded-lg p-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="text-on-surface-variant">Balance after approval:</span>
+<span class="font-bold">9.5 days</span>
+</p>
+</div>
+<div class="flex items-start gap-sm text-error">
+<span class="material-symbols-outlined text-[20px]" data-icon="warning">warning</span>
+<p class="font-body-sm text-body-sm">
+<span class="font-bold">Overlap Warning:</span> 2 others in Team Design Ops are out during these dates.
+                        </p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="person_pin">person_pin</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="text-on-surface-variant">Backup Owner:</span>
+<span class="font-bold">Neha Sharma</span>
+</p>
+</div>
+</div>
+<!-- Decision Actions -->
+<div class="flex flex-col gap-sm pt-sm">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-md rounded-lg active:scale-95 transition-transform">
+                        Approve Request
+                    </button>
+<div class="grid grid-cols-2 gap-sm">
+<button class="bg-surface-container-high text-on-surface font-label-md text-label-md py-md rounded-lg active:scale-95 transition-transform">
+                            Request Changes
+                        </button>
+<button class="border border-error text-error font-label-md text-label-md py-md rounded-lg active:scale-95 transition-transform">
+                            Reject
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Other Pending List -->
+<div class="space-y-sm">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant px-xs">OTHER PENDING</h4>
+<!-- List Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl custom-shadow p-md flex items-center justify-between">
+<div class="flex gap-md items-center">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed" data-icon="medical_services">medical_services</span>
+</div>
+<div>
+<h5 class="font-label-md text-label-md">Vikram Malhotra</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sick Leave • 2 days</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- List Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl custom-shadow p-md flex items-center justify-between">
+<div class="flex gap-md items-center">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed" data-icon="flight_takeoff">flight_takeoff</span>
+</div>
+<div>
+<h5 class="font-label-md text-label-md">Sarah Jenkins</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sabbatical • 15 days</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs py-sm pb-safe bg-surface shadow-[0_-4px_12px_rgba(15,23,42,0.05)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 p-xs">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 p-xs">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-label-sm text-label-sm">Request</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 p-xs">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm">Calendar</span>
+</div>
+<!-- ACTIVE TAB: Approvals -->
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="fact_check" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span class="font-label-sm text-label-sm font-bold">Approvals</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 p-xs">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-sm text-label-sm">More</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('opacity-80');
+                setTimeout(() => this.classList.remove('opacity-80'), 150);
+            });
+        });
+    </script>
+</body></html>

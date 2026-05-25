@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Velocity Forwarding - Ops Mobile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e6e8ea",
+                    "primary-container": "#131b2e",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-container": "#7c839b",
+                    "on-secondary-fixed": "#001551",
+                    "surface-container-low": "#f2f4f6",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#4069f2",
+                    "tertiary": "#000000",
+                    "on-tertiary-fixed": "#271901",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d8dadc",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1e",
+                    "surface": "#f7f9fb",
+                    "primary-fixed": "#dae2fd",
+                    "outline": "#76777d",
+                    "surface-container": "#eceef0",
+                    "inverse-primary": "#bec6e0",
+                    "on-secondary-container": "#fffbff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "tertiary-container": "#271901",
+                    "background": "#f7f9fb",
+                    "on-surface-variant": "#45464d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#98805d",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "tertiary-fixed": "#fcdeb5",
+                    "secondary": "#1d4ed8",
+                    "on-primary-fixed": "#131b2e",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#565e74",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-fixed": "#dce1ff",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "primary": "#000000",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "margin-desktop": "24px",
+                    "gutter": "16px",
+                    "stack-lg": "24px",
+                    "margin-mobile": "16px",
+                    "stack-md": "12px",
+                    "rhythm": "8px",
+                    "stack-sm": "4px"
+            },
+            "fontFamily": {
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "label-caps": [
+                            "Inter"
+                    ],
+                    "technical-mono": [
+                            "JetBrains Mono"
+                    ],
+                    "display-md": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-caps": [
+                            "11px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "technical-mono": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "22px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-sm": [
+                            "13px",
+                            {
+                                    "lineHeight": "18px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased">
+<!-- Top Navigation (Mobile Version) -->
+<header class="bg-surface dark:bg-surface-container-low flex justify-between items-center h-14 px-margin-mobile sticky top-0 z-40 shadow-sm border-b border-outline-variant">
+<div class="font-headline-sm text-headline-sm font-bold text-primary truncate max-w-[60%]">
+            Velocity Forwarding
+        </div>
+<div class="flex items-center gap-rhythm">
+<button aria-label="Search" class="w-[44px] h-[44px] flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button aria-label="Notifications" class="w-[44px] h-[44px] flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col pb-20 px-margin-mobile py-stack-lg gap-stack-lg">
+<!-- Summary Chips -->
+<section class="flex gap-rhythm overflow-x-auto hide-scrollbar pb-1 -mx-margin-mobile px-margin-mobile">
+<div class="flex-shrink-0 bg-secondary/10 border border-secondary/20 rounded-lg p-stack-md flex flex-col min-w-[120px]">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Active</span>
+<span class="font-display-md text-display-md text-secondary mt-base">142</span>
+</div>
+<div class="flex-shrink-0 bg-on-tertiary-container/10 border border-on-tertiary-container/20 rounded-lg p-stack-md flex flex-col min-w-[120px]">
+<span class="font-label-caps text-label-caps text-on-tertiary-container uppercase">On Hold</span>
+<span class="font-display-md text-display-md text-on-tertiary-container mt-base">18</span>
+</div>
+<div class="flex-shrink-0 bg-error/10 border border-error/20 rounded-lg p-stack-md flex flex-col min-w-[120px]">
+<span class="font-label-caps text-label-caps text-error uppercase">SLA Risk</span>
+<span class="font-display-md text-display-md text-error mt-base">4</span>
+</div>
+</section>
+<!-- Search Bar -->
+<section>
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-stack-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-12 pl-12 pr-4 bg-surface-container-highest border border-outline-variant rounded-lg focus:border-secondary focus:ring-1 focus:ring-secondary outline-none font-body-md text-body-md transition-colors" placeholder="Search shipments, AWB, origins..." type="text"/>
+</div>
+</section>
+<!-- Priority Tasks -->
+<section>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-stack-md">Priority Tasks</h2>
+<div class="flex flex-col gap-rhythm">
+<!-- Task Card 1 -->
+<div class="bg-surface-container-lowest border border-error/30 rounded-xl p-stack-md shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex justify-between items-start mb-base">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[18px]">gavel</span>
+<span class="font-label-caps text-label-caps text-error uppercase">Customs Hold</span>
+</div>
+<span class="font-technical-mono text-technical-mono text-on-surface-variant">15m ago</span>
+</div>
+<div class="font-body-lg text-body-lg text-primary mb-1">Approve Customs for <span class="font-technical-mono text-technical-mono font-bold">FR-90231</span></div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mb-stack-md">Missing commercial invoice for electronics shipment.</div>
+<button class="h-10 px-4 bg-surface-container-highest border border-outline-variant rounded-[10px] font-label-caps text-label-caps text-primary hover:bg-surface-variant transition-colors flex items-center justify-center gap-2 w-full">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                        Upload Document
+                    </button>
+</div>
+<!-- Task Card 2 -->
+<div class="bg-surface-container-lowest border border-on-tertiary-container/30 rounded-xl p-stack-md shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-on-tertiary-container"></div>
+<div class="flex justify-between items-start mb-base">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px]">route</span>
+<span class="font-label-caps text-label-caps text-on-tertiary-container uppercase">Route Deviation</span>
+</div>
+<span class="font-technical-mono text-technical-mono text-on-surface-variant">1h ago</span>
+</div>
+<div class="font-body-lg text-body-lg text-primary mb-1">Carrier Delay on <span class="font-technical-mono text-technical-mono font-bold">OC-44120</span></div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mb-stack-md">Vessel re-routed, ETA pushed by 48 hours.</div>
+<div class="flex gap-rhythm">
+<button class="flex-1 h-10 bg-primary-container text-on-primary rounded-[10px] font-label-caps text-label-caps hover:bg-secondary-container transition-colors flex items-center justify-center gap-2">
+                            Acknowledge
+                        </button>
+<button class="w-10 h-10 bg-surface-container-highest border border-outline-variant rounded-[10px] flex items-center justify-center text-primary hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Active Shipments List -->
+<section>
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-primary">Active Shipments</h2>
+<button class="font-label-caps text-label-caps text-secondary hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-rhythm">
+<!-- List Item 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col gap-stack-md shadow-sm active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start border-b border-outline-variant pb-stack-sm">
+<div>
+<div class="font-technical-mono text-technical-mono text-primary font-bold">AWB-8819203</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Ocean Freight · Maersk</div>
+</div>
+<div class="bg-secondary/10 text-secondary px-2 py-1 rounded-[4px] font-label-caps text-label-caps">In Transit</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">Origin</span>
+<span class="font-body-md text-body-md text-primary">Shanghai (CNSHA)</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">arrow_right_alt</span>
+<div class="flex flex-col text-right">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">Destination</span>
+<span class="font-body-md text-body-md text-primary">Los Angeles (USLAX)</span>
+</div>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col gap-stack-md shadow-sm active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start border-b border-outline-variant pb-stack-sm">
+<div>
+<div class="font-technical-mono text-technical-mono text-primary font-bold">AIR-554219</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Air Freight · FedEx</div>
+</div>
+<div class="bg-surface-container-high text-on-surface-variant px-2 py-1 rounded-[4px] font-label-caps text-label-caps">Awaiting Pickup</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">Origin</span>
+<span class="font-body-md text-body-md text-primary">Frankfurt (FRA)</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">arrow_right_alt</span>
+<div class="flex flex-col text-right">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">Destination</span>
+<span class="font-body-md text-body-md text-primary">New York (JFK)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant flex justify-around items-center h-16 pb-safe z-50">
+<a class="flex flex-col items-center justify-center w-full h-full text-secondary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-caps text-[10px] mt-1">Records</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-secondary transition-colors relative" href="#">
+<span class="material-symbols-outlined">pending_actions</span>
+<span class="font-label-caps text-[10px] mt-1">Tasks</span>
+<span class="absolute top-2 right-1/4 w-2 h-2 bg-secondary rounded-full"></span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-secondary transition-colors relative" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-label-caps text-[10px] mt-1">Alerts</span>
+<span class="absolute top-2 right-1/4 w-2 h-2 bg-error rounded-full"></span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple script to handle safe area inset for modern mobile browsers if needed
+        // (CSS env(safe-area-inset-bottom) usually handles this, but a fallback can be nice)
+    </script>
+</body></html>

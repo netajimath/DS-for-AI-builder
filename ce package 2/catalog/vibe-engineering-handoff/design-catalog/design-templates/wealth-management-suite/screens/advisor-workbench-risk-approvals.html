@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advisor Workbench - Approvals</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed": "#251a00",
+                    "surface-container": "#eceef0",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#00250b",
+                    "outline-variant": "#c4c6ce",
+                    "primary-fixed-dim": "#b5c7ea",
+                    "primary-container": "#0b1f3a",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d8dadc",
+                    "background": "#f7f9fb",
+                    "on-surface": "#191c1e",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#7ffc97",
+                    "on-tertiary-container": "#009b44",
+                    "on-primary-container": "#7587a7",
+                    "secondary-fixed": "#ffdf9c",
+                    "primary-fixed": "#d6e3ff",
+                    "inverse-on-surface": "#eff1f3",
+                    "inverse-surface": "#2d3133",
+                    "on-surface-variant": "#44474d",
+                    "surface-container-high": "#e6e8ea",
+                    "surface": "#f7f9fb",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary-fixed-dim": "#62df7d",
+                    "on-primary-fixed": "#071c36",
+                    "on-primary-fixed-variant": "#364764",
+                    "outline": "#75777e",
+                    "primary": "#000615",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "tertiary": "#000801",
+                    "surface-tint": "#4d5f7d",
+                    "surface-container-highest": "#e0e3e5",
+                    "inverse-primary": "#b5c7ea",
+                    "on-background": "#191c1e",
+                    "secondary": "#785a00",
+                    "secondary-container": "#ffd577",
+                    "on-secondary-container": "#795a01",
+                    "on-tertiary-fixed": "#002109",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-fixed-variant": "#005320",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "container-max": "1440px",
+                    "base": "4px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "margin-desktop": "40px",
+                    "xxl": "48px",
+                    "xs": "4px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Sora"],
+                    "body-md": ["Inter"],
+                    "numeric-data": ["Inter"],
+                    "headline-lg": ["Sora"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "headline-sm": ["Sora"],
+                    "display-lg": ["Sora"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                    "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                    "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "numeric-data": ["16px", { "lineHeight": "1", "fontWeight": "500" }],
+                    "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                    "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                    "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                    "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                    "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Base styles to ensure proper rendering */
+        body {
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Material symbols base */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+  </head>
+<body class="bg-surface pb-[100px]">
+<!-- Shared Component: TopAppBar -->
+<!-- Applying exact style_ keys from JSON -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-sm">
+<!-- Leading Avatar -->
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md text-label-md">
+                AM
+            </div>
+<!-- Brand Logo / Headline -->
+<h1 class="font-headline-sm text-headline-sm font-semibold text-primary">
+                Aarav Mehta
+            </h1>
+</div>
+<!-- Trailing Icon -->
+<button aria-label="Search" class="text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-100 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="mt-16 px-margin-mobile py-lg max-w-container-max mx-auto space-y-xl">
+<!-- Context Header -->
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Review Queue</span>
+<h2 class="font-headline-md text-headline-md text-primary">Maya Rao</h2>
+</div>
+<!-- Section: Risk Alerts -->
+<section class="space-y-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined text-error text-[20px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+                Risk Alerts
+            </h3>
+<div class="flex flex-col gap-sm">
+<!-- Critical Alert -->
+<div class="bg-error-container/20 border border-error-container rounded-xl p-md flex items-start gap-md shadow-[0_4px_20px_rgba(11,31,58,0.02)]">
+<div class="mt-1 flex-shrink-0 w-8 h-8 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined text-[18px]">gpp_bad</span>
+</div>
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-label-md text-on-error-container uppercase">Critical</span>
+<h4 class="font-body-md text-body-md text-primary font-semibold">Suitability Mismatch</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Proposed allocation violates client risk tolerance parameters defined in IPS.</p>
+</div>
+</div>
+<!-- Warning Alert -->
+<div class="bg-secondary-container/20 border border-secondary-container rounded-xl p-md flex items-start gap-md shadow-[0_4px_20px_rgba(11,31,58,0.02)]">
+<div class="mt-1 flex-shrink-0 w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">info</span>
+</div>
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-label-md text-on-secondary-container uppercase">Warning</span>
+<h4 class="font-body-md text-body-md text-primary font-semibold">HDFC Bank Concentration</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Single equity position exceeds 15% of total liquid portfolio value.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Approval Workflow -->
+<section class="space-y-sm">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-sm text-headline-sm text-primary">Approval Workflow</h3>
+<span class="font-label-md text-label-md text-primary-container bg-primary-fixed px-2 py-1 rounded-full">2 Pending</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_4px_20px_rgba(11,31,58,0.04)] divide-y divide-outline-variant/30">
+<!-- Approval Item 1 -->
+<div class="p-md flex items-center justify-between">
+<div class="flex flex-col gap-xs">
+<span class="font-body-md text-body-md text-primary font-medium">Trade Execution: 50k HDFC</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Req. by Aarav Mehta • 2h ago</span>
+</div>
+<button class="px-4 py-2 border border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors active:scale-95">
+                        Review
+                    </button>
+</div>
+<!-- Approval Item 2 -->
+<div class="p-md flex items-center justify-between">
+<div class="flex flex-col gap-xs">
+<span class="font-body-md text-body-md text-primary font-medium">Update IPS Risk Profile</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">System generated • 1d ago</span>
+</div>
+<button class="px-4 py-2 border border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors active:scale-95">
+                        Review
+                    </button>
+</div>
+</div>
+</section>
+<!-- Section: Compliance Checklist -->
+<section class="space-y-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary">Compliance Status</h3>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm shadow-[0_4px_20px_rgba(11,31,58,0.04)]">
+<div class="flex items-center gap-md p-sm">
+<span class="material-symbols-outlined text-on-tertiary-container bg-tertiary-fixed rounded-full p-1 text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-primary">KYC Verified</span>
+</div>
+<div class="flex items-center gap-md p-sm border-t border-outline-variant/30">
+<span class="material-symbols-outlined text-on-tertiary-container bg-tertiary-fixed rounded-full p-1 text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-primary">Risk Profile Current</span>
+</div>
+</div>
+</section>
+<!-- Section: Report Generation -->
+<section class="space-y-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary">Document Generation</h3>
+<div class="grid grid-cols-1 gap-sm">
+<!-- Report Card 1 -->
+<label class="relative flex cursor-pointer rounded-xl border border-outline-variant bg-surface-container-lowest p-md shadow-[0_4px_20px_rgba(11,31,58,0.04)] hover:bg-surface-container-low transition-colors focus-within:ring-2 focus-within:ring-primary">
+<div class="flex w-full items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">description</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-primary font-medium">Quarterly Review Report</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Includes performance &amp; fee summary</span>
+</div>
+</div>
+<input checked="" class="h-5 w-5 border-outline-variant text-primary focus:ring-primary" name="report_type" type="radio"/>
+</div>
+</label>
+<!-- Report Card 2 -->
+<label class="relative flex cursor-pointer rounded-xl border border-outline-variant bg-surface-container-lowest p-md shadow-[0_4px_20px_rgba(11,31,58,0.04)] hover:bg-surface-container-low transition-colors focus-within:ring-2 focus-within:ring-primary">
+<div class="flex w-full items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">pie_chart</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-primary font-medium">Asset Allocation Pack</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Detailed breakdown by sector &amp; geo</span>
+</div>
+</div>
+<input class="h-5 w-5 border-outline-variant text-primary focus:ring-primary" name="report_type" type="radio"/>
+</div>
+</label>
+</div>
+</section>
+</main>
+<!-- Sticky CTA Bottom -->
+<div class="fixed bottom-0 left-0 w-full p-margin-mobile bg-surface/90 backdrop-blur-md border-t border-outline-variant z-40 pb-safe shadow-[0_-4px_20px_rgba(11,31,58,0.04)]">
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-label-md text-label-md shadow-sm active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">generating_tokens</span>
+            Generate Report
+        </button>
+</div>
+</body></html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EventPro - Attendees</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Sans:wght@500&amp;family=IBM+Plex+Mono:wght@450&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#777587",
+                        "primary-fixed": "#e2dfff",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "on-background": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary": "#00524c",
+                        "secondary-container": "#316bf3",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#dad7ff",
+                        "primary-container": "#4f46e5",
+                        "surface-container-high": "#e6e8ea",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-surface": "#191c1e",
+                        "primary": "#3525cd",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "secondary": "#0051d5",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#94eae0",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "tertiary-fixed": "#9cf2e8",
+                        "background": "#f7f9fb",
+                        "on-surface-variant": "#464555",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "tertiary-container": "#006c64",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-container": "#fefcff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container": "#eceef0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "chip": "999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "sm": "8px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "margin-desktop": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "numeric-data": ["IBM Plex Mono"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-sm": ["IBM Plex Sans"],
+                        "label-md": ["IBM Plex Sans"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "numeric-data": ["14px", { "lineHeight": "20px", "fontWeight": "450" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC; /* SaaS Canvas */
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-[#F8FAFC] text-on-surface min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 left-0 right-0">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex items-center justify-center">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALM3FaTR4v6CQ6fGQDDsj05mRc9e542p2Sy-xhsFQlxVIxc-Wy3xR5M8nKoUntzL3oj6xYS0zYSp1aYYnGw72X99mdn1rwMqAwd9ddxe7nC4dgXyosQ_dmSDC7EYWkKifninL1jBEQ-TsaK8R964iYkVA82bsq4w92Re40VsOFMJ63sgXM4fKoIUWe-c5BDmlipNtSQaROM_8jiApVcp5zp2h4EdE7NDRJOLoXXRvc4-ZPuaClXr89lKbUk0YF3oc8ymkcNd4tH6I"/>
+</div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed tracking-tight">EventPro</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-150 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 mt-16 mb-24 px-margin-mobile py-md flex flex-col gap-md">
+<div class="flex flex-col gap-sm">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Attendees</h2>
+<!-- Search Bar -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="search">search</span>
+<input class="w-full pl-xl pr-sm py-sm rounded-[10px] border border-[#CBD5E1] bg-white text-body-md font-body-md placeholder:text-outline focus:border-primary-container focus:ring-3 focus:ring-primary-container/20 focus:outline-none transition-all shadow-sm" placeholder="Search attendees..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-sm overflow-x-auto pb-xs scrollbar-hide snap-x">
+<button class="snap-start flex-shrink-0 px-md py-xs rounded-full bg-primary-container text-on-primary-container text-label-md font-label-md whitespace-nowrap border border-transparent shadow-sm">All (142)</button>
+<button class="snap-start flex-shrink-0 px-md py-xs rounded-full bg-surface-container-highest text-on-surface-variant text-label-md font-label-md whitespace-nowrap border border-outline-variant/30 hover:bg-surface-variant transition-colors">Checked-in</button>
+<button class="snap-start flex-shrink-0 px-md py-xs rounded-full bg-surface-container-highest text-on-surface-variant text-label-md font-label-md whitespace-nowrap border border-outline-variant/30 hover:bg-surface-variant transition-colors">Pending</button>
+<button class="snap-start flex-shrink-0 px-md py-xs rounded-full bg-surface-container-highest text-on-surface-variant text-label-md font-label-md whitespace-nowrap border border-outline-variant/30 hover:bg-surface-variant transition-colors">VIP</button>
+</div>
+</div>
+<!-- Attendee List -->
+<div class="flex flex-col gap-sm">
+<!-- Card 1 -->
+<div class="bg-white rounded-2xl p-md shadow-[0_1px_3px_rgba(0,0,0,0.1)] border border-[#E2E8F0] flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-surface-variant">
+<img alt="Sarah Jenkins" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA6rabXoJO0H8ePRXq38arwygFu4J3hdXsk5QOlR89KXLvw5Hejt3Zewi-S-5UQesvgzZ0YNHn-4Z10gzfybRot0lVPhZUFHCRFR8lzGin1D1CDvWcELigWwxYajZaSzdN8o0yG-LHgVYFnylZhMkzOit_T9NEiM1jJrYtUrxbFE9VXCjYU-HrQ-MSboCfuRjPVs28L2pGAhUbFQ3xtXzEx7sd5XRqVgEAfaLN4WNfxjeldWVNSzUrtPJlQM7mHstWnSTsJfFnK4E"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-body-md font-body-md font-semibold text-on-surface truncate">Sarah Jenkins</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Marketing Director, TechCorp</p>
+</div>
+<div class="flex-shrink-0">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#0F766E]/10 text-[#0F766E] text-label-sm font-label-sm border border-[#0F766E]/20">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0F766E] mr-1.5"></span>
+                        Checked-in
+                    </span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white rounded-2xl p-md shadow-[0_1px_3px_rgba(0,0,0,0.1)] border border-[#E2E8F0] flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-surface-variant flex items-center justify-center text-primary font-bold">
+                     MJ
+                </div>
+<div class="flex-1 min-w-0">
+<p class="text-body-md font-body-md font-semibold text-on-surface truncate">Michael Johnson</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Lead Developer, StartupX</p>
+</div>
+<div class="flex-shrink-0">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-label-sm font-label-sm border border-outline-variant/30">
+                        Pending
+                    </span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white rounded-2xl p-md shadow-[0_1px_3px_rgba(0,0,0,0.1)] border border-[#E2E8F0] flex items-center gap-md relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-surface-variant">
+<img alt="David Lee" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALPG7ONrLyLce7U5zgSE5QsgtuqGMhwOPSEMZ1bRs7Y40R_FgkGERQ9B0eIP0UNjfM285HjDh-sU4FJJB5f0IK033v9DpQcjeppUx5Id44hd7xTu15eRijycy8-LIAV3b6I2SGpe44izyjmN3FEqAQ89bZwJM23nSkfFMW729sqn1IuiJWoOqVSAugTnIxWYfa98qVYLL57_fy7yUHh0VHCrhXTqLrWVx39DKRLWt6p2Udj1Z-kDSNoebJj8nE3DVN2wDEGYfLuvs"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-body-md font-body-md font-semibold text-on-surface truncate flex items-center gap-1">David Lee <span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span></p>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">CEO, Innovate LLC</p>
+</div>
+<div class="flex-shrink-0">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#0F766E]/10 text-[#0F766E] text-label-sm font-label-sm border border-[#0F766E]/20">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0F766E] mr-1.5"></span>
+                        Checked-in
+                    </span>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-margin-mobile w-14 h-14 bg-primary-container text-on-primary rounded-[16px] shadow-[0_10px_15px_-3px_rgba(79,70,229,0.3)] flex items-center justify-center z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px]" data-icon="qr_code_scanner">qr_code_scanner</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe bg-surface dark:bg-inverse-surface h-20 shadow-[0_-1px_3px_rgba(0,0,0,0.1)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</button>
+<!-- Active Tab: Records (Attendees is a list of records) -->
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-secondary-container text-on-primary-container dark:text-on-secondary-container rounded-xl px-3 py-1.5 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="search" data-weight="fill" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="text-label-sm font-label-sm mt-1 font-semibold">Records</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="text-label-sm font-label-sm mt-1">Tasks</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="text-label-sm font-label-sm mt-1">Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

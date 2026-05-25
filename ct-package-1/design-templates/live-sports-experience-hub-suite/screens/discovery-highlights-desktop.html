@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProArena - Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#732ee4",
+                        "primary-fixed-dim": "#d2bbff",
+                        "secondary-fixed": "#ffd9e2",
+                        "on-secondary-fixed": "#3f001c",
+                        "inverse-surface": "#dde1ff",
+                        "primary-fixed": "#eaddff",
+                        "on-surface": "#dde1ff",
+                        "secondary": "#ffb1c7",
+                        "surface-container-lowest": "#080d22",
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "surface-tint": "#d2bbff",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "on-surface-variant": "#ccc3d8",
+                        "on-tertiary": "#002a78",
+                        "on-background": "#dde1ff",
+                        "surface-bright": "#333850",
+                        "tertiary-container": "#185ce4",
+                        "surface-container-high": "#242940",
+                        "on-primary-fixed": "#25005a",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "background": "#0d1228",
+                        "primary-container": "#7c3aed",
+                        "tertiary": "#b4c5ff",
+                        "surface-container": "#191e35",
+                        "surface-container-low": "#151a31",
+                        "error-container": "#93000a",
+                        "outline": "#958da1",
+                        "surface": "#0d1228",
+                        "on-secondary-container": "#ffd0dc",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "secondary-container": "#be0062",
+                        "on-tertiary-fixed": "#00174b",
+                        "on-secondary": "#650031",
+                        "surface-variant": "#2f334b",
+                        "on-primary-container": "#ede0ff",
+                        "outline-variant": "#4a4455",
+                        "on-primary": "#3f008e",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#d2bbff",
+                        "inverse-on-surface": "#2a2f47",
+                        "surface-container-highest": "#2f334b",
+                        "on-tertiary-container": "#e0e5ff",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "surface-dim": "#0d1228",
+                        "tertiary-fixed": "#dbe1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "rhythm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "data-tabular": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0d1228; color: #dde1ff; }
+        .glass-panel {
+            background: rgba(47, 51, 75, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(149, 141, 161, 0.2);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="bg-background text-on-background antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<nav class="w-full sticky top-0 z-50 bg-surface-container dark:bg-surface-container/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-margin-desktop py-4">
+<div class="flex items-center gap-6">
+<span class="font-display-lg text-display-lg bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tighter">ProArena</span>
+</div>
+<div class="flex-1 max-w-xl mx-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-variant/50 border border-outline-variant/50 rounded-full py-2 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all font-body-sm text-body-sm" placeholder="Search highlights, matches, leagues..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-outline-variant/30 cursor-pointer">
+<img alt="User profile with circular avatar" class="w-full h-full object-cover" data-alt="A detailed portrait of a user for a circular avatar, well lit, neutral background, modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACh7ObNf3uQKbHvcDpsmLmnpM1W-fBkvKK9uGWDLN6CQCRNp_NX6JN_GGD1XTEGuNY-inPIC6Ujg9zMeVIkoWj28lYkDoPxbzjOJaMeD-m-8LKwN4GS_2bZL6x-EmhpNwDKdSTKVR6wBXlxR9RulwE-ICc6KDDwYHPsE3__IEjVKWwgOvtAqprL2x_aZezzsmonPNPrX0WiNmlnbguRyv31gL8X25ZFJeFeTdYwyfahktyU8osPK449lDRhLhGIi8x-ZTfML4hzrI"/>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full sticky left-0 w-64 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/20 p-4 gap-rhythm shrink-0" style="height: calc(100vh - 89px);">
+<nav class="flex flex-col gap-2 flex-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">home</span> Home
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">sports_score</span> Match Center
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary-container/20 rounded-lg font-bold transition-all active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span> Discovery
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">groups</span> Community
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">settings_input_component</span> Studio Ops
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all active:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">bookmark</span> Saved
+                </a>
+</nav>
+<div class="mt-auto flex flex-col gap-2 border-t border-outline-variant/20 pt-4">
+<button class="w-full bg-gradient-to-r from-primary-container to-secondary-container text-white py-2 px-4 rounded-lg font-label-caps text-label-caps font-bold hover:opacity-90 transition-opacity">Switch to Studio</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-desktop bg-background pb-32">
+<header class="mb-12">
+<h1 class="font-headline-lg text-headline-lg mb-4 text-primary">Discover Highlights</h1>
+<!-- Filter Bar -->
+<div class="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+<button class="px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps font-bold whitespace-nowrap shadow-[0_0_15px_rgba(124,58,237,0.3)] border border-primary/30">All Sports</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps whitespace-nowrap transition-colors">Football</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps whitespace-nowrap transition-colors">Basketball</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps whitespace-nowrap transition-colors">Tennis</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps whitespace-nowrap transition-colors">Esports</button>
+<div class="w-px h-6 bg-outline-variant/50 self-center mx-2"></div>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps whitespace-nowrap flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span> Live
+                    </button>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-gutter">
+<!-- Main Highlights Grid -->
+<div class="lg:col-span-3">
+<h2 class="font-title-md text-title-md mb-6 text-on-surface">Trending Now</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Video Card 1 -->
+<div class="group relative rounded-xl overflow-hidden glass-panel hover:border-primary/50 transition-all cursor-pointer">
+<div class="aspect-video relative bg-surface-container-highest">
+<img alt="Football match highlight" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" data-alt="Dynamic shot of a professional football player striking the ball mid-air during a night match under bright stadium lights. Cinematic lighting, deep greens of the pitch contrasting with stark stadium floodlights. High tension, sports action photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXoTNbmjsFQOU6tvWEcMoqbWsD1ZM2hMclxuj3XWvAPs8WQmrvoWziFpAJzuBE5xcgsjT3oHzEc5NEQmxwQ4h04_oQSIGxvmOQu8LqnPpYD2zulb_Lkpehdff_XozNLUsNhzz9cIOfrReal2HkcBx0MwbhfyyboBcSXRq17H3uERAN3wBWiWpnrj13wUOLs69ubH3mNgsg-1L4HiYsuLxbmzfXRBE8DxXB1BzKHKz3EwQNp1kyBDHzGCP5YDJMvjjOB0I3uzfIcmQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"></div>
+<div class="absolute top-2 right-2 px-2 py-1 bg-surface-container/80 backdrop-blur-md rounded text-on-surface font-data-tabular text-data-tabular text-xs">03:42</div>
+<div class="absolute bottom-3 left-3 flex gap-2">
+<span class="px-2 py-1 bg-primary-container text-white text-[10px] uppercase font-bold rounded shadow-[0_0_10px_rgba(124,58,237,0.5)]">Goal</span>
+<span class="px-2 py-1 bg-surface-container-highest/80 backdrop-blur-md text-on-surface text-[10px] uppercase font-bold rounded">Premier League</span>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-12 h-12 rounded-full bg-primary/20 backdrop-blur-sm flex items-center justify-center border border-primary/50">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface line-clamp-2 mb-1 group-hover:text-primary transition-colors">Incredible Volley in the 89th Minute Secures Victory</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2.4M views • 2 hours ago</p>
+</div>
+</div>
+<!-- Video Card 2 -->
+<div class="group relative rounded-xl overflow-hidden glass-panel hover:border-primary/50 transition-all cursor-pointer">
+<div class="aspect-video relative bg-surface-container-highest">
+<img alt="Basketball dunk highlight" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" data-alt="A basketball player suspended in mid-air performing a powerful slam dunk. Focused arena lighting, dramatic shadows, polished hardwood floor reflecting the overhead lights. Intense, energetic sports moment captured in high fidelity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHT2jELRyEIyX1ik04ookLj4Xcqoi1VXw2WVA_lgnra1_e6ZawbAPIMfcfQ5Zsd5tPVcVbqJOoNo6s4dRjzk5i1VsvhKqbOX502cVxeNZaH7iZNC4LuKVHQo5OVEXMWAUvR_zz075duSH132f35g_XuTJ1kqjbB1f9iIbOMG2Y0QeZB7AUmUXYpziBHzteGWOZis6JxUxxoBAZwc9fyf7V-9_ObVYx1O8hQq_p9vC729IckgkHK0Mf__qon1H1B1omdDUGEYl0p6I"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"></div>
+<div class="absolute top-2 right-2 px-2 py-1 bg-surface-container/80 backdrop-blur-md rounded text-on-surface font-data-tabular text-data-tabular text-xs">01:15</div>
+<div class="absolute bottom-3 left-3 flex gap-2">
+<span class="px-2 py-1 bg-secondary-container text-white text-[10px] uppercase font-bold rounded shadow-[0_0_10px_rgba(190,0,98,0.5)]">Dunk</span>
+<span class="px-2 py-1 bg-surface-container-highest/80 backdrop-blur-md text-on-surface text-[10px] uppercase font-bold rounded">Pro Hoops</span>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-12 h-12 rounded-full bg-primary/20 backdrop-blur-sm flex items-center justify-center border border-primary/50">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface line-clamp-2 mb-1 group-hover:text-primary transition-colors">Posterizing Dunk of the Season Contender</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1.1M views • 5 hours ago</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Rail: Leagues & Recommendations -->
+<div class="lg:col-span-1 flex flex-col gap-8">
+<!-- League Rail -->
+<div>
+<h2 class="font-title-md text-title-md mb-4 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">trophy</span> Top Leagues
+                        </h2>
+<div class="flex flex-col gap-3">
+<div class="glass-panel p-3 rounded-lg flex items-center gap-4 hover:bg-surface-variant/50 cursor-pointer transition-colors border-l-2 border-l-error">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">sports_soccer</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-sm text-body-sm font-semibold text-on-surface">Premier T20</h4>
+<p class="text-xs text-error flex items-center gap-1 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span> Live Now</p>
+</div>
+</div>
+<div class="glass-panel p-3 rounded-lg flex items-center gap-4 hover:bg-surface-variant/50 cursor-pointer transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">sports_basketball</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-sm text-body-sm font-semibold text-on-surface">Global Hoops League</h4>
+<p class="text-xs text-on-surface-variant">Matches at 20:00</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

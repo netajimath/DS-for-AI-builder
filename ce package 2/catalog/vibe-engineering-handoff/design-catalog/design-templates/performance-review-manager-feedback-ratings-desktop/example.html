@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Talent Growth | Manager Workbench</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBMPlexMono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "inverse-primary": "#c3c0ff",
+                    "tertiary-container": "#a44100",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "primary-fixed": "#e2dfff",
+                    "on-secondary-fixed": "#00174b",
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "inverse-surface": "#213145",
+                    "primary": "#3525cd",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#dce9ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary-fixed": "#0f0069",
+                    "primary-container": "#4f46e5",
+                    "on-secondary": "#ffffff",
+                    "outline": "#777587",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "secondary-container": "#316bf3",
+                    "on-tertiary-fixed": "#351000",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c7c4d8",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#ffd2be",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-container": "#e5eeff",
+                    "on-background": "#0b1c30",
+                    "surface-tint": "#4d44e3",
+                    "surface-variant": "#d3e4fe",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "secondary": "#0051d5",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdbcc",
+                    "tertiary": "#7e3000",
+                    "on-surface-variant": "#464555",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "surface-bright": "#f8f9ff",
+                    "background": "#f8f9ff",
+                    "on-secondary-container": "#fefcff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "xxl": "48px",
+                    "xl": "32px",
+                    "margin": "32px",
+                    "sm": "8px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-caps": ["IBMPlexMono"],
+                    "headline-md": ["Sora"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Sora"],
+                    "data-mono": ["IBMPlexMono"],
+                    "display-lg": ["Sora"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-rating-pill {
+            box-shadow: 0 0 0 2px #3525cd;
+        }
+        .writing-surface:focus-within {
+            background-color: #ffffff !important;
+            border-color: #4f46e5 !important;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+        }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low flex flex-col p-md gap-sm z-50">
+<div class="flex items-center gap-sm px-sm mb-lg">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" data-icon="auto_graph">auto_graph</span>
+</div>
+<div>
+<h2 class="font-headline-md text-body-lg font-bold text-primary">Performance</h2>
+<p class="font-label-caps text-on-surface-variant">Q4 Cycle Active</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps uppercase">Review Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container font-bold rounded-lg transition-all scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-caps uppercase">Self-Assessment</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-caps uppercase">Feedback</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="target">target</span>
+<span class="font-label-caps uppercase">Goals</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-caps uppercase">HR Administration</span>
+</a>
+</nav>
+<div class="mt-auto pt-md border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-label-caps uppercase">Support</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-caps uppercase">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- Top App Bar -->
+<header class="w-full h-16 bg-surface shadow-sm flex justify-between items-center px-lg sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<h1 class="font-headline-md font-bold text-primary">Talent Growth</h1>
+<div class="h-6 w-px bg-outline-variant mx-sm"></div>
+<div class="flex items-center gap-sm">
+<img alt="Arjun Mehta" class="w-8 h-8 rounded-full border border-primary/20" data-alt="A professional headshot of a middle-aged South Asian man with a friendly, confident expression. He is wearing a modern navy blue blazer over a crisp white shirt. The background is a blurred high-end office environment with soft morning light filtering through large windows, creating a bright and professional atmosphere aligned with a minimalist corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTl770w1eWjIuemoC1wzBpm8QJlG0lHFihqBFQzchOR2hv_xvDT7kSvJPTShky62TJZ6QTYC4vxDqZ8tpqSEQbqYAaW7BoNySFeQTvO7DKbOvO0pL45A2u4rANvdCWw-uRdzhP9F_ksUoxWfZtqaCgQJJkjGr-Ue_ItFt3MEaJNGgR_cpuoJWI_PDINORFWnOFaYBDanl580y1GjtiQHc8SixVgj7y5HiRX9V0IO1juJ1UTwIzSRPbluKZGH9n8etKZWr6jd0DoUE"/>
+<span class="font-body-md font-semibold">Review: Arjun Mehta</span>
+<span class="px-2 py-0.5 bg-surface-container-highest text-primary text-xs rounded-full font-label-caps">Senior Lead</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</div>
+<div class="flex items-center gap-sm ml-lg">
+<span class="text-right hidden xl:block">
+<p class="font-body-sm font-bold leading-tight">Priya Nair</p>
+<p class="text-xs text-on-surface-variant">Engineering Director</p>
+</span>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">PN</div>
+</div>
+</div>
+</header>
+<!-- Content Grid -->
+<div class="p-xl max-w-[1400px] mx-auto grid grid-cols-12 gap-lg">
+<!-- Left Column: Assessment Forms -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<!-- Ratings Section -->
+<section class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant shadow-sm transition-all hover:shadow-md">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h3 class="font-headline-md text-primary mb-xs">Performance Rating</h3>
+<p class="text-on-surface-variant font-body-sm">Select the overall impact rating for this cycle.</p>
+</div>
+<div class="text-right">
+<span class="font-data-mono text-primary font-bold text-lg">94%</span>
+<p class="font-label-caps text-[10px] text-outline uppercase">Goal Completion</p>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-sm">
+<button class="flex flex-col items-center p-md rounded-lg border border-outline-variant hover:bg-surface-container transition-colors group">
+<span class="font-label-caps text-outline group-hover:text-primary mb-sm">Developing</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="trending_up">trending_up</span>
+</button>
+<button class="flex flex-col items-center p-md rounded-lg border-2 border-primary bg-primary-container/10 group">
+<span class="font-label-caps text-primary mb-sm font-bold">Solid Impact</span>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill">check_circle</span>
+</button>
+<button class="flex flex-col items-center p-md rounded-lg border border-outline-variant hover:bg-surface-container transition-colors group">
+<span class="font-label-caps text-outline group-hover:text-primary mb-sm">High Impact</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="stars">stars</span>
+</button>
+<button class="flex flex-col items-center p-md rounded-lg border border-outline-variant hover:bg-surface-container transition-colors group">
+<span class="font-label-caps text-outline group-hover:text-primary mb-sm">Exceptional</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="rocket_launch">rocket_launch</span>
+</button>
+</div>
+</section>
+<!-- Writing Surfaces -->
+<section class="space-y-lg">
+<div class="bg-surface-container-low p-xl rounded-xl border border-outline-variant flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<label class="font-headline-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+                                Strengths
+                            </label>
+<span class="text-xs text-on-surface-variant font-label-caps bg-surface-container-high px-2 py-1 rounded">AI Suggested Insights Available</span>
+</div>
+<div class="writing-surface p-md rounded-lg bg-surface-container-low border border-transparent transition-all">
+<textarea class="w-full min-h-[120px] bg-transparent border-none focus:ring-0 font-body-md text-on-surface placeholder:text-outline" placeholder="Arjun consistently demonstrates..."></textarea>
+</div>
+<div class="flex gap-sm">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium cursor-pointer hover:bg-primary/20 transition-colors">Excellent Mentor</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium cursor-pointer hover:bg-primary/20 transition-colors">Technical Depth</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-xl rounded-xl border border-outline-variant flex flex-col gap-md">
+<label class="font-headline-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="construction">construction</span>
+                            Growth Areas
+                        </label>
+<div class="writing-surface p-md rounded-lg bg-surface-container-low border border-transparent transition-all">
+<textarea class="w-full min-h-[120px] bg-transparent border-none focus:ring-0 font-body-md text-on-surface placeholder:text-outline" placeholder="Over the next cycle, Arjun should focus on..."></textarea>
+</div>
+</div>
+</section>
+<!-- Promotion Assessment -->
+<section class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-headline-md text-primary mb-lg">Promotion Readiness</h3>
+<div class="space-y-lg">
+<div class="flex items-center gap-xl">
+<div class="flex-1">
+<p class="font-body-md font-bold text-on-surface">Timeline Estimation</p>
+<p class="text-body-sm text-on-surface-variant">When will this employee be ready for the next level?</p>
+</div>
+<select class="bg-surface border-outline-variant rounded-lg font-body-md py-2 px-4 focus:border-primary focus:ring-1 focus:ring-primary">
+<option>Ready Now</option>
+<option selected="">12-18 Months</option>
+<option>18-24 Months</option>
+<option>Not at this time</option>
+</select>
+</div>
+<div class="p-md bg-secondary-fixed/20 border border-secondary-fixed rounded-lg flex gap-md">
+<span class="material-symbols-outlined text-secondary" data-icon="info">info</span>
+<p class="text-body-sm text-on-secondary-fixed-variant">A "12-18 Months" readiness score indicates the individual is performing well at their current level but requires more exposure to cross-functional leadership before moving to Principal Lead.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Contextual Evidence & Actions -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<!-- Submission Panel -->
+<section class="bg-inverse-surface text-inverse-on-surface p-xl rounded-xl sticky top-24 z-30">
+<h4 class="font-headline-md mb-md">Finalize Review</h4>
+<div class="space-y-md mb-xl">
+<div class="flex justify-between text-body-sm">
+<span>Assessment Progress</span>
+<span>85%</span>
+</div>
+<div class="h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[85%]"></div>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary-container transition-all flex items-center justify-center gap-sm shadow-xl hover:scale-[1.02]">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+                        Submit Assessment
+                    </button>
+<button class="w-full mt-sm py-3 text-white/70 font-medium rounded-lg hover:text-white transition-all">
+                        Save as Draft
+                    </button>
+</section>
+<!-- Evidence Bento Grid -->
+<div class="space-y-md">
+<h4 class="font-label-caps text-on-surface-variant px-sm uppercase">Employee Evidence</h4>
+<div class="bg-surface-container p-md rounded-xl border border-outline-variant hover:border-primary/50 transition-all cursor-pointer">
+<div class="flex items-center gap-sm mb-sm">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="hub">hub</span>
+<span class="font-label-caps text-xs">System Thinking</span>
+</div>
+<p class="text-body-sm text-on-surface font-medium leading-snug">"Architected the new data pipeline migration, reducing latency by 40%."</p>
+<div class="mt-md flex justify-between items-center">
+<span class="text-[10px] font-data-mono bg-white/50 px-2 rounded">PR #2491</span>
+<span class="text-[10px] font-label-caps text-primary">View Context</span>
+</div>
+</div>
+<div class="bg-surface-container p-md rounded-xl border border-outline-variant hover:border-primary/50 transition-all cursor-pointer">
+<div class="flex items-center gap-sm mb-sm">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="groups">groups</span>
+<span class="font-label-caps text-xs">Stakeholder Impact</span>
+</div>
+<p class="text-body-sm text-on-surface font-medium leading-snug">"Led the quarterly sync with the Product team, aligning 3 disparate roadmaps."</p>
+<div class="mt-md flex justify-between items-center">
+<span class="text-[10px] font-data-mono bg-white/50 px-2 rounded">Feedback from Sarah J.</span>
+<span class="text-[10px] font-label-caps text-primary">View Context</span>
+</div>
+</div>
+<!-- Peer Quote Card -->
+<div class="relative bg-white p-lg rounded-xl shadow-sm border-l-4 border-primary overflow-hidden">
+<span class="absolute -top-2 -right-2 material-symbols-outlined text-primary/10 text-6xl" data-icon="format_quote">format_quote</span>
+<p class="text-body-sm italic text-on-surface relative z-10">"Arjun is the go-to person for complex debugging. His patience with junior engineers is unmatched in the team."</p>
+<div class="mt-md flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-surface-dim"></div>
+<span class="text-xs font-bold">Marcus Chen, Senior Dev</span>
+</div>
+</div>
+<!-- AI Assistant Insight -->
+<div class="p-lg rounded-xl border-2 border-[#7C3AED]/20 bg-white shadow-[0_0_15px_rgba(124,58,237,0.05)] relative">
+<div class="flex items-center gap-sm mb-sm text-[#7C3AED]">
+<span class="material-symbols-outlined text-sm" data-icon="psychology">psychology</span>
+<span class="font-label-caps text-xs">AI Calibration Insight</span>
+</div>
+<p class="text-body-sm text-on-surface">Arjun's self-assessment is 15% more modest than peer reviews suggest. Consider highlighting his <strong>Leadership presence</strong> in your final summary.</p>
+<div class="absolute top-0 right-0 p-2">
+<div class="w-2 h-2 rounded-full bg-[#7C3AED] animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        // Simple interactive rating highlight
+        document.querySelectorAll('button[class*="border-outline-variant"]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active states from others
+                this.parentElement.querySelectorAll('button').forEach(b => {
+                    b.classList.remove('border-2', 'border-primary', 'bg-primary-container/10');
+                    b.classList.add('border', 'border-outline-variant');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+                    const label = b.querySelector('.font-label-caps');
+                    if (label) label.classList.replace('text-primary', 'text-outline');
+                    if (label) label.classList.remove('font-bold');
+                });
+                
+                // Set active state to clicked
+                this.classList.remove('border', 'border-outline-variant');
+                this.classList.add('border-2', 'border-primary', 'bg-primary-container/10');
+                const activeIcon = this.querySelector('.material-symbols-outlined');
+                if (activeIcon) activeIcon.style.fontVariationSettings = "'FILL' 1";
+                const activeLabel = this.querySelector('.font-label-caps');
+                if (activeLabel) activeLabel.classList.replace('text-outline', 'text-primary');
+                if (activeLabel) activeLabel.classList.add('font-bold');
+            });
+        });
+
+        // Background atmosphere effect
+        const canvas = document.createElement('canvas');
+        canvas.style.position = 'fixed';
+        canvas.style.top = '0';
+        canvas.style.left = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.zIndex = '-1';
+        canvas.style.pointerEvents = 'none';
+        canvas.style.opacity = '0.4';
+        document.body.appendChild(canvas);
+
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        const blobs = Array.from({ length: 3 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 200 + Math.random() * 200,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5,
+            color: '#4f46e5'
+        }));
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.filter = 'blur(100px)';
+            
+            blobs.forEach(b => {
+                b.x += b.vx;
+                b.y += b.vy;
+                
+                if (b.x < -b.r) b.x = width + b.r;
+                if (b.x > width + b.r) b.x = -b.r;
+                if (b.y < -b.r) b.y = height + b.r;
+                if (b.y > height + b.r) b.y = -b.r;
+
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = b.color + '11';
+                ctx.fill();
+            });
+            
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body></html>

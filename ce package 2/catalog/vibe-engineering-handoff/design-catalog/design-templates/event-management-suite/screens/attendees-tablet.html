@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Attendees - EventPro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Sans:wght@500&amp;family=IBM+Plex+Mono:wght@450&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#e6e8ea",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#f7f9fb",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-surface-variant": "#464555",
+                      "tertiary": "#00524c",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "primary-container": "#4f46e5",
+                      "background": "#f7f9fb",
+                      "surface-tint": "#4d44e3",
+                      "outline": "#777587",
+                      "secondary-fixed": "#dbe1ff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#f2f4f6",
+                      "on-secondary-container": "#fefcff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#00201d",
+                      "on-surface": "#191c1e",
+                      "tertiary-fixed": "#9cf2e8",
+                      "secondary-container": "#316bf3",
+                      "primary-fixed": "#e2dfff",
+                      "on-background": "#191c1e",
+                      "secondary": "#0051d5",
+                      "surface-variant": "#e0e3e5",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "surface-dim": "#d8dadc",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#dad7ff",
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#e0e3e5",
+                      "primary": "#3525cd",
+                      "on-tertiary-container": "#94eae0",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "surface-container": "#eceef0",
+                      "outline-variant": "#c7c4d8",
+                      "inverse-primary": "#c3c0ff",
+                      "tertiary-container": "#006c64",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#00174b",
+                      "tertiary-fixed-dim": "#80d5cb",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#0f0069",
+                      "inverse-surface": "#2d3133",
+                      "surface": "#f7f9fb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "xxl": "48px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "margin-desktop": "32px",
+                      "base": "4px",
+                      "margin-mobile": "16px",
+                      "lg": "24px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "numeric-data": ["IBM Plex Mono"],
+                      "body-lg": ["Inter"],
+                      "label-sm": ["IBM Plex Sans"],
+                      "label-md": ["IBM Plex Sans"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "numeric-data": ["14px", {"lineHeight": "20px", "fontWeight": "450"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style></head>
+<body data-show-widget="true" class="bg-background text-on-background flex min-h-screen">
+<!-- TopAppBar for Mobile (Hidden on Tablet/Desktop) -->
+<header class="md:hidden flex justify-between items-center px-margin-mobile h-16 w-full z-50 bg-surface border-b border-outline-variant fixed top-0 left-0">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A small circular avatar showing a professional person's face. The lighting is bright and corporate. The style aligns with a modern SaaS application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDXN7AlAwutBzr2gjCdYL_DfIKu4HHrefcQ7Rym3jqnzRs_TzqsNxMCFkFWV2v7--Cq04w-UuuoyRhNTH2g17WNidkxOS9pnKeDs8WWwB93hqCZYAAVv8bYDFBu0Q8r1iTWU4uDxZpImPpUGjVDBfVFsUlwz7rxGdW7vDW5xgtCZ8uOzbmNxnRjZQw77wRkpkoI92WvKSvKCwUus1DomoRwuVQkNG-ps-YVtpt4lW3XMgLelJY0V3vAU_rNGUtTII3lJygTPqAkKI"/>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-primary">EventPro</span>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full p-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Side Navigation (Tablet/Desktop) -->
+<nav class="hidden md:flex flex-col w-64 bg-surface border-r border-outline-variant fixed h-full z-40 left-0 top-0 pt-md pb-md">
+<div class="px-lg mb-xl flex items-center justify-between">
+<span class="text-headline-md font-headline-md font-bold text-primary">EventPro</span>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full p-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="flex-1 px-sm space-y-2">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg bg-primary-container text-on-primary-container font-bold shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label-md text-label-md">Records</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Alerts</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+<div class="px-md mt-auto">
+<div class="flex items-center gap-sm p-sm rounded-lg bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden shrink-0">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A small circular avatar showing a professional person's face. The lighting is bright and corporate. The style aligns with a modern SaaS application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcVGQn3j2UmJVGtId2cFUqmvPonsdLrzVhHODXuhMTRVFZ_VkGMmIjUvXTIkWaRGn3F2NBxsxUsrLAz4ODtj7E4P68PjYJXKrLSP12FEtsoMuAimsDE5y5NTqBZAqpIWi9Gz8iQ7sDvLDou2IEGqUAP2jb0ulvL51rXI8S6yUjAYvrmz9WAtEFFV7xp68AMOxndbN_hSpubooX6SEGsRWAWaP4sSHomxgs_gdzRFGMVVJs20F6L0d7aIVzzfWeunFqV3BFsrS3mRE"/>
+</div>
+<div class="overflow-hidden">
+<p class="font-label-md text-label-md text-on-surface truncate">Alex Director</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">alex@eventpro.io</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 pt-16 md:pt-0 min-h-screen relative overflow-hidden flex flex-col">
+<!-- Header & Toolbar -->
+<div class="bg-surface border-b border-outline-variant px-margin-desktop py-lg sticky top-0 z-30 flex-shrink-0">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-md">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Attendees (142)</h1>
+<div class="flex gap-sm">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-md py-sm rounded-lg flex items-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Add Attendee
+                    </button>
+<button class="bg-surface-container-high text-on-surface font-label-md text-label-md px-md py-sm rounded-lg flex items-center gap-sm hover:bg-surface-variant transition-colors border border-outline-variant">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+                        Export
+                    </button>
+</div>
+</div>
+<div class="flex gap-md items-center">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-[10px] font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-on-surface placeholder:text-on-surface-variant" placeholder="Search attendees..." type="text"/>
+</div>
+<button class="p-sm rounded-[10px] border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Grid Content -->
+<div class="flex-1 overflow-y-auto p-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Card 1 (Selected State Example) -->
+<div class="bg-surface rounded-2xl p-md border-2 border-primary shadow-[0_1px_3px_rgba(0,0,0,0.1)] relative cursor-pointer">
+<div class="absolute top-md right-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+</div>
+<div class="flex items-start gap-md">
+<img alt="Sarah Jenkins" class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot of a smiling woman in business attire. The lighting is bright and clean, suitable for a corporate directory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBknvgEEj1_WjVGoMDmYT03h56-eJTRiq2D7WhS-u39voOTclCIKUoA94IDBkXWy8bVG3z72gVc88G3mkp0WZEzidTMSfLDONlav_eHYPoh0L4sIYYgcn02FwXIr7bBZJagw1ZqLF9wtH8yjlXMh42LXBxUOeZklQcnt5QKUy1lq2xqldJuRenx84_6PSnzqYsn6y9le7ZgiGZDDCnoLRY04tOcxhMz2nnziLcZxzPJVB8WwyEwDTUCrVX4xuKZs9t6k2rOr1gqLKE"/>
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Sarah Jenkins</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">VP of Marketing @ TechFlow Inc.</p>
+<div class="flex flex-wrap gap-xs">
+<span class="px-2 py-1 rounded-full bg-[#0F766E]/10 text-[#0F766E] font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                    Checked-in
+                                </span>
+<span class="px-2 py-1 rounded-full bg-[#9333EA]/10 text-[#9333EA] font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span>
+                                    VIP
+                                </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-md border border-outline-variant shadow-[0_1px_3px_rgba(0,0,0,0.1)] hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-start gap-md">
+<img alt="Michael Chen" class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot of a man with glasses. Clean corporate background. Lighting is soft and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqJ40a3tNhqTLTiY33tp4_nlnEYIPJWFpUeIF1xTKpPUZQGksnqne9cFh3K-2LrnNge2slrCf93ECMuSR1z2EHceVTSJfrQJkfcYqOeEV3nrIlNkbGd8xgdwa2pvYYZi1A996IzIyW0p1WBZNzazTeUB4PlOpe6kGFqVgX0nQMZzZcXoWk8npK6WN5XGR-UeaVAJPCmDJdelYi2EEKdNWrTTjlEsN0xoeQ3ttKLF9hFrn5GP4DC6uucPNZ8_uo_eSCI-giiWm68qk"/>
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Michael Chen</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Lead Developer @ Innovate Corp</p>
+<div class="flex flex-wrap gap-xs">
+<span class="px-2 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+                                    Pending
+                                </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-md border border-outline-variant shadow-[0_1px_3px_rgba(0,0,0,0.1)] hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-start gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline-sm text-headline-sm border border-outline-variant">
+                            EJ
+                        </div>
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Elena Rodriguez</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Product Manager @ CloudSync</p>
+<div class="flex flex-wrap gap-xs">
+<span class="px-2 py-1 rounded-full bg-[#0F766E]/10 text-[#0F766E] font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                    Checked-in
+                                </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-2xl p-md border border-outline-variant shadow-[0_1px_3px_rgba(0,0,0,0.1)] hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-start gap-md">
+<img alt="David Kim" class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot of a smiling man. Clean corporate background. Lighting is soft and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHTEpbFHiedgwJahPMu1NLDkxCRt6ngLJ3ac7yqudpq6MmEvNO0MkObaCa5F-to56_iYvUmFFCYnqgzjYHlZU9wqy0aolP1PmfJUmws7HMWseNaYUbDfAsBKO1p0QVhWPrbDH5jKeo54gmTAzCNwTmnPL54y0uK4tcq3cXjm-Ocu_G0QsvxhVt3iUqANSpu_CCLdJ8p6BvLNNiwIiJXHQBYKmkxsDVayYsdwXNPznB0rpNwzUL6Cm37md5S0hUVXFMdS0FFKXvLb4"/>
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">David Kim</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">CEO @ StartupX</p>
+<div class="flex flex-wrap gap-xs">
+<span class="px-2 py-1 rounded-full bg-[#B45309]/10 text-[#B45309] font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">error</span>
+                                    Payment Due
+                                </span>
+<span class="px-2 py-1 rounded-full bg-[#9333EA]/10 text-[#9333EA] font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span>
+                                    VIP
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide-over Panel (Partially Open) -->
+<!-- The overlay -->
+<div class="absolute inset-0 bg-on-surface/20 backdrop-blur-[1px] z-40 transition-opacity"></div>
+<!-- The panel -->
+<aside class="absolute top-0 right-0 h-full w-full max-w-md bg-surface shadow-[-10px_0_15px_-3px_rgba(0,0,0,0.1)] z-50 flex flex-col transform transition-transform duration-300 border-l border-outline-variant">
+<!-- Panel Header -->
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Attendee Details</h2>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Panel Content -->
+<div class="flex-1 overflow-y-auto p-lg flex flex-col gap-lg bg-surface">
+<!-- Profile Header -->
+<div class="flex flex-col items-center text-center">
+<img alt="Sarah Jenkins Detail" class="w-24 h-24 rounded-full object-cover border-4 border-surface-container-low shadow-sm mb-sm" data-alt="Professional headshot of a smiling woman in business attire. The lighting is bright and clean, suitable for a corporate directory. High resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1rZ7fBH22gzJLMaT_iiL13l3HwXdz57YeDhx0W0ZBlBoCk7zevC4Y3rsuiwxbTNZkLsingxWpCD0dURjL-AVUt0uPxieEnHjefFI92g3_NkdOZ135Y-Vtmfi5zys6AOK1zMYspo4FUhvDJ6swz92Df_qmBn4Di_o2uUZW_FBd1CQt8ErN0iZWyWDECkd1pfJny1Dm0fOxPCd52Yfym2Qg4RXs3P0-m9-AvXxMiUdBLZZMq_QCDrwXppzBacWQG9ETlnSrHQTCGSE"/>
+<h3 class="font-headline-md text-headline-md text-on-surface">Sarah Jenkins</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">VP of Marketing</p>
+<p class="font-label-md text-label-md text-primary mt-1">TechFlow Inc.</p>
+</div>
+<!-- Status Banner -->
+<div class="bg-surface-container-low rounded-xl p-md flex items-center justify-between border border-outline-variant">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs uppercase tracking-wider">Current Status</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#0F766E]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface">Checked-in (10:42 AM)</span>
+</div>
+</div>
+<button class="bg-surface-container-highest text-on-surface border border-outline-variant font-label-sm text-label-sm px-sm py-xs rounded-lg hover:bg-surface-variant transition-colors">
+                        Undo
+                    </button>
+</div>
+<!-- Info Grid -->
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Ticket Type</p>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[#9333EA] text-[16px]">star</span>
+                             VIP Access
+                        </p>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Table Assignment</p>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold">Table 12</p>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant col-span-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Contact Information</p>
+<p class="font-body-sm text-body-sm text-on-surface mb-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span>
+                            sarah.j@techflow.inc
+                        </p>
+<p class="font-body-sm text-body-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">phone</span>
+                            +1 (555) 019-2834
+                        </p>
+</div>
+</div>
+<!-- Notes Section -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-sm">Internal Notes</p>
+<p class="font-body-sm text-body-sm text-on-surface">Dietary restrictions: Gluten-free. Needs accessibility seating near the main stage.</p>
+</div>
+</div>
+<!-- Panel Footer Actions -->
+<div class="p-lg border-t border-outline-variant bg-surface-container-lowest flex gap-md">
+<button class="flex-1 bg-surface border border-outline-variant text-on-surface font-label-md text-label-md px-md py-sm rounded-lg hover:bg-surface-container-low transition-colors text-center">
+                    Edit Details
+                </button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md px-md py-sm rounded-lg hover:opacity-90 transition-opacity text-center flex justify-center items-center gap-sm shadow-md">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+                    Check-in
+                </button>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar for Mobile (Hidden on Tablet/Desktop) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe bg-surface shadow-[0_-1px_3px_rgba(0,0,0,0.1)] h-20">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high rounded-xl" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1.5 scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label-sm text-label-sm mt-1">Records</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high rounded-xl" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-sm text-label-sm mt-1">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high rounded-xl" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-label-sm mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high rounded-xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

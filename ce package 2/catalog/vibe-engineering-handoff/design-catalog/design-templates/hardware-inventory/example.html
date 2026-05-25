@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Hardware Inventory - ITAM Command</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-surface-variant": "#45464d",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#316bf3",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "primary-container": "#131b2e",
+                        "surface-variant": "#e0e3e5",
+                        "secondary": "#0051d5",
+                        "outline-variant": "#c6c6cd",
+                        "primary": "#000000",
+                        "on-secondary-container": "#fefcff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "outline": "#76777d",
+                        "tertiary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#389189",
+                        "on-primary-container": "#7c839b",
+                        "inverse-surface": "#2d3133",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-tint": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-container-high": "#e6e8ea",
+                        "background": "#f7f9fb",
+                        "tertiary-container": "#00201d",
+                        "surface-dim": "#d8dadc",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#bec6e0",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["IBM Plex Sans"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["IBM Plex Sans"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["IBM Plex Sans"],
+                        "label-md": ["Inter"],
+                        "metric-md": ["IBM Plex Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "metric-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container overflow-hidden">
+<img alt="Workspace Selector" class="w-full h-full object-cover" data-alt="A professional headshot of a diverse IT professional with a modern corporate background. The lighting is bright and clean, reflecting a high-end office environment with soft blue and white highlights. The image quality is sharp and high-definition, consistent with a premium enterprise application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmkfEEHkYOMDqAGgaJWbkBx8T4gINEakz2UEXErc7iWJiP2f8AAerdiBV1AlU-5aABuJELzyJobRUVjAvrEdb-Zhb-TpGPjebgtkZF6OXmty_8993B85lqqrcnq-7z7cMhNlwIygZXWsvpiLUfoEboRsfrbDNO27RqK3Ki2Eb18hRB5fGtSluzcD9UIIgYjG6luL7ju82RFdJIhzjbHDC9M58siKtlcggEQqBFNpLxBtC00Xwug5DWr_xQWbeq8i57oRdeqcVti5o"/>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">ITAM Command</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">notifications</span>
+</button>
+</header>
+<main class="pt-20 pb-40 px-margin-mobile">
+<!-- itamHeader -->
+<section class="mb-6">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile mb-4">Hardware Assets</h1>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl pl-12 pr-4 py-3 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="Search by ID, User, or Location" type="text"/>
+</div>
+</section>
+<!-- Filter chips -->
+<section class="flex gap-2 overflow-x-auto custom-scrollbar mb-6 pb-2 -mx-margin-mobile px-margin-mobile">
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-label-md whitespace-nowrap">All</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md whitespace-nowrap border border-outline-variant">Assigned</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md whitespace-nowrap border border-outline-variant">In Stock</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md whitespace-nowrap border border-outline-variant">Refresh Due</button>
+</section>
+<!-- itamAssetCard List -->
+<div class="space-y-4">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm active:scale-95 transition-transform duration-150">
+<div class="flex justify-between items-start mb-3">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[28px]">laptop_mac</span>
+</div>
+<span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full font-label-md">Assigned</span>
+</div>
+<h3 class="font-headline-md-mobile text-headline-md-mobile mb-1">MacBook Pro 14"</h3>
+<code class="text-on-surface-variant text-[13px] tabular-nums block mb-4">AST-LAP-2026-88421</code>
+<div class="flex items-center gap-3 pt-3 border-t border-outline-variant/30">
+<img alt="Priya Nair" class="w-6 h-6 rounded-full" data-alt="A portrait of an Indian woman in a professional business setting. The background is a minimalist tech office with soft natural lighting. The overall mood is modern, clean, and corporate, featuring a palette of whites and cool grays to match a light-mode IT management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA-rB-JqY9T_u4bz2ifrLblYDGvgMtKbvCRPKVDGRGH_ZsuoJIhdECtMG2ont7o_JkYngr8KY7CfYIFuGgWaP3JNlBHs7rc4y5YA7k6KsfKHQczPr3JXQX_efQH2hMA9c3-d4pfq60D8Lv-q4SUVZDNDeQayDWZRx6kjwNQ8aUT86ZGMT-4Y7Zs2udiy7LA8wQ_iS4viPmNqu46SjbNUReXwrqrj5ZrtsncRf4xyuynJ4vj6hfTRJPtyOghZlhPsSup_prqRbwZtI"/>
+<div class="flex flex-col">
+<span class="text-body-md font-medium">Priya Nair</span>
+<span class="text-label-md text-outline">Bengaluru</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm active:scale-95 transition-transform duration-150">
+<div class="flex justify-between items-start mb-3">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[28px]">laptop_windows</span>
+</div>
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full font-label-md">Refresh Due</span>
+</div>
+<h3 class="font-headline-md-mobile text-headline-md-mobile mb-1">Dell Latitude 7440</h3>
+<code class="text-on-surface-variant text-[13px] tabular-nums block mb-4">AST-LAP-2026-88444</code>
+<div class="flex items-center gap-3 pt-3 border-t border-outline-variant/30">
+<img alt="Karthik Menon" class="w-6 h-6 rounded-full" data-alt="A portrait of a male IT executive with a professional, confident expression. The background shows a high-tech control room with soft bokeh lighting. The visual style is crisp and corporate, utilizing professional photography techniques to highlight detail in a modern workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrWvqWD3rzwJqhTPO_pO0-u1wqJW36wbzcEdX42LBiwdQBXgl3tpaOXlm3c3bf8fzlvNdLRZMuCtJTUoREj_ZRh2-OBL3L1nnHqZaC_RSyDKJ0kEJZa8zRkpE5rma3U0iv6tTmIcQf69Dikr6xVxwU57zhu0WCr6x8thKj_tsRBrYA6jolKuccW-Ce0efJxJrTh6T47qTr3c0FM6tZOGxscw0vs6rP1SKFlgZ2kEoaEGgbqD5SiBgPWznRQpdnSz7zl73-vUObcJY"/>
+<div class="flex flex-col">
+<span class="text-body-md font-medium">Karthik Menon</span>
+<span class="text-label-md text-outline">Remote</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm active:scale-95 transition-transform duration-150">
+<div class="flex justify-between items-start mb-3">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[28px]">smartphone</span>
+</div>
+<span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full font-label-md">Assigned</span>
+</div>
+<h3 class="font-headline-md-mobile text-headline-md-mobile mb-1">iPhone 15</h3>
+<code class="text-on-surface-variant text-[13px] tabular-nums block mb-4">AST-MOB-2026-11820</code>
+<div class="flex items-center gap-3 pt-3 border-t border-outline-variant/30">
+<img alt="Meera Iyer" class="w-6 h-6 rounded-full" data-alt="A professional portrait of a female manager in a modern, brightly lit office environment. The style is minimalist and high-end, with a soft-focus background of glass partitions and greenery, creating a clean light-mode aesthetic for a sophisticated software platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZtlPH4-XCq31nJI3r1O7RhY7YBIObEpY759FUnuYlfrikDYasvJkRaBWy_cIbkZLcCKkm9bgDnEx0efS0lEBpWk12xLVtnuxBVxvhJCPo7jORH9r09Z_aD_WIE7gN6BDE5eU_D8KIBdyy8Y0LiULYbPUKimwPTOW2qepcmxQWR2wGf9O9VuiARjwehQd2sbuGDgVlKyCmt5OqN2LSjlmevr6o_MFfbQtvw2CdnGYPD6SX5GOIYZC9zfUuD5wYHlD89ZAc9jvkJVo"/>
+<div class="flex flex-col">
+<span class="text-body-md font-medium">Meera Iyer</span>
+<span class="text-label-md text-outline">Mumbai</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- itamActionPanel (Sticky bottom) -->
+<div class="fixed bottom-20 left-0 w-full px-margin-mobile z-40">
+<button class="w-full bg-primary text-on-primary py-4 rounded-2xl flex items-center justify-center gap-3 shadow-2xl active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-headline-md text-headline-md">Scan Barcode</span>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile pt-2 pb-safe bg-surface-container dark:bg-inverse-surface border-t border-outline-variant dark:border-outline shadow-lg rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant py-1 hover:text-secondary dark:hover:text-secondary-fixed cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 Active: translate-y-[-2px] transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant py-1 hover:text-secondary dark:hover:text-secondary-fixed cursor-pointer">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md text-label-md">Software</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant py-1 hover:text-secondary dark:hover:text-secondary-fixed cursor-pointer">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-md text-label-md">Scan</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant py-1 hover:text-secondary dark:hover:text-secondary-fixed cursor-pointer">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-label-md">More</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for chips
+        const chips = document.querySelectorAll('section.flex button');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-primary', 'text-on-primary');
+                    c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                });
+                chip.classList.add('bg-primary', 'text-on-primary');
+                chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            });
+        });
+
+        // Atmospheric touch: Parallax effect on asset cards
+        document.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.bg-surface-container-lowest');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const opacity = Math.max(0.7, 1 - Math.abs(rect.top - 200) / 1000);
+                card.style.opacity = opacity;
+            });
+        });
+    </script>
+</body></html>

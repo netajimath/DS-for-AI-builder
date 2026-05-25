@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Apply for Birth Certificate - Applicant Information</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#001946",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-tint": "#0053db",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-secondary-container": "#006077",
+                        "secondary-container": "#76dcff",
+                        "secondary-fixed": "#b7eaff",
+                        "on-tertiary-fixed": "#0f0069",
+                        "inverse-surface": "#142e63",
+                        "surface": "#faf8ff",
+                        "background": "#faf8ff",
+                        "on-surface": "#001946",
+                        "surface-variant": "#dae2ff",
+                        "on-tertiary-container": "#f2eeff",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary": "#006780",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#5d55f3",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-fixed-variant": "#004e61",
+                        "surface-dim": "#ced9ff",
+                        "surface-container-low": "#f2f3ff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary-container": "#2563eb",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#6cd3f7",
+                        "surface-bright": "#faf8ff",
+                        "tertiary": "#4338d9",
+                        "outline": "#737686",
+                        "primary": "#004ac6",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed-variant": "#3323cc",
+                        "surface-container-highest": "#dae2ff",
+                        "tertiary-fixed": "#e2dfff",
+                        "on-secondary-fixed": "#001f28",
+                        "outline-variant": "#c3c6d7",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed-dim": "#c3c0ff",
+                        "on-primary-fixed": "#00174b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "max-width": "1200px",
+                        "margin-desktop": "auto",
+                        "md": "24px",
+                        "xs": "8px",
+                        "base": "4px",
+                        "sm": "16px",
+                        "xl": "48px",
+                        "lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    },
+                    "boxShadow": {
+                        'level1': '0 4px 15px rgba(0, 25, 70, 0.05)',
+                        'level2': '0 8px 25px rgba(0, 25, 70, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .input-glow:focus {
+            box-shadow: 0 0 0 3px rgba(0, 74, 198, 0.15); /* Primary color at 15% */
+            border-color: #004ac6;
+        }
+        /* Custom scrollbar for subtle look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #faf8ff; }
+        ::-webkit-scrollbar-thumb { background: #c3c6d7; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #737686; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md antialiased flex flex-col min-h-screen">
+<!-- TopNavBar Shared Component -->
+<header class="bg-surface/70 backdrop-blur-md dark:bg-inverse-surface/70 border-b border-outline-variant/30 shadow-sm docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-gutter max-w-max-width mx-auto py-3">
+<div class="flex items-center gap-6">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight" href="#">GovConnect</a>
+<nav class="hidden md:flex gap-6 ml-8">
+<!-- Nav Item 1 -->
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 dark:hover:bg-surface-variant/20 duration-200 px-2 py-1 rounded-md" href="#">Services</a>
+<!-- Nav Item 2 (Active) -->
+<a class="font-label-md text-label-md text-primary dark:text-inverse-primary font-bold border-b-2 border-primary pb-1 active:scale-95 duration-100 ease-in-out" href="#">Applications</a>
+<!-- Nav Item 3 -->
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 dark:hover:bg-surface-variant/20 duration-200 px-2 py-1 rounded-md" href="#">News</a>
+<!-- Nav Item 4 -->
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 dark:hover:bg-surface-variant/20 duration-200 px-2 py-1 rounded-md" href="#">Help</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full text-label-md border-none focus:ring-2 focus:ring-primary/20 w-64 text-on-surface" placeholder="Search GovConnect..." type="text"/>
+</div>
+<button aria-label="Language" class="p-2 text-on-surface-variant hover:bg-surface-container-high/50 rounded-full transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button aria-label="Notifications" class="p-2 text-on-surface-variant hover:bg-surface-container-high/50 rounded-full transition-all duration-200 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30 hover:ring-2 ring-primary ring-offset-2 transition-all">
+<img alt="Citizen profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMg_H7Ce6bGgGq2OlpGh9-832siMhdWW2j5dzbWvCO2uOGKQLSnH-2xM0GJ7dXkT180M8W-u_oKZ7F0k5NK_WOaCelC4i1Y-gY68zFVJiMndTCfMpehVsa-Q4COhEtqbuADaRcuFJzB1G_iQ-2aqJEboOErCg_XJeM7KZTbBVS-U0VKms6bk37rHQylcxzsQ0134rJs6nRRHjtEedzfAPg47ETQwpNdPllXMBCeRTEBbqkrFmMaHHsY6RBsPnr_hObcdK_STFYTxE"/>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full max-w-max-width mx-auto px-margin-mobile md:px-gutter py-lg flex flex-col gap-lg">
+<!-- Application Header -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-primary hover:underline" href="#">Applications</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<a class="hover:text-primary hover:underline" href="#">Vital Records</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-on-surface font-medium">Birth Certificate</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Apply for Birth Certificate</h1>
+</div>
+<!-- Progress Stepper -->
+<div class="w-full py-4 mb-4">
+<div class="flex items-center justify-between relative">
+<!-- Progress Line Background -->
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-surface-container z-0 rounded-full"></div>
+<!-- Progress Line Active -->
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-[12%] h-1 bg-primary z-0 rounded-full"></div>
+<!-- Step 1: Active -->
+<div class="relative z-10 flex flex-col items-center gap-2 w-24">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md font-bold shadow-sm">1</div>
+<span class="font-label-sm text-label-sm text-primary text-center">Applicant Info</span>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center gap-2 w-24 opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-md">2</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-center">Child Details</span>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center gap-2 w-24 opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-md">3</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-center">Location</span>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center gap-2 w-24 opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-md">4</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-center">Documents</span>
+</div>
+<!-- Step 5 -->
+<div class="relative z-10 flex flex-col items-center gap-2 w-24 opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-md">5</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-center">Verification</span>
+</div>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Main Content (Left) -->
+<div class="md:col-span-8 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl shadow-level1 p-md md:p-lg border border-outline-variant/20 flex flex-col gap-6">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Applicant Information</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Please provide the details of the person requesting the birth certificate. This must match your official ID.</p>
+</div>
+<form class="flex flex-col gap-5">
+<!-- Name Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="firstName">First Name <span class="text-error">*</span></label>
+<input class="rounded-lg border-outline-variant/60 bg-surface text-on-surface py-2.5 px-3 input-glow transition-all" id="firstName" placeholder="e.g. Jane" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="lastName">Last Name <span class="text-error">*</span></label>
+<input class="rounded-lg border-outline-variant/60 bg-surface text-on-surface py-2.5 px-3 input-glow transition-all" id="lastName" placeholder="e.g. Doe" required="" type="text"/>
+</div>
+</div>
+<!-- Middle Name (Optional) -->
+<div class="flex flex-col gap-1.5 w-full sm:w-1/2 pr-0 sm:pr-2.5">
+<label class="font-label-md text-label-md text-on-surface" for="middleName">Middle Name <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+<input class="rounded-lg border-outline-variant/60 bg-surface text-on-surface py-2.5 px-3 input-glow transition-all" id="middleName" type="text"/>
+</div>
+<!-- Relationship Dropdown -->
+<div class="flex flex-col gap-1.5 w-full">
+<label class="font-label-md text-label-md text-on-surface" for="relationship">Relationship to Child <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full rounded-lg border-outline-variant/60 bg-surface text-on-surface py-2.5 pl-3 pr-10 appearance-none input-glow transition-all" id="relationship" required="">
+<option disabled="" selected="" value="">Select relationship</option>
+<option value="parent">Parent</option>
+<option value="legal_guardian">Legal Guardian</option>
+<option value="self">Self (Applicant is the subject)</option>
+<option value="other">Other</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Date of Birth -->
+<div class="flex flex-col gap-1.5 w-full sm:w-1/2 pr-0 sm:pr-2.5">
+<label class="font-label-md text-label-md text-on-surface" for="dob">Applicant Date of Birth <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full rounded-lg border-outline-variant/60 bg-surface text-on-surface py-2.5 pl-3 pr-10 input-glow transition-all" id="dob" required="" type="date"/>
+<!-- Custom icon overlay (optional, since native date picker has one, but good for styling) -->
+</div>
+</div>
+<hr class="border-outline-variant/30 my-2"/>
+<h3 class="font-label-md text-label-md text-on-surface font-bold">Mailing Address</h3>
+<p class="font-body-md text-sm text-on-surface-variant -mt-3">Where should we send the physical certificate?</p>
+<!-- Address Autocomplete -->
+<div class="flex flex-col gap-1.5 w-full">
+<label class="font-label-md text-label-md text-on-surface" for="address">Search Address <span class="text-error">*</span></label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">location_on</span>
+<input class="w-full rounded-lg border-outline-variant/60 bg-surface text-on-surface py-2.5 pl-10 pr-3 input-glow transition-all" id="address" placeholder="Start typing your address..." required="" type="text"/>
+</div>
+<div class="mt-2 text-right">
+<button class="font-label-sm text-primary hover:underline" type="button">Enter address manually</button>
+</div>
+</div>
+</form>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col-reverse sm:flex-row justify-between items-center gap-4 mt-2">
+<button class="w-full sm:w-auto px-6 py-2.5 rounded-lg border-2 border-secondary-container bg-surface text-primary font-label-md font-bold hover:bg-secondary-container/10 transition-colors focus:ring-2 focus:ring-primary/20" type="button">
+                        Save and continue later
+                    </button>
+<button class="w-full sm:w-auto px-8 py-2.5 rounded-lg bg-primary text-on-primary font-label-md font-bold shadow-sm hover:bg-primary-fixed-variant transition-colors hover:shadow-md focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+                        Continue
+                    </button>
+</div>
+</div>
+<!-- Sidebar (Right) -->
+<div class="md:col-span-4">
+<div class="sticky top-24 flex flex-col gap-4">
+<!-- Help Panel Card -->
+<div class="bg-surface-container-low rounded-xl p-md border border-outline-variant/20 shadow-level1">
+<div class="flex items-center gap-2 mb-4 text-secondary">
+<span class="material-symbols-outlined">info</span>
+<h3 class="font-headline-md text-lg text-on-surface font-semibold">Application Guide</h3>
+</div>
+<!-- Checklist -->
+<div class="mb-6">
+<h4 class="font-label-md text-label-md text-on-surface font-bold mb-3 border-b border-outline-variant/20 pb-1">Required Documents Ahead</h4>
+<ul class="flex flex-col gap-3 font-body-md text-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">check_circle</span>
+<span>Valid Government ID (Driver's License, Passport)</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">check_circle</span>
+<span>Proof of relationship (if applicable)</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">check_circle</span>
+<span>Payment method ($25.00 base fee)</span>
+</li>
+</ul>
+</div>
+<!-- Fees -->
+<div class="mb-6 bg-surface p-3 rounded-lg border border-outline-variant/30">
+<h4 class="font-label-md text-label-md text-on-surface font-bold mb-1">Estimated Fees</h4>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Standard Copy</span>
+<span class="font-semibold text-on-surface">$25.00</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1 italic">Additional copies $15.00 each.</p>
+</div>
+<!-- Support -->
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold mb-2">Need Help?</h4>
+<button class="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg bg-surface-variant/50 hover:bg-surface-variant text-primary font-label-md transition-colors border border-outline-variant/20">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+                                Live Support Chat
+                            </button>
+</div>
+</div>
+<!-- Security Badge -->
+<div class="flex items-center justify-center gap-2 text-on-surface-variant/80 text-xs py-2">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Your data is encrypted and secure.</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Shared Component (Hidden on Desktop) -->
+<nav class="bg-surface dark:bg-inverse-surface border-t border-outline-variant/20 shadow-[0_-4px_15px_rgba(0,25,70,0.05)] docked full-width bottom-0 rounded-t-xl fixed left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/30 p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm-mobile text-label-sm-mobile mt-1">Home</span>
+</a>
+<!-- Services (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1.5 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view" data-weight="fill" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-sm-mobile text-label-sm-mobile font-bold mt-0.5">Services</span>
+</a>
+<!-- Status -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/30 p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm-mobile text-label-sm-mobile mt-1">Status</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/30 p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm-mobile text-label-sm-mobile mt-1">Profile</span>
+</a>
+</nav>
+<!-- Footer Shared Component -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant/30 full-width mt-auto">
+<div class="w-full py-xl px-margin-mobile md:px-gutter max-w-max-width mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="font-headline-md text-headline-md text-on-surface-variant mb-4 md:mb-0">
+                GovConnect
+            </div>
+<nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4 md:mb-0">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded px-1" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded px-1" href="#">Accessibility Statement</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded px-1" href="#">Terms of Use</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded px-1" href="#">Contact Registry</a>
+</nav>
+<div class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface text-center md:text-right text-sm text-on-surface-variant/80">
+                © 2024 Digital Governance Bureau. All public services are secured and verified.
+            </div>
+</div>
+</footer>
+</body></html>

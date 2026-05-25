@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editorial Desk - Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "surface-tint": "#575e70",
+                    "on-surface-variant": "#45464c",
+                    "on-background": "#1b1b1d",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#fcf8fa",
+                    "tertiary-container": "#410002",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#eae7e9",
+                    "on-primary-fixed": "#141b2b",
+                    "primary-fixed-dim": "#c0c6db",
+                    "inverse-primary": "#c0c6db",
+                    "on-secondary-fixed": "#001551",
+                    "secondary-fixed": "#dce1ff",
+                    "inverse-surface": "#303031",
+                    "primary-fixed": "#dce2f7",
+                    "on-surface": "#1b1b1d",
+                    "secondary": "#1d4ed8",
+                    "on-tertiary-fixed-variant": "#93000b",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#7d8497",
+                    "surface-variant": "#e5e2e3",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e5e2e3",
+                    "primary": "#000000",
+                    "inverse-on-surface": "#f3f0f1",
+                    "on-tertiary-container": "#f63a35",
+                    "surface-dim": "#dcd9db",
+                    "tertiary-fixed-dim": "#ffb4ab",
+                    "tertiary-fixed": "#ffdad6",
+                    "background": "#fcf8fa",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "primary-container": "#141b2b",
+                    "surface-container-low": "#f6f3f4",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#f0edee",
+                    "tertiary": "#000000",
+                    "surface": "#fcf8fa",
+                    "outline": "#76777d",
+                    "on-secondary-container": "#fffbff",
+                    "secondary-container": "#4069f2",
+                    "on-tertiary-fixed": "#410002",
+                    "on-primary-fixed-variant": "#404758"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "64px",
+                    "margin-desktop": "64px",
+                    "sm": "12px",
+                    "lg": "40px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "xs": "8px",
+                    "base": "4px",
+                    "md": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": [
+                            "Newsreader"
+                    ],
+                    "masthead": [
+                            "Newsreader"
+                    ],
+                    "metadata": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-md": [
+                            "Newsreader"
+                    ],
+                    "ui-body": [
+                            "Inter"
+                    ],
+                    "label-caps": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Newsreader"
+                    ],
+                    "article-body": [
+                            "Newsreader"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "34px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "masthead": [
+                            "48px",
+                            {
+                                    "lineHeight": "52px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "metadata": [
+                            "13px",
+                            {
+                                    "lineHeight": "18px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "30px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "ui-body": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "36px",
+                            {
+                                    "lineHeight": "44px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "article-body": [
+                            "20px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        /* Base Styles & Utility overrides */
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Ambient Shadows & Hairlines */
+        .ambient-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hairline-border {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .hairline-b {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .hairline-t {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        /* Breaking Animation */
+        @keyframes pulse-crimson {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .animate-pulse-crimson {
+            animation: pulse-crimson 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        /* Modal Transitions */
+        .sheet-enter {
+            transform: translateY(100%);
+        }
+        .sheet-enter-active {
+            transform: translateY(0);
+            transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sheet-exit {
+            transform: translateY(0);
+        }
+        .sheet-exit-active {
+            transform: translateY(100%);
+            transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .overlay-enter {
+            opacity: 0;
+        }
+        .overlay-enter-active {
+            opacity: 1;
+            transition: opacity 300ms ease-out;
+        }
+        .overlay-exit {
+            opacity: 1;
+        }
+        .overlay-exit-active {
+            opacity: 0;
+            transition: opacity 200ms ease-in;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen pb-[80px]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant/15 flex justify-between items-center px-margin-mobile py-sm md:hidden">
+<button aria-label="Menu" class="text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<div class="font-masthead text-headline-md text-primary font-bold tracking-tight">Editorial Desk</div>
+<button aria-label="Settings" class="text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[64px] px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto md:pt-[100px]">
+<!-- Welcome & Date -->
+<div class="py-md">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-base">Good morning, Editor.</h1>
+<p class="font-metadata text-metadata text-on-surface-variant uppercase tracking-wider">Thursday, October 26 · 4 pending actions</p>
+</div>
+<!-- Dashboard Summary Cards (Bento style) -->
+<section class="grid grid-cols-2 gap-sm mb-lg">
+<!-- Review Card -->
+<div class="bg-surface-container-low rounded-lg p-sm hairline-border flex flex-col justify-between aspect-square">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">rate_review</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Queue</span>
+</div>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary">12</div>
+<div class="font-ui-body text-ui-body text-on-surface-variant text-sm">Articles in review</div>
+</div>
+</div>
+<!-- Breaking Card -->
+<div class="bg-surface-container-low rounded-lg p-sm hairline-border flex flex-col justify-between aspect-square">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-error animate-pulse-crimson" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Live</span>
+</div>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-error">2</div>
+<div class="font-ui-body text-ui-body text-on-surface-variant text-sm">Breaking updates</div>
+</div>
+</div>
+<!-- Comments Card (Spans full width) -->
+<div class="col-span-2 bg-surface-container-lowest rounded-lg p-sm hairline-border flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed" style="font-variation-settings: 'FILL' 1;">forum</span>
+</div>
+<div>
+<div class="font-ui-body text-ui-body font-semibold text-primary">48 Comments</div>
+<div class="font-metadata text-metadata text-on-surface-variant">5 require moderation</div>
+</div>
+</div>
+<button class="text-secondary font-label-caps text-label-caps uppercase tracking-wider">Review</button>
+</div>
+</section>
+<!-- Breaking Ticker Manager (Mobile Simplified) -->
+<section class="mb-lg">
+<div class="flex justify-between items-center mb-sm">
+<h2 class="font-headline-md text-headline-md text-primary">Live Ticker</h2>
+<button class="text-secondary font-label-caps text-label-caps uppercase flex items-center gap-base">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Alert
+                </button>
+</div>
+<div class="bg-surface-container rounded-lg p-sm hairline-border">
+<div class="flex items-start gap-sm mb-sm hairline-b pb-sm">
+<span class="font-metadata text-metadata text-error bg-error-container px-2 py-1 rounded">LIVE</span>
+<p class="font-ui-body text-ui-body text-on-surface">Central Bank announces unexpected interest rate hike of 0.5%.</p>
+<button class="text-on-surface-variant ml-auto"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<div class="flex items-start gap-sm">
+<span class="font-metadata text-metadata text-on-surface-variant bg-surface-variant px-2 py-1 rounded">10m ago</span>
+<p class="font-ui-body text-ui-body text-on-surface-variant">Market futures rally following tech sector earnings reports.</p>
+<button class="text-on-surface-variant ml-auto"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</div>
+</section>
+<!-- Editorial Queue (Scannable Cards) -->
+<section class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-primary mb-sm">Editorial Queue</h2>
+<div class="space-y-sm">
+<!-- Queue Item 1 -->
+<div class="bg-surface-container-lowest hairline-border rounded-lg p-sm flex flex-col gap-sm" onclick="openActionSheet()">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-wider">Politics · Opinion</span>
+<span class="font-metadata text-metadata text-on-surface-variant flex items-center gap-base">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 2h
+                        </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary leading-tight">The Subtle Shift in Urban Policy Debates</h3>
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden">
+<!-- Placeholder avatar -->
+<div class="w-full h-full bg-primary-fixed-dim"></div>
+</div>
+<span class="font-metadata text-metadata text-on-surface-variant">By J. Doe</span>
+</div>
+<div class="flex justify-end pt-xs hairline-t mt-xs">
+<span class="font-label-caps text-label-caps text-secondary flex items-center gap-base">Review Draft <span class="material-symbols-outlined text-[16px]">chevron_right</span></span>
+</div>
+</div>
+<!-- Queue Item 2 -->
+<div class="bg-surface-container-lowest hairline-border rounded-lg p-sm flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-wider">Technology</span>
+<span class="font-metadata text-metadata text-on-surface-variant flex items-center gap-base">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 4h
+                        </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary leading-tight">AI Regulation Framework Proposed in EU</h3>
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden">
+<div class="w-full h-full bg-secondary-fixed-dim"></div>
+</div>
+<span class="font-metadata text-metadata text-on-surface-variant">By M. Smith</span>
+</div>
+<div class="flex justify-end pt-xs hairline-t mt-xs">
+<span class="font-label-caps text-label-caps text-secondary flex items-center gap-base">Review Draft <span class="material-symbols-outlined text-[16px]">chevron_right</span></span>
+</div>
+</div>
+</div>
+</section>
+<!-- Moderation Queue (Comments) -->
+<section class="mb-xl">
+<h2 class="font-headline-md text-headline-md text-primary mb-sm">Recent Comments</h2>
+<div class="space-y-sm">
+<div class="bg-surface-container-low rounded-lg p-sm hairline-border">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-ui-body text-ui-body font-semibold text-primary">User1234</span>
+<span class="font-metadata text-metadata text-error flex items-center gap-base"><span class="material-symbols-outlined text-[14px]">flag</span> Flagged</span>
+</div>
+<p class="font-ui-body text-ui-body text-on-surface-variant mb-sm">This analysis completely misses the point regarding the economic impact on local businesses...</p>
+<div class="flex gap-sm">
+<button class="flex-1 py-2 border border-secondary text-secondary font-label-caps text-label-caps rounded uppercase tracking-wider text-center">Hide</button>
+<button class="flex-1 py-2 bg-secondary text-on-secondary font-label-caps text-label-caps rounded uppercase tracking-wider text-center">Approve</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface border-t border-outline-variant/15 flex justify-around items-center pt-xs pb-safe px-base md:hidden pb-sm">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors py-1 w-16" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">today</span>
+<span class="font-label-caps text-label-caps text-[10px]">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors py-1 w-16" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">menu_book</span>
+<span class="font-label-caps text-label-caps text-[10px]">Sections</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors py-1 w-16" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">bookmark</span>
+<span class="font-label-caps text-label-caps text-[10px]">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors py-1 w-16" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">notifications_active</span>
+<span class="font-label-caps text-label-caps text-[10px]">Alerts</span>
+</a>
+<!-- Active Admin Tab -->
+<a class="flex flex-col items-center justify-center text-secondary py-1 w-16" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="font-label-caps text-label-caps text-[10px]">Account</span>
+</a>
+</nav>
+<!-- Article Action Sheet Overlay & Modal -->
+<div class="fixed inset-0 bg-primary/40 z-[60] hidden opacity-0 transition-opacity duration-300" id="actionSheetOverlay" onclick="closeActionSheet()"></div>
+<div class="fixed bottom-0 left-0 w-full bg-surface rounded-t-xl z-[70] transform translate-y-full transition-transform duration-300 ease-out ambient-shadow pb-xl px-margin-mobile pt-sm hidden" id="actionSheet">
+<div class="w-12 h-1 bg-outline-variant/50 rounded-full mx-auto mb-md"></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Action Required</h3>
+<p class="font-ui-body text-ui-body text-on-surface-variant mb-md">"The Subtle Shift in Urban Policy Debates"</p>
+<div class="flex flex-col gap-sm">
+<button class="w-full py-3 bg-secondary text-on-secondary font-label-caps text-label-caps rounded uppercase tracking-wider flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">publish</span> Approve for Publish
+            </button>
+<button class="w-full py-3 border border-outline text-on-surface font-label-caps text-label-caps rounded uppercase tracking-wider flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">edit_note</span> Request Changes
+            </button>
+<button class="w-full py-3 text-error font-label-caps text-label-caps rounded uppercase tracking-wider flex justify-center items-center gap-xs mt-sm" onclick="closeActionSheet()">
+                Cancel
+            </button>
+</div>
+</div>
+<script>
+        const overlay = document.getElementById('actionSheetOverlay');
+        const sheet = document.getElementById('actionSheet');
+
+        function openActionSheet() {
+            overlay.classList.remove('hidden');
+            sheet.classList.remove('hidden');
+            
+            // Trigger reflow
+            void overlay.offsetWidth;
+            
+            overlay.classList.remove('opacity-0');
+            sheet.classList.remove('translate-y-full');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeActionSheet() {
+            overlay.classList.add('opacity-0');
+            sheet.classList.add('translate-y-full');
+            document.body.style.overflow = '';
+            
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                sheet.classList.add('hidden');
+            }, 300); // match transition duration
+        }
+    </script>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

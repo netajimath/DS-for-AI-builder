@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ITAM Command - Hardware Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#389189",
+                      "tertiary-fixed": "#9cf2e8",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#eceef0",
+                      "on-secondary-container": "#fefcff",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "tertiary-fixed-dim": "#80d5cb",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "outline": "#76777d",
+                      "secondary-container": "#316bf3",
+                      "on-primary-container": "#7c839b",
+                      "on-surface": "#191c1e",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#565e74",
+                      "surface-container-high": "#e6e8ea",
+                      "tertiary-container": "#00201d",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-low": "#f2f4f6",
+                      "primary-container": "#131b2e",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#dbe1ff",
+                      "secondary": "#0051d5",
+                      "on-background": "#191c1e",
+                      "error": "#ba1a1a",
+                      "tertiary": "#000000",
+                      "surface-bright": "#f7f9fb",
+                      "inverse-primary": "#bec6e0",
+                      "primary": "#000000",
+                      "outline-variant": "#c6c6cd",
+                      "on-surface-variant": "#45464d",
+                      "inverse-surface": "#2d3133",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-error": "#ffffff",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-primary-fixed": "#131b2e",
+                      "primary-fixed": "#dae2fd",
+                      "on-tertiary-fixed": "#00201d",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "on-secondary-fixed": "#00174b",
+                      "surface-dim": "#d8dadc",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-primary": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "background": "#f7f9fb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "base": "4px",
+                      "unit": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-lg": ["IBM Plex Sans"],
+                      "headline-md": ["IBM Plex Sans"],
+                      "display-lg": ["IBM Plex Sans"],
+                      "body-md": ["Inter"],
+                      "metric-md": ["IBM Plex Sans"],
+                      "body-lg": ["Inter"],
+                      "mono": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "metric-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .glass-panel {
+            background: rgba(11, 16, 38, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .active-sidebar-link {
+            border-left: 3px solid #0051d5;
+            background: #dbe1ff;
+        }
+        .drawer-mask {
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .drawer-mask.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .detail-drawer {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .detail-drawer.open {
+            transform: translateX(0);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-surface font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Top Navigation -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">ITAM Command</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-label-md transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+                    Scan Barcode
+                </button>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed cursor-pointer p-2 hover:bg-surface-container-low rounded-full">notifications</span>
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-outline-variant" data-alt="A professional corporate headshot of a male executive in a well-tailored navy suit, set against a clean, softly blurred modern office interior. The lighting is crisp and cinematic, emphasizing authority and precision within a high-stakes IT infrastructure management environment. The aesthetic is clean, professional, and reflects a light-mode enterprise workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk8KbG4_EQhMFyI0_jXCRhh2Vsz-pkQM9_Y4k-USh6sx_BZ3f_wmMn0SD9Lgl7EJ2Qit5a12fwaYcO24yqMi2Hr9fYXesqrM071Hzsl7it31G_7tXKTjcChN7xNPL4Zu78mxxoTb1Z9GBvgroF5hV3WEN7iypL_0HT89qnvFiZucLcbtW5tuSfJERzES33T7TUaptA99Xz3kEGHRdymNQ7zI7aLwDoPETxXm77Dk2VgU2gERdfu9Znz-vncdG9_jwNwsMGtnXGbBM"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-16">
+<!-- Filter Sidebar -->
+<aside class="fixed left-0 w-[280px] h-[calc(100vh-64px)] bg-surface-container-lowest border-r border-outline-variant overflow-y-auto hidden lg:block">
+<div class="p-6">
+<p class="font-label-md text-on-surface-variant mb-6 uppercase tracking-wider">Inventory Filters</p>
+<!-- Filter Group -->
+<div class="space-y-6">
+<section>
+<h3 class="font-label-md text-on-surface mb-3 flex items-center justify-between">
+                            Asset Category
+                            <span class="material-symbols-outlined text-outline text-[18px]">expand_more</span>
+</h3>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded cursor-pointer transition-colors">
+<input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary w-4 h-4" type="checkbox"/>
+<span class="font-body-md">Laptops</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded cursor-pointer transition-colors">
+<input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary w-4 h-4" type="checkbox"/>
+<span class="font-body-md">Workstations</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded cursor-pointer transition-colors">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary w-4 h-4" type="checkbox"/>
+<span class="font-body-md">Mobile Devices</span>
+</label>
+</div>
+</section>
+<section>
+<h3 class="font-label-md text-on-surface mb-3 flex items-center justify-between">
+                            Status
+                        </h3>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded cursor-pointer transition-colors">
+<div class="w-2 h-2 rounded-full bg-on-tertiary-container"></div>
+<span class="font-body-md flex-1">Deployed</span>
+<span class="text-[10px] text-outline">128</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded cursor-pointer transition-colors">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-body-md flex-1">In Inventory</span>
+<span class="text-[10px] text-outline">45</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded cursor-pointer transition-colors">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="font-body-md flex-1">Broken</span>
+<span class="text-[10px] text-outline">4</span>
+</label>
+</div>
+</section>
+<section>
+<h3 class="font-label-md text-on-surface mb-3">Health Status</h3>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-on-tertiary-container" style="width: 85%"></div>
+<div class="h-full bg-error" style="width: 15%"></div>
+</div>
+<div class="mt-2 flex justify-between font-label-md text-[10px]">
+<span>85% Optimal</span>
+<span>15% Warning</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-[280px] p-margin-desktop bg-surface">
+<!-- Breadcrumbs & Search -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Hardware Inventory</h2>
+<p class="font-body-md text-on-surface-variant">Global corporate assets management dashboard</p>
+</div>
+<div class="flex gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 w-full md:w-64 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-secondary/20 outline-none font-body-md" placeholder="Search by Asset ID, Serial..." type="text"/>
+</div>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Asset Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">Asset ID</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">Name</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">Assigned To</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">Department</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">Status</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">Health</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">Warranty</th>
+<th class="px-4 py-3"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1: Selected State -->
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer bg-secondary-fixed/10" onclick="toggleDrawer()">
+<td class="px-4 py-4 font-mono text-secondary font-medium">AST-LAP-2026-88421</td>
+<td class="px-4 py-4">
+<div class="flex flex-col">
+<span class="font-body-md font-bold">MacBook Pro 14"</span>
+<span class="text-label-md text-outline">Apple M3 Pro, 32GB</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<img alt="Sarah Chen" class="w-8 h-8 rounded-full" data-alt="A close-up portrait of a male creative professional in a casual studio setting, featuring warm natural lighting. The subject has a confident and focused expression, reflecting high performance and reliability. The visual style is crisp, vibrant, and integrates seamlessly into a high-end enterprise software ecosystem with a modern light-mode palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAfKSYKGtuqXuY-QD6F1i20LfHcD_DvJ-YVKgmGA8b4qDSkScQ17WSwkdVHn-gAlAaBWOsDAZZn1bumdZTEyX_f2P5vitz4CQ0sq9xTM0Ar0Ut2v4aGzRXTEMuoOHmfIatx5osTmVLHX3cryt5essUgD-pJt5zRhH41VWavmgvMFUSEoEdTFX4zwbY5VW42rGx_z8M2I62YyNFJh4tjvlibZN39AL7hl79jf0wnzHICtJNBUCls2VdTpMcvJAiXajnl9G8z4nxDBQ"/>
+<span class="font-body-md">Sarah Chen</span>
+</div>
+</td>
+<td class="px-4 py-4 font-body-md">Product Design</td>
+<td class="px-4 py-4">
+<span class="px-3 py-1 rounded-full bg-on-tertiary-container/10 text-on-tertiary-container font-label-md text-[10px] uppercase">Deployed</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></div>
+<span class="font-label-md text-on-tertiary-container">98%</span>
+</div>
+</td>
+<td class="px-4 py-4 font-body-md">Oct 2026</td>
+<td class="px-4 py-4 text-right">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer" onclick="toggleDrawer()">
+<td class="px-4 py-4 font-mono text-on-surface-variant">AST-LAP-2026-88444</td>
+<td class="px-4 py-4">
+<div class="flex flex-col">
+<span class="font-body-md font-bold">Dell Latitude 7440</span>
+<span class="text-label-md text-outline">Intel i7, 16GB</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<img alt="Marcus Wright" class="w-8 h-8 rounded-full" data-alt="A professional portrait of a female software engineer, captured in a bright and airy modern tech campus environment. The image uses a clean light-mode aesthetic with soft highlights and high clarity, symbolizing professionalism and technical expertise in a contemporary corporate IT landscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPTCcNcJnuM7_sBMOhyt8oxYavB-mfJseuhz0n3fBMi76GAatQsd5iV6B_6EZ4fbpv_z7sXaErQkyXYtvalpxNcpXCTofIQRkD_zsY1ehmo2uapj0rEi8DRn9iDZbxIT3Jf6t3oc72H2nv7evY5_n3rBb8SlYhhmyNSHd6hhEWUjxGIrGsxTQUfLPXcmZOQHnOBt-MqffnoD0Lp-3UyrndSrldz_MbGvESBSbJHAp3oElfVaWBubbQ31XgB1mMuBrU6Z0rxSyBc4A"/>
+<span class="font-body-md">Marcus Wright</span>
+</div>
+</td>
+<td class="px-4 py-4 font-body-md">Engineering</td>
+<td class="px-4 py-4">
+<span class="px-3 py-1 rounded-full bg-secondary-container/10 text-secondary font-label-md text-[10px] uppercase">In Inventory</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></div>
+<span class="font-label-md text-on-tertiary-container">100%</span>
+</div>
+</td>
+<td class="px-4 py-4 font-body-md">Jan 2027</td>
+<td class="px-4 py-4 text-right">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer" onclick="toggleDrawer()">
+<td class="px-4 py-4 font-mono text-on-surface-variant">AST-MOB-2026-11820</td>
+<td class="px-4 py-4">
+<div class="flex flex-col">
+<span class="font-body-md font-bold">iPhone 15 Pro</span>
+<span class="text-label-md text-outline">Natural Titanium, 256GB</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-outline-variant flex items-center justify-center font-bold text-outline text-[10px]">JD</div>
+<span class="font-body-md">Jane Doe</span>
+</div>
+</td>
+<td class="px-4 py-4 font-body-md">Marketing</td>
+<td class="px-4 py-4">
+<span class="px-3 py-1 rounded-full bg-on-tertiary-container/10 text-on-tertiary-container font-label-md text-[10px] uppercase">Deployed</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+<span class="font-label-md text-error">72%</span>
+</div>
+</td>
+<td class="px-4 py-4 font-body-md">Nov 2025</td>
+<td class="px-4 py-4 text-right">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between bg-surface-container-low">
+<span class="font-label-md text-on-surface-variant">Showing 1-25 of 1,240 Assets</span>
+<div class="flex gap-2">
+<button class="p-2 rounded hover:bg-surface-container-high disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-2 rounded hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Detail Drawer Overlay -->
+<div class="drawer-mask fixed inset-0 bg-primary/20 backdrop-blur-sm z-[60] opacity-0" id="drawerMask" onclick="toggleDrawer()"></div>
+<!-- Detail Drawer -->
+<div class="detail-drawer fixed top-0 right-0 h-full w-full md:w-[500px] bg-surface-container-lowest z-[70] shadow-2xl border-l border-outline-variant overflow-y-auto" id="detailDrawer">
+<div class="p-6">
+<div class="flex justify-between items-start mb-8">
+<div>
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed-variant rounded-full font-label-md text-[10px] mb-2 inline-block">ASSET DETAILS</span>
+<h2 class="font-headline-md text-headline-md text-primary">MacBook Pro 14"</h2>
+<p class="font-mono text-on-surface-variant">AST-LAP-2026-88421</p>
+</div>
+<button class="p-2 hover:bg-surface-container-low rounded-full" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Quick Specs Bento -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="p-4 bg-surface-container rounded-xl border border-outline-variant">
+<p class="font-label-md text-outline mb-1">Status</p>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-on-tertiary-container"></div>
+<span class="font-body-md font-bold">Deployed</span>
+</div>
+</div>
+<div class="p-4 bg-surface-container rounded-xl border border-outline-variant">
+<p class="font-label-md text-outline mb-1">Health Score</p>
+<p class="font-metric-md text-on-tertiary-container">98%</p>
+</div>
+<div class="p-4 bg-surface-container rounded-xl border border-outline-variant col-span-2">
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-md text-outline mb-1">Current Holder</p>
+<p class="font-body-md font-bold">Sarah Chen</p>
+</div>
+<img alt="Sarah" class="w-12 h-12 rounded-full" data-alt="A professional close-up headshot of a user profile, styled for a corporate IT management system. The lighting is balanced and clear, emphasizing professionalism and high performance. The overall aesthetic is modern, high-tier, and integrates with a clean light-mode dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd8753UuhhCOUHKB8CFfN5eM1ZE-yohNw0KrCEgHK__ZM6W03biF4_z6fg_uXE3pM4K6pKG9zw2xLZvGhPVdImfV1aNK-3u8iYUl5qPBNsKESIpS2hbAjydOuf_MzGbxf31qjsQncjPnb-swIMnXvnMnn_zhlNX4YL9Y1C73wxiLn4JhGFwv3IuJmA0P4dfxIFVKZiKxKgtRIlq9Tm5-aAiLxW30_5WbpFm2O5Lv-CfkTSO-R8e9NbmEOnMyK7WaZYfo0966iZVgE"/>
+</div>
+</div>
+</div>
+<!-- Assignment History Timeline -->
+<div class="mb-10">
+<h3 class="font-label-md text-on-surface mb-4 uppercase tracking-widest">Lifecycle Timeline</h3>
+<div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-outline-variant">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[14px] text-secondary">assignment_ind</span>
+</div>
+<div>
+<p class="font-body-md font-bold">Assigned to Sarah Chen</p>
+<p class="font-label-md text-outline">Oct 12, 2023 • 09:42 AM</p>
+<p class="mt-1 font-body-md text-on-surface-variant italic">Reason: New Hire Onboarding (Employee ID: 4421)</p>
+</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[14px] text-outline">inventory_2</span>
+</div>
+<div>
+<p class="font-body-md font-bold">Added to Global Inventory</p>
+<p class="font-label-md text-outline">Oct 05, 2023 • 02:15 PM</p>
+<p class="mt-1 font-body-md text-on-surface-variant">Source: Apple Direct Procurement • PO #88921</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<button class="flex items-center justify-center gap-2 px-6 py-3 border border-outline text-on-surface rounded-xl font-label-md hover:bg-surface-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+                    Edit Asset
+                </button>
+<button class="flex items-center justify-center gap-2 px-6 py-3 bg-primary text-on-primary rounded-xl font-label-md hover:opacity-90 transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined text-[20px]">transfer_within_a_station</span>
+                    Reassign
+                </button>
+</div>
+</div>
+</div>
+<!-- Bottom Nav (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile pt-2 pb-safe bg-surface-container border-t border-outline-variant shadow-lg">
+<div class="flex flex-col items-center justify-center text-on-surface-variant py-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant py-1">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md text-label-md">Software</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant py-1">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-md text-label-md">Scan</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant py-1">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-label-md">More</span>
+</div>
+</nav>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('detailDrawer');
+            const mask = document.getElementById('drawerMask');
+            drawer.classList.toggle('open');
+            mask.classList.toggle('open');
+        }
+
+        // Add some atmospheric interactions
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', (e) => {
+                // Ignore if clicking a button inside row (if any)
+                if(e.target.closest('button')) return;
+                toggleDrawer();
+            });
+        });
+    </script>
+</body></html>

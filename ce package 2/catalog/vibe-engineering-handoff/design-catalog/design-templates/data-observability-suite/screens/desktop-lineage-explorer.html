@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ObserveFlow - Data Lineage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@450&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#7e3000",
+                    "on-error-container": "#93000a",
+                    "secondary": "#0051d5",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-surface": "#1b1b24",
+                    "secondary-fixed": "#dbe1ff",
+                    "surface-tint": "#4d44e3",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "secondary-container": "#316bf3",
+                    "outline": "#777587",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#1b1b24",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-variant": "#e4e1ee",
+                    "surface-bright": "#fcf8ff",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#fcf8ff",
+                    "surface-dim": "#dcd8e5",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#302f39",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#fefcff",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#dad7ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-container-highest": "#e4e1ee",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "primary-container": "#4f46e5",
+                    "primary-fixed": "#e2dfff",
+                    "primary": "#3525cd",
+                    "surface-container-high": "#eae6f4",
+                    "on-secondary-fixed": "#00174b",
+                    "tertiary-container": "#a44100",
+                    "outline-variant": "#c7c4d8",
+                    "on-tertiary-container": "#ffd2be",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-container-low": "#f5f2ff",
+                    "on-error": "#ffffff",
+                    "background": "#fcf8ff",
+                    "surface-container": "#f0ecf9",
+                    "on-primary-fixed": "#0f0069",
+                    "inverse-primary": "#c3c0ff",
+                    "on-surface-variant": "#464555",
+                    "inverse-on-surface": "#f3effc",
+                    "secondary-fixed-dim": "#b4c5ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "container-padding": "24px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "gutter": "16px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "mono-sm": ["IBM Plex Mono"],
+                    "mono-md": ["IBM Plex Mono"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "450"}],
+                    "mono-md": ["14px", {"lineHeight": "20px", "fontWeight": "450"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .graph-line {
+            stroke: #c7c4d8;
+            stroke-width: 2;
+            fill: none;
+        }
+        .graph-line-active {
+            stroke: #3525cd;
+            stroke-width: 3;
+            fill: none;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md text-body-md overflow-hidden h-screen flex">
+<!-- SideNavBar -->
+<nav class="flex flex-col fixed left-0 top-0 h-full z-40 bg-surface dark:bg-surface-container-low border-r border-outline-variant dark:border-outline flat no shadows docked left-0 h-screen w-64">
+<!-- Header -->
+<div class="flex items-center gap-stack-sm p-6 border-b border-outline-variant/50">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                P
+            </div>
+<div>
+<h2 class="font-headline-md text-[16px] font-bold text-primary leading-tight">Prod_Analytics</h2>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Enterprise Tier</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 py-4 overflow-y-auto">
+<a class="flex items-center gap-stack-md py-3 px-6 cursor-pointer text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-label-caps text-label-caps">Pipelines</span>
+</a>
+<a class="flex items-center gap-stack-md py-3 px-6 cursor-pointer text-primary dark:text-primary-fixed font-bold bg-primary-container/10 border-r-4 border-primary" href="#">
+<span class="material-symbols-outlined" data-icon="hub" style="font-variation-settings: 'FILL' 1;">hub</span>
+<span class="font-label-caps text-label-caps">Lineage</span>
+</a>
+<a class="flex items-center gap-stack-md py-3 px-6 cursor-pointer text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-label-caps text-label-caps">Freshness</span>
+</a>
+<a class="flex items-center gap-stack-md py-3 px-6 cursor-pointer text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-caps text-label-caps">Quality</span>
+</a>
+<a class="flex items-center gap-stack-md py-3 px-6 cursor-pointer text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboards</span>
+</a>
+<a class="flex items-center gap-stack-md py-3 px-6 cursor-pointer text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-caps text-label-caps">Explore</span>
+</a>
+<a class="flex items-center gap-stack-md py-3 px-6 cursor-pointer text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-label-caps text-label-caps">Query</span>
+</a>
+<a class="flex items-center gap-stack-md py-3 px-6 cursor-pointer text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-label-caps text-label-caps">Alerts</span>
+</a>
+</div>
+<!-- Footer -->
+<div class="p-4 border-t border-outline-variant/50">
+<button class="w-full mb-4 bg-surface border border-outline-variant text-primary font-label-caps text-label-caps py-2 rounded-lg hover:bg-surface-container-highest transition-colors">
+                Upgrade Plan
+            </button>
+<a class="flex items-center gap-stack-sm py-2 px-4 cursor-pointer text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="menu_book">menu_book</span>
+<span class="font-label-caps text-label-caps">Docs</span>
+</a>
+<a class="flex items-center gap-stack-sm py-2 px-4 cursor-pointer text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="contact_support">contact_support</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col h-full bg-surface-container-lowest">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-container-padding h-16 bg-surface-bright dark:bg-surface-container-lowest border-b border-outline-variant dark:border-outline flat no shadows docked full-width top-0 z-30">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">ObserveFlow</h1>
+</div>
+<!-- Search Bar (on_left configuration usually implies left of actions) -->
+<div class="flex-1 max-w-md mx-8">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant transition-all" placeholder="Search tables, columns, pipelines..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="ml-4 w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden cursor-pointer">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlsZvrZXJYzyDT_JUKWN5z5hAGk6eDQwmGgGCYG0UuKnN7OIM2NnJ48Hk8AWcEj1_a7lah7LusUiCgIdXaubbtlsRb8HbVXQBQUgTR9UD-_naoAhXEVAqqv0_GFxDyvnJCc9RqMtmmx6bQBd5SNf7txIrmN9n6ksOMnDXLHwC33dYycoWKt7nIee6A60s-KG4l5Ki10-hQHdoUbDHNylNqyjldyisfAo_kgipEoiWBhh9EA_CSX46xvC0TNKf2-MAM3-S4SzWTCQ"/>
+</div>
+</div>
+</header>
+<!-- Lineage Workspace -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Graph Container (Canvas) -->
+<div class="flex-1 relative bg-[#F8FAFC] overflow-hidden cursor-move" id="graph-container">
+<!-- Zoom Controls -->
+<div class="absolute bottom-6 right-6 z-10 flex flex-col gap-2 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-[0px_4px_12px_rgba(15,23,42,0.08)] p-1">
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+</button>
+<div class="h-[1px] bg-outline-variant/50 w-full"></div>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="remove">remove</span>
+</button>
+<div class="h-[1px] bg-outline-variant/50 w-full"></div>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" title="Fit to screen">
+<span class="material-symbols-outlined text-[18px]" data-icon="fit_screen">fit_screen</span>
+</button>
+</div>
+<!-- Minimap Mock -->
+<div class="absolute bottom-6 left-6 z-10 w-32 h-24 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-[0px_4px_12px_rgba(15,23,42,0.08)] p-2 opacity-80 hover:opacity-100 transition-opacity">
+<div class="w-full h-full border border-outline-variant/50 rounded relative">
+<div class="absolute top-2 left-2 w-4 h-2 bg-outline-variant rounded-sm"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-3 bg-primary/50 rounded-sm border border-primary"></div>
+<div class="absolute bottom-2 right-2 w-4 h-2 bg-outline-variant rounded-sm"></div>
+<!-- Viewport indicator -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-8 border border-primary/50 bg-primary/10 rounded-sm"></div>
+</div>
+</div>
+<!-- SVG Layer for Edges -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0">
+<!-- Upstream to Focus -->
+<path class="graph-line" d="M 250 200 C 350 200, 350 300, 450 300"></path>
+<path class="graph-line" d="M 250 400 C 350 400, 350 300, 450 300"></path>
+<!-- Focus to Downstream -->
+<path class="graph-line-active" d="M 750 300 C 850 300, 850 200, 950 200"></path>
+<path class="graph-line-active" d="M 750 300 C 850 300, 850 400, 950 400"></path>
+<path class="graph-line" d="M 750 300 C 850 300, 850 500, 950 500"></path>
+<!-- Downstream Level 2 -->
+<path class="graph-line" d="M 1250 200 C 1300 200, 1300 150, 1350 150"></path>
+</svg>
+<!-- HTML Layer for Nodes -->
+<div class="absolute inset-0 w-full h-full z-10" id="graph-pan-layer" style="transform: translate(0px, 0px) scale(1);">
+<!-- UPSTREAM NODES -->
+<!-- Node: raw_events -->
+<div class="absolute top-[160px] left-[50px] w-[200px] bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.08)] overflow-hidden cursor-pointer hover:border-primary-container transition-colors">
+<div class="px-3 py-2 border-b border-outline-variant/50 bg-surface flex justify-between items-center">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="database">database</span>
+<span class="font-mono-sm text-mono-sm">snowflake</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+</div>
+<div class="p-3">
+<h3 class="font-body-sm text-body-sm font-semibold truncate text-on-surface">raw_clickstream</h3>
+<p class="font-label-caps text-[10px] text-outline mt-1">UPDATE: 2m ago</p>
+</div>
+</div>
+<!-- Node: stg_users -->
+<div class="absolute top-[360px] left-[50px] w-[200px] bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.08)] overflow-hidden cursor-pointer hover:border-primary-container transition-colors">
+<div class="px-3 py-2 border-b border-outline-variant/50 bg-surface flex justify-between items-center">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="table">table</span>
+<span class="font-mono-sm text-mono-sm">postgres</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+</div>
+<div class="p-3">
+<h3 class="font-body-sm text-body-sm font-semibold truncate text-on-surface">stg_users</h3>
+<p class="font-label-caps text-[10px] text-outline mt-1">UPDATE: 15m ago</p>
+</div>
+</div>
+<!-- FOCUS NODE -->
+<div class="absolute top-[240px] left-[450px] w-[300px] bg-surface-container-lowest border-2 border-primary rounded-xl shadow-[0px_12px_32px_rgba(15,23,42,0.12)] overflow-hidden cursor-pointer ring-4 ring-primary/10">
+<div class="px-4 py-3 border-b border-outline-variant/50 bg-primary/5 flex justify-between items-center">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-mono-sm text-mono-sm font-semibold">bigquery</span>
+</div>
+<div class="flex gap-1">
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-caps text-[10px]">1 INCIDENT</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-headline-md text-[18px] leading-tight font-bold text-on-surface break-words">Customer_Orders_Master</h3>
+<div class="mt-3 flex items-center gap-4">
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline">ROWS</span>
+<span class="font-mono-sm text-mono-sm">14.2M</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline">FRESHNESS</span>
+<span class="font-mono-sm text-mono-sm text-error font-semibold">DELAYED</span>
+</div>
+</div>
+</div>
+<div class="px-4 py-2 bg-surface-variant/30 border-t border-outline-variant/50 flex justify-between items-center">
+<span class="font-body-sm text-[12px] text-on-surface-variant">4 dependencies</span>
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- DOWNSTREAM NODES -->
+<!-- Node: dash_sales -->
+<div class="absolute top-[160px] left-[950px] w-[300px] bg-surface-container-lowest border border-primary/30 rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.08)] overflow-hidden cursor-pointer hover:border-primary-container transition-colors relative">
+<!-- Impact Indicator line -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="px-3 py-2 border-b border-outline-variant/50 bg-surface flex justify-between items-center pl-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="monitoring">monitoring</span>
+<span class="font-mono-sm text-mono-sm">looker</span>
+</div>
+<span class="font-label-caps text-[10px] text-error">IMPACTED</span>
+</div>
+<div class="p-3 pl-4">
+<h3 class="font-body-sm text-body-sm font-semibold truncate text-on-surface">Executive_Sales_Overview</h3>
+<p class="font-label-caps text-[10px] text-outline mt-1">OWNER: Data Eng Team</p>
+</div>
+</div>
+<!-- Node: ml_model -->
+<div class="absolute top-[360px] left-[950px] w-[200px] bg-surface-container-lowest border border-primary/30 rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.08)] overflow-hidden cursor-pointer hover:border-primary-container transition-colors relative">
+<!-- Impact Indicator line -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="px-3 py-2 border-b border-outline-variant/50 bg-surface flex justify-between items-center pl-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="model_training">model_training</span>
+<span class="font-mono-sm text-mono-sm">vertex_ai</span>
+</div>
+</div>
+<div class="p-3 pl-4">
+<h3 class="font-body-sm text-body-sm font-semibold truncate text-on-surface">churn_predict_v2</h3>
+<p class="font-label-caps text-[10px] text-outline mt-1">LAST RUN: Failed</p>
+</div>
+</div>
+<!-- Node: marketing_sync -->
+<div class="absolute top-[460px] left-[950px] w-[200px] bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.08)] overflow-hidden cursor-pointer hover:border-primary-container transition-colors">
+<div class="px-3 py-2 border-b border-outline-variant/50 bg-surface flex justify-between items-center">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="sync_alt">sync_alt</span>
+<span class="font-mono-sm text-mono-sm">hightouch</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+</div>
+<div class="p-3">
+<h3 class="font-body-sm text-body-sm font-semibold truncate text-on-surface">marketo_audiences</h3>
+</div>
+</div>
+<!-- L2 Downstream -->
+<div class="absolute top-[120px] left-[1350px] w-[180px] bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.08)] overflow-hidden cursor-pointer opacity-70">
+<div class="px-3 py-2 border-b border-outline-variant/50 bg-surface flex justify-between items-center">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="mail">mail</span>
+<span class="font-mono-sm text-mono-sm">report</span>
+</div>
+</div>
+<div class="p-3">
+<h3 class="font-body-sm text-body-sm font-semibold truncate text-on-surface">Weekly_Digest</h3>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Panel (Node Details) -->
+<div class="w-96 bg-surface-container-lowest border-l border-outline-variant shadow-[-4px_0_12px_rgba(15,23,42,0.05)] flex flex-col z-20">
+<!-- Panel Header -->
+<div class="p-5 border-b border-outline-variant flex justify-between items-start bg-surface-bright">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-primary-container/10 text-primary border border-primary/20 font-label-caps text-[10px]">TABLE</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">bigquery // prod_dwh</span>
+</div>
+<h2 class="font-headline-md text-[20px] font-bold text-on-surface break-words leading-tight">Customer_Orders_Master</h2>
+</div>
+<button class="text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-5 flex flex-col gap-stack-lg">
+<!-- Quick Stats Bento -->
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface rounded-lg p-3 border border-outline-variant">
+<span class="font-label-caps text-[10px] text-outline block mb-1">LAST UPDATED</span>
+<span class="font-mono-sm text-mono-sm text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+                                4 hrs ago
+                            </span>
+</div>
+<div class="bg-surface rounded-lg p-3 border border-outline-variant">
+<span class="font-label-caps text-[10px] text-outline block mb-1">OWNER</span>
+<span class="font-body-sm text-body-sm text-on-surface flex items-center gap-2">
+<img alt="Owner" class="w-5 h-5 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDXbM1loAkpTFUdi2QwEfsUzYzf--N6gjGCGKLKX8-1vUX8xbyQWQLzFR8rmtMVzImC-9Dcv0RvCKftwVdKyCrrdmTL6ST9UDvH547AzMjrwg0ZT-4t6zdq5ycEdX0bQK_2CeJNycl5Gu_n0kBa0I4xhuLExludk1GpST2AIsePOrYPuloGJ12PBkGoF3n2YBSr-R0GHm78_IWl6fMVQ1wCa4xTEoQ6QJwpgt5IufmzkMu6LWdwZbrpiI-dBcqH5GUcFmGT1TJdg"/>
+                                Data Eng
+                            </span>
+</div>
+</div>
+<!-- Quality Checks Section -->
+<section>
+<div class="flex justify-between items-end mb-3">
+<h3 class="font-label-caps text-label-caps text-on-surface font-bold">Data Quality</h3>
+<span class="font-mono-sm text-[11px] text-error">2 Failing</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Failed Check -->
+<div class="bg-error-container/20 border border-error/30 rounded-lg p-3">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5" data-icon="cancel" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<div>
+<h4 class="font-body-sm text-body-sm font-semibold text-on-surface">Freshness SLA Breach</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1">Table has not been updated in 4h. SLA is 1h.</p>
+</div>
+</div>
+</div>
+<!-- Failed Check 2 -->
+<div class="bg-error-container/20 border border-error/30 rounded-lg p-3">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5" data-icon="cancel" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<div>
+<h4 class="font-body-sm text-body-sm font-semibold text-on-surface">Null Values in Primary Key</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1">Column `order_id` contains 45 null values.</p>
+</div>
+</div>
+</div>
+<!-- Passed Check -->
+<div class="bg-surface border border-outline-variant rounded-lg p-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#10b981]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Volume Anomaly</span>
+</div>
+<span class="font-label-caps text-[10px] text-outline">PASSED</span>
+</div>
+</div>
+</section>
+<!-- Schema Summary -->
+<section>
+<h3 class="font-label-caps text-label-caps text-on-surface font-bold mb-3">Schema (Top Columns)</h3>
+<div class="border border-outline-variant rounded-lg overflow-hidden">
+<!-- Header -->
+<div class="flex bg-surface-variant/50 px-3 py-2 border-b border-outline-variant">
+<div class="w-1/2 font-label-caps text-[10px] text-on-surface-variant">NAME</div>
+<div class="w-1/2 font-label-caps text-[10px] text-on-surface-variant">TYPE</div>
+</div>
+<!-- Rows -->
+<div class="flex px-3 py-2 border-b border-outline-variant/50 hover:bg-surface-bright">
+<div class="w-1/2 font-mono-sm text-mono-sm font-semibold text-on-surface">order_id <span class="text-error" title="Primary Key">*</span></div>
+<div class="w-1/2 font-mono-sm text-[11px] text-outline">STRING</div>
+</div>
+<div class="flex px-3 py-2 border-b border-outline-variant/50 hover:bg-surface-bright">
+<div class="w-1/2 font-mono-sm text-mono-sm text-on-surface">customer_id</div>
+<div class="w-1/2 font-mono-sm text-[11px] text-outline">STRING</div>
+</div>
+<div class="flex px-3 py-2 border-b border-outline-variant/50 hover:bg-surface-bright">
+<div class="w-1/2 font-mono-sm text-mono-sm text-on-surface">order_total</div>
+<div class="w-1/2 font-mono-sm text-[11px] text-outline">FLOAT64</div>
+</div>
+<div class="flex px-3 py-2 border-b border-outline-variant/50 hover:bg-surface-bright">
+<div class="w-1/2 font-mono-sm text-mono-sm text-on-surface">created_at</div>
+<div class="w-1/2 font-mono-sm text-[11px] text-outline">TIMESTAMP</div>
+</div>
+<div class="flex px-3 py-2 bg-surface text-center justify-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="font-label-caps text-[10px] text-primary">VIEW ALL 42 COLUMNS</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Panel Footer Action -->
+<div class="p-4 border-t border-outline-variant bg-surface-bright">
+<button class="w-full bg-primary text-on-primary font-label-caps text-label-caps py-3 rounded-lg hover:bg-primary-fixed-variant transition-colors shadow-sm flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="manage_search">manage_search</span>
+                        Investigate Incident
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple script to allow rudimentary panning simulation on the graph container
+        const container = document.getElementById('graph-container');
+        const layer = document.getElementById('graph-pan-layer');
+        let isDown = false;
+        let startX;
+        let startY;
+        let scrollLeft;
+        let scrollTop;
+
+        container.addEventListener('mousedown', (e) => {
+            isDown = true;
+            container.classList.add('cursor-grabbing');
+            container.classList.remove('cursor-move');
+            startX = e.pageX - layer.offsetLeft;
+            startY = e.pageY - layer.offsetTop;
+            scrollLeft = layer.scrollLeft;
+            scrollTop = layer.scrollTop;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            isDown = false;
+            container.classList.remove('cursor-grabbing');
+            container.classList.add('cursor-move');
+        });
+
+        container.addEventListener('mouseup', () => {
+            isDown = false;
+            container.classList.remove('cursor-grabbing');
+            container.classList.add('cursor-move');
+        });
+
+        container.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - layer.offsetLeft;
+            const y = e.pageY - layer.offsetTop;
+            const walkX = (x - startX) * 1; 
+            const walkY = (y - startY) * 1;
+            // In a real app, this would update transform translate, but for visual mockup static is fine
+            // layer.style.transform = `translate(${walkX}px, ${walkY}px) scale(1)`;
+        });
+    </script>
+</body></html>

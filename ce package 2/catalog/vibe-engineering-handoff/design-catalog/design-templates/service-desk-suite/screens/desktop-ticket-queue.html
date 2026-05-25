@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Service Desk — Ticket Queue</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+              "background": "#f8fafc",
+              "surface": "#ffffff",
+              "surface-dim": "#dde3ea",
+              "surface-bright": "#ffffff",
+              "surface-container": "#eceef0",
+              "surface-container-low": "#f2f4f6",
+              "surface-container-high": "#e6e8ea",
+              "surface-container-highest": "#e0e3e5",
+              "surface-container-lowest": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "surface-tint": "#4d5f7d",
+              "outline": "#75777e",
+              "outline-variant": "#c4c6ce",
+              "on-background": "#191c1e",
+              "on-surface": "#191c1e",
+              "on-surface-variant": "#44474d",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-error": "#ffffff",
+              "on-primary-container": "#7587a7",
+              "on-secondary-container": "#fffbff",
+              "on-tertiary-container": "#0c92b3",
+              "on-primary-fixed": "#071c36",
+              "on-secondary-fixed": "#001551",
+              "on-tertiary-fixed": "#001f28",
+              "on-primary-fixed-variant": "#364764",
+              "on-secondary-fixed-variant": "#0039b5",
+              "on-tertiary-fixed-variant": "#004e61",
+              "on-error-container": "#93000a",
+              "inverse-primary": "#b5c7ea",
+              "inverse-surface": "#2d3133",
+              "inverse-on-surface": "#eff1f3",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "secondary": "#1d4ed8",
+              "secondary-fixed": "#dce1ff",
+              "secondary-fixed-dim": "#b7c4ff",
+              "secondary-container": "#4069f2",
+              "tertiary": "#00070a",
+              "tertiary-container": "#00222c",
+              "tertiary-fixed": "#b7eaff",
+              "tertiary-fixed-dim": "#6cd3f7",
+              "primary": "#2563eb",
+              "primary-container": "#1d4ed8",
+              "primary-fixed": "#2563eb",
+              "primary-fixed-dim": "#2563eb"
+
+      },
+      spacing: {
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "32px",
+              "gutter": "24px",
+              "base": "4px",
+              "margin-desktop": "32px",
+              "margin-mobile": "16px"
+
+      },
+      borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+
+      },
+      fontFamily: {
+              "body-lg": [
+                            "Inter"
+              ],
+              "body-md": [
+                            "Inter"
+              ],
+              "body-sm": [
+                            "Inter"
+              ],
+              "headline-lg": [
+                            "Inter"
+              ],
+              "headline-md": [
+                            "Inter"
+              ],
+              "headline-sm": [
+                            "Inter"
+              ],
+              "display-lg": [
+                            "Inter"
+              ],
+              "label-md": [
+                            "JetBrains Mono"
+              ],
+              "label-sm": [
+                            "JetBrains Mono"
+              ]
+
+      },
+      fontSize: {
+              "display-lg": [
+                            "40px",
+                            {
+                                          "lineHeight": "48px",
+                                          "letterSpacing": "-0.02em",
+                                          "fontWeight": "700"
+                            }
+              ],
+              "headline-lg": [
+                            "28px",
+                            {
+                                          "lineHeight": "36px",
+                                          "letterSpacing": "-0.01em",
+                                          "fontWeight": "700"
+                            }
+              ],
+              "headline-md": [
+                            "22px",
+                            {
+                                          "lineHeight": "28px",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "headline-sm": [
+                            "18px",
+                            {
+                                          "lineHeight": "24px",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "body-lg": [
+                            "16px",
+                            {
+                                          "lineHeight": "24px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "body-md": [
+                            "14px",
+                            {
+                                          "lineHeight": "20px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "body-sm": [
+                            "13px",
+                            {
+                                          "lineHeight": "18px",
+                                          "fontWeight": "400"
+                            }
+              ],
+              "label-md": [
+                            "12px",
+                            {
+                                          "lineHeight": "16px",
+                                          "letterSpacing": "0.05em",
+                                          "fontWeight": "600"
+                            }
+              ],
+              "label-sm": [
+                            "11px",
+                            {
+                                          "lineHeight": "16px",
+                                          "letterSpacing": "0.06em",
+                                          "fontWeight": "600"
+                            }
+              ]
+
+      }
+    }
+  }
+}
+</script>
+<style>
+body { font-family: 'Inter', sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head><nav class="bg-surface-container-lowest border-r border-outline-variant flex flex-col h-screen fixed left-0 top-0 w-64 z-50 py-lg">
+  <div class="px-md mb-lg flex items-center gap-md">
+    <div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold text-lg select-none">SD</div>
+    <div>
+      <div class="font-semibold text-headline-sm text-on-surface">ServiceDesk</div>
+      <div class="text-label-sm text-on-surface-variant">ITSM Platform</div>
+    </div>
+  </div>
+  <div class="flex-1 overflow-y-auto px-sm flex flex-col gap-xs">
+    
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">dashboard</span>
+  <span>Dashboard</span>
+  
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-semibold bg-primary/10 cursor-pointer" href="#">
+  <span class="material-symbols-outlined text-xl filled">confirmation_number</span>
+  <span>Tickets</span>
+  <span class="ml-auto text-xs font-bold bg-error text-on-error rounded-full w-5 h-5 flex items-center justify-center">7</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">swap_horiz</span>
+  <span>Changes</span>
+  
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">computer</span>
+  <span>Assets</span>
+  
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-highest cursor-pointer transition-colors" href="#">
+  <span class="material-symbols-outlined text-xl">menu_book</span>
+  <span>Knowledge</span>
+  
+</a>
+  </div>
+</nav><div class="flex-1 flex flex-col min-h-screen ml-64">
+<header class="bg-surface border-b border-outline-variant sticky top-0 z-40 h-14 flex items-center justify-between px-gutter w-full ml-64" style="width:calc(100% - 16rem)">
+  <div>
+    <span class="font-semibold text-headline-sm text-on-surface">Ticket queue</span>
+    <span class="text-body-sm text-on-surface-variant ml-2">142 open · 7 breaching SLA</span>
+  </div>
+  <div class="flex items-center gap-sm">
+    <button class="px-md py-xs bg-primary text-on-primary rounded-lg text-body-sm font-semibold flex items-center gap-xs"><span class="material-symbols-outlined text-base">add</span>New ticket</button>
+    <button class="w-8 h-8 rounded-full hover:bg-surface-container transition-colors flex items-center justify-center text-on-surface-variant">
+      <span class="material-symbols-outlined text-xl">notifications</span>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm font-bold">SA</div>
+  </div>
+</header><main class="flex-1 p-gutter overflow-auto">
+<div class="grid grid-cols-4 gap-md mb-lg">
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm">
+  <div class="flex items-start justify-between">
+    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary">confirmation_number</span>
+    </div>
+  </div>
+  <div>
+    <div class="font-label-md text-display-lg font-bold text-on-surface">142</div>
+    <div class="text-body-sm text-on-surface-variant mt-xs">Open tickets</div>
+    <div class="flex items-center gap-xs mt-1 text-error">
+      <span class="material-symbols-outlined text-sm">trending_down</span>
+      <span class="text-label-sm">↑ +8 today</span>
+    </div>
+  </div>
+</div>
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm">
+  <div class="flex items-start justify-between">
+    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary">warning</span>
+    </div>
+  </div>
+  <div>
+    <div class="font-label-md text-display-lg font-bold text-on-surface">7</div>
+    <div class="text-body-sm text-on-surface-variant mt-xs">SLA breaching</div>
+    <div class="flex items-center gap-xs mt-1 text-error">
+      <span class="material-symbols-outlined text-sm">trending_down</span>
+      <span class="text-label-sm">Needs action</span>
+    </div>
+  </div>
+</div>
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm">
+  <div class="flex items-start justify-between">
+    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary">schedule</span>
+    </div>
+  </div>
+  <div>
+    <div class="font-label-md text-display-lg font-bold text-on-surface">4h 22m</div>
+    <div class="text-body-sm text-on-surface-variant mt-xs">Avg resolve time</div>
+    <div class="flex items-center gap-xs mt-1 text-error">
+      <span class="material-symbols-outlined text-sm">trending_down</span>
+      <span class="text-label-sm">Target: 4h</span>
+    </div>
+  </div>
+</div>
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm">
+  <div class="flex items-start justify-between">
+    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary">sentiment_satisfied</span>
+    </div>
+  </div>
+  <div>
+    <div class="font-label-md text-display-lg font-bold text-on-surface">4.7</div>
+    <div class="text-body-sm text-on-surface-variant mt-xs">CSAT score</div>
+    <div class="flex items-center gap-xs mt-1 text-green-600">
+      <span class="material-symbols-outlined text-sm">trending_up</span>
+      <span class="text-label-sm">↑ +0.2</span>
+    </div>
+  </div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+  <div class="px-md py-sm border-b border-outline-variant flex items-center justify-between">
+    <span class="font-semibold text-headline-sm">Active incidents</span>
+    <div class="flex gap-sm">
+      <button class="px-sm py-xs rounded-lg border border-outline-variant text-body-sm text-on-surface-variant">Filter</button>
+    </div>
+  </div>
+  <table class="w-full">
+    <thead><tr class="bg-surface-container">
+      <th class="text-left text-label-sm text-on-surface-variant uppercase px-md py-sm">Ticket</th>
+      <th class="text-left text-label-sm text-on-surface-variant uppercase px-md py-sm">Summary</th>
+      <th class="text-left text-label-sm text-on-surface-variant uppercase px-md py-sm">Priority</th>
+      <th class="text-left text-label-sm text-on-surface-variant uppercase px-md py-sm">Assignee</th>
+      <th class="text-left text-label-sm text-on-surface-variant uppercase px-md py-sm">SLA</th>
+      <th class="text-left text-label-sm text-on-surface-variant uppercase px-md py-sm">Status</th>
+    </tr></thead>
+    <tbody>
+      <tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+        <td class="px-md py-sm"><span class="font-label-md text-label-md text-primary">INC-08421</span></td>
+        <td class="px-md py-sm text-body-sm font-semibold">Production DB down — all users affected</td>
+        <td class="px-md py-sm"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-red-100 text-red-800 border border-red-200 whitespace-nowrap">P1 Critical</span></td>
+        <td class="px-md py-sm text-body-sm">S. Andersen</td>
+        <td class="px-md py-sm"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-red-100 text-red-800 border border-red-200 whitespace-nowrap">BREACHED</span></td>
+        <td class="px-md py-sm"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-blue-100 text-blue-800 border border-blue-200 whitespace-nowrap">In progress</span></td>
+      </tr>
+      <tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+        <td class="px-md py-sm"><span class="font-label-md text-label-md text-primary">INC-08419</span></td>
+        <td class="px-md py-sm text-body-sm font-semibold">Email service intermittent — 40 users</td>
+        <td class="px-md py-sm"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap">P2 High</span></td>
+        <td class="px-md py-sm text-body-sm">M. Webb</td>
+        <td class="px-md py-sm"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap">1h 12m left</span></td>
+        <td class="px-md py-sm"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap">Investigating</span></td>
+      </tr>
+      <tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+        <td class="px-md py-sm"><span class="font-label-md text-label-md text-primary">REQ-08415</span></td>
+        <td class="px-md py-sm text-body-sm font-semibold">New laptop — onboarding hire starts Monday</td>
+        <td class="px-md py-sm"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant whitespace-nowrap">P4 Low</span></td>
+        <td class="px-md py-sm text-body-sm">T. Novak</td>
+        <td class="px-md py-sm"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-green-100 text-green-800 border border-green-200 whitespace-nowrap">3d 4h left</span></td>
+        <td class="px-md py-sm"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm bg-green-100 text-green-800 border border-green-200 whitespace-nowrap">Approved</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div></main>
+</div><body data-show-widget="true" class="bg-background text-on-background antialiased flex">
+
+</body></html>

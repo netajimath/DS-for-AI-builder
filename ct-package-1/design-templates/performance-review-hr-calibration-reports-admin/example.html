@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HR Calibration Dashboard | Talent Flow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBMPlexMono:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#213145",
+                        "inverse-primary": "#c3c0ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-fixed": "#00174b",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-surface": "#0b1c30",
+                        "primary-fixed": "#e2dfff",
+                        "secondary": "#0051d5",
+                        "on-surface-variant": "#464555",
+                        "on-background": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-high": "#dce9ff",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-container": "#a44100",
+                        "tertiary": "#7e3000",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "background": "#f8f9ff",
+                        "primary-container": "#4f46e5",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "secondary-container": "#316bf3",
+                        "on-tertiary-fixed": "#351000",
+                        "outline": "#777587",
+                        "surface": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c7c4d8",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#dad7ff",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary": "#3525cd",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-container": "#ffd2be"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "4px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "xxl": "16px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "xxl": "48px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "label-caps": ["IBMPlexMono"],
+                        "headline-md": ["Sora"],
+                        "body-md": ["Inter"],
+                        "data-mono": ["IBMPlexMono"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .calibration-dot {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .calibration-dot:hover {
+            transform: scale(1.5);
+            z-index: 50;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar Component -->
+<header class="w-full sticky top-0 z-50 bg-surface dark:bg-surface-dim shadow-sm border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-md text-primary dark:text-primary-fixed-dim">Performance</span>
+</div>
+<div class="hidden md:flex items-center gap-xl">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors px-md py-sm rounded-lg" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors px-md py-sm rounded-lg" href="#">Self</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors px-md py-sm rounded-lg" href="#">Feedback</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors px-md py-sm rounded-lg" href="#">Goals</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold font-body-md bg-surface-container-high px-md py-sm rounded-lg" href="#">Admin</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer active:scale-95 duration-100" data-icon="notifications">notifications</span>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Profile Avatar" data-alt="A professional headshot of a person in a corporate setting, with soft studio lighting and a clean, minimalist background. The style is modern and high-key, reflecting a professional light-mode aesthetic with a palette of soft greys and deep indigo accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPkNvcpuhvpG_pIu_1q2BIlZQiEtyID81xsqg35OpgX4FYnXatU5QInWPgcmQpASBfJ4U1zIPnM0ybgNZM_zdgekH9fZ413DxN1KlHoQkkwQQqPalcsdUhSMK7W4PlY4vkRHxs9FDCwIUj4rA40PCSoNXPjQjYyBcfns51duqGY8t4x-t9ASapBGdMkHw6Pr8-WdfPl66-kQZLnjUDzNqj6FU9jp3iv2r2NmZCXqmj5CGEIBA4bjNsUmcdpiUf5DCuhpQkFMHd6i8"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-gutter py-xl">
+<!-- Dashboard Header -->
+<section class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-lg">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase mb-xs block">Design Organization</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Calibration Cycle: Q4 2023</h1>
+<p class="text-on-surface-variant font-body-md">Reviewing performance distributions for 124 design professionals.</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface border border-outline-variant text-on-surface-variant px-lg py-sm rounded-lg font-body-md flex items-center gap-xs hover:bg-surface-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                    Export Cycle Report
+                </button>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-lg font-body-md flex items-center gap-xs hover:opacity-90 transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined text-[20px]" data-icon="play_circle">play_circle</span>
+                    Start Calibration
+                </button>
+</div>
+</section>
+<!-- Bento Grid Insights -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg mb-xl">
+<!-- Completion Card -->
+<div class="md:col-span-4 glass-panel rounded-xxl p-lg relative overflow-hidden flex flex-col justify-between h-64 shadow-sm">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">84%</h3>
+<p class="text-on-surface-variant font-body-sm">Team Completion Stats</p>
+</div>
+<div class="mt-auto relative z-10">
+<div class="w-full bg-surface-container rounded-full h-3 mb-sm">
+<div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full w-[84%]"></div>
+</div>
+<p class="font-data-mono text-data-mono text-secondary">20 Pending Reviews · 4 Managers OOO</p>
+</div>
+<div class="absolute -right-4 -top-4 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Bias Check Panel -->
+<div class="md:col-span-8 glass-panel rounded-xxl p-lg shadow-sm border-l-4 border-l-tertiary">
+<div class="flex justify-between items-start mb-md">
+<div>
+<div class="flex items-center gap-xs text-tertiary mb-xs">
+<span class="material-symbols-outlined text-[20px]" data-icon="warning">warning</span>
+<span class="font-label-caps text-label-caps">Bias Flag Detected</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Variance by Location</h3>
+</div>
+<button class="text-primary font-body-sm hover:underline">View Details</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+<div class="bg-surface-container-low p-md rounded-xl">
+<span class="font-body-sm text-on-surface-variant block mb-xs">San Francisco</span>
+<div class="flex items-end gap-sm">
+<span class="font-display-lg text-[24px] text-on-surface">4.2</span>
+<span class="text-error font-data-mono text-xs mb-1">▲ 12% above avg</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl">
+<span class="font-body-sm text-on-surface-variant block mb-xs">London</span>
+<div class="flex items-end gap-sm">
+<span class="font-display-lg text-[24px] text-on-surface">3.6</span>
+<span class="text-on-surface-variant font-data-mono text-xs mb-1">On Target</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl">
+<span class="font-body-sm text-on-surface-variant block mb-xs">Remote</span>
+<div class="flex items-end gap-sm">
+<span class="font-display-lg text-[24px] text-on-surface">3.1</span>
+<span class="text-secondary font-data-mono text-xs mb-1">▼ 8% below avg</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Calibration Matrix (The Scatter Plot) -->
+<div class="md:col-span-9 glass-panel rounded-xxl p-lg shadow-sm h-[500px] flex flex-col">
+<div class="flex justify-between items-center mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface">Rating Distribution Matrix</h3>
+<div class="flex gap-md">
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="font-body-sm text-on-surface-variant">Current Ratings</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full border border-primary"></div>
+<span class="font-body-sm text-on-surface-variant">Recommended Bell Curve</span>
+</div>
+</div>
+</div>
+<div class="flex-1 relative border-l-2 border-b-2 border-outline-variant ml-8 mb-8">
+<!-- Y Axis Labels -->
+<div class="absolute -left-10 top-0 h-full flex flex-col justify-between text-xs font-label-caps text-on-surface-variant py-2">
+<span>Exceeds</span>
+<span>Meets</span>
+<span>Developing</span>
+</div>
+<!-- X Axis Labels -->
+<div class="absolute -bottom-8 left-0 w-full flex justify-between text-xs font-label-caps text-on-surface-variant px-2">
+<span>L1</span>
+<span>L2</span>
+<span>L3</span>
+<span>L4</span>
+<span>L5</span>
+<span>L6</span>
+</div>
+<!-- Grid Lines -->
+<div class="absolute inset-0 grid grid-cols-5 grid-rows-3 opacity-20">
+<div class="border-r border-t border-outline"></div><div class="border-r border-t border-outline"></div><div class="border-r border-t border-outline"></div><div class="border-r border-t border-outline"></div><div class="border-t border-outline"></div>
+<div class="border-r border-t border-outline"></div><div class="border-r border-t border-outline"></div><div class="border-r border-t border-outline"></div><div class="border-r border-t border-outline"></div><div class="border-t border-outline"></div>
+<div class="border-r border-t border-outline"></div><div class="border-r border-t border-outline"></div><div class="border-r border-t border-outline"></div><div class="border-r border-t border-outline"></div><div class="border-t border-outline"></div>
+</div>
+<!-- Recommended Bell Curve Path -->
+<svg class="absolute inset-0 w-full h-full overflow-visible pointer-events-none" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="text-primary-fixed-dim" d="M 0,90 Q 50,0 100,90" fill="none" stroke="currentColor" stroke-dasharray="2,2" stroke-width="0.5"></path>
+</svg>
+<!-- Data Points (Simulation) -->
+<!-- In a real app, these would be positioned via JS based on data -->
+<div class="absolute calibration-dot cursor-pointer" style="top: 15%; left: 10%"><div class="w-4 h-4 bg-primary-container rounded-full ring-2 ring-white"></div></div>
+<div class="absolute calibration-dot cursor-pointer" style="top: 25%; left: 12%"><div class="w-4 h-4 bg-primary-container rounded-full ring-2 ring-white"></div></div>
+<div class="absolute calibration-dot cursor-pointer" style="top: 10%; left: 80%"><div class="w-6 h-6 bg-primary rounded-full ring-4 ring-white shadow-lg"></div></div>
+<div class="absolute calibration-dot cursor-pointer" style="top: 50%; left: 45%"><div class="w-5 h-5 bg-primary-container rounded-full ring-2 ring-white"></div></div>
+<div class="absolute calibration-dot cursor-pointer" style="top: 45%; left: 55%"><div class="w-4 h-4 bg-primary-container rounded-full ring-2 ring-white"></div></div>
+<div class="absolute calibration-dot cursor-pointer" style="top: 48%; left: 52%"><div class="w-4 h-4 bg-primary-container rounded-full ring-2 ring-white"></div></div>
+<div class="absolute calibration-dot cursor-pointer" style="top: 52%; left: 48%"><div class="w-4 h-4 bg-primary-container rounded-full ring-2 ring-white"></div></div>
+<div class="absolute calibration-dot cursor-pointer" style="top: 85%; left: 90%"><div class="w-4 h-4 bg-tertiary rounded-full ring-2 ring-white"></div></div>
+<div class="absolute calibration-dot cursor-pointer" style="top: 80%; left: 5%"><div class="w-4 h-4 bg-primary-container rounded-full ring-2 ring-white opacity-60"></div></div>
+<!-- Repeated patterns to fill space -->
+<div class="absolute calibration-dot cursor-pointer" style="top: 40%; left: 40%"><div class="w-3 h-3 bg-primary-container rounded-full ring-2 ring-white"></div></div>
+<div class="absolute calibration-dot cursor-pointer" style="top: 42%; left: 42%"><div class="w-3 h-3 bg-primary-container rounded-full ring-2 ring-white"></div></div>
+</div>
+</div>
+<!-- Admin Actions Sidebar -->
+<div class="md:col-span-3 flex flex-col gap-lg">
+<div class="glass-panel rounded-xxl p-lg shadow-sm">
+<h4 class="font-headline-md text-[18px] text-on-surface mb-md">System Rules</h4>
+<div class="space-y-md">
+<div class="flex items-center justify-between p-sm hover:bg-surface-container rounded-lg cursor-pointer transition-colors">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+<span class="font-body-sm text-on-surface">Review Rules</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-sm hover:bg-surface-container rounded-lg cursor-pointer transition-colors">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="person_search">person_search</span>
+<span class="font-body-sm text-on-surface">Audit Logs</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-sm hover:bg-surface-container rounded-lg cursor-pointer transition-colors">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="group_work">group_work</span>
+<span class="font-body-sm text-on-surface">Org Structure</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xxl p-lg shadow-lg relative overflow-hidden">
+<span class="font-label-caps text-label-caps text-primary-fixed-dim block mb-sm">AI COACHING INSIGHT</span>
+<p class="font-body-sm mb-lg">L4 Product Designers show a high concentration of 'Meets' ratings compared to last year. Consider checking if tenure is impacting calibration thresholds.</p>
+<button class="w-full py-sm bg-primary text-white rounded-lg font-body-sm hover:bg-opacity-90 transition-all">Deep Dive</button>
+<!-- Subtle AI Glow -->
+<div class="absolute -bottom-10 -right-10 w-24 h-24 bg-primary rounded-full blur-[40px] opacity-30"></div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Feed -->
+<section class="glass-panel rounded-xxl p-lg shadow-sm">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Calibration Events</h3>
+<button class="text-primary font-body-sm flex items-center gap-xs">
+                    View All Activity <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-outline-variant">
+<th class="py-md font-label-caps text-label-caps text-on-surface-variant">Manager</th>
+<th class="py-md font-label-caps text-label-caps text-on-surface-variant">Action</th>
+<th class="py-md font-label-caps text-label-caps text-on-surface-variant">Team Impact</th>
+<th class="py-md font-label-caps text-label-caps text-on-surface-variant">Timestamp</th>
+<th class="py-md font-label-caps text-label-caps text-on-surface-variant text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-white text-xs font-bold">MK</div>
+<span class="font-body-md text-on-surface">Marcus K.</span>
+</div>
+</td>
+<td class="py-md font-body-sm text-on-surface-variant">Adjusted 4 ratings</td>
+<td class="py-md font-body-sm text-on-surface-variant">UX Design Ops</td>
+<td class="py-md font-data-mono text-data-mono text-xs">Today, 2:45 PM</td>
+<td class="py-md text-right">
+<span class="bg-surface-container-high text-on-surface px-sm py-1 rounded-full text-xs font-medium">Pending Review</span>
+</td>
+</tr>
+<tr>
+<td class="py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-xs font-bold">SL</div>
+<span class="font-body-md text-on-surface">Sarah L.</span>
+</div>
+</td>
+<td class="py-md font-body-sm text-on-surface-variant">Finalized Calibration</td>
+<td class="py-md font-body-sm text-on-surface-variant">Brand Creative</td>
+<td class="py-md font-data-mono text-data-mono text-xs">Yesterday, 10:12 AM</td>
+<td class="py-md text-right">
+<span class="bg-green-100 text-green-800 px-sm py-1 rounded-full text-xs font-medium">Completed</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Component (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface dark:bg-inverse-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] dark:shadow-none flex justify-around items-center px-gutter pb-safe pt-sm">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-md py-xs hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-body-sm text-body-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-md py-xs hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-body-sm text-body-sm mt-1">Self</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-md py-xs hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-body-sm text-body-sm mt-1">Feedback</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-md py-xs hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="target">target</span>
+<span class="font-body-sm text-body-sm mt-1">Goals</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container rounded-2xl px-md py-xs active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings_account_box" style="font-variation-settings: 'FILL' 1;">settings_account_box</span>
+<span class="font-body-sm text-body-sm mt-1">Admin</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for scatter plot dots
+        document.querySelectorAll('.calibration-dot').forEach(dot => {
+            dot.addEventListener('mouseenter', () => {
+                // Future implementation: Show tooltip with employee details
+            });
+        });
+    </script>
+</body></html>

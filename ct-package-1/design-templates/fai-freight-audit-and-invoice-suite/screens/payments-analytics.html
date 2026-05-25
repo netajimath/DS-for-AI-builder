@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FAI - Payments &amp; Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@450&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-container": "#00201d",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-tertiary-fixed": "#00201d",
+                        "background": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary-fixed": "#00174b",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-tint": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#389189",
+                        "tertiary": "#000000",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary-container": "#7c839b",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-secondary-container": "#fefcff",
+                        "primary": "#000000",
+                        "outline-variant": "#c6c6cd",
+                        "on-error-container": "#93000a",
+                        "outline": "#76777d",
+                        "secondary": "#0051d5",
+                        "surface-variant": "#d3e4fe",
+                        "primary-container": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#316bf3",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface": "#f8f9ff",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-surface": "#0b1c30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin": "24px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "rhythm": "8px",
+                        "desktop-max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "mono-data": ["IBM Plex Mono"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "450"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md-mobile": ["10px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scroll-hide::-webkit-scrollbar { display: none; }
+        .custom-scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .ai-border {
+            position: relative;
+            background: #fff;
+            border-radius: 0.75rem;
+        }
+        .ai-border::before {
+            content: "";
+            position: absolute;
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            background: linear-gradient(45deg, #2563EB, #8B5CF6, #2563EB);
+            border-radius: 0.8rem;
+            z-index: -1;
+            opacity: 0.3;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant shadow-sm docked full-width top-0 z-50 sticky">
+<div class="flex justify-between items-center w-full px-margin h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Ananya Rao" class="w-full h-full object-cover" data-alt="A professional corporate headshot of a female executive with a confident expression. She is set against a clean, softly lit office background with neutral tones. The lighting is bright and modern, reflecting a high-end corporate environment. The overall aesthetic is professional, sharp, and focused on institutional trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxrLjytBJAYUIS4RksusH2pPi-rj5P-VphHCVvjuM-fWBF8w2tfv7xpuksbv9MDeCyGfma0JBDoC7Ar6_gQLWKAi0M5VBhEDA-eyunRYNqm757LGn3eCtS3Tkme3BvjhZlrRQDXmKi1XW2FTBlua3qJR6BkEOFUPfW0tgNFEXx1IUqZInyEmTCefoQ_c1OuK1Zw3kVsSr-f1hG3cCmjvdW-zVkgeCchgqlC2ODKymSbGuV70yWklqjL22qeoU3FRZG8kUMkbIvVJc"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">FAI</h1>
+</div>
+<button class="material-symbols-outlined text-on-surface p-2 hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150" data-icon="notifications">
+                notifications
+            </button>
+</div>
+</header>
+<main class="px-gutter pt-gutter space-y-gutter max-w-lg mx-auto">
+<!-- Payment Ready Batch Section -->
+<section class="space-y-rhythm">
+<div class="flex justify-between items-end">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Payments</h2>
+<span class="font-label-md text-label-md text-secondary uppercase">Ready to Sync</span>
+</div>
+<div class="bg-white border border-outline-variant rounded-xl p-gutter shadow-sm space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Batch ID</p>
+<p class="font-mono-data text-mono-data font-bold">BATCH-FRT-2026-0523</p>
+</div>
+<div class="bg-secondary-container text-on-secondary-container rounded-lg px-2 py-1 text-right">
+<p class="font-label-md text-label-md">Total Value</p>
+<p class="font-headline-sm text-headline-sm">₹18.4 Cr</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="receipt">receipt</span>
+<span class="font-body-md text-body-md">5,982 Invoices Validated</span>
+</div>
+<div class="flex gap-2 pt-2">
+<button class="flex-1 bg-secondary text-on-secondary py-3 rounded-lg font-label-md text-label-md flex justify-center items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]" data-icon="sync">sync</span>
+                        Sync to ERP
+                    </button>
+</div>
+</div>
+</section>
+<!-- Blocker List -->
+<section class="bg-error-container/30 border border-error/20 rounded-xl p-gutter space-y-3">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h3 class="font-headline-sm text-headline-sm">Blockers</h3>
+</div>
+<div class="flex justify-between items-center bg-white/60 p-3 rounded-lg border border-error/10">
+<div>
+<p class="font-body-md text-body-md font-bold text-on-background">92 Invoices Blocked</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Missing Tax Validation (GST/VAT)</p>
+</div>
+<button class="text-secondary font-label-md text-label-md flex items-center gap-1">
+                    Resolve
+                    <span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Analytics Bento -->
+<section class="grid grid-cols-1 gap-gutter">
+<!-- Recovery Savings Trend -->
+<div class="ai-border p-gutter shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase">Recovery Savings Trend</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-on-surface">₹38.2L</span>
+<span class="text-tertiary-fixed-dim font-label-md text-label-md flex items-center">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                                +218%
+                            </span>
+</div>
+</div>
+<div class="p-2 bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="insights">insights</span>
+</div>
+</div>
+<!-- Simple Line Chart Visualization -->
+<div class="h-24 w-full relative mt-2 flex items-end gap-1">
+<div class="flex-1 bg-surface-container-highest rounded-t-sm h-[30%] transition-all hover:bg-secondary"></div>
+<div class="flex-1 bg-surface-container-highest rounded-t-sm h-[45%] transition-all hover:bg-secondary"></div>
+<div class="flex-1 bg-surface-container-highest rounded-t-sm h-[40%] transition-all hover:bg-secondary"></div>
+<div class="flex-1 bg-surface-container-highest rounded-t-sm h-[65%] transition-all hover:bg-secondary"></div>
+<div class="flex-1 bg-surface-container-highest rounded-t-sm h-[85%] transition-all hover:bg-secondary"></div>
+<div class="flex-1 bg-secondary rounded-t-sm h-[100%]"></div>
+<!-- Tooltip Overlay Simulation -->
+<div class="absolute -top-6 right-0 bg-primary-container text-white text-[10px] px-2 py-0.5 rounded shadow-lg">
+                        Current: ₹38.2L
+                    </div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant font-mono-data">
+<span>JAN 26</span>
+<span>MAY 26</span>
+</div>
+</div>
+<!-- Carrier Scorecard -->
+<div class="bg-white border border-outline-variant rounded-xl p-gutter shadow-sm space-y-4">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Carrier Accuracy Scorecard</h3>
+<div class="space-y-4">
+<!-- FastLane -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-body-md text-body-md font-bold">FastLane Logistics</span>
+</div>
+<span class="font-mono-data text-mono-data font-bold text-on-surface">93%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-secondary-container h-1.5 rounded-full" style="width: 93%"></div>
+</div>
+</div>
+<!-- OceanBridge -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="directions_boat">directions_boat</span>
+<span class="font-body-md text-body-md font-bold">OceanBridge Int.</span>
+</div>
+<span class="font-mono-data text-mono-data font-bold text-on-surface">84%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 84%"></div>
+</div>
+</div>
+</div>
+<button class="w-full border border-outline text-on-surface py-2 rounded-lg font-label-md text-label-md flex justify-center items-center gap-2 active:bg-surface-container">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                    Download Recovery Report (PDF)
+                </button>
+</div>
+</section>
+<!-- Bottom Action Tip -->
+<div class="p-4 bg-primary-container text-on-primary-container rounded-xl flex items-start gap-4">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-white">AI Suggestion</p>
+<p class="font-body-sm text-body-sm opacity-90">Auto-dispute 14 duplicates identified in the current batch to save ₹2.4L before syncing.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-2 pb-safe bg-surface border-t border-outline-variant shadow-lg">
+<!-- Command -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md-mobile">Command</span>
+</a>
+<!-- Intake -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="receipt">receipt</span>
+<span class="font-label-md text-label-md-mobile">Intake</span>
+</a>
+<!-- Exceptions -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-label-md text-label-md-mobile">Exceptions</span>
+</a>
+<!-- Payments (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-3 py-1 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-label-md text-label-md-mobile">Payments</span>
+</a>
+<!-- More -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-label-md text-label-md-mobile">More</span>
+</a>
+</nav>
+<script>
+        // Simple Micro-interaction for syncing
+        document.querySelector('button[data-icon="sync"]').parentElement.addEventListener('click', function() {
+            const btn = this;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span> Processing...';
+            btn.classList.add('opacity-80');
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span> Synced';
+                btn.classList.remove('bg-secondary');
+                btn.classList.add('bg-tertiary-container', 'text-on-tertiary');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.remove('bg-tertiary-container', 'text-on-tertiary');
+                    btn.classList.add('bg-secondary');
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-80');
+                }, 3000);
+            }, 2000);
+        });
+    </script>
+</body></html>

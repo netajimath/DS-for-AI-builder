@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Production System Health</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary": "#4d556b",
+                        "on-error": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "outline-variant": "#c3c6d7",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#004e61",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#656d84",
+                        "on-secondary-fixed": "#001f28",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#6cd3f7",
+                        "secondary": "#006780",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline": "#737686",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "primary": "#004ac6",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#b7eaff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-tint": "#0053db",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-secondary-container": "#006077",
+                        "secondary-container": "#76dcff",
+                        "on-tertiary-container": "#eef0ff",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d3e4fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "technical-md": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "technical-sm": ["IBM Plex Mono"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "technical-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "technical-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center w-full px-margin-mobile h-16 docked full-width top-0 sticky z-40">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-sm">
+                AR
+            </div>
+<h1 class="text-headline-sm-mobile font-headline-sm-mobile text-primary dark:text-inverse-primary font-bold">
+                Production
+            </h1>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-label-md font-label-md font-bold text-error dark:text-error-container bg-error-container/20 px-2 py-1 rounded border border-error/30">
+                PROD
+            </span>
+<button class="hover:bg-surface-container-high transition-colors duration-200 p-2 rounded-full active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<main class="px-margin-mobile py-md flex flex-col gap-lg">
+<!-- Welcome & KPI Bento Grid -->
+<section class="flex flex-col gap-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">System Health Overview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Welcome back, Ananya. Monitoring prod environment.</p>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<!-- KPI Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-xs shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="group">group</span>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant uppercase">Total Users</span>
+<span class="font-headline-md text-headline-md text-on-surface">4,286</span>
+</div>
+<!-- KPI Card 2 -->
+<div class="bg-surface-container-lowest border border-error rounded-lg p-md flex flex-col gap-xs shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-8 h-8 bg-error-container rounded-bl-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-sm" data-icon="warning">warning</span>
+</div>
+<span class="material-symbols-outlined text-error text-lg" data-icon="security">security</span>
+<span class="font-technical-sm text-technical-sm text-error uppercase">High-Risk Events</span>
+<span class="font-headline-md text-headline-md text-error">7</span>
+</div>
+<!-- KPI Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-xs shadow-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="pending_actions">pending_actions</span>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant uppercase">Pending Approvals</span>
+<span class="font-headline-md text-headline-md text-on-surface">19</span>
+</div>
+<!-- KPI Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-xs shadow-sm">
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="speed">speed</span>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant uppercase">System Uptime</span>
+<span class="font-headline-md text-headline-md text-on-surface">99.98%</span>
+</div>
+</div>
+</section>
+<!-- Security Recommendations (Swipeable) -->
+<section class="flex flex-col gap-sm">
+<div class="flex justify-between items-end">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase">Security Alerts</h3>
+<button class="font-label-md text-label-md text-primary hover:underline">View All</button>
+</div>
+<div class="flex overflow-x-auto gap-sm pb-2 hide-scrollbar snap-x">
+<div class="snap-center shrink-0 w-[240px] bg-error-container/20 border border-error/30 rounded-lg p-md flex flex-col gap-sm">
+<div class="flex items-center gap-xs text-error">
+<span class="material-symbols-outlined text-md" data-icon="gpp_maybe">gpp_maybe</span>
+<span class="font-label-md text-label-md">MFA Coverage</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">84 users are currently missing Multi-Factor Authentication.</p>
+<button class="mt-auto self-start font-label-md text-label-md text-error flex items-center gap-xs">
+                        Enforce Policy <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="snap-center shrink-0 w-[240px] bg-surface-container-high border border-outline-variant rounded-lg p-md flex flex-col gap-sm">
+<div class="flex items-center gap-xs text-on-surface">
+<span class="material-symbols-outlined text-md" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Role Risk</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">8 Super Admins detected. Consider principle of least privilege.</p>
+<button class="mt-auto self-start font-label-md text-label-md text-primary flex items-center gap-xs">
+                        Review Roles <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- System Health -->
+<section class="flex flex-col gap-sm bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase mb-xs">Subsystem Status</h3>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-body-md text-body-md text-on-surface">Authentication</span>
+</div>
+<span class="font-technical-sm text-technical-sm bg-secondary/10 text-secondary px-2 py-1 rounded">Healthy</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="font-body-md text-body-md text-on-surface">Notification Service</span>
+</div>
+<span class="font-technical-sm text-technical-sm bg-error-container/30 text-error px-2 py-1 rounded">Degraded</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-body-md text-body-md text-on-surface">API Gateway</span>
+</div>
+<span class="font-technical-sm text-technical-sm bg-secondary/10 text-secondary px-2 py-1 rounded">Healthy</span>
+</div>
+</section>
+<!-- Pending Approvals & Audit -->
+<div class="grid grid-cols-1 gap-lg">
+<!-- Pending Approvals -->
+<section class="flex flex-col gap-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase">Action Required</h3>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-sm">
+<div class="flex gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="person_add">person_add</span>
+</div>
+<div class="flex flex-col flex-grow">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Role Assignment</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Assign Security Admin role to Priya Nair</span>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant mt-xs">Requested 2h ago</span>
+</div>
+</div>
+<div class="flex gap-sm mt-xs">
+<button class="flex-1 bg-surface-container text-primary font-label-md text-label-md py-2 rounded-md hover:bg-surface-container-high transition-colors">Deny</button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-2 rounded-md hover:bg-primary/90 transition-colors">Approve</button>
+</div>
+</div>
+</section>
+<!-- Recent Audit Events -->
+<section class="flex flex-col gap-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase">Audit Trail</h3>
+<div class="relative pl-6 border-l border-outline-variant ml-3 flex flex-col gap-md">
+<div class="relative">
+<div class="absolute -left-[30px] top-1 w-3 h-3 rounded-full bg-surface-container-lowest border-2 border-primary"></div>
+<p class="font-body-md text-body-md text-on-surface">MFA Policy Updated by <span class="font-semibold">Priya Nair</span></p>
+<p class="font-technical-sm text-technical-sm text-on-surface-variant">Today, 14:32 PST</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[30px] top-1 w-3 h-3 rounded-full bg-surface-container-lowest border-2 border-error"></div>
+<p class="font-body-md text-body-md text-on-surface">Failed Login Threshold for <span class="font-semibold">Meera Iyer</span></p>
+<p class="font-technical-sm text-technical-sm text-error">Yesterday, 09:15 PST • IP Blocked</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-inverse-surface dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline shadow-lg docked full-width bottom-0">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-primary-fixed-dim dark:text-primary bg-white/10 dark:bg-primary/10 rounded-xl px-3 py-1 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-md font-label-md mt-1">Home</span>
+</a>
+<!-- Users (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-150 px-3 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-label-md font-label-md mt-1">Users</span>
+</a>
+<!-- Approvals (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-150 px-3 py-1 relative" href="#">
+<div class="absolute top-1 right-2 w-2 h-2 bg-error rounded-full"></div>
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="text-label-md font-label-md mt-1">Approvals</span>
+</a>
+<!-- Logs (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-150 px-3 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-md font-label-md mt-1">Logs</span>
+</a>
+<!-- More (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 transition-transform duration-150 px-3 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="text-label-md font-label-md mt-1">More</span>
+</a>
+</nav>
+</body></html>

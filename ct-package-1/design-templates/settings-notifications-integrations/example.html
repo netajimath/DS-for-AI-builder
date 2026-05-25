@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings &amp; Integrations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary": "#4d556b",
+                        "on-error": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "outline-variant": "#c3c6d7",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#004e61",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#656d84",
+                        "on-secondary-fixed": "#001f28",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#6cd3f7",
+                        "secondary": "#006780",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline": "#737686",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "primary": "#004ac6",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#b7eaff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-tint": "#0053db",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-secondary-container": "#006077",
+                        "secondary-container": "#76dcff",
+                        "on-tertiary-container": "#eef0ff",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d3e4fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "technical-md": ["IBM Plex Mono"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "technical-sm": ["IBM Plex Mono"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "technical-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "technical-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background antialiased min-h-screen pb-[80px] pt-[64px]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface text-primary border-b border-outline-variant flex justify-between items-center px-margin-mobile h-16 transition-colors duration-200">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-md font-label-md shadow-sm">
+                JS
+            </div>
+</div>
+<div class="text-headline-sm-mobile font-headline-sm-mobile font-bold tracking-tight">Production</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors duration-200 active:opacity-70">
+<span class="material-symbols-outlined text-primary text-[24px]">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-3xl mx-auto px-margin-mobile py-lg flex flex-col gap-lg">
+<div>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-background mb-xs">Settings</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Manage configuration, security, and external services.</p>
+</div>
+<!-- Integration Health Bento Grid -->
+<section>
+<h2 class="text-label-md font-label-md text-on-surface-variant mb-sm uppercase tracking-widest">Integration Health</h2>
+<div class="grid grid-cols-2 gap-sm">
+<!-- Okta -->
+<div class="bg-surface rounded-lg border border-outline-variant p-md flex flex-col gap-sm shadow-sm hover:border-outline transition-colors cursor-pointer">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded bg-surface-container-low flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">security</span>
+</div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<div>
+<div class="text-label-md font-label-md text-on-surface">Okta</div>
+<div class="text-technical-sm font-technical-sm text-outline mt-xs">Healthy</div>
+</div>
+</div>
+<!-- Slack -->
+<div class="bg-surface rounded-lg border border-outline-variant p-md flex flex-col gap-sm shadow-sm hover:border-outline transition-colors cursor-pointer">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded bg-surface-container-low flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">forum</span>
+</div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<div>
+<div class="text-label-md font-label-md text-on-surface">Slack</div>
+<div class="text-technical-sm font-technical-sm text-outline mt-xs">Healthy</div>
+</div>
+</div>
+<!-- Datadog (Degraded) -->
+<div class="col-span-2 bg-surface rounded-lg border border-outline-variant p-md flex flex-col gap-sm shadow-sm relative overflow-hidden group hover:border-error/50 transition-colors cursor-pointer">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex justify-between items-start pl-xs">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-error-container/30 flex items-center justify-center border border-error/20 text-error">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+</div>
+<div>
+<div class="text-label-md font-label-md text-on-surface">Datadog</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-xs">API metrics latency elevated</div>
+</div>
+</div>
+<div class="flex items-center gap-xs bg-error-container px-2 py-1 rounded border border-error/20">
+<div class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></div>
+<span class="text-technical-sm font-technical-sm text-error font-bold">Degraded</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Grouped Settings -->
+<section>
+<h2 class="text-label-md font-label-md text-on-surface-variant mb-sm uppercase tracking-widest">Security &amp; Access</h2>
+<div class="bg-surface rounded-lg border border-outline-variant shadow-sm flex flex-col overflow-hidden">
+<a class="flex items-center justify-between p-md border-b border-outline-variant hover:bg-surface-container-low transition-colors active:bg-surface-container" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-tertiary">passkey</span>
+<div>
+<div class="text-label-md font-label-md text-on-surface">Identity &amp; SSO</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-xs">Managed by Okta (Healthy)</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md hover:bg-surface-container-low transition-colors active:bg-surface-container" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-tertiary">verified_user</span>
+<div>
+<div class="text-label-md font-label-md text-on-surface">MFA &amp; Sessions</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-xs">Hardware token enforced</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- API Key Management -->
+<section>
+<h2 class="text-label-md font-label-md text-on-surface-variant mb-sm uppercase tracking-widest">API Keys</h2>
+<div class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-sm">
+<span class="text-label-md font-label-md text-on-surface">svc-reporting-prod</span>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded text-technical-sm font-technical-sm">v2.1</span>
+</div>
+<div class="text-technical-sm font-technical-sm text-outline mt-sm">Last used: 14 mins ago via 10.4.2.11</div>
+</div>
+<div class="bg-error-container text-on-error-container text-technical-sm font-technical-sm px-2 py-1 rounded border border-error/30 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                        Expiring in 7 days
+                    </div>
+</div>
+<div class="bg-surface-container rounded p-sm border border-outline-variant flex items-center justify-between">
+<code class="text-technical-md font-technical-md text-on-surface tracking-tight">sk_prod_********************8a9f</code>
+<button class="text-primary hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+</div>
+<div class="flex flex-col sm:flex-row justify-end gap-sm pt-xs border-t border-outline-variant">
+<button class="px-4 py-2 rounded text-label-md font-label-md border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors focus:ring-2 focus:ring-primary focus:outline-none">
+                        Rotate Key
+                    </button>
+<!-- High Risk Action -->
+<button class="px-4 py-2 rounded text-label-md font-label-md border border-error text-error hover:bg-error hover:text-on-error transition-all focus:ring-2 focus:ring-error focus:outline-none group relative overflow-hidden">
+<span class="relative z-10 flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">delete_forever</span>
+                            Revoke API Key
+                        </span>
+</button>
+</div>
+</div>
+</section>
+<!-- Notification Template Preview -->
+<section>
+<h2 class="text-label-md font-label-md text-on-surface-variant mb-sm uppercase tracking-widest">Notification Templates</h2>
+<div class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm">
+<div class="flex justify-between items-center mb-md">
+<div class="text-label-md font-label-md text-on-surface">Password Reset Email</div>
+<div class="flex gap-xs">
+<span class="bg-surface-container text-on-surface-variant text-technical-sm font-technical-sm px-2 py-1 rounded border border-outline-variant">In-app</span>
+<span class="bg-surface-container text-on-surface-variant text-technical-sm font-technical-sm px-2 py-1 rounded border border-outline-variant">Email</span>
+</div>
+</div>
+<div class="border border-outline-variant rounded-lg bg-surface-bright relative overflow-hidden shadow-inner">
+<div class="absolute top-0 right-0 bg-surface-container-high text-technical-sm font-technical-sm px-3 py-1 rounded-bl-lg text-on-surface-variant border-b border-l border-outline-variant">
+                        Preview
+                    </div>
+<div class="p-lg">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center mb-md border border-primary/20">
+<span class="material-symbols-outlined text-[24px]">lock_reset</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-background mb-sm">Action Required: Password Reset</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-lg leading-relaxed">
+                            A request to reset the password for your administrative account was initiated. If this was you, please proceed by clicking the secure link below.
+                        </p>
+<button class="bg-primary text-on-primary px-4 py-2 rounded text-label-md font-label-md shadow-sm hover:bg-surface-tint transition-colors w-full sm:w-auto">
+                            Reset Password
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-inverse-surface dark:bg-surface-container-lowest text-primary-fixed shadow-lg border-t border-outline-variant md:hidden">
+<a class="flex flex-col items-center justify-center text-outline-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 duration-150 w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="text-label-md font-label-md mt-1 text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 duration-150 w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="text-label-md font-label-md mt-1 text-[10px]">Users</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 duration-150 w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+<span class="text-label-md font-label-md mt-1 text-[10px]">Approvals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant dark:text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity active:scale-95 duration-150 w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+<span class="text-label-md font-label-md mt-1 text-[10px]">Logs</span>
+</a>
+<!-- Active Nav Item -->
+<a class="flex flex-col items-center justify-center text-primary-fixed-dim dark:text-primary bg-white/10 dark:bg-primary/10 rounded-xl px-3 py-1 hover:opacity-100 transition-opacity active:scale-95 duration-150 w-16" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">menu</span>
+<span class="text-label-md font-label-md mt-1 text-[10px]">More</span>
+</a>
+</nav>
+</body></html>

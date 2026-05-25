@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VoltRisk - Mobile Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#f2f0f3",
+                      "outline": "#75777e",
+                      "tertiary-fixed": "#ffdcc1",
+                      "on-secondary-container": "#fffbff",
+                      "error": "#ba1a1a",
+                      "background": "#fbf9fb",
+                      "surface-container-highest": "#e4e2e5",
+                      "on-surface": "#1b1b1e",
+                      "tertiary": "#0d0400",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#d6e3ff",
+                      "on-primary-fixed-variant": "#364764",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "primary-container": "#0b1f3a",
+                      "on-surface-variant": "#44474d",
+                      "inverse-primary": "#b5c7ea",
+                      "on-secondary-fixed-variant": "#0039b5",
+                      "surface-dim": "#dbd9dc",
+                      "surface-tint": "#4d5f7d",
+                      "surface": "#fbf9fb",
+                      "on-primary-fixed": "#071c36",
+                      "on-primary-container": "#7587a7",
+                      "tertiary-container": "#321800",
+                      "inverse-surface": "#303033",
+                      "secondary-container": "#4069f2",
+                      "surface-container-high": "#e9e7ea",
+                      "on-tertiary-fixed": "#2e1500",
+                      "surface-bright": "#fbf9fb",
+                      "secondary-fixed": "#dce1ff",
+                      "surface-container": "#efedf0",
+                      "surface-container-low": "#f5f3f6",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#b5c7ea",
+                      "secondary": "#1d4ed8",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#001551",
+                      "primary": "#000615",
+                      "outline-variant": "#c4c6ce",
+                      "on-background": "#1b1b1e",
+                      "on-tertiary-container": "#a87e59",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e4e2e5",
+                      "secondary-fixed-dim": "#b7c4ff",
+                      "tertiary-fixed-dim": "#eebd94",
+                      "on-tertiary-fixed-variant": "#613f20"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "stack-sm": "8px",
+                      "unit": "8px",
+                      "gutter": "16px",
+                      "margin": "24px",
+                      "stack-md": "16px",
+                      "stack-lg": "32px"
+              },
+              "fontFamily": {
+                      "page-title": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "hero-lg": [
+                              "Inter"
+                      ],
+                      "data-tabular": [
+                              "IBM Plex Mono"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "section-title": [
+                              "Inter"
+                      ],
+                      "data-compact": [
+                              "IBM Plex Mono"
+                      ]
+              },
+              "fontSize": {
+                      "page-title": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "hero-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "data-tabular": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "section-title": [
+                              "22px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-compact": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body { background-color: #F8FAFC; } /* Level 0 Background */
+      ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="text-on-surface font-body-md pb-24 md:pb-0 overflow-x-hidden">
+<!-- TopNavBar (Web Context - Hidden on Mobile) -->
+<nav class="hidden md:flex flex justify-between items-center w-full px-margin h-16 fixed top-0 z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-gutter">
+<span class="text-section-title font-page-title font-bold text-primary dark:text-primary-fixed">VoltRisk Master</span>
+<div class="flex gap-gutter ml-stack-lg">
+<!-- Navigation Items would go here in full web layout -->
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<button class="p-stack-sm hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80 rounded-full text-on-surface-variant dark:text-outline-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-stack-sm hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80 rounded-full text-on-surface-variant dark:text-outline-variant">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden" data-alt="User profile avatar: A professional headshot of a corporate energy trader in a modern, well-lit office setting. The lighting is crisp and bright, matching a light-mode UI aesthetic. The individual is wearing sharp business attire, conveying authority and institutional trust. The background is slightly blurred to keep focus on the subject."></div>
+</div>
+</nav>
+<!-- SideNavBar (Web Context - Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-64 p-stack-md z-40 bg-surface-container dark:bg-surface-container border-r border-outline-variant dark:border-outline pt-24">
+<!-- Sidebar content would normally go here, but this is a mobile overview prompt -->
+</aside>
+<!-- Mobile Header (Sticky) -->
+<header class="md:hidden sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant px-gutter py-stack-md flex justify-between items-center">
+<div>
+<h1 class="text-section-title font-page-title font-bold text-primary">VoltRisk</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Energy Trading</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant" data-alt="User profile avatar: A close-up, high-quality professional portrait of a financial analyst in a modern office environment. The color palette aligns with a corporate modern light theme, featuring bright whites, subtle grays, and professional navy tones. The lighting is soft and even, highlighting a confident expression."></div>
+</header>
+<!-- Main Content Area -->
+<main class="p-gutter md:ml-64 md:pt-24 md:p-margin max-w-7xl mx-auto space-y-margin">
+<!-- Quick Insights - Bento Style -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Total Portfolio Value -->
+<div class="bg-primary-container text-on-primary-container rounded-[16px] p-stack-md shadow-[0px_10px_15px_-3px_rgba(11,31,58,0.1)] border border-outline/20 relative overflow-hidden flex flex-col justify-between min-h-[140px]">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container to-secondary-container opacity-50 z-0"></div>
+<div class="relative z-10">
+<h2 class="text-label-sm font-label-sm uppercase text-inverse-primary/80">Total Portfolio Value</h2>
+<div class="mt-stack-sm flex items-end gap-stack-sm">
+<span class="text-page-title font-page-title font-bold text-on-primary">$4.28B</span>
+<span class="text-label-sm font-label-sm text-[#4ade80] flex items-center mb-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 1.2%
+                        </span>
+</div>
+</div>
+<div class="relative z-10 w-full h-10 mt-stack-md flex items-end">
+<!-- Fake Sparkline -->
+<svg class="w-full h-full stroke-[#4ade80] fill-none" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,20 L10,18 L20,25 L30,15 L40,12 L50,18 L60,8 L70,10 L80,5 L90,12 L100,2" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+<!-- Today's P&L -->
+<div class="bg-surface rounded-[16px] p-stack-md border border-outline-variant flex flex-col justify-between min-h-[140px]">
+<div>
+<h2 class="text-label-sm font-label-sm uppercase text-on-surface-variant">Today's P&amp;L</h2>
+<div class="mt-stack-sm flex items-end gap-stack-sm">
+<span class="text-page-title font-page-title font-bold text-primary">+$12.4M</span>
+<span class="text-label-sm font-label-sm text-outline flex items-center mb-1">
+                            USD
+                        </span>
+</div>
+</div>
+<div class="flex gap-stack-sm mt-stack-md">
+<div class="bg-surface-container-high rounded-lg px-2 py-1 text-data-compact font-data-compact text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">gas_meter</span> NatGas +$8M
+                     </div>
+<div class="bg-surface-container-high rounded-lg px-2 py-1 text-data-compact font-data-compact text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Power +$4.4M
+                     </div>
+</div>
+</div>
+<!-- Active Alerts (Critical) -->
+<div class="bg-error-container text-on-error-container rounded-[16px] p-stack-md border border-error/30 flex flex-col justify-between min-h-[140px]">
+<div class="flex justify-between items-start">
+<h2 class="text-label-sm font-label-sm uppercase text-on-error-container/80">Active Alerts</h2>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div class="mt-stack-sm">
+<span class="text-page-title font-page-title font-bold text-error">3 Critical</span>
+<p class="text-label-sm font-label-sm mt-1">Margin breach on ERCOT nodes.</p>
+</div>
+<button class="mt-stack-md w-full py-2 bg-error text-on-error rounded-lg text-label-sm font-label-sm font-bold flex justify-center items-center gap-2 hover:bg-error/90 active:scale-95 transition-transform">
+                    View Details
+                </button>
+</div>
+</section>
+<!-- Upcoming Tasks -->
+<section>
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="text-section-title font-section-title text-primary">Upcoming Tasks</h3>
+<button class="text-secondary font-label-sm text-label-sm uppercase hover:underline">View All</button>
+</div>
+<div class="bg-surface rounded-[16px] border border-outline-variant overflow-hidden">
+<!-- Task 1 -->
+<div class="p-stack-md border-b border-outline-variant flex justify-between items-center bg-surface hover:bg-surface-container-lowest transition-colors cursor-pointer active:bg-surface-container-high">
+<div class="flex items-start gap-stack-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<div>
+<h4 class="font-body-md font-semibold text-on-surface">Bid Approval: PJM Western Hub</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Require sign-off for 50MW block.</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-error-container/50 text-on-error-container text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Priority</span>
+<span class="text-data-compact font-data-compact text-outline flex items-center"><span class="material-symbols-outlined text-[12px] mr-1">schedule</span> Due in 1h</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<!-- Task 2 -->
+<div class="p-stack-md flex justify-between items-center bg-surface hover:bg-surface-container-lowest transition-colors cursor-pointer active:bg-surface-container-high">
+<div class="flex items-start gap-stack-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<div>
+<h4 class="font-body-md font-semibold text-on-surface">Margin Call: Counterparty X</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Review intraday exposure limits.</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-surface-container text-on-surface text-[10px] uppercase font-bold px-2 py-0.5 rounded">Review</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Recent Activity Feed -->
+<section>
+<h3 class="text-section-title font-section-title text-primary mb-stack-md">Recent Activity</h3>
+<div class="space-y-stack-md relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-outline-variant before:to-transparent">
+<!-- Activity Item -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+<div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-surface-container-high text-on-surface-variant shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-sm z-10">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-surface p-stack-md rounded-[16px] border border-outline-variant shadow-sm ml-stack-md md:ml-0 md:group-odd:mr-stack-md md:group-even:ml-stack-md">
+<div class="flex justify-between items-start mb-1">
+<span class="font-body-md font-semibold text-on-surface">Trade Executed</span>
+<span class="text-data-compact font-data-compact text-outline">10:42 AM</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Bought 10,000 MWh Peak @ $45.20.</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+<div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-surface-container-high text-on-surface-variant shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-sm z-10">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-surface p-stack-md rounded-[16px] border border-outline-variant shadow-sm ml-stack-md md:ml-0 md:group-odd:mr-stack-md md:group-even:ml-stack-md">
+<div class="flex justify-between items-start mb-1">
+<span class="font-body-md font-semibold text-on-surface">Forecast Updated</span>
+<span class="text-data-compact font-data-compact text-outline">09:15 AM</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Weather model shift increased demand load by 3%.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Context - The Semantic Shell) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-4 bg-surface dark:bg-surface border-t border-outline-variant dark:border-outline shadow-lg rounded-t-xl pb-safe">
+<!-- Active Item: Home -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim bg-secondary-fixed/10 rounded-xl px-3 py-1 tap-highlight-transparent transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-sm-mobile font-label-sm-mobile mt-1">Home</span>
+</a>
+<!-- Inactive Items -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant tap-highlight-transparent transition-transform duration-200 active:bg-surface-container-high rounded-xl px-3 py-1" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-label-sm-mobile font-label-sm-mobile mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant tap-highlight-transparent transition-transform duration-200 active:bg-surface-container-high rounded-xl px-3 py-1 relative" href="#">
+<span class="absolute top-1 right-2 w-2 h-2 bg-error rounded-full"></span>
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="text-label-sm-mobile font-label-sm-mobile mt-1">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant tap-highlight-transparent transition-transform duration-200 active:bg-surface-container-high rounded-xl px-3 py-1 relative" href="#">
+<span class="absolute top-1 right-2 flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-error border border-white"></span>
+</span>
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-label-sm-mobile font-label-sm-mobile mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant tap-highlight-transparent transition-transform duration-200 active:bg-surface-container-high rounded-xl px-3 py-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm-mobile font-label-sm-mobile mt-1">Profile</span>
+</a>
+</nav>
+<!-- Safe area padding for mobile browsers -->
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</body></html>

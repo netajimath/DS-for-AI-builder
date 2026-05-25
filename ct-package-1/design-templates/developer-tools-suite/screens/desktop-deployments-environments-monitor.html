@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Deployments Monitor - Project Alpha</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary-fixed": "#00174b",
+                      "secondary-container": "#316bf3",
+                      "secondary-fixed": "#dbe1ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "tertiary": "#004f63",
+                      "on-background": "#0b1c30",
+                      "primary": "#3525cd",
+                      "primary-fixed": "#e2dfff",
+                      "on-secondary": "#ffffff",
+                      "background": "#f8f9ff",
+                      "tertiary-fixed-dim": "#6cd3f7",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed": "#b7eaff",
+                      "on-surface-variant": "#464555",
+                      "secondary": "#0051d5",
+                      "on-secondary-container": "#fefcff",
+                      "surface-container-low": "#eff4ff",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#006982",
+                      "outline": "#777587",
+                      "on-surface": "#0b1c30",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-primary-container": "#dad7ff",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "inverse-surface": "#213145",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c7c4d8",
+                      "on-tertiary-container": "#a2e5ff",
+                      "surface-container": "#e5eeff",
+                      "surface-dim": "#cbdbf5",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "surface-tint": "#4d44e3",
+                      "primary-container": "#4f46e5",
+                      "on-tertiary-fixed": "#001f28",
+                      "on-tertiary-fixed-variant": "#004e61",
+                      "inverse-primary": "#c3c0ff",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "on-primary-fixed": "#0f0069",
+                      "surface-bright": "#f8f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "container-max": "1440px",
+                      "xl": "32px",
+                      "gutter": "20px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "code-sm": ["IBM Plex Mono"],
+                      "display-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "code-md": ["IBM Plex Mono"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "code-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "code-md": ["13px", {"lineHeight": "20px", "fontWeight": "450"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Tonal elevation and flat aesthetic */
+        .card-level-1 {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+        }
+        .card-level-1:hover {
+            border-color: #CBD5E1;
+        }
+        .tech-bg {
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Custom scrollbar for high density */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8f9ff; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7c4d8; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #777587; 
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md text-body-md antialiased overflow-hidden flex h-screen">
+<!-- Shared Component: SideNavBar -->
+<aside class="bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flat no shadows docked h-screen w-64 left-0 flex flex-col h-full py-md px-sm fixed left-0 top-0 z-40 transition-transform duration-200">
+<!-- Header -->
+<div class="flex items-center gap-sm px-sm mb-lg">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold font-headline-sm text-headline-sm">
+                P
+            </div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">Project Alpha</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Production v2.4.0</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-sm mb-md">
+<button class="w-full bg-primary-container text-on-primary hover:bg-primary py-sm px-md rounded-lg font-label-md text-label-md flex items-center justify-center gap-xs transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                New Deployment
+            </button>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-unit overflow-y-auto">
+<a class="flex items-center gap-sm px-sm py-xs hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors translate-x-1 duration-200 text-on-surface-variant dark:text-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">terminal</span>
+<span class="font-label-md text-label-md">API Console</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors translate-x-1 duration-200 text-on-surface-variant dark:text-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">receipt_long</span>
+<span class="font-label-md text-label-md">Logs</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-sm px-sm py-xs hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors translate-x-1 duration-200 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">rocket_launch</span>
+<span class="font-label-md text-label-md">Deployments</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors translate-x-1 duration-200 text-on-surface-variant dark:text-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">vpn_key</span>
+<span class="font-label-md text-label-md">API Keys</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors translate-x-1 duration-200 text-on-surface-variant dark:text-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">settings_input_component</span>
+<span class="font-label-md text-label-md">Environment</span>
+</a>
+</nav>
+<!-- Footer Links -->
+<div class="mt-auto pt-md border-t border-outline-variant space-y-unit">
+<a class="flex items-center gap-sm px-sm py-xs hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors translate-x-1 duration-200 text-on-surface-variant dark:text-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">rate_review</span>
+<span class="font-label-md text-label-md">Feedback</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs hover:bg-surface-container-high dark:hover:bg-surface-dim transition-colors translate-x-1 duration-200 text-on-surface-variant dark:text-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 h-full overflow-y-auto bg-background relative tech-bg">
+<div class="max-w-container-max mx-auto p-lg pt-xl">
+<!-- Page Header & Environment Tabs -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-md">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background mb-xs">Deployments Monitor</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Track build status, rollouts, and cluster health across environments.</p>
+</div>
+<!-- Environment Switcher (Tabs) -->
+<div class="flex bg-surface-container border border-outline-variant rounded-lg p-unit">
+<button class="px-md py-xs rounded bg-surface text-primary font-label-md text-label-md shadow-sm border border-outline-variant">Production</button>
+<button class="px-md py-xs rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">Staging</button>
+<button class="px-md py-xs rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">QA</button>
+</div>
+</div>
+<!-- Dashboard Summary Grids (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md mb-xl">
+<!-- Cluster Health -->
+<div class="col-span-1 md:col-span-2 card-level-1 p-md rounded-lg flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h3 class="font-label-md text-label-md uppercase text-on-surface-variant tracking-wider">Cluster Health</h3>
+<p class="font-headline-md text-headline-md text-on-background mt-unit">All Systems Nominal</p>
+</div>
+<div class="bg-tertiary-container text-on-tertiary-container p-unit rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-sm">
+<div class="bg-surface-container-low p-sm rounded border border-outline-variant/50">
+<span class="block font-label-md text-label-md text-on-surface-variant mb-unit">CPU Load</span>
+<span class="font-code-md text-code-md text-on-background">42%</span>
+</div>
+<div class="bg-surface-container-low p-sm rounded border border-outline-variant/50">
+<span class="block font-label-md text-label-md text-on-surface-variant mb-unit">Memory</span>
+<span class="font-code-md text-code-md text-on-background">68%</span>
+</div>
+<div class="bg-surface-container-low p-sm rounded border border-outline-variant/50">
+<span class="block font-label-md text-label-md text-on-surface-variant mb-unit">Nodes</span>
+<span class="font-code-md text-code-md text-on-background">12/12</span>
+</div>
+</div>
+</div>
+<!-- Active Builds -->
+<div class="col-span-1 card-level-1 p-md rounded-lg relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary-container"></div>
+<h3 class="font-label-md text-label-md uppercase text-on-surface-variant tracking-wider mb-xs">Active Builds</h3>
+<div class="flex items-baseline gap-sm">
+<span class="font-display-lg text-display-lg text-on-background">2</span>
+<span class="font-body-md text-body-md text-secondary">in progress</span>
+</div>
+<div class="mt-md space-y-sm">
+<div class="flex items-center gap-sm">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">api-v2</span>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 30%"></div>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">auth-svc</span>
+</div>
+</div>
+</div>
+<!-- Success Rate -->
+<div class="col-span-1 card-level-1 p-md rounded-lg flex flex-col justify-between">
+<div>
+<h3 class="font-label-md text-label-md uppercase text-on-surface-variant tracking-wider mb-xs">7d Success Rate</h3>
+<div class="flex items-baseline gap-sm">
+<span class="font-display-lg text-display-lg text-on-background">98.4%</span>
+</div>
+</div>
+<div class="mt-md flex items-center text-tertiary gap-xs">
+<span class="material-symbols-outlined" style="font-size: 16px;">trending_up</span>
+<span class="font-label-md text-label-md">+0.2% vs last week</span>
+</div>
+</div>
+</div>
+<!-- Deployments Data Table -->
+<div class="card-level-1 rounded-lg overflow-hidden">
+<div class="px-md py-sm bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-background">Recent Deployments</h3>
+<div class="flex gap-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline" style="font-size: 18px;">search</span>
+<input class="pl-[32px] pr-sm py-unit text-body-md font-body-md border border-outline-variant rounded bg-surface focus:border-primary focus:ring-1 focus:ring-primary/10 w-64 text-on-surface placeholder:text-outline-variant" placeholder="Search commits..." type="text"/>
+</div>
+<button class="p-unit border border-outline-variant rounded hover:bg-surface-container-low transition-colors text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined" style="font-size: 18px;">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface border-b border-outline-variant">
+<th class="px-md py-sm font-label-md text-label-md uppercase text-on-surface-variant font-medium tracking-wider">Status</th>
+<th class="px-md py-sm font-label-md text-label-md uppercase text-on-surface-variant font-medium tracking-wider">Service</th>
+<th class="px-md py-sm font-label-md text-label-md uppercase text-on-surface-variant font-medium tracking-wider">Commit</th>
+<th class="px-md py-sm font-label-md text-label-md uppercase text-on-surface-variant font-medium tracking-wider">Branch</th>
+<th class="px-md py-sm font-label-md text-label-md uppercase text-on-surface-variant font-medium tracking-wider">Deployed</th>
+<th class="px-md py-sm font-label-md text-label-md uppercase text-on-surface-variant font-medium tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<!-- Row: Running -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-sm">
+<div class="inline-flex items-center gap-xs px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md border border-secondary-fixed-dim">
+<span class="material-symbols-outlined animate-spin" style="font-size: 14px;">sync</span>
+                                        Running
+                                    </div>
+</td>
+<td class="px-md py-sm font-body-md text-body-md font-medium text-on-background">api-gateway</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-xs group/copy cursor-pointer">
+<span class="font-code-md text-code-md text-primary hover:underline">#a8f9c21</span>
+<span class="material-symbols-outlined text-outline-variant group-hover/copy:text-primary transition-colors opacity-0 group-hover:opacity-100" style="font-size: 14px;">content_copy</span>
+</div>
+</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center gap-xs font-code-sm text-code-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded border border-outline-variant">
+<span class="material-symbols-outlined" style="font-size: 14px;">call_split</span>
+                                        main
+                                    </span>
+</td>
+<td class="px-md py-sm font-body-md text-body-md text-on-surface-variant">Just now</td>
+<td class="px-md py-sm text-right">
+<button class="text-secondary hover:text-primary transition-colors font-label-md text-label-md">View Logs</button>
+</td>
+</tr>
+<!-- Row: Healthy -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-sm">
+<div class="inline-flex items-center gap-xs px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md border border-tertiary-fixed-dim">
+<span class="material-symbols-outlined" style="font-size: 14px;">check</span>
+                                        Healthy
+                                    </div>
+</td>
+<td class="px-md py-sm font-body-md text-body-md font-medium text-on-background">user-service</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-xs group/copy cursor-pointer">
+<span class="font-code-md text-code-md text-on-surface-variant hover:text-primary hover:underline">#7b3c9e4</span>
+<span class="material-symbols-outlined text-outline-variant group-hover/copy:text-primary transition-colors opacity-0 group-hover:opacity-100" style="font-size: 14px;">content_copy</span>
+</div>
+</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center gap-xs font-code-sm text-code-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded border border-outline-variant">
+<span class="material-symbols-outlined" style="font-size: 14px;">call_split</span>
+                                        release/v2.4
+                                    </span>
+</td>
+<td class="px-md py-sm font-body-md text-body-md text-on-surface-variant">2 hours ago</td>
+<td class="px-md py-sm text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-unit rounded hover:bg-surface-container">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row: Failed -->
+<tr class="hover:bg-error-container/10 transition-colors group">
+<td class="px-md py-sm">
+<div class="inline-flex items-center gap-xs px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-md text-label-md border border-error/20">
+<span class="material-symbols-outlined" style="font-size: 14px;">error</span>
+                                        Failed
+                                    </div>
+</td>
+<td class="px-md py-sm font-body-md text-body-md font-medium text-on-background">payment-processor</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-xs group/copy cursor-pointer">
+<span class="font-code-md text-code-md text-on-surface-variant hover:text-primary hover:underline">#1f2d4a9</span>
+<span class="material-symbols-outlined text-outline-variant group-hover/copy:text-primary transition-colors opacity-0 group-hover:opacity-100" style="font-size: 14px;">content_copy</span>
+</div>
+</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center gap-xs font-code-sm text-code-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded border border-outline-variant">
+<span class="material-symbols-outlined" style="font-size: 14px;">call_split</span>
+                                        hotfix-stripe
+                                    </span>
+</td>
+<td class="px-md py-sm font-body-md text-body-md text-on-surface-variant">5 hours ago</td>
+<td class="px-md py-sm text-right flex justify-end gap-sm items-center">
+<button class="text-error hover:text-on-error-container transition-colors font-label-md text-label-md font-medium">Investigate</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-unit rounded hover:bg-surface-container">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row: Healthy -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-sm">
+<div class="inline-flex items-center gap-xs px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md border border-tertiary-fixed-dim">
+<span class="material-symbols-outlined" style="font-size: 14px;">check</span>
+                                        Healthy
+                                    </div>
+</td>
+<td class="px-md py-sm font-body-md text-body-md font-medium text-on-background">inventory-db-sync</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-xs group/copy cursor-pointer">
+<span class="font-code-md text-code-md text-on-surface-variant hover:text-primary hover:underline">#9c8b7a6</span>
+<span class="material-symbols-outlined text-outline-variant group-hover/copy:text-primary transition-colors opacity-0 group-hover:opacity-100" style="font-size: 14px;">content_copy</span>
+</div>
+</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center gap-xs font-code-sm text-code-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded border border-outline-variant">
+<span class="material-symbols-outlined" style="font-size: 14px;">call_split</span>
+                                        main
+                                    </span>
+</td>
+<td class="px-md py-sm font-body-md text-body-md text-on-surface-variant">1 day ago</td>
+<td class="px-md py-sm text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-unit rounded hover:bg-surface-container">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="px-md py-sm bg-surface-container-lowest border-t border-outline-variant flex justify-between items-center text-on-surface-variant font-label-md text-label-md">
+<span>Showing 1-4 of 128 deployments</span>
+<div class="flex gap-xs">
+<button class="p-unit rounded hover:bg-surface-container border border-transparent hover:border-outline-variant transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span>
+</button>
+<button class="p-unit rounded hover:bg-surface-container border border-transparent hover:border-outline-variant transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Deep Slate Log Preview Snippet (Bottom area detail) -->
+<div class="mt-xl rounded-lg overflow-hidden border border-outline-variant bg-[#0F172A] shadow-lg">
+<div class="bg-[#1E293B] px-md py-sm flex justify-between items-center border-b border-outline-variant/30">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline-variant" style="font-size: 16px;">terminal</span>
+<span class="font-code-md text-code-md text-on-surface-variant">Live Tail: payment-processor (Failed)</span>
+</div>
+<button class="text-outline-variant hover:text-on-primary transition-colors flex items-center gap-xs font-label-md text-label-md bg-white/5 px-2 py-1 rounded">
+<span class="material-symbols-outlined" style="font-size: 14px;">content_copy</span>
+                        Copy
+                    </button>
+</div>
+<div class="p-md font-code-sm text-code-sm text-[#CBD5E1] space-y-1 h-48 overflow-y-auto">
+<div class="flex gap-md"><span class="text-outline-variant w-16 text-right">14:02:11</span><span>[INFO] Starting deployment worker #4...</span></div>
+<div class="flex gap-md"><span class="text-outline-variant w-16 text-right">14:02:12</span><span>[INFO] Pulling image registry.internal/payment-processor:1f2d4a9</span></div>
+<div class="flex gap-md"><span class="text-outline-variant w-16 text-right">14:02:15</span><span>[INFO] Container initialized, running pre-flight checks.</span></div>
+<div class="flex gap-md"><span class="text-outline-variant w-16 text-right">14:02:18</span><span class="text-[#0891B2]">Executing DB migration scripts...</span></div>
+<div class="flex gap-md"><span class="text-outline-variant w-16 text-right">14:02:22</span><span class="text-error bg-error/20 px-1 rounded">FATAL: Connection refused to internal-db-cluster:5432</span></div>
+<div class="flex gap-md"><span class="text-outline-variant w-16 text-right">14:02:22</span><span class="text-error bg-error/20 px-1 rounded">Error code: ECONNREFUSED</span></div>
+<div class="flex gap-md"><span class="text-outline-variant w-16 text-right">14:02:23</span><span>[WARN] Rollback initiated for deployment 1f2d4a9.</span></div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

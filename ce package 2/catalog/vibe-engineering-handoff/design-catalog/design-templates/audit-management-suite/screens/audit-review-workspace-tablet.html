@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit Management Suite - Evidence Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#515f74",
+                        "inverse-on-surface": "#f1f0f4",
+                        "primary": "#022448",
+                        "background": "#faf9fc",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-surface-variant": "#43474e",
+                        "surface-container-low": "#f4f3f7",
+                        "primary-fixed": "#d5e3ff",
+                        "primary-container": "#1e3a5f",
+                        "tertiary-container": "#00413c",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "on-background": "#1a1c1e",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#002926",
+                        "on-primary-fixed": "#001c3b",
+                        "inverse-primary": "#adc8f5",
+                        "on-secondary-container": "#57657b",
+                        "surface-variant": "#e3e2e6",
+                        "surface-container": "#eeedf1",
+                        "surface-dim": "#dad9dd",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e9e7eb",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-primary-container": "#8aa4cf",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2f3033",
+                        "outline": "#74777f",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "on-tertiary-container": "#5bb1a8",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "surface-tint": "#455f87",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#d5e3fd",
+                        "secondary-fixed": "#d5e3fd",
+                        "surface-container-highest": "#e3e2e6",
+                        "surface-bright": "#faf9fc",
+                        "primary-fixed-dim": "#adc8f5",
+                        "on-surface": "#1a1c1e",
+                        "surface": "#faf9fc",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "outline-variant": "#c4c6cf",
+                        "on-primary-fixed-variant": "#2d486d",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for data density */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dad9dd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c4c6cf;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-surface font-body-md m-0 p-0 overflow-hidden h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-background dark:bg-background w-[240px] h-screen fixed left-0 top-0 hidden md:flex border-r border-outline-variant dark:border-outline-variant z-50">
+<div class="flex flex-col h-full py-lg px-md w-full">
+<div class="mb-xl flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-bold">A</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed leading-tight">Audit Suite</h1>
+<span class="font-label-sm text-label-sm text-secondary block">Enterprise GRC</span>
+</div>
+</div>
+<button class="mb-lg w-full bg-primary text-on-primary rounded font-label-md text-label-md py-sm px-md flex items-center justify-center gap-xs hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                New Audit
+            </button>
+<ul class="flex-1 space-y-xs overflow-y-auto pr-xs">
+<li>
+<a class="flex items-center gap-md py-sm px-md rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md py-sm px-md rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary">event_note</span>
+<span class="font-body-md text-body-md">Plan</span>
+</a>
+</li>
+<!-- Active Item: Evidence -->
+<li>
+<a class="flex items-center gap-md py-sm px-md rounded text-primary dark:text-primary-fixed font-bold border-r-4 border-primary dark:border-primary-fixed bg-surface-container-high dark:bg-surface-container-high scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined fill text-primary">fact_check</span>
+<span class="font-body-md text-body-md">Evidence</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md py-sm px-md rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary">report_problem</span>
+<span class="font-body-md text-body-md">Findings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md py-sm px-md rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary">task_alt</span>
+<span class="font-body-md text-body-md">Remediation</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md py-sm px-md rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary">assessment</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md py-sm px-md rounded text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary">history</span>
+<span class="font-body-md text-body-md">Trail</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto pt-md border-t border-outline-variant flex items-center gap-sm cursor-pointer hover:bg-surface-container-low p-sm rounded transition-colors">
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Professional corporate headshot of a female auditor, clean white background, soft lighting, modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnlfKbEIhltjUeaTt9dAMUtWuapxdGHhkgf7i8LTN3I2NNFhu6-eHyaWhvZk2b7o263FSkXjml7leZM-aDIIsLs4-GURpm8kB6t-IyZoI_G_PZ5AmhN0-3mGfjUHTtN7wA5JAGIL2FrsTwF1z-BuVr-E5fk1Hnk5TjRDCgHc2HcFxIRKOqbPb7lcbr_iMeFPn3xJ8iUlRsA0Gns_Ze5G3Qq5xR9uK_Zr4K_51JsBar6Q-JcQsssW8NKFjIQdoosTQMjx_LPDUTjDY"/>
+<div class="overflow-hidden">
+<span class="font-label-md text-label-md text-on-surface block truncate">S. Jenkins</span>
+<span class="font-label-sm text-label-sm text-secondary block truncate">Lead Auditor</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-0 md:ml-[240px] flex flex-col h-screen overflow-hidden bg-background relative">
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-surface-container-lowest dark:bg-surface-container-lowest docked full-width top-0 z-40 border-b border-outline-variant dark:border-outline-variant shadow-sm dark:shadow-none shrink-0 h-[64px]">
+<div class="flex justify-between items-center w-full px-margin h-full">
+<!-- Navigation Links / Brand -->
+<div class="flex items-center gap-lg">
+<span class="font-headline-sm text-headline-sm font-semibold text-primary dark:text-primary-fixed">Audit Management Suite</span>
+<nav class="hidden lg:flex gap-md">
+<a class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed font-semibold" href="#">FY2026 Q2 Internal Controls Audit</a>
+</nav>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-md">
+<!-- Status Indicators -->
+<div class="hidden sm:flex gap-sm mr-md">
+<span class="bg-[#ba1a1a]/10 text-[#ba1a1a] border border-[#ba1a1a]/20 font-label-sm text-label-sm px-2 py-1 rounded">At Risk</span>
+<span class="bg-primary/10 text-primary border border-primary/20 font-label-sm text-label-sm px-2 py-1 rounded">Fieldwork in Progress</span>
+</div>
+<!-- Icon Actions -->
+<div class="flex gap-xs text-on-surface-variant">
+<button class="p-xs rounded hover:text-primary dark:hover:text-primary-fixed transition-colors hover:bg-surface-container cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs rounded hover:text-primary dark:hover:text-primary-fixed transition-colors hover:bg-surface-container cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-xs rounded hover:text-primary dark:hover:text-primary-fixed transition-colors hover:bg-surface-container cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 flex flex-col p-md lg:p-margin gap-margin overflow-hidden">
+<!-- Dashboard Overview Cards (2 Column) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md shrink-0">
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-md flex items-center justify-between">
+<div>
+<h3 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-xs">Evidence Collection Progress</h3>
+<div class="flex items-end gap-sm">
+<span class="font-display-lg text-display-lg text-on-surface">68%</span>
+<span class="font-body-sm text-body-sm text-secondary mb-1">142 / 210 Requests</span>
+</div>
+</div>
+<div class="w-16 h-16 rounded-full border-4 border-surface-container border-t-primary-container border-r-primary-container transform rotate-45 flex items-center justify-center">
+<div class="transform -rotate-45">
+<span class="material-symbols-outlined text-primary-container">trending_up</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-md flex items-center justify-between">
+<div>
+<h3 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-xs">Pending Review Queue</h3>
+<div class="flex items-end gap-sm">
+<span class="font-display-lg text-display-lg text-[#ba1a1a]">24</span>
+<span class="font-body-sm text-body-sm text-secondary mb-1">Items require attention</span>
+</div>
+</div>
+<div class="bg-[#ffdad6] text-[#93000a] p-sm rounded-full">
+<span class="material-symbols-outlined">assignment_late</span>
+</div>
+</div>
+</div>
+<!-- Split-pane Evidence Reviewer -->
+<div class="flex-1 flex flex-col md:flex-row gap-md min-h-0 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<!-- Left Pane: Evidence List -->
+<div class="w-full md:w-1/3 flex flex-col border-b md:border-b-0 md:border-r border-outline-variant bg-surface-bright">
+<div class="p-sm border-b border-outline-variant bg-surface-container-low shrink-0 flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Requests</h2>
+<button class="text-secondary hover:text-primary">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="overflow-y-auto flex-1 p-xs space-y-xs">
+<!-- List Item 1 (Selected) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-sm shadow-[0_2px_4px_rgba(0,0,0,0.02)] relative before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-primary-container before:rounded-l cursor-pointer">
+<div class="flex justify-between items-start mb-xs pl-xs">
+<span class="font-label-md text-label-md text-primary-container font-semibold">EVD-1024</span>
+<span class="bg-[#5bb1a8]/10 text-[#00504a] border border-[#5bb1a8]/30 font-label-sm text-label-sm px-1.5 py-0.5 rounded text-[10px]">VERIFIED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface line-clamp-2 mb-2 pl-xs">Q1 Access Review Logs - Active Directory Admins</p>
+<div class="flex items-center gap-xs text-secondary pl-xs">
+<span class="material-symbols-outlined" style="font-size: 14px;">attach_file</span>
+<span class="font-label-sm text-label-sm">2 files</span>
+<span class="mx-1">•</span>
+<span class="font-label-sm text-label-sm">Today, 09:41</span>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="bg-surface-bright hover:bg-surface-container-low border border-transparent hover:border-outline-variant rounded p-sm cursor-pointer transition-colors">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-label-md text-secondary">EVD-1041</span>
+<span class="bg-surface-variant text-on-surface-variant border border-outline-variant font-label-sm text-label-sm px-1.5 py-0.5 rounded text-[10px]">PENDING</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface line-clamp-2 mb-2">SOC 2 Type II Report - Cloud Hosting Provider</p>
+<div class="flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined" style="font-size: 14px;">attach_file</span>
+<span class="font-label-sm text-label-sm">1 file</span>
+<span class="mx-1">•</span>
+<span class="font-label-sm text-label-sm">Yesterday</span>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="bg-surface-bright hover:bg-surface-container-low border border-transparent hover:border-outline-variant rounded p-sm cursor-pointer transition-colors">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-label-md text-secondary">EVD-1045</span>
+<span class="bg-surface-variant text-on-surface-variant border border-outline-variant font-label-sm text-label-sm px-1.5 py-0.5 rounded text-[10px]">PENDING</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface line-clamp-2 mb-2">Employee Termination Checklists (Sample of 15)</p>
+<div class="flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined" style="font-size: 14px;">forum</span>
+<span class="font-label-sm text-label-sm">3 comments</span>
+<span class="mx-1">•</span>
+<span class="font-label-sm text-label-sm">Oct 12</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Pane: Detail View -->
+<div class="w-full md:w-2/3 flex flex-col bg-surface-container-lowest">
+<!-- Detail Header -->
+<div class="p-md border-b border-outline-variant shrink-0 flex justify-between items-start">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-label-md text-label-md text-primary-container font-semibold">EVD-1024</span>
+<span class="bg-[#5bb1a8]/10 text-[#00504a] border border-[#5bb1a8]/30 font-label-sm text-label-sm px-2 py-0.5 rounded">Verified</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Q1 Access Review Logs - Active Directory Admins</h2>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Requested by S. Jenkins • Submitted by IT Ops (J. Doe)</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface text-secondary border border-outline-variant rounded font-label-md text-label-md py-1 px-3 hover:bg-surface-container transition-colors">Reject</button>
+<button class="bg-primary text-on-primary rounded font-label-md text-label-md py-1 px-3 hover:bg-primary-container transition-colors shadow-sm">Approve</button>
+</div>
+</div>
+<!-- Detail Body (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-md space-y-lg">
+<!-- Uploaded Files Section -->
+<section>
+<h3 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-sm">Uploaded Artifacts</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+<!-- File Card 1 -->
+<div class="border border-outline-variant rounded p-sm flex items-center gap-sm hover:border-primary-container cursor-pointer transition-colors group">
+<div class="bg-[#ba1a1a]/10 text-[#ba1a1a] p-2 rounded">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-body-sm text-body-sm text-on-surface truncate group-hover:text-primary-container">Q1_AD_Admin_Review_Signed.pdf</p>
+<p class="font-label-sm text-label-sm text-secondary">2.4 MB • PDF</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary-container" style="font-size: 20px;">download</span>
+</div>
+<!-- File Card 2 -->
+<div class="border border-outline-variant rounded p-sm flex items-center gap-sm hover:border-primary-container cursor-pointer transition-colors group">
+<div class="bg-[#00504a]/10 text-[#00504a] p-2 rounded">
+<span class="material-symbols-outlined">table</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-body-sm text-body-sm text-on-surface truncate group-hover:text-primary-container">Raw_Export_AD_Groups.xlsx</p>
+<p class="font-label-sm text-label-sm text-secondary">840 KB • XLSX</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary-container" style="font-size: 20px;">download</span>
+</div>
+</div>
+</section>
+<!-- Review Comments Section -->
+<section>
+<h3 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-sm">Review Notes</h3>
+<div class="space-y-sm">
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant font-bold shrink-0">JD</div>
+<div class="bg-surface-container-low border border-outline-variant rounded p-sm flex-1">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-md text-label-md text-on-surface">J. Doe (IT Ops)</span>
+<span class="font-label-sm text-label-sm text-secondary">Today, 09:41</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Attached the signed PDF from the Q1 review along with the raw Excel export for your testing sample. Let me know if you need the disabled accounts list as well.</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant shrink-0" data-alt="Professional corporate headshot of a female auditor, clean white background, soft lighting, modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhS95dWILwyk1700919otDokCVIbb8ymwB6cyA2Q3ARhai57SL_cQBIzRKReFMpiRZyni9hZ_d-nyxjYgKcW3yhIU18lCnY8XMRdjYZ2w0GM7YQZ_Sx9pAP0LSbaO0EwHSvGLAf8L7M_qrjpuOE7I7V3xG882cxJKlgSl5CCfpy_a3yUSAKnuzUHH-HbnQhlQq8TCpW1Drz-LEGIFMbN0YS4KLbkoWusTZjX1cZoUpbI9clXoPI0ijwJ8xMCfVYJoIHkr0atsvOdo"/>
+<div class="w-full">
+<textarea class="w-full bg-surface border border-outline-variant rounded p-sm font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow resize-none" placeholder="Add a review note..." rows="2"></textarea>
+<div class="flex justify-end mt-xs">
+<button class="bg-surface-variant text-on-surface-variant rounded font-label-md text-label-md py-1 px-3 hover:bg-surface-dim transition-colors">Post Note</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating AI Insight Button -->
+<button class="absolute bottom-margin right-margin bg-tertiary-container text-on-tertiary-container hover:bg-tertiary shadow-[0_4px_8px_rgba(0,0,0,0.1)] rounded-full p-sm flex items-center gap-sm transition-all hover:scale-105 z-50 group border border-tertiary-fixed-dim/30">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md text-label-md pr-2 hidden group-hover:inline-block whitespace-nowrap">Analyze Evidence</span>
+</button>
+</div>
+<!-- BottomNavBar (Shared Component - Mobile Only) -->
+<nav class="bg-surface dark:bg-surface fixed bottom-0 w-full z-50 md:hidden border-t border-outline-variant dark:border-outline-variant shadow-lg pb-safe">
+<div class="flex justify-around items-center py-2 px-4 h-16">
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container w-16" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform duration-100" href="#">
+<span class="material-symbols-outlined fill mb-1">fact_check</span>
+<span class="font-label-sm text-label-sm">Evidence</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container w-16" href="#">
+<span class="material-symbols-outlined mb-1">assignment_late</span>
+<span class="font-label-sm text-label-sm">Findings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container w-16" href="#">
+<span class="material-symbols-outlined mb-1">menu</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maintenance Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0e0e10",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "secondary": "#b7c4ff",
+                    "primary-fixed": "#dae2fd",
+                    "on-surface": "#e4e2e4",
+                    "inverse-surface": "#e4e2e4",
+                    "secondary-fixed": "#dce1ff",
+                    "on-secondary-fixed": "#001551",
+                    "inverse-primary": "#565e74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-container-high": "#2a2a2b",
+                    "on-primary-fixed": "#131b2e",
+                    "on-error": "#690005",
+                    "tertiary-container": "#001c19",
+                    "surface-bright": "#39393b",
+                    "on-tertiary": "#003733",
+                    "on-background": "#e4e2e4",
+                    "on-surface-variant": "#c6c6cd",
+                    "surface-tint": "#bec6e0",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-container": "#0040cb",
+                    "on-tertiary-fixed": "#00201d",
+                    "on-secondary-container": "#b2c0ff",
+                    "outline": "#909097",
+                    "surface": "#131315",
+                    "tertiary": "#80d5cb",
+                    "surface-container": "#1f1f21",
+                    "surface-container-low": "#1b1b1d",
+                    "error-container": "#93000a",
+                    "primary-container": "#0f172a",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "background": "#131315",
+                    "tertiary-fixed": "#9cf2e8",
+                    "tertiary-fixed-dim": "#80d5cb",
+                    "surface-dim": "#131315",
+                    "on-tertiary-container": "#358e86",
+                    "primary": "#bec6e0",
+                    "inverse-on-surface": "#303032",
+                    "surface-container-highest": "#353436",
+                    "error": "#ffb4ab",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#45464d",
+                    "on-primary": "#283044",
+                    "surface-variant": "#353436",
+                    "on-primary-container": "#798098",
+                    "on-secondary": "#002682"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "margin-desktop": "32px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "label-mono": [
+                            "IBM Plex Mono"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "label-mono": [
+                            "13px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* High-density grid utilities */
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .site-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        
+        /* Hide scrollbar for clean aesthetic */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-surface h-screen overflow-hidden flex font-body-md text-body-md">
+<!-- Primary Side Nav (Left) -->
+<nav class="bg-surface-container-low dark:bg-surface-container-low text-primary dark:text-primary font-label-sm text-label-sm font-body-md text-body-md docked left-0 h-full w-64 border-r border-outline-variant dark:border-outline-variant flat no shadows flex flex-col h-screen fixed left-0 top-0 pt-16 pb-8 z-40 hidden md:flex shrink-0">
+<!-- Header -->
+<div class="px-lg pb-lg border-b border-outline-variant mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">psychology</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-black text-primary m-0">Global Ops</h2>
+<p class="text-on-surface-variant font-label-sm text-label-sm m-0">Precision Maintenance</p>
+</div>
+</div>
+</div>
+<!-- Main Nav -->
+<ul class="flex-1 overflow-y-auto px-2 space-y-1">
+<li>
+<a class="bg-secondary-container text-on-secondary-container rounded-lg mx-2 flex items-center gap-3 px-3 py-2 active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined fill">dashboard</span>
+                    Command Center
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:text-on-surface mx-2 hover:bg-surface-container-highest transition-all rounded-lg flex items-center gap-3 px-3 py-2 active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+                    Assets
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:text-on-surface mx-2 hover:bg-surface-container-highest transition-all rounded-lg flex items-center gap-3 px-3 py-2 active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                    Inspections
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:text-on-surface mx-2 hover:bg-surface-container-highest transition-all rounded-lg flex items-center gap-3 px-3 py-2 active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">engineering</span>
+                    Work Orders
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:text-on-surface mx-2 hover:bg-surface-container-highest transition-all rounded-lg flex items-center gap-3 px-3 py-2 active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Analytics
+                </a>
+</li>
+</ul>
+<!-- Footer -->
+<div class="px-2 mt-auto pt-4 border-t border-outline-variant">
+<ul class="space-y-1 mb-4">
+<li>
+<a class="text-on-surface-variant hover:text-on-surface mx-2 hover:bg-surface-container-highest transition-all rounded-lg flex items-center gap-3 px-3 py-2 active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">monitor_heart</span>
+                        System Health
+                    </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:text-on-surface mx-2 hover:bg-surface-container-highest transition-all rounded-lg flex items-center gap-3 px-3 py-2 active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+                        Support
+                    </a>
+</li>
+</ul>
+<div class="px-2">
+<button class="w-full bg-[#1D4ED8] hover:bg-blue-600 text-white font-label-sm text-label-sm py-2 rounded flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Work Order
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-64 mr-0 lg:mr-80 flex flex-col h-screen relative">
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary font-headline-sm text-headline-sm font-label-sm text-label-sm docked full-width top-0 border-b border-outline-variant dark:border-outline-variant flat no shadows flex justify-between items-center w-full px-margin-desktop h-16 z-50 shrink-0">
+<!-- Brand / Title -->
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface m-0 tracking-tight">Ops Command</h1>
+</div>
+<!-- Global Actions -->
+<div class="flex items-center gap-6">
+<!-- Selectors -->
+<div class="hidden sm:flex items-center gap-4">
+<button class="text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors px-3 py-1.5 rounded flex items-center gap-2 active:scale-95 duration-150 border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                        Site Selector
+                    </button>
+<button class="text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors px-3 py-1.5 rounded flex items-center gap-2 active:scale-95 duration-150 border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">cloud</span>
+                        Environment
+                    </button>
+</div>
+<div class="w-px h-6 bg-outline-variant hidden sm:block"></div>
+<!-- Icon Actions -->
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors flex items-center justify-center text-on-surface-variant active:scale-95 duration-150 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors flex items-center justify-center text-on-surface-variant active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant overflow-hidden ml-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-md lg:p-lg bg-surface-dim">
+<div class="max-w-[1440px] mx-auto space-y-md">
+<!-- KPI Band -->
+<section class="kpi-grid grid-cols-2 md:grid-cols-4">
+<!-- KPI 1 -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-lg p-md flex flex-col justify-between h-24">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Asset Health</span>
+<span class="material-symbols-outlined text-tertiary text-[16px]">monitor_heart</span>
+</div>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-display-lg text-on-surface">84%</span>
+<span class="text-tertiary font-label-mono text-label-mono">+2.1%</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-[#1E293B] border border-error/50 rounded-lg p-md flex flex-col justify-between h-24 relative overflow-hidden">
+<div class="absolute inset-0 bg-error/5 pointer-events-none"></div>
+<div class="flex justify-between items-start relative z-10">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Critical Risks</span>
+<span class="material-symbols-outlined text-error text-[16px]">warning</span>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<span class="font-display-lg text-display-lg text-error">18</span>
+<span class="text-error font-label-mono text-label-mono">Requires Action</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-lg p-md flex flex-col justify-between h-24">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Open WO</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">engineering</span>
+</div>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-display-lg text-on-surface">246</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono">-12</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-lg p-md flex flex-col justify-between h-24">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Downtime Cost</span>
+<span class="material-symbols-outlined text-error text-[16px]">payments</span>
+</div>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface mt-1">₹42.8L</span>
+<span class="text-error font-label-mono text-label-mono">+5.4%</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-md">
+<!-- Center Col: Site Health Cards -->
+<div class="xl:col-span-2 space-y-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">location_city</span>
+                            Site Health Matrix
+                        </h3>
+<div class="site-grid">
+<!-- Site: Bengaluru -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-lg p-md">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-headline-sm text-headline-sm text-on-surface m-0">Bengaluru</h4>
+<span class="bg-tertiary-container text-tertiary font-label-mono text-label-mono px-2 py-0.5 rounded border border-tertiary/20">NOMINAL</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center border-b border-[#334155] pb-2">
+<span class="text-on-surface-variant font-label-sm text-label-sm">OEE</span>
+<span class="font-label-mono text-label-mono text-on-surface">88.4%</span>
+</div>
+<div class="flex justify-between items-center border-b border-[#334155] pb-2">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Active Alerts</span>
+<span class="font-label-mono text-label-mono text-on-surface">3</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Technicians Online</span>
+<span class="font-label-mono text-label-mono text-on-surface">42/45</span>
+</div>
+</div>
+</div>
+<!-- Site: Pune -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-lg p-md">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-headline-sm text-headline-sm text-on-surface m-0">Pune</h4>
+<span class="bg-error/20 text-error font-label-mono text-label-mono px-2 py-0.5 rounded border border-error/50">CRITICAL</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center border-b border-[#334155] pb-2">
+<span class="text-on-surface-variant font-label-sm text-label-sm">OEE</span>
+<span class="font-label-mono text-label-mono text-error">72.1%</span>
+</div>
+<div class="flex justify-between items-center border-b border-[#334155] pb-2">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Active Alerts</span>
+<span class="font-label-mono text-label-mono text-error">12</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Technicians Online</span>
+<span class="font-label-mono text-label-mono text-on-surface">28/30</span>
+</div>
+</div>
+</div>
+<!-- Site: Chennai -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-lg p-md">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-headline-sm text-headline-sm text-on-surface m-0">Chennai</h4>
+<span class="bg-tertiary-container text-tertiary font-label-mono text-label-mono px-2 py-0.5 rounded border border-tertiary/20">NOMINAL</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center border-b border-[#334155] pb-2">
+<span class="text-on-surface-variant font-label-sm text-label-sm">OEE</span>
+<span class="font-label-mono text-label-mono text-on-surface">91.2%</span>
+</div>
+<div class="flex justify-between items-center border-b border-[#334155] pb-2">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Active Alerts</span>
+<span class="font-label-mono text-label-mono text-on-surface">1</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Technicians Online</span>
+<span class="font-label-mono text-label-mono text-on-surface">35/35</span>
+</div>
+</div>
+</div>
+<!-- Site: Hyderabad -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-lg p-md">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-headline-sm text-headline-sm text-on-surface m-0">Hyderabad</h4>
+<span class="bg-surface-bright text-on-surface-variant font-label-mono text-label-mono px-2 py-0.5 rounded border border-outline-variant">DEGRADED</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center border-b border-[#334155] pb-2">
+<span class="text-on-surface-variant font-label-sm text-label-sm">OEE</span>
+<span class="font-label-mono text-label-mono text-secondary">81.5%</span>
+</div>
+<div class="flex justify-between items-center border-b border-[#334155] pb-2">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Active Alerts</span>
+<span class="font-label-mono text-label-mono text-on-surface">5</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Technicians Online</span>
+<span class="font-label-mono text-label-mono text-on-surface">38/40</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Col: Critical Assets Priority Queue -->
+<div class="xl:col-span-1 space-y-md">
+<h3 class="font-headline-sm text-headline-sm text-error flex items-center gap-2">
+<span class="material-symbols-outlined">priority_high</span>
+                            Priority Queue
+                        </h3>
+<div class="bg-[#1E293B] border border-[#334155] rounded-lg overflow-hidden flex flex-col h-[calc(100%-40px)]">
+<div class="bg-[#334155] px-sm py-2 flex justify-between items-center border-b border-[#334155]">
+<span class="font-label-mono text-label-mono text-on-surface-variant">ASSET ID</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant">STATUS</span>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Asset 1 -->
+<div class="px-sm py-3 border-b border-[#334155] hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="font-label-mono text-label-mono text-on-surface block">PUN-CNC-04</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Spindle Vibration</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-error mt-1"></span>
+</div>
+<!-- Faux Sparkline -->
+<div class="h-6 w-full flex items-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<div class="w-1/12 bg-tertiary h-1/4"></div><div class="w-1/12 bg-tertiary h-1/3"></div><div class="w-1/12 bg-tertiary h-2/5"></div><div class="w-1/12 bg-tertiary h-1/2"></div><div class="w-1/12 bg-secondary h-3/5"></div><div class="w-1/12 bg-secondary h-2/3"></div><div class="w-1/12 bg-secondary h-4/5"></div><div class="w-1/12 bg-error h-full"></div><div class="w-1/12 bg-error h-full"></div><div class="w-1/12 bg-error h-full"></div><div class="w-1/12 bg-error h-5/6"></div><div class="w-1/12 bg-error h-full"></div>
+</div>
+</div>
+<!-- Asset 2 -->
+<div class="px-sm py-3 border-b border-[#334155] hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="font-label-mono text-label-mono text-on-surface block">BLR-CONV-12</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Motor Temp High</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-error mt-1"></span>
+</div>
+<div class="h-6 w-full flex items-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<div class="w-1/12 bg-tertiary h-1/3"></div><div class="w-1/12 bg-tertiary h-1/4"></div><div class="w-1/12 bg-tertiary h-1/2"></div><div class="w-1/12 bg-secondary h-2/3"></div><div class="w-1/12 bg-secondary h-3/5"></div><div class="w-1/12 bg-error h-4/5"></div><div class="w-1/12 bg-error h-5/6"></div><div class="w-1/12 bg-error h-full"></div><div class="w-1/12 bg-error h-full"></div><div class="w-1/12 bg-error h-full"></div><div class="w-1/12 bg-error h-full"></div><div class="w-1/12 bg-error h-full"></div>
+</div>
+</div>
+<!-- Asset 3 -->
+<div class="px-sm py-3 border-b border-[#334155] hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="font-label-mono text-label-mono text-on-surface block">HYD-HVAC-01</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Flow Rate Drop</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary mt-1"></span>
+</div>
+<div class="h-6 w-full flex items-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<div class="w-1/12 bg-tertiary h-full"></div><div class="w-1/12 bg-tertiary h-5/6"></div><div class="w-1/12 bg-tertiary h-4/5"></div><div class="w-1/12 bg-tertiary h-3/4"></div><div class="w-1/12 bg-tertiary h-2/3"></div><div class="w-1/12 bg-secondary h-1/2"></div><div class="w-1/12 bg-secondary h-2/5"></div><div class="w-1/12 bg-secondary h-1/3"></div><div class="w-1/12 bg-secondary h-1/4"></div><div class="w-1/12 bg-secondary h-1/5"></div><div class="w-1/12 bg-secondary h-1/6"></div><div class="w-1/12 bg-error h-1/6"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Secondary Side Nav (AI Insights - Right) -->
+<aside class="bg-surface-container-lowest dark:bg-surface-container-lowest text-tertiary dark:text-tertiary font-label-mono text-label-mono docked right-0 h-full w-80 border-l border-outline-variant dark:border-outline-variant flat no shadows flex flex-col h-screen fixed right-0 top-0 pt-16 z-30 hidden lg:flex shrink-0">
+<!-- Header -->
+<div class="px-lg pb-lg border-b border-outline-variant mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary">psychology</span>
+</div>
+<div>
+<h2 class="font-label-mono text-label-mono text-tertiary m-0">Smart Rail</h2>
+<p class="text-on-surface-variant font-label-sm text-label-sm m-0">AI-Driven Logic</p>
+</div>
+</div>
+</div>
+<!-- AI Nav Tabs -->
+<div class="flex border-b border-outline-variant mb-4">
+<button class="flex-1 py-2 text-center border-b-2 border-tertiary text-tertiary bg-tertiary-container transition-all duration-300">
+<span class="material-symbols-outlined block mx-auto mb-1">psychology</span>
+                Insights
+             </button>
+<button class="flex-1 py-2 text-center text-on-surface-variant hover:bg-surface-container transition-colors duration-300">
+<span class="material-symbols-outlined block mx-auto mb-1">lightbulb</span>
+                Recs
+             </button>
+<button class="flex-1 py-2 text-center text-on-surface-variant hover:bg-surface-container transition-colors duration-300">
+<span class="material-symbols-outlined block mx-auto mb-1">warning</span>
+                Risk
+             </button>
+</div>
+<!-- AI Content -->
+<div class="flex-1 overflow-y-auto px-4 space-y-4">
+<!-- Alert Card -->
+<div class="bg-[#1E293B] border border-tertiary/30 rounded p-3 relative shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+<div class="flex items-start gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary text-[18px] mt-0.5">query_stats</span>
+<div>
+<h4 class="font-label-mono text-label-mono text-on-surface m-0">Predictive Failure</h4>
+<span class="text-on-surface-variant font-label-sm text-label-sm">82% Confidence</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-3 mt-1">
+                    Spindle bearing on PUN-CNC-04 shows acoustic anomalies indicating imminent failure within 48h.
+                </p>
+<div class="border-t border-[#334155] pt-3">
+<h5 class="font-label-sm text-label-sm text-on-surface mb-2">Recommended Action</h5>
+<div class="flex items-center justify-between bg-surface-container p-2 rounded border border-outline-variant">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-surface">person</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface text-[11px]">Assign: T. Sharma</span>
+</div>
+<button class="bg-[#1D4ED8] hover:bg-blue-600 text-white font-label-sm text-label-sm px-2 py-1 rounded transition-colors">
+                            Dispatch
+                        </button>
+</div>
+</div>
+</div>
+<!-- Alert Card 2 -->
+<div class="bg-[#1E293B] border border-[#334155] rounded p-3 relative">
+<div class="flex items-start gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">schedule</span>
+<div>
+<h4 class="font-label-mono text-label-mono text-on-surface m-0">Optimization Op</h4>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Batch Processing</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-3 mt-1">
+                    Aligning PM schedules for BLR-CONV line can reduce planned downtime by 14% this week.
+                </p>
+<button class="w-full bg-transparent border border-[#334155] hover:border-secondary text-on-surface-variant hover:text-secondary font-label-sm text-label-sm py-1.5 rounded transition-colors">
+                    Review Schedule
+                </button>
+</div>
+</div>
+</aside>
+</body></html>

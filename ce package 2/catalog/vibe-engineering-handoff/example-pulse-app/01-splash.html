@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="theme-color" content="#0A0A0F"/>
+<title>Splash — Pulse</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0A0A0F;--surf:#141418;--surf2:#1C1C22;--surf3:#252529;
+  --fg:#FFFFFF;--fg2:rgba(255,255,255,.7);--muted:rgba(255,255,255,.38);
+  --accent:#FFD60A;--accent-on:#0A0A0F;--accent-soft:rgba(255,214,10,.14);
+  --success:#1DB954;--error:#FF453A;
+  --border:rgba(255,255,255,.08);--r:12px;--r-sm:8px;--r-full:9999px;
+}
+html,body{width:100%;min-height:100vh;overflow-x:hidden}
+body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.5}
+.icon{font-family:'Material Symbols Outlined';font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;font-size:24px;line-height:1;user-select:none;vertical-align:middle}
+.icon-fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+/* Status bar */
+.status-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 6px;font-size:12px;font-weight:500;color:#FFFFFF;position:sticky;top:0;background:var(--bg);z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.status-bar.transparent{background:transparent}
+.sb-icons{display:flex;align-items:center;gap:5px;font-size:11px}
+/* Bottom nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--surf);border-top:1px solid var(--border);padding:8px 0 24px;display:flex;justify-content:space-around;align-items:center;z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 20px;cursor:pointer;font-size:10px;font-weight:500;color:var(--muted);transition:color .15s;min-width:60px}
+.bn-item.active{color:var(--accent)}
+.bn-item.active .icon{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+/* Mini player */
+.mini-player{position:fixed;bottom:72px;left:10px;right:10px;background:var(--surf2);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:90;box-shadow:0 8px 32px rgba(0,0,0,.6);border:1px solid var(--border)}
+.mp-art{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#FFD60A40,#FFD60A10);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.mp-info{flex:1;min-width:0}
+.mp-title{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-artist{font-size:11px;color:var(--muted)}
+.mp-controls{display:flex;align-items:center;gap:12px}
+/* Scrollable content */
+.scroll-content{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:160px}
+/* Chip */
+.chip{display:inline-flex;align-items:center;padding:6px 14px;border-radius:var(--r-full);border:1px solid var(--border);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .15s;color:var(--fg2);background:transparent}
+.chip.active{background:var(--accent);color:var(--accent-on);border-color:var(--accent);font-weight:700}
+/* Card */
+.card{background:var(--surf2);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .15s,opacity .15s}
+.card:active{transform:scale(.97);opacity:.85}
+/* Button */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:var(--r-full);font-size:15px;font-weight:700;cursor:pointer;border:none;transition:all .15s;letter-spacing:.02em}
+.btn-primary{background:var(--accent);color:var(--accent-on)}
+.btn-primary:active{opacity:.85;transform:scale(.97)}
+.btn-secondary{background:transparent;color:#FFFFFF;border:1.5px solid rgba(255,255,255,.3)}
+.btn-ghost{background:transparent;color:var(--fg2);border:none}
+/* Input */
+.input{width:100%;background:var(--surf2);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;font-size:14px;color:#FFFFFF;font-family:'Roboto',sans-serif;outline:none;transition:border .15s}
+.input:focus{border-color:var(--accent)}
+.input::placeholder{color:var(--muted)}
+/* Section header */
+.sec-header{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 10px}
+.sec-title{font-size:17px;font-weight:700}
+.sec-link{font-size:13px;color:var(--accent);font-weight:500}
+/* Track row */
+.track-row{display:flex;align-items:center;gap:12px;padding:10px 20px;cursor:pointer;transition:background .12s;border-radius:8px;margin:0 8px}
+.track-row:active{background:var(--surf2)}
+.track-art{width:48px;height:48px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative}
+.track-info{flex:1;min-width:0}
+.track-title{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-artist{font-size:12px;color:var(--muted);margin-top:1px}
+.track-dur{font-size:12px;color:var(--muted);flex-shrink:0}
+/* Progress bar */
+.progress-bar{height:3px;background:rgba(255,255,255,.12);border-radius:9999px;overflow:hidden;cursor:pointer}
+.progress-fill{height:100%;background:var(--accent);border-radius:9999px;transition:width .1s}
+/* Avatar */
+.avatar{border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--surf3)}
+</style>
+<script>setTimeout(()=>location.href="02-welcome.html",2000)</script>
+</head><body style="background:linear-gradient(180deg,#0A0A0F 0%,#0F0F18 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh">
+<div style="text-align:center">
+  <div style="width:96px;height:96px;border-radius:28px;background:#FFD60A;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 0 80px #FFD60A50">
+    <span class="icon icon-fill" style="font-size:56px;color:#0A0A0F">music_note</span>
+  </div>
+  <div style="font-size:40px;font-weight:900;letter-spacing:-.03em">Pulse</div>
+  <div style="font-size:13px;color:rgba(255,255,255,.38);margin-top:8px;letter-spacing:.12em;text-transform:uppercase">Feel the music</div>
+</div>
+<div style="position:absolute;bottom:64px;display:flex;flex-direction:column;align-items:center;gap:12px">
+  <div style="width:48px;height:4px;border-radius:9999px;background:#252529;overflow:hidden">
+    <div style="width:0;height:100%;background:#FFD60A;border-radius:9999px;animation:load 1.8s ease-in-out infinite"></div>
+  </div>
+</div>
+<style>@keyframes load{0%{width:0}60%{width:100%}100%{width:100%;opacity:0}}</style>
+</body></html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Governance Risk Compliance - Overview</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#151b2a",
+                    "on-tertiary-container": "#997f6a",
+                    "surface-bright": "#fcf8fa",
+                    "surface": "#fcf8fa",
+                    "primary": "#000000",
+                    "on-surface-variant": "#45474c",
+                    "on-primary-fixed-variant": "#404757",
+                    "on-surface": "#1b1b1d",
+                    "on-secondary-fixed-variant": "#0039b5",
+                    "secondary-fixed-dim": "#b7c4ff",
+                    "tertiary": "#000000",
+                    "on-tertiary-fixed-variant": "#584231",
+                    "secondary": "#1d4ed8",
+                    "tertiary-container": "#281809",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#dce1ff",
+                    "primary-fixed-dim": "#c0c6da",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f6f3f4",
+                    "surface-tint": "#585e6f",
+                    "on-secondary-container": "#fffbff",
+                    "outline": "#76777d",
+                    "inverse-surface": "#303031",
+                    "inverse-on-surface": "#f3f0f1",
+                    "on-tertiary-fixed": "#281809",
+                    "surface-dim": "#dcd9da",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#4069f2",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#fddcc4",
+                    "primary-container": "#151b2a",
+                    "on-primary-container": "#7d8496",
+                    "primary-fixed": "#dce2f6",
+                    "inverse-primary": "#c0c6da",
+                    "surface-container-highest": "#e5e2e3",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c6c6cc",
+                    "on-secondary-fixed": "#001551",
+                    "surface-variant": "#e5e2e3",
+                    "surface-container": "#f0edee",
+                    "on-background": "#1b1b1d",
+                    "on-error-container": "#93000a",
+                    "background": "#fcf8fa",
+                    "surface-container-high": "#eae7e9",
+                    "tertiary-fixed-dim": "#e0c1a9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar-min": "248px",
+                    "gutter": "24px",
+                    "rhythm": "8px",
+                    "base": "4px",
+                    "sidebar-max": "280px"
+            },
+            "fontFamily": {
+                    "panel-title": [
+                            "Inter"
+                    ],
+                    "badge": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-compact": [
+                            "Inter"
+                    ],
+                    "section-title": [
+                            "Inter"
+                    ],
+                    "label": [
+                            "Inter"
+                    ],
+                    "hero-title": [
+                            "Inter"
+                    ],
+                    "page-title": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "panel-title": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "badge": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "22px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-compact": [
+                            "13px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "section-title": [
+                            "22px",
+                            {
+                                    "lineHeight": "30px",
+                                    "fontWeight": "650"
+                            }
+                    ],
+                    "label": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "hero-title": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "750"
+                            }
+                    ],
+                    "page-title": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background min-h-screen flex antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- SideNavBar (Shared Component) -->
+<nav class="fixed left-0 top-0 h-full z-40 hidden md:flex flex-col bg-primary-container shadow-lg w-sidebar-min transition-transform duration-200 ease-in-out">
+<!-- Header -->
+<div class="px-gutter py-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-on-secondary shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="font-panel-title text-panel-title text-on-primary-container font-bold tracking-tight">GRC Platform</h1>
+<p class="font-label text-label text-on-primary-container opacity-60">Admin Console</p>
+</div>
+</div>
+<!-- Scrollable Tabs -->
+<div class="flex-1 overflow-y-auto py-4 flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container border-l-4 border-secondary px-4 py-3 rounded-r-lg shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-compact text-body-compact font-medium">Overview</span>
+</a>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-r-lg border-l-4 border-transparent hover:border-secondary-container" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-body-compact text-body-compact">Controls</span>
+</a>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-r-lg border-l-4 border-transparent hover:border-secondary-container" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-body-compact text-body-compact">Risks</span>
+</a>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-r-lg border-l-4 border-transparent hover:border-secondary-container" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-compact text-body-compact">Assessments</span>
+</a>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-r-lg border-l-4 border-transparent hover:border-secondary-container" href="#">
+<span class="material-symbols-outlined">rule</span>
+<span class="font-body-compact text-body-compact">Policy Exceptions</span>
+</a>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-r-lg border-l-4 border-transparent hover:border-secondary-container" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-body-compact text-body-compact">Alerts</span>
+</a>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-r-lg border-l-4 border-transparent hover:border-secondary-container" href="#">
+<span class="material-symbols-outlined">policy</span>
+<span class="font-body-compact text-body-compact">Policies</span>
+</a>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-r-lg border-l-4 border-transparent hover:border-secondary-container" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-body-compact text-body-compact">Reviews</span>
+</a>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-r-lg border-l-4 border-transparent hover:border-secondary-container" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-body-compact text-body-compact">Approvals</span>
+</a>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-3 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-r-lg border-l-4 border-transparent hover:border-secondary-container" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-compact text-body-compact">Audit Trail</span>
+</a>
+</div>
+<!-- Footer -->
+<div class="px-2 py-4 border-t border-surface-tint/20 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-2 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-compact text-body-compact">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-on-primary-container opacity-80 px-4 py-2 hover:bg-secondary-container/50 hover:opacity-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-body-compact text-body-compact">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-0 md:ml-sidebar-min flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-gutter h-16 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+<!-- Left: Search -->
+<div class="flex items-center flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant text-on-surface rounded-lg pl-10 pr-4 py-2 font-body-compact text-body-compact focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors placeholder:text-outline/70" placeholder="Search risks, policies, or controls..." type="text"/>
+</div>
+</div>
+<!-- Center: Navigation Links -->
+<nav class="hidden lg:flex items-center justify-center gap-rhythm mx-gutter flex-1">
+<a class="px-4 py-5 flex items-center h-16 text-secondary font-bold border-b-2 border-secondary font-label text-label cursor-pointer active:scale-95 hover:bg-surface-container-low transition-colors" href="#">
+                    Dashboard
+                </a>
+<a class="px-4 py-5 flex items-center h-16 text-on-surface-variant font-label text-label cursor-pointer active:scale-95 hover:bg-surface-container-low transition-colors border-b-2 border-transparent" href="#">
+                    Workspaces
+                </a>
+</nav>
+<!-- Right: Trailing Actions -->
+<div class="flex items-center gap-4 flex-1 justify-end">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors relative cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-colors cursor-pointer active:scale-95 overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate executive in high-key lighting, representing a user profile picture in a sleek, modern enterprise software interface. The overall tone is polished and authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6MxQCXoXBpeqhsAnaapVF9PHWOPMMAUOl0DdiOXBKyxZdnkPDJaHE317rnVAjDcyo3MqTjoMLug4UWmNeUPSg0eYI9B197xHGLBk3puGA8uHPPcy5bGdPXWUyRteNdZaDMGjKL_HB460GMfBCzfQ1YeZy9YebC7tFyf6UAaIVPUe3jvpBd_oy1olTHSRJbJ9Rw7PI3W626iusTU3_XGo3o3745lmeAeJwRB9IpZ3DgZ45ajmsaccuwFKfU_xbMrgZBceOE-TKlODi"/>
+</button>
+</div>
+</header>
+<!-- Workspace Canvas -->
+<main class="flex-1 p-gutter overflow-x-hidden relative">
+<!-- Summary Band / Hero Section -->
+<div class="relative rounded-xl overflow-hidden mb-gutter shadow-[0_8px_24px_rgba(15,23,42,0.12)]">
+<!-- Decorative Gradient Background -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container via-primary-container to-secondary opacity-95"></div>
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIi8+PC9zdmc+')] opacity-20 mix-blend-overlay"></div>
+<div class="relative z-10 p-gutter text-on-primary flex flex-col gap-6">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-page-title text-page-title text-on-primary">Enterprise Overview</h2>
+<p class="font-body-md text-body-md text-primary-fixed-dim mt-1">Real-time posture and critical action items across all jurisdictions.</p>
+</div>
+<div class="hidden sm:flex items-center gap-2 bg-on-primary-fixed-variant/40 px-4 py-2 rounded-full backdrop-blur-sm border border-white/10">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+<span class="font-label text-label text-secondary-fixed">Live Sync Active</span>
+</div>
+</div>
+<!-- Insight Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1: Total Risks -->
+<div class="bg-surface-container-lowest text-on-surface p-5 rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div class="flex items-center gap-1 text-error bg-error/10 px-2 py-1 rounded font-badge text-badge">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+12%</span>
+</div>
+</div>
+<div>
+<p class="font-label text-label text-on-surface-variant mb-1 uppercase tracking-wider">Total Active Risks</p>
+<h3 class="font-hero-title text-hero-title text-primary">142</h3>
+</div>
+</div>
+<!-- Card 2: Compliance Score -->
+<div class="bg-surface-container-lowest text-on-surface p-5 rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between group hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute -right-6 -top-6 w-32 h-32 bg-secondary/5 rounded-full blur-xl group-hover:bg-secondary/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div class="flex items-center gap-1 text-primary bg-primary-fixed/50 px-2 py-1 rounded font-badge text-badge">
+<span>Target: 95%</span>
+</div>
+</div>
+<div class="relative z-10">
+<p class="font-label text-label text-on-surface-variant mb-1 uppercase tracking-wider">Overall Compliance Score</p>
+<div class="flex items-baseline gap-2">
+<h3 class="font-hero-title text-hero-title text-primary">94<span class="text-2xl text-on-surface-variant">%</span></h3>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 94%"></div>
+</div>
+</div>
+</div>
+<!-- Card 3: Pending Assessments -->
+<div class="bg-surface-container-lowest text-on-surface p-5 rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined">assessment</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant bg-surface-container px-2 py-1 rounded font-badge text-badge">
+<span>Due this week</span>
+</div>
+</div>
+<div>
+<p class="font-label text-label text-on-surface-variant mb-1 uppercase tracking-wider">Pending Assessments</p>
+<h3 class="font-hero-title text-hero-title text-primary">28</h3>
+</div>
+</div>
+<!-- Card 4: Critical Alerts -->
+<div class="bg-surface-container-lowest text-on-surface p-5 rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-error text-on-error flex items-center justify-center shadow-sm shadow-error/30 animate-pulse">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-error mt-2 mr-1"></span>
+</div>
+<div>
+<p class="font-label text-label text-on-surface-variant mb-1 uppercase tracking-wider">Critical Alerts</p>
+<h3 class="font-hero-title text-hero-title text-error">3</h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Two Column Layout Area -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Main Column: Priority Actions (Takes up 2 cols on wide screens) -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<div class="flex items-center justify-between pb-2 border-b border-outline-variant/30">
+<h3 class="font-section-title text-section-title text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">fact_check</span>
+                            Priority Actions
+                        </h3>
+<button class="font-label text-label text-secondary hover:text-secondary-fixed-variant transition-colors flex items-center gap-1">
+                            View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Action Card Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Action Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-[0_4px_12px_rgba(15,23,42,0.06)] border border-outline-variant hover:shadow-[0_8px_24px_rgba(15,23,42,0.12)] transition-all cursor-pointer group flex flex-col">
+<div class="flex justify-between items-start mb-3">
+<span class="bg-error-container text-on-error-container font-badge text-badge px-2.5 py-1 rounded-full">High Priority</span>
+<span class="font-body-compact text-body-compact text-on-surface-variant">Due Today</span>
+</div>
+<h4 class="font-panel-title text-panel-title text-primary mb-2 group-hover:text-secondary transition-colors">Review Q3 Access Logs for Financial Systems</h4>
+<p class="font-body-compact text-body-compact text-on-surface-variant mb-6 flex-1 line-clamp-2">Quarterly SOX compliance review required for all administrative access to core financial databases.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-surface-container">
+<div class="flex -space-x-2">
+<img alt="Assignee" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest" data-alt="A small circular profile picture of a diverse female professional smiling softly. Shot in a bright, modern office setting with natural lighting, suitable for an enterprise software avatar cluster." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC117kekiWGi5EfPCFRFo8orBWnAVTdBNEbAdgL7SAW5hKPR-CIlb_ie4o5J-FESOsXW_DXG9VLvOq9E9C6oqdumtBvL3EBZlBBqqU6ZCzFws5i2nbiT1vmq-ia648v12WUELale5uw2pAmhZs-dRIOztO34ON_vXEbQOGfkw_fhtwqu1_kLXpNN8lQ-gu__qb1BqUI15jC9OBz7DabvyISojR8fvkXovEQKyPjYbMMfLuinJd2vugNLt_cl06XJR2VwCoi-o0e0R36"/>
+<img alt="Assignee" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest" data-alt="A small circular profile picture of a middle-aged male professional in a neutral tone button-down shirt. Clean, high-key corporate lighting, used as a secondary avatar in a list of assignees." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQwROegIRnkLqJKZRqePR62e5w1KjhTvujsboT9uYiwJTFXQTRloGQdUwlazCBiVToDE8DCFyUI__vYYJohh4ZQs4AXg6R0fWmA2d0MoIZ2Rl4-4Ca4uXDXTKqsodFlWnY06Xi9zwnnev1u4JPhdkgiVKukNCh6sf8wpitnyFKaWaDlewM3xNQC5GlPI867jBXyHCsesH2KzXp8JSy9wAjcuY_-HPAHzh-0DhmD7ep1vC49Thb5K11o4qRLjE3tB2Oo13gOohQoNyM"/>
+</div>
+<button class="bg-primary text-on-primary font-label text-label px-4 py-2 rounded-lg hover:bg-inverse-surface transition-colors active:scale-95 shadow-sm">Review Now</button>
+</div>
+</div>
+<!-- Action Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-[0_4px_12px_rgba(15,23,42,0.06)] border border-outline-variant hover:shadow-[0_8px_24px_rgba(15,23,42,0.12)] transition-all cursor-pointer group flex flex-col">
+<div class="flex justify-between items-start mb-3">
+<span class="bg-primary-fixed text-on-primary-fixed font-badge text-badge px-2.5 py-1 rounded-full">Medium Priority</span>
+<span class="font-body-compact text-body-compact text-on-surface-variant">Due in 3 Days</span>
+</div>
+<h4 class="font-panel-title text-panel-title text-primary mb-2 group-hover:text-secondary transition-colors">Approve Vendor Risk Tiering: CloudTech Inc.</h4>
+<p class="font-body-compact text-body-compact text-on-surface-variant mb-6 flex-1 line-clamp-2">New SaaS vendor assessment completed. Final approval required to finalize risk tiering and onboard.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">domain</span>
+<span class="font-body-compact text-body-compact text-on-surface-variant">Procurement</span>
+</div>
+<button class="bg-surface-container-lowest text-primary border border-outline font-label text-label px-4 py-2 rounded-lg hover:bg-surface-container-low transition-colors active:scale-95">View Details</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Column: Recent Activity Timeline -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between pb-2 border-b border-outline-variant/30">
+<h3 class="font-section-title text-section-title text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">history</span>
+                            Recent Activity
+                        </h3>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_12px_rgba(15,23,42,0.06)] border border-outline-variant flex-1">
+<div class="relative border-l-2 border-surface-container-high ml-3 flex flex-col gap-6">
+<!-- Timeline Item 1 -->
+<div class="relative pl-6">
+<span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-secondary ring-4 ring-surface-container-lowest"></span>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<p class="font-body-md text-body-md text-primary font-medium">Policy Exception #401 Approved</p>
+<span class="font-label text-label text-on-surface-variant whitespace-nowrap">2m ago</span>
+</div>
+<p class="font-body-compact text-body-compact text-on-surface-variant">Sarah Jenkins approved exception for legacy system authentication protocol.</p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-6">
+<span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-surface-tint ring-4 ring-surface-container-lowest"></span>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<p class="font-body-md text-body-md text-primary font-medium">ISO 27001 Audit Updated</p>
+<span class="font-label text-label text-on-surface-variant whitespace-nowrap">1h ago</span>
+</div>
+<p class="font-body-compact text-body-compact text-on-surface-variant">External auditor uploaded new evidence documents for Control Domain 5.</p>
+<div class="mt-2 flex gap-2">
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded border border-outline-variant/50 w-fit">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">description</span>
+<span class="font-label text-label text-on-surface-variant">ev_cd5_v2.pdf</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-6">
+<span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-error ring-4 ring-surface-container-lowest"></span>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<p class="font-body-md text-body-md text-error font-medium">Critical Risk Identified</p>
+<span class="font-label text-label text-on-surface-variant whitespace-nowrap">3h ago</span>
+</div>
+<p class="font-body-compact text-body-compact text-on-surface-variant">Automated scan detected unpatched vulnerability in public-facing API gateway.</p>
+</div>
+</div>
+<!-- Timeline Item 4 -->
+<div class="relative pl-6">
+<span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-surface-tint ring-4 ring-surface-container-lowest"></span>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<p class="font-body-md text-body-md text-primary font-medium">New Control Mapped</p>
+<span class="font-label text-label text-on-surface-variant whitespace-nowrap">1d ago</span>
+</div>
+<p class="font-body-compact text-body-compact text-on-surface-variant">System automatically mapped Control AC-2 to new HR onboarding workflow.</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 rounded-lg font-label text-label text-on-surface-variant hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant">
+                            Load More Activity
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

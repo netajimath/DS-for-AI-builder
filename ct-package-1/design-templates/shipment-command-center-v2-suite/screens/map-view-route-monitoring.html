@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Command Center - Route Monitoring</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#9cf2e8",
+            "on-primary-fixed-variant": "#3f465c",
+            "error": "#ba1a1a",
+            "tertiary": "#000000",
+            "inverse-surface": "#213145",
+            "on-surface-variant": "#45464d",
+            "on-primary": "#ffffff",
+            "primary-container": "#131b2e",
+            "primary": "#000000",
+            "on-background": "#0b1c30",
+            "on-primary-container": "#7c839b",
+            "surface-container-high": "#dce9ff",
+            "secondary": "#1d4ed8",
+            "secondary-container": "#4069f2",
+            "on-primary-fixed": "#131b2e",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-tint": "#565e74",
+            "surface": "#f8f9ff",
+            "primary-fixed": "#dae2fd",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#00504a",
+            "on-error": "#ffffff",
+            "surface-variant": "#d3e4fe",
+            "on-secondary-fixed-variant": "#0039b5",
+            "tertiary-fixed-dim": "#80d5cb",
+            "outline": "#76777d",
+            "surface-container-highest": "#d3e4fe",
+            "secondary-fixed": "#dce1ff",
+            "inverse-primary": "#bec6e0",
+            "on-tertiary-fixed": "#00201d",
+            "background": "#f8f9ff",
+            "error-container": "#ffdad6",
+            "outline-variant": "#c6c6cd",
+            "primary-fixed-dim": "#bec6e0",
+            "on-secondary-fixed": "#001551",
+            "surface-dim": "#cbdbf5",
+            "surface-container": "#e5eeff",
+            "on-secondary-container": "#fffbff",
+            "on-tertiary-container": "#389189",
+            "tertiary-container": "#00201d",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "on-surface": "#0b1c30",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed-dim": "#b7c4ff",
+            "on-error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-margin": "24px",
+            "base": "4px",
+            "x-large": "32px",
+            "large": "24px",
+            "medium": "16px",
+            "x-small": "4px",
+            "gutter": "16px",
+            "small": "8px"
+          },
+          "fontFamily": {
+            "data-mono": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 10px;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.33); opacity: 0; }
+      80%, 100% { opacity: 0; }
+    }
+    .status-pulse {
+      position: relative;
+    }
+    .status-pulse::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      border-radius: 9999px;
+      background-color: currentColor;
+      opacity: 0.4;
+      animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-on-primary-container border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center px-container-margin h-16 w-full">
+<div class="flex items-center gap-small">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuyNNuTM8J0nAl5J00lsgJcarmmqFec-yOHuAop-2NTCszbpwXNeie5T5ii0XAFxzJ8cTDvIEiFbArymFBS2N8aL6N-od_VLNE0BxuwjzhKzOY6yPUoGpjTpYpAb9TKZal66KpGop69OMtNZjcWtPLb9iZ5-ij4fqMNv7josB5AuFWA2XtpJwSE1OICPlwYo8ESqsYSgrrtf1qlbsDe2Xhha_IfKKN05G4XwPE_axvIc6hlAQt3ljRgzmvI_fLw9tcEbzb9jVwd8U"/>
+</div>
+<div class="hidden md:block">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface leading-none">Command Center</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Fleet Logistics Ops</p>
+</div>
+</div>
+<div class="flex items-center gap-medium">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors p-2 rounded-full active:scale-95 duration-150">search</button>
+<button class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors p-2 rounded-full active:scale-95 duration-150">tune</button>
+</div>
+</header>
+<!-- Main Viewport (Map Content) -->
+<main class="flex-1 relative mt-16 overflow-hidden flex flex-col md:flex-row">
+<!-- Left Panel: Route Details -->
+<aside class="z-40 w-full md:w-[400px] bg-surface-container-lowest/95 backdrop-blur-md shadow-lg flex flex-col overflow-y-auto custom-scrollbar border-r border-outline-variant">
+<!-- Route Header -->
+<div class="p-large border-b border-outline-variant">
+<div class="flex items-center justify-between mb-small">
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+            CRITICAL DELAY
+          </span>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">TRK-8842-PN</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-x-small">Pune Plant to Chennai DC</h2>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="font-body-sm text-body-sm">ETA: 26 May 11:30 PM</span>
+</div>
+</div>
+<!-- Live Disruption Card -->
+<div class="p-large">
+<div class="bg-error/5 border-l-4 border-error rounded-xl p-medium flex flex-col gap-small">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-sm text-label-sm uppercase text-error font-bold mb-1">Active Disruption</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Highway Closure</h3>
+</div>
+<span class="bg-error text-on-error font-data-mono text-data-mono px-2 py-1 rounded">+15.5h</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Route obstructed due to infrastructure repairs at NH-48. Fleet speed reduced to 0 km/h for last 45 mins.</p>
+</div>
+</div>
+<!-- Route Timeline -->
+<div class="px-large pb-large flex-1">
+<h4 class="font-label-md text-label-md uppercase text-on-surface-variant mb-large">Route Progress</h4>
+<div class="relative space-y-large pl-4 border-l-2 border-outline-variant">
+<!-- Origin -->
+<div class="relative">
+<div class="absolute -left-[25px] top-1 w-4 h-4 rounded-full bg-secondary ring-4 ring-secondary-fixed"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Pune Logistics Plant</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Departed: 24 May 08:00 AM</p>
+</div>
+</div>
+<!-- Current -->
+<div class="relative">
+<div class="absolute -left-[25px] top-1 w-4 h-4 rounded-full bg-error ring-4 ring-error-container status-pulse"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Kolhapur Junction (IDLE)</p>
+<p class="font-label-sm text-label-sm text-error font-semibold">Incident: Highway Closure</p>
+</div>
+</div>
+<!-- Next -->
+<div class="relative">
+<div class="absolute -left-[25px] top-1 w-4 h-4 rounded-full bg-outline-variant"></div>
+<div class="opacity-50">
+<p class="font-label-md text-label-md text-on-surface">Belagavi Transit Hub</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Pending clearance</p>
+</div>
+</div>
+<!-- Destination -->
+<div class="relative">
+<div class="absolute -left-[25px] top-1 w-4 h-4 rounded-full bg-outline-variant"></div>
+<div class="opacity-50">
+<p class="font-label-md text-label-md text-on-surface">Chennai Distribution Center</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Estimated: 26 May 11:30 PM</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Map Area (Center/Right) -->
+<section class="flex-1 relative bg-surface-container">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover grayscale-[20%] brightness-90" data-alt="A highly detailed logistics map visualization showing a winding route from Pune to Chennai. The map uses a sophisticated dark-mode aesthetic with bright glowing polyline routes in electric blue and highlight markers for transit hubs. A specific section near Kolhapur is highlighted with a vivid red warning halo and a 'Road Closed' icon to represent a major highway disruption. The lighting is low-key with high-contrast data overlays, reflecting a high-stakes mission control environment." data-location="Kolhapur, India" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAmhFkXk251JAOj-czx2uMNZoTd3_HBF21FFHqUYjwzM1Mg0Heb1b_Zx01Zo0QDaJ0dINNvZK-O5QTf-nRxeSUOmH2h3GQs1H9xRMHQWfeQ2KO_vcepcdu2nlj-HdNcBXtM7c0JIwGk1EHd_OI4U3umvK_hYPH3SqSF7qEuxrLJbWk--2Zl_gTedvUS3rW4q8kvRrPFOj54F5Qsb1LAcce2Fmi9-uqzjKhH3ACf5ecAA-rrXE0jSOsvhH6ODaWlOOVmi394aL6Boo"/>
+</div>
+<!-- Map Overlays -->
+<div class="absolute top-medium right-medium flex flex-col gap-small z-10">
+<div class="bg-surface-container-lowest/90 backdrop-blur-sm p-small rounded-lg shadow-lg border border-outline-variant">
+<div class="flex flex-col gap-2">
+<button class="w-10 h-10 flex items-center justify-center bg-surface hover:bg-surface-container-high transition-colors rounded-md border border-outline-variant">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-surface hover:bg-surface-container-high transition-colors rounded-md border border-outline-variant">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<div class="h-[1px] bg-outline-variant mx-1"></div>
+<button class="w-10 h-10 flex items-center justify-center bg-surface hover:bg-surface-container-high transition-colors rounded-md border border-outline-variant">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest/90 backdrop-blur-sm p-medium rounded-lg shadow-lg border border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Carrier Details</p>
+<div class="flex items-center gap-3">
+<img alt="Carrier Logo" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL3VJBKirxSIspbgxdCeAYXlh0zFWH7BrRD4TdsPdkQdgfZsEqm580NLOw2uijlX9I-jLDvijEJqyBvBplpCsJwp8qmSytMRrUBDnmlYsNnY6YkvUhAWT5osyq1f7szilrBC_NaiJ4ZRomxLh9YbIohZSgKTmXBJzHazEZc-cNzDG9s1ieaj7LjX-I5vOUyZeyiSOGJGqxEIhSWbfZWIxFiVjBvAiKNHjEAMDLY5-p8TUvBi90gs5PGjssoD_Vdkht-9DXhC3bOsY"/>
+<div>
+<p class="font-label-md text-label-md">SwiftLink Logistics</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Driver: Ramesh K.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- FAB: Notify Carrier -->
+<button class="fixed md:absolute bottom-24 md:bottom-medium right-medium z-50 bg-primary text-on-primary px-6 py-4 rounded-full shadow-2xl flex items-center gap-3 hover:bg-on-primary-container transition-all hover:scale-105 active:scale-95 group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">send</span>
+<span class="font-label-md text-label-md tracking-wide">Notify Carrier</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 bg-surface-container-lowest dark:bg-primary-container shadow-[0_-4px_6px_-1px_rgba(15,23,42,0.05)] z-50 h-16 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-sm text-label-sm">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-sm text-label-sm">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<script>
+    // Micro-interactions and simulation logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const fab = document.querySelector('button.group');
+      fab.addEventListener('click', () => {
+        const originalText = fab.querySelector('span:not(.material-symbols-outlined)').innerText;
+        const icon = fab.querySelector('.material-symbols-outlined');
+        
+        fab.querySelector('span:not(.material-symbols-outlined)').innerText = 'Alert Sent';
+        icon.innerText = 'check_circle';
+        fab.classList.replace('bg-primary', 'bg-tertiary-fixed');
+        fab.classList.replace('text-on-primary', 'text-on-tertiary-fixed');
+        
+        setTimeout(() => {
+          fab.querySelector('span:not(.material-symbols-outlined)').innerText = originalText;
+          icon.innerText = 'send';
+          fab.classList.replace('bg-tertiary-fixed', 'bg-primary');
+          fab.classList.replace('text-on-tertiary-fixed', 'text-on-primary');
+        }, 3000);
+      });
+    });
+  </script>
+</body></html>

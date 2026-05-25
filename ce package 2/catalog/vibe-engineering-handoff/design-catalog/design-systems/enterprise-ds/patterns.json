@@ -1,0 +1,488 @@
+{
+  "$schema":      "https://enterprise-ds.example.com/schema/patterns.json",
+  "$description": "Enterprise DS — pattern library. Patterns are higher-level compositions of components — what an AI builder actually generates at. Each pattern names a recurring page or surface shape, declares the components it composes, lists the slots a user/LLM must fill, and specifies platform-specific reflows (web · iOS · Android · tablet · mobile). The LLM emits a pattern + slot values; the resolver expands it into a component tree referencing component-library.json; the validator confirms every component and token is in-contract.",
+  "$version":     "0.9.0",
+  "$source":      "gallery.html · DEFINED structures",
+
+  "summary": {
+    "total_patterns": 24,
+    "by_category": {
+      "Enterprise · operations": 4,
+      "Enterprise · case detail": 2,
+      "Enterprise · admin & governance": 3,
+      "AI builder": 3,
+      "Entertainment": 4,
+      "Commerce": 5,
+      "Onboarding & system states": 3
+    }
+  },
+
+  "patterns": [
+    {
+      "id": "dashboard.command-center",
+      "name": "Command center dashboard",
+      "category": "Enterprise · operations",
+      "description": "Executive operations overview. KPI tiles + primary trend chart + breakdowns + watch-table. Use when users need real-time situational awareness across the operation.",
+      "use_when": ["operations overview", "executive dashboard", "shipment ops home", "incident triage room"],
+      "do_not_use_when": ["single-entity detail page", "configuration / settings"],
+      "composition": {
+        "layout": "topbar + side-nav + main(grid-12)",
+        "components": [
+          {"id": "topbar", "slot": "header"},
+          {"id": "side-nav", "slot": "left"},
+          {"id": "command-center", "slot": "main.row1"},
+          {"id": "kpi-card", "slot": "main.row1.tile", "count": 4},
+          {"id": "line-chart", "slot": "main.row2.col1", "span": 8},
+          {"id": "donut-chart", "slot": "main.row2.col2", "span": 4},
+          {"id": "data-table", "slot": "main.row3", "span": 12, "with": ["bulk-actions", "filter-bar"]},
+          {"id": "ai-entry", "slot": "header.right"},
+          {"id": "notification-center", "slot": "header.right"}
+        ]
+      },
+      "required_slots": ["kpis", "trend_series", "table_rows", "table_columns"],
+      "optional_slots": ["secondary_breakdown", "filter_facets", "alerts_strip"],
+      "responsive": {
+        "desktop":  "12-col grid, 4-up KPI row, 8/4 split for trend+breakdown",
+        "tablet":   "12-col grid, 2-up KPI row, full-width trend, breakdown below",
+        "mobile":   "single column, KPIs stacked, charts horizontal-scroll, table → card-list",
+        "ios":      "iOS topbar (large title) + bottom-nav; KPIs as horizontal-scroll shelf",
+        "android":  "M3 topbar + bottom-nav; standard reflow"
+      },
+      "themeable_via": ["color-system", "density-modes", "spacing-scale"],
+      "example_prompt": "Build me an ops dashboard for freight forwarding showing active shipments, on-time rate, SLA breaches, and a table of latest shipments."
+    },
+    {
+      "id": "dashboard.control-tower",
+      "name": "Live control tower",
+      "category": "Enterprise · operations",
+      "description": "Always-on monitoring screen with live updates. Heavier on real-time state than command-center — adds map, live indicator, streaming tiles, alert feed.",
+      "use_when": ["real-time monitoring", "logistics control room", "SOC / incident response", "shift handoff display"],
+      "composition": {
+        "layout": "topbar + main(grid-12)",
+        "components": [
+          {"id": "topbar", "slot": "header"},
+          {"id": "control-tower", "slot": "main.row1", "span": 12},
+          {"id": "map-view", "slot": "main.row2", "span": 8},
+          {"id": "activity-feed", "slot": "main.row2.aside", "span": 4},
+          {"id": "kpi-card", "slot": "main.row3.tile", "count": 4, "with": ["streaming-indicator"]},
+          {"id": "incident", "slot": "main.row4", "count": "many"}
+        ]
+      },
+      "required_slots": ["live_kpis", "map_markers", "activity_stream"],
+      "responsive": {
+        "desktop": "8/4 split for map+feed",
+        "tablet":  "map full-width, feed below",
+        "mobile":  "single column, map last (after KPIs and feed)"
+      }
+    },
+    {
+      "id": "page.kanban-board",
+      "name": "Kanban workflow board",
+      "category": "Enterprise · operations",
+      "description": "Drag-card-between-columns workflow. Filter bar + columns with grouped cards.",
+      "use_when": ["tasks", "shipment phases", "sales pipeline", "support tickets queue"],
+      "composition": {
+        "components": [
+          {"id": "filter-bar", "slot": "top"},
+          {"id": "kanban", "slot": "main"},
+          {"id": "ticket-card", "slot": "kanban.card", "count": "many"},
+          {"id": "ai-suggest", "slot": "main.bottom-right", "optional": true}
+        ]
+      },
+      "required_slots": ["columns", "cards"],
+      "responsive": {
+        "desktop": "all columns visible, horizontal scroll if many",
+        "tablet":  "horizontal scroll between columns",
+        "mobile":  "single column at a time with swipe-actions; pagination dots between columns"
+      }
+    },
+    {
+      "id": "page.list-with-filters",
+      "name": "Filtered list / table view",
+      "category": "Enterprise · operations",
+      "description": "Standard 'show me a list of X with filters' page. Table + faceted filter + bulk actions + sort + pagination.",
+      "use_when": ["shipment list", "user list", "report list", "any browseable record list"],
+      "composition": {
+        "components": [
+          {"id": "topbar", "slot": "header"},
+          {"id": "breadcrumb", "slot": "main.top"},
+          {"id": "filter-bar", "slot": "main.toolbar"},
+          {"id": "bulk-actions", "slot": "main.toolbar.right", "shown_when": "selection.length > 0"},
+          {"id": "data-table", "slot": "main.center"},
+          {"id": "faceted-filter", "slot": "main.left", "optional": true},
+          {"id": "pagination", "slot": "main.footer"}
+        ]
+      },
+      "required_slots": ["rows", "columns", "filters"],
+      "responsive": {
+        "desktop": "filter sidebar visible",
+        "tablet":  "filter as drawer trigger",
+        "mobile":  "table → card-list, filter as bottom sheet"
+      }
+    },
+    {
+      "id": "page.detail-record",
+      "name": "Single-record detail page",
+      "category": "Enterprise · case detail",
+      "description": "Canonical detail view for a single entity (shipment, case, ticket, order). Header strip + sticky tabs + content + optional side panel.",
+      "use_when": ["shipment FF-XXX detail", "case detail", "ticket view", "order detail"],
+      "composition": {
+        "components": [
+          {"id": "case-header", "slot": "main.top"},
+          {"id": "sticky-tabs", "slot": "main.tabs", "tabs": ["overview", "documents", "timeline", "billing", "comments"]},
+          {"id": "case-timeline", "slot": "main.content[tab=timeline]"},
+          {"id": "file-browser", "slot": "main.content[tab=documents]"},
+          {"id": "key-value", "slot": "main.content[tab=overview]"},
+          {"id": "comments", "slot": "main.content[tab=comments]"},
+          {"id": "receipt", "slot": "main.content[tab=billing]"},
+          {"id": "side-panel", "slot": "main.right", "optional": true},
+          {"id": "action-menu", "slot": "header.actions"}
+        ]
+      },
+      "required_slots": ["record_id", "record_title", "record_meta", "tabs_content"],
+      "responsive": {
+        "desktop": "side-panel visible on right",
+        "tablet":  "side-panel collapses to drawer",
+        "mobile":  "tabs become horizontal-scroll, side-panel becomes bottom sheet"
+      }
+    },
+    {
+      "id": "page.approval-workflow",
+      "name": "Approval workflow page",
+      "category": "Enterprise · case detail",
+      "description": "Records moving through stages of human/agent approval. Flow visualization + record context + comments + audit log.",
+      "use_when": ["expense approval", "shipment release approval", "permission request", "publication workflow"],
+      "composition": {
+        "components": [
+          {"id": "case-header", "slot": "top"},
+          {"id": "approval-flow", "slot": "main.row1"},
+          {"id": "rule-builder", "slot": "main.row2", "optional": true, "shown_when": "user.role >= admin"},
+          {"id": "comments", "slot": "main.row3"},
+          {"id": "audit-log", "slot": "side"}
+        ]
+      },
+      "required_slots": ["stages", "current_stage", "record"]
+    },
+    {
+      "id": "page.audit-log",
+      "name": "Audit / activity log page",
+      "category": "Enterprise · admin & governance",
+      "description": "Compliance-ready chronological log. Date range + actor filter + log viewer.",
+      "use_when": ["SOC2 audit trail", "user activity history", "compliance review"],
+      "composition": {
+        "components": [
+          {"id": "date-range", "slot": "filters"},
+          {"id": "combobox", "slot": "filters", "filter": "actor"},
+          {"id": "audit-log", "slot": "main"},
+          {"id": "log-viewer", "slot": "main.alt", "alternative_to": "audit-log"}
+        ]
+      },
+      "required_slots": ["events", "date_window"]
+    },
+    {
+      "id": "page.permissions-admin",
+      "name": "Permissions / roles admin",
+      "category": "Enterprise · admin & governance",
+      "description": "Role-permission matrix editing surface.",
+      "use_when": ["roles management", "permission editing", "access control configuration"],
+      "composition": {
+        "components": [
+          {"id": "permission-matrix", "slot": "main"},
+          {"id": "checkbox-tree", "slot": "side"},
+          {"id": "save-bar", "slot": "footer"}
+        ]
+      },
+      "required_slots": ["roles", "permissions"]
+    },
+    {
+      "id": "page.team-management",
+      "name": "Team / org management",
+      "category": "Enterprise · admin & governance",
+      "description": "Org chart + member list + invite flow.",
+      "composition": {
+        "components": [
+          {"id": "org-chart", "slot": "main.top"},
+          {"id": "data-table", "slot": "main.bottom", "of": "team members"},
+          {"id": "transfer-list", "slot": "modal", "purpose": "assign-to-team"}
+        ]
+      }
+    },
+    {
+      "id": "ai-builder.workspace",
+      "name": "AI builder workspace (the product itself)",
+      "category": "AI builder",
+      "description": "The vibe-code builder UI — palette + canvas + inspector + layer tree + prompt + code drawer. The pattern that powers your own product.",
+      "use_when": ["the AI UI builder itself", "any drag-and-drop authoring tool"],
+      "composition": {
+        "layout": "topbar + 3-col (palette | canvas | inspector) + bottom-drawer",
+        "components": [
+          {"id": "topbar", "slot": "header"},
+          {"id": "model-selector", "slot": "header.right"},
+          {"id": "version-diff", "slot": "header.history-button"},
+          {"id": "component-palette", "slot": "left"},
+          {"id": "layer-tree", "slot": "left.bottom"},
+          {"id": "asset-library", "slot": "left.tab"},
+          {"id": "canvas", "slot": "center"},
+          {"id": "inspector", "slot": "right"},
+          {"id": "theme-editor", "slot": "right.tab"},
+          {"id": "token-preview", "slot": "right.tab"},
+          {"id": "prompt-input", "slot": "bottom"},
+          {"id": "code-drawer", "slot": "bottom-drawer"},
+          {"id": "ai-panel", "slot": "right.float", "optional": true}
+        ]
+      },
+      "responsive": {
+        "desktop": "3-column with bottom drawer collapsed by default",
+        "tablet":  "palette + canvas, inspector as right drawer",
+        "mobile":  "canvas full-width, palette/inspector as bottom sheets, prompt-input as FAB-anchored composer"
+      },
+      "themeable_via": ["color-system", "theme-editor"]
+    },
+    {
+      "id": "ai-builder.preview",
+      "name": "Generated-UI preview",
+      "category": "AI builder",
+      "description": "Frame to preview the generated UI alongside prompt + code. Includes platform/viewport switching.",
+      "composition": {
+        "components": [
+          {"id": "canvas", "slot": "preview.frame"},
+          {"id": "prompt-input", "slot": "footer"},
+          {"id": "code-drawer", "slot": "side"}
+        ]
+      }
+    },
+    {
+      "id": "ai.assistant-overlay",
+      "name": "AI assistant docked panel",
+      "category": "AI builder",
+      "description": "Slide-in AI panel overlay. The way AI augments existing surfaces rather than replacing them.",
+      "composition": {
+        "components": [
+          {"id": "ai-entry", "slot": "trigger.anywhere", "variant": "compact | fab"},
+          {"id": "ai-panel", "slot": "drawer.right"},
+          {"id": "model-selector", "slot": "ai-panel.header"},
+          {"id": "prompt-input", "slot": "ai-panel.footer"},
+          {"id": "streaming-indicator", "slot": "ai-panel.body.when-generating"},
+          {"id": "reasoning", "slot": "ai-panel.body.expandable"},
+          {"id": "tool-call", "slot": "ai-panel.body.when-tool-running"},
+          {"id": "citation", "slot": "ai-panel.body.response.below"},
+          {"id": "ai-feedback", "slot": "ai-panel.body.response.below"},
+          {"id": "safety-notice", "slot": "ai-panel.body.when-guardrail-hits"}
+        ]
+      },
+      "responsive": {
+        "desktop": "right drawer · 340px",
+        "tablet":  "right drawer · 320px",
+        "mobile":  "bottom sheet · full width, swipe to dismiss"
+      }
+    },
+    {
+      "id": "entertainment.home",
+      "name": "Streaming home page",
+      "category": "Entertainment",
+      "description": "Hotstar/Netflix-style home with hero, continue-watching, trending, recommendation rows.",
+      "use_when": ["entertainment home", "video streaming landing", "music streaming home"],
+      "composition": {
+        "components": [
+          {"id": "topbar", "slot": "header"},
+          {"id": "profile-selector", "slot": "header.right", "trigger": "avatar click"},
+          {"id": "hero-tile", "slot": "main.top"},
+          {"id": "continue-watching", "slot": "main.row", "title": "Continue watching"},
+          {"id": "trending", "slot": "main.row", "title": "Trending now"},
+          {"id": "carousel", "slot": "main.row", "count": "many", "title": "Per genre"},
+          {"id": "recommendation", "slot": "main.row.card.tag"},
+          {"id": "live-indicator", "slot": "any.tile.overlay", "shown_when": "title.live === true"}
+        ]
+      },
+      "responsive": {
+        "desktop": "rows of 6-8 posters",
+        "tablet":  "rows of 4-5 posters",
+        "mobile":  "rows of 2.5 posters (peek next)"
+      }
+    },
+    {
+      "id": "entertainment.detail",
+      "name": "Title detail page",
+      "category": "Entertainment",
+      "description": "Single movie/show page. Hero billboard + metadata + episode list + cast.",
+      "composition": {
+        "components": [
+          {"id": "hero-tile", "slot": "top", "size": "billboard"},
+          {"id": "season-selector", "slot": "main"},
+          {"id": "episode-list", "slot": "main"},
+          {"id": "cast-credits", "slot": "main.below"},
+          {"id": "recommendation", "slot": "main.aside", "title": "More like this"}
+        ]
+      }
+    },
+    {
+      "id": "entertainment.player",
+      "name": "Video / audio player surface",
+      "category": "Entertainment",
+      "description": "Playback surface with transport, quality, captions, queue.",
+      "composition": {
+        "components": [
+          {"id": "media-player", "slot": "main"},
+          {"id": "playback-queue", "slot": "side"},
+          {"id": "quality-selector", "slot": "player.menu"},
+          {"id": "cc-menu", "slot": "player.menu"},
+          {"id": "audio-player", "slot": "alt", "alternative_to": "media-player", "for": "audio content"}
+        ]
+      }
+    },
+    {
+      "id": "entertainment.live",
+      "name": "Live channel / EPG view",
+      "category": "Entertainment",
+      "description": "Channel guide with live indicators and upcoming shows.",
+      "composition": {
+        "components": [
+          {"id": "channel-guide", "slot": "main"},
+          {"id": "live-indicator", "slot": "channel-guide.cell"},
+          {"id": "podcast-card", "slot": "main.alt", "alternative_to": "channel-guide"}
+        ]
+      }
+    },
+    {
+      "id": "commerce.plp",
+      "name": "Product listing page (PLP)",
+      "category": "Commerce",
+      "description": "Product grid with filters and sort.",
+      "use_when": ["product catalog", "search results", "category page", "marketplace browse"],
+      "composition": {
+        "components": [
+          {"id": "topbar", "slot": "header"},
+          {"id": "mini-cart", "slot": "header.right"},
+          {"id": "breadcrumb", "slot": "main.top"},
+          {"id": "faceted-filter", "slot": "main.left"},
+          {"id": "sort-dropdown", "slot": "main.toolbar.right"},
+          {"id": "product-grid", "slot": "main.center"},
+          {"id": "pagination", "slot": "main.bottom"}
+        ]
+      },
+      "responsive": {
+        "desktop": "left filter + 4-up grid",
+        "tablet":  "filter drawer + 3-up grid",
+        "mobile":  "filter bottom-sheet + 2-up grid + sticky sort bar"
+      }
+    },
+    {
+      "id": "commerce.pdp",
+      "name": "Product detail page (PDP)",
+      "category": "Commerce",
+      "description": "Single-product page with gallery, price, options, reviews, recommendation.",
+      "composition": {
+        "components": [
+          {"id": "image-gallery", "slot": "main.left"},
+          {"id": "product-card", "slot": "main.right"},
+          {"id": "price", "slot": "main.right"},
+          {"id": "rating-input", "slot": "main.right"},
+          {"id": "reviews", "slot": "main.bottom"},
+          {"id": "recommendation", "slot": "main.aside"},
+          {"id": "lightbox", "slot": "modal", "trigger": "image-gallery.click"}
+        ]
+      }
+    },
+    {
+      "id": "commerce.cart",
+      "name": "Cart + checkout",
+      "category": "Commerce",
+      "description": "Two-step or single-page checkout: cart review → address + payment → order.",
+      "composition": {
+        "components": [
+          {"id": "cart", "slot": "main.left"},
+          {"id": "coupon-input", "slot": "main.left.bottom"},
+          {"id": "address-card", "slot": "main.right.step1", "count": "many"},
+          {"id": "payment-method", "slot": "main.right.step2", "count": "many"},
+          {"id": "shipping-calc", "slot": "main.right.middle"},
+          {"id": "receipt", "slot": "main.right.step3"},
+          {"id": "stepper", "slot": "main.top", "steps": ["cart", "address", "payment", "review"]},
+          {"id": "checkout", "slot": "main.right.bottom"}
+        ]
+      }
+    },
+    {
+      "id": "commerce.order-tracking",
+      "name": "Order tracking page",
+      "category": "Commerce",
+      "description": "Post-purchase status tracking. Status timeline + key info + carrier link.",
+      "composition": {
+        "components": [
+          {"id": "order-status", "slot": "main.top"},
+          {"id": "case-timeline", "slot": "main.middle"},
+          {"id": "map-view", "slot": "main.bottom", "optional": true, "shown_when": "carrier.supports_tracking"},
+          {"id": "key-value", "slot": "main.right", "purpose": "order details"}
+        ]
+      }
+    },
+    {
+      "id": "commerce.account",
+      "name": "Customer account dashboard",
+      "category": "Commerce",
+      "description": "Logged-in customer account home. Orders, wishlist, addresses, subscription.",
+      "composition": {
+        "components": [
+          {"id": "side-nav", "slot": "left"},
+          {"id": "subscription", "slot": "main.top"},
+          {"id": "data-table", "slot": "main", "of": "orders"},
+          {"id": "wishlist", "slot": "main", "tab": "saved"},
+          {"id": "address-card", "slot": "main", "tab": "addresses", "count": "many"},
+          {"id": "payment-method", "slot": "main", "tab": "payment", "count": "many"}
+        ]
+      }
+    },
+    {
+      "id": "system.onboarding",
+      "name": "First-run onboarding",
+      "category": "Onboarding & system states",
+      "description": "Empty state that introduces a new user to the product and starts setup.",
+      "composition": {
+        "components": [
+          {"id": "onboarding-empty", "slot": "main"},
+          {"id": "stepper", "slot": "main.below", "shown_after": "first CTA"}
+        ]
+      },
+      "themeable_via": ["theme-editor"]
+    },
+    {
+      "id": "system.error-state",
+      "name": "Error page states",
+      "category": "Onboarding & system states",
+      "description": "Generic error page shells (404, 403, 500, maintenance). Same layout, different content.",
+      "composition": {
+        "variants": [
+          {"id": "page-404", "code": 404, "title": "Page not found"},
+          {"id": "page-403", "code": 403, "title": "You don't have access"},
+          {"id": "page-500", "code": 500, "title": "Something went wrong"},
+          {"id": "maintenance", "code": null, "title": "We'll be right back"}
+        ]
+      }
+    },
+    {
+      "id": "system.loading",
+      "name": "Loading state",
+      "category": "Onboarding & system states",
+      "description": "Skeleton page shown during initial fetch.",
+      "composition": {
+        "components": [
+          {"id": "loading-page", "slot": "main"}
+        ]
+      },
+      "constraint": "Never show longer than 3 seconds. If the request takes longer, switch to a progress indicator with explicit status."
+    }
+  ],
+
+  "principles": {
+    "$description": "Cross-pattern rules. The validator enforces these.",
+    "rules": [
+      "Every pattern composes components defined in component-library.json — never raw HTML.",
+      "Every component references tokens from tokens.json — never raw color/spacing values.",
+      "Responsive reflows are declared per pattern, not per component — components reflow according to their pattern context.",
+      "Mobile is the default viewport when in doubt. Desktop reflows up from mobile, not the other way around.",
+      "Patterns may be nested (e.g. system.loading inside dashboard.command-center while data fetches) but never recursive.",
+      "Slots marked `required_slots` must be filled by the LLM. Optional slots may be omitted.",
+      "When a slot says `count: many`, the LLM emits an array of items conforming to the named component's contract.",
+      "`shown_when` expressions reference runtime state (selection length, user role, content type) — the resolver evaluates them at runtime, not generation time."
+    ]
+  }
+}

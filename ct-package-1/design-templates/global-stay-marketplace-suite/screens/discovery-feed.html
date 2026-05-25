@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Stay - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#eeefff",
+                        "secondary-container": "#8a4cfc",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-container": "#ffece5",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-fixed": "#ffdbca",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "outline": "#737686",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary-container": "#b54e00",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-container": "#2563eb",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "tertiary": "#8e3c00",
+                        "secondary-fixed": "#eaddff",
+                        "secondary": "#712ae2",
+                        "on-background": "#191c1e",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#434655",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-primary": "#b4c5ff",
+                        "primary": "#004ac6",
+                        "outline-variant": "#c3c6d7",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed": "#00174b",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "background": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "rhythm": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "base": "4px",
+                        "max-width": "1280px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "page-title": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "hero-title-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "hero-title": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "page-title": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "hero-title-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background antialiased pb-24">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile h-16 w-full z-50 bg-surface shadow-sm sticky top-0 md:hidden">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden flex-shrink-0">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuzMxzaNSNKslsNc9IDuZUIW3tvUgwJRICHGFQMDkxys-i7dRJkxOsXaFjpgYd5ja_LSOY2NOQ9DV-M27J1CbXLGXaiyMorTWRHnSHBgK2V3F5yOii4q_RXi2JV1wVDUZvGrz9NXxeJEnq-wx78drwJCGx_MIEJZcbHe1Ud452c4XVuDPI37OesSHSymSv2S8FCHnSUz8rzPIiEbg6gxzCFwbtMGUXgjI92FyD02MNC1Y78p43SIGfeUgEZrMSsMryS-Y0F9joZfw"/>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-primary">Global Stay</span>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-variant/50 transition-colors active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-md mx-auto md:hidden pt-4">
+<!-- Search Area -->
+<section class="px-margin-mobile mb-6">
+<div class="bg-surface-container-lowest rounded-[16px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-4 border border-outline-variant/30">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 pb-3 border-b border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<div class="flex-1">
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface placeholder-on-surface-variant/70" placeholder="Where to?" type="text"/>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-1 flex flex-col border-r border-outline-variant/30 pr-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Dates</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Any week</span>
+</div>
+<div class="flex-1 flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Guests</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Add guests</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Horizontal Category Selector -->
+<section class="mb-6 overflow-x-auto no-scrollbar px-margin-mobile">
+<div class="flex gap-4 min-w-max pb-2">
+<button class="flex flex-col items-center gap-2 group active:scale-95 transition-transform">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border-b-2 border-primary">
+<span class="material-symbols-outlined text-primary" data-icon="grid_view" data-weight="fill" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">All</span>
+</button>
+<button class="flex flex-col items-center gap-2 group active:scale-95 transition-transform opacity-70 hover:opacity-100">
+<div class="w-12 h-12 rounded-full bg-surface-container-high group-hover:bg-primary/5 flex items-center justify-center border-b-2 border-transparent">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="bed">bed</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface">Rooms</span>
+</button>
+<button class="flex flex-col items-center gap-2 group active:scale-95 transition-transform opacity-70 hover:opacity-100">
+<div class="w-12 h-12 rounded-full bg-surface-container-high group-hover:bg-primary/5 flex items-center justify-center border-b-2 border-transparent">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="villa">villa</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface">Villas</span>
+</button>
+<button class="flex flex-col items-center gap-2 group active:scale-95 transition-transform opacity-70 hover:opacity-100">
+<div class="w-12 h-12 rounded-full bg-surface-container-high group-hover:bg-primary/5 flex items-center justify-center border-b-2 border-transparent">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="star">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface">Unique Stays</span>
+</button>
+<button class="flex flex-col items-center gap-2 group active:scale-95 transition-transform opacity-70 hover:opacity-100">
+<div class="w-12 h-12 rounded-full bg-surface-container-high group-hover:bg-primary/5 flex items-center justify-center border-b-2 border-transparent">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="beach_access">beach_access</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface">Beachfront</span>
+</button>
+</div>
+</section>
+<!-- Property Feed -->
+<section class="px-margin-mobile flex flex-col gap-6">
+<!-- Card 1 -->
+<article class="bg-surface-container-lowest rounded-2xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] overflow-hidden border border-outline-variant/20">
+<div class="relative h-64 w-full bg-surface-container-high">
+<img alt="Minimalist A-frame cabin surrounded by pine trees" class="w-full h-full object-cover" data-alt="A striking minimal A-frame cabin nestled in a dense, misty pine forest. The exterior features dark, modern wood cladding contrasted with a warm, inviting glow emanating from large floor-to-ceiling windows. The scene is shot during twilight, providing a moody yet cozy atmosphere. The overall aesthetic leans into premium minimalist architecture amidst rugged nature." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-__md27Q5farWtmkjEjG6K5vvLB6KBftqEGhb8X8GBfeDFPRr_9WIqrmXsKST0ZVl78SX1GVyqZOBtaspP-nlddMvaPRVQHk3IDoOhOWRiDbrBpeE5BtODd7nnKTL73cl-CrXzRPpaeCUk0FQozHHdDFiqx_nzAGvIV0wKmux1285Ci_8Am5uLB0PxeuEBPAPRyQ7Xn00QCK-X1xnxmxCKNFayb0eeTBKRqqUZORjakEBoVrW9j5guT2cNSHOYCZmOp8HjcNiJzw"/>
+<button class="absolute top-4 right-4 p-2 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm text-on-surface hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<div class="absolute top-4 left-4 bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-1 rounded">
+                        Superhost
+                    </div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface truncate">Aspen Alpine Retreat</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Aspen, Colorado</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container py-1 px-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.96</span>
+</div>
+</div>
+<div class="mt-4 flex items-end justify-between">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface">$450</span>
+<span class="font-body-md text-body-md text-on-surface-variant"> / night</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Promoted Card (Gradient) -->
+<article class="rounded-2xl shadow-[0px_12px_32px_rgba(0,0,0,0.1)] overflow-hidden bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-on-primary p-[1px]">
+<div class="bg-surface-container-lowest rounded-[15px] overflow-hidden h-full flex flex-col">
+<div class="relative h-56 w-full bg-surface-container-high">
+<img alt="Modern beachfront villa with infinity pool" class="w-full h-full object-cover" data-alt="A luxurious modern beachfront villa featuring a sleek infinity pool that blends seamlessly into the ocean horizon. The architecture boasts clean lines, expansive glass walls, and bright white concrete elements. The scene is brightly lit by midday tropical sun, creating a high-contrast, premium light-mode aesthetic. Palm trees gently sway in the background, adding subtle movement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFbAR4Hx6N4TpC_OIGLAJ0Hw8tGqAAx-u_WFFRdjOLWutOIEU_1vqvve2Gqt7srr3DdqmNbDKLya6z8oOlFAgFbLdtQ4yKyG1dPHiqPSnNh8iEDjPX-la-J10tXJoxOQv7VEBz3JR-70Dcidly2NbOQQYwaAWQbXCSSVjZP44eLwK8_vd6RA9oNBgnjRqBoA5OVD1WVpfmqBRlkMHGnPRiqUA353OBKlVpCnf4RsLePDbCi8DLCvD8m6XpBTzdR3yRnjlsAb4bWSk"/>
+<div class="absolute top-4 left-4 bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white font-label-sm text-label-sm px-3 py-1 rounded shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome">auto_awesome</span> Rare Find
+                        </div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface truncate">Azure Horizon Villa</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Malibu, California</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container py-1 px-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">5.0</span>
+</div>
+</div>
+<div class="mt-4 flex items-end justify-between">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface">$1,200</span>
+<span class="font-body-md text-body-md text-on-surface-variant"> / night</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface border-t border-outline-variant shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl md:hidden">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg p-2 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-sm text-label-sm mt-1">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg p-2 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-1">Bookings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg p-2 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

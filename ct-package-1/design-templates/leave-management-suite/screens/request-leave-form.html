@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>WorkforceFlow - New Leave Request</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#dad7ff",
+                    "tertiary-container": "#006c64",
+                    "surface-tint": "#4d44e3",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#00174b",
+                    "primary": "#3525cd",
+                    "secondary": "#0051d5",
+                    "surface-container-high": "#dce9ff",
+                    "on-tertiary-container": "#94eae0",
+                    "on-tertiary-fixed": "#00201d",
+                    "surface-variant": "#d3e4fe",
+                    "secondary-container": "#316bf3",
+                    "on-surface-variant": "#464555",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-surface": "#0b1c30",
+                    "surface-dim": "#cbdbf5",
+                    "outline-variant": "#c7c4d8",
+                    "on-secondary-container": "#fefcff",
+                    "secondary-fixed": "#dbe1ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "tertiary": "#00524c",
+                    "background": "#f8f9ff",
+                    "primary-container": "#4f46e5",
+                    "tertiary-fixed-dim": "#80d5cb",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container": "#e5eeff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-background": "#0b1c30",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "inverse-primary": "#c3c0ff",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#9cf2e8",
+                    "outline": "#777587",
+                    "surface-container-low": "#eff4ff",
+                    "surface": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#213145"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "3xl": "64px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "margin-desktop": "32px",
+                    "md": "16px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "2xl": "48px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "display-hero": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Sora"],
+                    "headline-md": ["Sora"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Sora"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-hero": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active {
+            width: 24px;
+            background-color: #3525cd;
+            transition: all 0.3s ease;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface docked full-width top-0 shadow-sm flex justify-between items-center w-full px-margin-mobile h-16 sticky z-50">
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low transition-colors p-xs rounded-full" onclick="window.history.back()">arrow_back</button>
+<h1 class="font-headline-md text-headline-md-mobile text-primary">Request Leave</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-primary">notifications</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="Employee Profile Photo" data-alt="A professional close-up portrait of a corporate employee in a bright, modern office setting. The person has a friendly expression and is dressed in smart-casual business attire. The lighting is soft and natural, coming from a large window. The background is slightly blurred, showing clean white walls and a hint of a lush green indoor plant, adhering to a high-end corporate aesthetic with a soft productivity feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDQtcgIkkKw1KGrvf7qa_U1qK0VDinwiGy_pW-G-IoFwE0QGvMhLmhxKH6WecfJ3Nn2YClak0F2raImvJ6MYCU3YQvIZ3gzDl7LFxIlwNOOXx9L1H8j8VMprHoL5UJSAk1tbo8r8VMw2pad4fEdmGf0lj_KtAenQ7YQMxhMFZ4r0bq92Wk3MiBwH9NThF124RrO4wyDBMWBDNNuNqmn4yziz1VcQ802qng0V4pieiPDxuhmjQlqEQNoGkYctQiLgxNa-bWk7I6X64"/>
+</div>
+</div>
+</header>
+<main class="px-margin-mobile pt-lg space-y-lg">
+<!-- Step Indicator -->
+<section class="flex items-center justify-between px-xs">
+<div class="flex gap-xs">
+<div class="h-1.5 rounded-full step-active"></div>
+<div class="h-1.5 w-6 rounded-full bg-surface-container-highest"></div>
+<div class="h-1.5 w-6 rounded-full bg-surface-container-highest"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Step 1 of 3</span>
+</section>
+<!-- Form Section: Leave Type -->
+<section class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant px-xs">Select Leave Type</label>
+<div class="flex gap-sm overflow-x-auto hide-scrollbar pb-xs">
+<button class="flex-shrink-0 flex items-center gap-xs px-md py-sm bg-primary-container text-on-primary-container rounded-xl font-label-md text-label-md shadow-sm border border-primary/10">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">beach_access</span>
+                    Annual
+                </button>
+<button class="flex-shrink-0 flex items-center gap-xs px-md py-sm bg-surface-container-lowest text-on-surface-variant rounded-xl font-label-md text-label-md border border-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+                    Sick
+                </button>
+<button class="flex-shrink-0 flex items-center gap-xs px-md py-sm bg-surface-container-lowest text-on-surface-variant rounded-xl font-label-md text-label-md border border-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">family_restroom</span>
+                    Casual
+                </button>
+<button class="flex-shrink-0 flex items-center gap-xs px-md py-sm bg-surface-container-lowest text-on-surface-variant rounded-xl font-label-md text-label-md border border-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+                    Other
+                </button>
+</div>
+</section>
+<!-- Form Section: Date Range Picker (Mock) -->
+<section class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/30">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-label-md text-label-md text-on-surface">June 2026</h3>
+<div class="flex gap-sm">
+<button class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_left</button>
+<button class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</button>
+</div>
+</div>
+<!-- Calendar Grid -->
+<div class="grid grid-cols-7 gap-y-sm text-center mb-sm">
+<span class="font-label-sm text-label-sm text-outline">M</span>
+<span class="font-label-sm text-label-sm text-outline">T</span>
+<span class="font-label-sm text-label-sm text-outline">W</span>
+<span class="font-label-sm text-label-sm text-outline">T</span>
+<span class="font-label-sm text-label-sm text-outline">F</span>
+<span class="font-label-sm text-label-sm text-outline">S</span>
+<span class="font-label-sm text-label-sm text-outline">S</span>
+<div class="py-1 font-body-sm text-body-sm text-outline">8</div>
+<div class="py-1 font-body-sm text-body-sm text-outline">9</div>
+<!-- Selection Range -->
+<div class="py-1 bg-primary-container/20 font-body-sm text-body-sm text-on-surface relative rounded-l-full">
+<span class="relative z-10 w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full mx-auto">10</span>
+</div>
+<div class="py-1 bg-primary-container/20 font-body-sm text-body-sm text-on-surface flex items-center justify-center">11</div>
+<div class="py-1 bg-primary-container/20 font-body-sm text-body-sm text-on-surface flex items-center justify-center">12</div>
+<div class="py-1 bg-primary-container/20 font-body-sm text-body-sm text-on-surface flex items-center justify-center">13</div>
+<div class="py-1 bg-primary-container/20 font-body-sm text-body-sm text-on-surface relative rounded-r-full">
+<span class="relative z-10 w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full mx-auto">14</span>
+</div>
+<div class="py-1 font-body-sm text-body-sm text-on-surface">15</div>
+<div class="py-1 font-body-sm text-body-sm text-on-surface">16</div>
+<div class="py-1 font-body-sm text-body-sm text-on-surface">17</div>
+<div class="py-1 font-body-sm text-body-sm text-on-surface">18</div>
+<div class="py-1 font-body-sm text-body-sm text-on-surface">19</div>
+<div class="py-1 font-body-sm text-body-sm text-on-surface">20</div>
+<div class="py-1 font-body-sm text-body-sm text-on-surface">21</div>
+</div>
+<div class="mt-md pt-md border-t border-outline-variant/30 flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Duration Summary</p>
+<p class="font-headline-md text-headline-md-mobile text-primary">5 working days</p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Balance After</p>
+<p class="font-body-md text-body-md text-on-surface">12.5 days</p>
+</div>
+</div>
+</section>
+<!-- Backup Owner Selection -->
+<section class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant px-xs">Backup Owner / Handover To</label>
+<div class="relative group">
+<span class="absolute left-md top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl py-sm pl-3xl pr-md font-body-md text-body-md focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none" placeholder="Search team members..." type="text"/>
+</div>
+<!-- Selected User Chip -->
+<div class="flex items-center justify-between p-sm bg-secondary-fixed text-on-secondary-fixed rounded-xl border border-secondary/20 animate-in fade-in slide-in-from-top-2">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-white font-bold overflow-hidden">
+<img alt="Backup Owner Avatar" data-alt="A portrait of a female professional named Neha Sharma in a bright, modern studio. She is smiling confidently and wearing a dark blazer over a light blouse. The background is a clean, neutral grey with soft studio lighting that emphasizes a polished, corporate professional look. High resolution and detailed skin textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJVqPe6X3tTvDUvJgQVyruwuFtMwjDIoui2UtEeKGOXnXr5NDsxxqg4pHjRSbKA1XiXDBO2jyMevrH45cDDpyLCeMsYmK8s6txeAdoRu0n4-2gTf3Q2aYUK821aSCmSo9Lp_VAbOvfBPm37zF7tEh6cXm3sYJ0I9fSrcI5V5T1xLbEzmqruInHQMnZ_LJD0YXS6DTmALzh_s1PL-cI3zAYK5ZfagfTyqVJwpY9UyNueOD315EY3UTNjSCx7AsZFUVu2knfhwrOs74"/>
+</div>
+<div>
+<p class="font-label-md text-label-md">Neha Sharma</p>
+<p class="font-label-sm text-label-sm opacity-80">Design Lead • Design Ops</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-[20px]">close</button>
+</div>
+</section>
+<!-- Policy Validation Panel -->
+<section class="bg-tertiary-fixed text-on-tertiary-fixed rounded-xl p-md border border-tertiary/10 flex gap-sm items-start">
+<span class="material-symbols-outlined text-tertiary-container mt-xs" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="space-y-xs">
+<h4 class="font-label-md text-label-md">Policy Validation</h4>
+<p class="font-body-sm text-body-sm opacity-90">Notice period requirement met (14+ days notice provided for annual leave request over 3 days).</p>
+</div>
+</section>
+<!-- Notes Field -->
+<section class="space-y-sm pb-10">
+<label class="font-label-md text-label-md text-on-surface-variant px-xs">Additional Notes (Optional)</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-md font-body-md text-body-md focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none resize-none" placeholder="Add any details for your manager..." rows="3"></textarea>
+</section>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md px-margin-mobile pt-sm pb-10 flex flex-col gap-sm shadow-[0_-8px_30px_rgba(0,0,0,0.08)]">
+<div class="flex gap-sm">
+<button class="flex-1 py-lg bg-surface-container-highest text-on-surface-variant font-label-md text-label-md rounded-xl active:scale-95 transition-transform">
+                Save Draft
+            </button>
+<button class="flex-[2] py-lg bg-primary-container text-on-primary-container font-label-md text-label-md rounded-xl shadow-lg shadow-primary/20 active:scale-95 transition-transform flex items-center justify-center gap-xs">
+                Submit Request
+                <span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</footer>
+<!-- Bottom Navigation Mock (Only if top level, but this is a task-focused subpage, so we normally suppress. Adding simple home indicator for mobile feel) -->
+<div class="fixed bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-on-surface/10 rounded-full z-[60]"></div>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body></html>

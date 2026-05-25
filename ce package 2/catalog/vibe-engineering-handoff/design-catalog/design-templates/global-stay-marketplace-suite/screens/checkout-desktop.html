@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout - Global Stay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#8e3c00",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "outline-variant": "#c3c6d7",
+                        "secondary": "#712ae2",
+                        "tertiary-container": "#b54e00",
+                        "on-background": "#191c1e",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-fixed": "#ffdbca",
+                        "on-surface-variant": "#434655",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#00174b",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#0053db",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary-fixed": "#25005a",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed": "#eaddff",
+                        "outline": "#737686",
+                        "on-surface": "#191c1e",
+                        "on-secondary-container": "#fffbff",
+                        "primary": "#004ac6",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "on-primary-container": "#eeefff",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-container": "#eceef0",
+                        "secondary-container": "#8a4cfc",
+                        "inverse-surface": "#2d3133",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#ffece5",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xl": "40px",
+                        "container-max-width": "1280px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "stack-xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "display-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-md": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar (Transactional - Simple Header) -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-margin-desktop w-full h-[72px] bg-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-stack-md">
+<a aria-label="Go to homepage" class="text-headline-md font-headline-md text-primary" href="#">
+                Global Stay
+            </a>
+</div>
+<div class="flex items-center gap-stack-md text-on-surface-variant">
+<span class="material-symbols-outlined font-body-md text-body-md">lock</span>
+<span class="font-label-lg text-label-lg">Secure Checkout</span>
+</div>
+</header>
+<!-- Main Checkout Canvas -->
+<main class="flex-grow flex justify-center px-margin-desktop py-stack-xl">
+<div class="w-full max-w-container-max-width grid grid-cols-12 gap-gutter">
+<!-- Left Column: Checkout Steps -->
+<div class="col-span-12 md:col-span-7 lg:col-span-8 flex flex-col gap-stack-xl pr-0 md:pr-gutter">
+<!-- Progress Indicator -->
+<nav aria-label="Checkout Progress" class="flex items-center w-full">
+<ol class="flex items-center w-full gap-stack-sm">
+<li class="flex items-center text-primary">
+<span class="font-title-md text-title-md mr-2">1.</span>
+<span class="font-label-lg text-label-lg">Trip Details</span>
+<span class="material-symbols-outlined mx-2 text-outline-variant">chevron_right</span>
+</li>
+<li class="flex items-center text-on-surface-variant">
+<span class="font-title-md text-title-md mr-2">2.</span>
+<span class="font-label-lg text-label-lg">Payment</span>
+<span class="material-symbols-outlined mx-2 text-outline-variant">chevron_right</span>
+</li>
+<li class="flex items-center text-on-surface-variant opacity-50">
+<span class="font-title-md text-title-md mr-2">3.</span>
+<span class="font-label-lg text-label-lg">Confirm</span>
+</li>
+</ol>
+</nav>
+<div class="flex flex-col gap-stack-lg border-b border-outline-variant pb-stack-xl">
+<h1 class="font-display-md text-display-md text-on-surface">Confirm and pay</h1>
+</div>
+<!-- Section: Your Trip -->
+<section class="flex flex-col gap-stack-lg border-b border-outline-variant pb-stack-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface">Your trip</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<div class="flex flex-col gap-stack-sm">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Dates</span>
+<span class="font-body-lg text-body-lg text-on-surface">Sep 15 - 20, 2024</span>
+<button class="font-label-lg text-label-lg text-primary underline text-left w-fit mt-1 hover:text-primary-container transition-colors">Edit</button>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Guests</span>
+<span class="font-body-lg text-body-lg text-on-surface">2 adults, 1 child</span>
+<button class="font-label-lg text-label-lg text-primary underline text-left w-fit mt-1 hover:text-primary-container transition-colors">Edit</button>
+</div>
+</div>
+</section>
+<!-- Section: Pay with -->
+<section class="flex flex-col gap-stack-lg border-b border-outline-variant pb-stack-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface">Pay with</h2>
+<div class="flex flex-col gap-stack-md">
+<!-- Payment Method Selector -->
+<div class="relative">
+<select class="block w-full h-[56px] pl-4 pr-10 py-3 text-base border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary sm:text-sm rounded-lg appearance-none bg-surface-container-lowest text-on-surface font-body-lg text-body-lg shadow-sm">
+<option>Credit or debit card</option>
+<option>PayPal</option>
+<option>Google Pay</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+<!-- Card Input Form -->
+<div class="flex flex-col gap-stack-md mt-stack-md">
+<div>
+<label class="sr-only" for="card-number">Card number</label>
+<div class="relative rounded-lg shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+<span class="material-symbols-outlined text-outline-variant">credit_card</span>
+</div>
+<input class="block w-full h-[56px] rounded-lg border-outline-variant pl-12 focus:border-primary focus:ring-primary font-body-lg text-body-lg placeholder-on-surface-variant/50 bg-surface-container-lowest" id="card-number" name="card-number" placeholder="0000 0000 0000 0000" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-stack-md">
+<div>
+<label class="sr-only" for="expiration-date">Expiration date</label>
+<input class="block w-full h-[56px] rounded-lg border-outline-variant focus:border-primary focus:ring-primary font-body-lg text-body-lg placeholder-on-surface-variant/50 bg-surface-container-lowest" id="expiration-date" name="expiration-date" placeholder="MM / YY" type="text"/>
+</div>
+<div>
+<label class="sr-only" for="cvv">CVV</label>
+<input class="block w-full h-[56px] rounded-lg border-outline-variant focus:border-primary focus:ring-primary font-body-lg text-body-lg placeholder-on-surface-variant/50 bg-surface-container-lowest" id="cvv" name="cvv" placeholder="CVV" type="text"/>
+</div>
+</div>
+<div>
+<label class="sr-only" for="zip-code">ZIP code</label>
+<input class="block w-full h-[56px] rounded-lg border-outline-variant focus:border-primary focus:ring-primary font-body-lg text-body-lg placeholder-on-surface-variant/50 bg-surface-container-lowest" id="zip-code" name="zip-code" placeholder="ZIP code" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Cancellation policy -->
+<section class="flex flex-col gap-stack-lg pb-stack-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface">Cancellation policy</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Free cancellation before Sep 1. Cancel before Sep 8 for a partial refund. <button class="text-primary underline hover:text-primary-container transition-colors font-label-md text-label-md">Learn more</button>
+</p>
+<div class="flex items-start gap-stack-md mt-stack-md bg-surface-container-lowest p-stack-lg rounded-lg border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined text-primary mt-1">info</span>
+<div class="flex flex-col gap-stack-xs">
+<span class="font-title-md text-title-md text-on-surface">Ground rules</span>
+<p class="font-body-md text-body-md text-on-surface-variant">We ask every guest to remember a few simple things about what makes a great guest.</p>
+<ul class="list-disc list-inside font-body-md text-body-md text-on-surface-variant mt-2 ml-1">
+<li>Follow the house rules</li>
+<li>Treat your Host's home like your own</li>
+</ul>
+</div>
+</div>
+<div class="mt-stack-lg">
+<p class="font-label-md text-label-md text-on-surface-variant">
+                            By selecting the button below, I agree to the <button class="text-primary underline hover:text-primary-container transition-colors">House Rules</button>, <button class="text-primary underline hover:text-primary-container transition-colors">Cancellation Policy</button>, and the <button class="text-primary underline hover:text-primary-container transition-colors">Guest Refund Policy</button>.
+                        </p>
+</div>
+<button class="mt-stack-lg w-full md:w-auto px-8 h-[48px] bg-primary text-on-primary font-label-lg text-label-lg rounded-lg shadow-sm hover:bg-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface flex justify-center items-center">
+                        Confirm and Pay
+                    </button>
+</section>
+</div>
+<!-- Right Column: Price Details Summary Card -->
+<div class="col-span-12 md:col-span-5 lg:col-span-4 relative">
+<div class="sticky top-[104px] bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_12px_24px_rgba(0,0,0,0.05)] p-stack-lg flex flex-col gap-stack-lg">
+<!-- Property Info Mini -->
+<div class="flex gap-stack-md border-b border-outline-variant pb-stack-lg">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 relative">
+<img alt="Property thumbnail" class="object-cover w-full h-full" data-alt="A small, elegant cabin nestled in a snowy alpine forest. The cabin features dark wood siding and large, warm glowing windows that illuminate the surrounding snow in a cozy, inviting light. The sky above is a crisp, clear winter dusk, casting subtle blue tones across the pristine, untouched snowdrifts. The architectural style is modern rustic, emphasizing natural materials and seamless integration with the tranquil, frosty environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcf21m3Qc_rhNDcJk7_MCDCXqpFX3fA2_bYhdBGlh3gsyLNFhHNcuiLe9Nr1BJXLfvDAvDVW0iRwa8vm1CK-1Dkd5TwkRBMUU_XWUXlyLdsEZpy0Nfsd_JhfOBanF4EPXSRVI5A2za_mXyWkjYlj4gFrJizvVwh1NAly_Pxa_Ie_vR9SwI-BVoLpYyC82AHWX3gdSwXodb01G6qXg2ALR1DlKzpkYlYLT8Ug_dtcoxD7rtv-nxQcaOj2judXETtUtyr2QU-q5wZGE"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Entire cabin</span>
+<h3 class="font-title-md text-title-md text-on-surface leading-snug">Alpine Retreat with Mountain Views</h3>
+</div>
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.96 <span class="text-on-surface-variant">(124 reviews)</span></span>
+</div>
+</div>
+</div>
+<!-- Price Protection Note -->
+<div class="flex gap-stack-sm items-start">
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Your booking is protected by <span class="font-bold text-on-surface">Global Stay Secure</span></p>
+</div>
+<!-- Price Details -->
+<div class="flex flex-col gap-stack-md border-t border-outline-variant pt-stack-lg">
+<h4 class="font-title-md text-title-md text-on-surface">Price details</h4>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface">
+<span>$250 x 5 nights</span>
+<span>$1,250.00</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface">
+<span class="underline decoration-outline-variant underline-offset-4 cursor-pointer hover:text-primary transition-colors">Cleaning fee</span>
+<span>$80.00</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface">
+<span class="underline decoration-outline-variant underline-offset-4 cursor-pointer hover:text-primary transition-colors">Service fee</span>
+<span>$145.00</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface">
+<span class="underline decoration-outline-variant underline-offset-4 cursor-pointer hover:text-primary transition-colors">Taxes</span>
+<span>$112.50</span>
+</div>
+</div>
+<!-- Total -->
+<div class="flex justify-between items-center border-t border-outline-variant pt-stack-lg font-headline-md text-headline-md text-on-surface">
+<span>Total (USD)</span>
+<span>$1,587.50</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-xl mt-auto bg-surface-container-highest border-t border-outline-variant">
+<div class="flex flex-col md:flex-row items-center gap-stack-md md:gap-stack-lg">
+<span class="font-title-md text-title-md text-on-surface">Global Stay</span>
+<span class="font-body-md text-body-md text-on-surface-variant">© 2024 Global Stay Inc. All rights reserved.</span>
+</div>
+<nav aria-label="Footer Navigation" class="mt-stack-md md:mt-0">
+<ul class="flex flex-wrap justify-center gap-stack-md md:gap-stack-lg font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors cursor-pointer" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors cursor-pointer" href="#">Help Center</a></li>
+</ul>
+</nav>
+</footer>
+</body></html>

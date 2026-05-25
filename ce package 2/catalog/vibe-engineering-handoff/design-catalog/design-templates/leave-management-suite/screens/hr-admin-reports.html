@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WorkforceFlow - HR Admin &amp; Reports</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#dad7ff",
+                      "tertiary-container": "#006c64",
+                      "surface-tint": "#4d44e3",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#00174b",
+                      "primary": "#3525cd",
+                      "secondary": "#0051d5",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary-container": "#94eae0",
+                      "on-tertiary-fixed": "#00201d",
+                      "surface-variant": "#d3e4fe",
+                      "secondary-container": "#316bf3",
+                      "on-surface-variant": "#464555",
+                      "primary-fixed": "#e2dfff",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-surface": "#0b1c30",
+                      "surface-dim": "#cbdbf5",
+                      "outline-variant": "#c7c4d8",
+                      "on-secondary-container": "#fefcff",
+                      "secondary-fixed": "#dbe1ff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "tertiary": "#00524c",
+                      "background": "#f8f9ff",
+                      "primary-container": "#4f46e5",
+                      "tertiary-fixed-dim": "#80d5cb",
+                      "surface-bright": "#f8f9ff",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-primary-fixed": "#0f0069",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#e5eeff",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-background": "#0b1c30",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "inverse-primary": "#c3c0ff",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed": "#9cf2e8",
+                      "outline": "#777587",
+                      "surface-container-low": "#eff4ff",
+                      "surface": "#f8f9ff",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#213145"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "3xl": "64px",
+                      "xl": "32px",
+                      "sm": "8px",
+                      "margin-desktop": "32px",
+                      "md": "16px",
+                      "gutter": "24px",
+                      "lg": "24px",
+                      "margin-mobile": "16px",
+                      "2xl": "48px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "display-hero": ["Sora"],
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Sora"],
+                      "headline-md": ["Sora"],
+                      "body-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg": ["Sora"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-hero": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-background font-body-md text-on-surface">
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-on-background shadow-sm fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Employee Profile Photo" class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male executive with short brown hair and a friendly expression, wearing a tailored navy blue suit and a light blue shirt. The background is a blurred corporate office setting with soft indigo and white tones, matching a clean, high-end professional UI aesthetic. The lighting is balanced and flattering, creating a polished and authoritative mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAipGYP16sf_J1YP0650jo4MJwWIzTZJOGDNuE640QKWe77VE-PS-2gcSRJ-fSGV10P8eoTtngQlQrXxFprH5E0CPIgL_IljKALfIU7S_WV_mtjHTubUh2fsFg43bQjtL3Q55RaLCVPeg9dN_wpMxpBZeymu1GHkusNWyOMeppoxySpaI-kTwM73IOC4pnk5G6vOH5VU_ZfaNteouz67P6_TetFQ6s_EjjLXr5zbhnduXLJQrLY5ywKTzVoW0jHx4sMn65EtEe8eyQ"/>
+</div>
+<span class="font-display-hero text-headline-md text-primary dark:text-primary-fixed-dim">WorkforceFlow</span>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim p-2 hover:bg-surface-container-low rounded-full transition-colors" data-icon="notifications">
+            notifications
+        </button>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile">
+<!-- Admin Dashboard Hero -->
+<div class="mb-lg p-lg bg-gradient-to-br from-primary-container to-secondary-container rounded-xl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label-sm text-on-primary-container opacity-90 uppercase tracking-wider mb-xs">Governance Hub</p>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-white mb-md leading-tight">Admin &amp; Reporting</h1>
+<div class="flex items-center gap-md">
+<div class="flex flex-col">
+<span class="font-display-hero text-headline-md text-white">$142.5k</span>
+<span class="font-label-sm text-on-primary-container">Total Liability</span>
+</div>
+<div class="w-px h-10 bg-white/20"></div>
+<div class="flex flex-col">
+<span class="font-display-hero text-headline-md text-white">99.8%</span>
+<span class="font-label-sm text-on-primary-container">Audit Health</span>
+</div>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[120px] text-white" data-icon="monitoring">monitoring</span>
+</div>
+</div>
+<!-- Accrual Run Status Card -->
+<section class="mb-lg">
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(15,23,42,0.05)] flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[28px]" data-icon="autorenew">autorenew</span>
+</div>
+<div>
+<h3 class="font-label-md text-on-surface">Monthly Accrual Run</h3>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="font-label-sm text-tertiary">Processing - 84% Complete</span>
+</div>
+</div>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</button>
+</div>
+</section>
+<!-- Leave Liability Chart & Bento Grid Area -->
+<section class="mb-lg grid grid-cols-1 gap-md">
+<!-- Main Chart Card -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(15,23,42,0.05)]">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-label-md text-on-surface">Leave Liability by Dept.</h2>
+<span class="material-symbols-outlined text-outline" data-icon="bar_chart">bar_chart</span>
+</div>
+<div class="space-y-sm">
+<!-- Dept 1 -->
+<div>
+<div class="flex justify-between font-label-sm mb-1">
+<span class="text-on-surface-variant">Engineering</span>
+<span class="text-on-surface">$54,200</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 75%"></div>
+</div>
+</div>
+<!-- Dept 2 -->
+<div>
+<div class="flex justify-between font-label-sm mb-1">
+<span class="text-on-surface-variant">Sales &amp; Marketing</span>
+<span class="text-on-surface">$38,100</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container" style="width: 55%"></div>
+</div>
+</div>
+<!-- Dept 3 -->
+<div>
+<div class="flex justify-between font-label-sm mb-1">
+<span class="text-on-surface-variant">Operations</span>
+<span class="text-on-surface">$29,500</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container" style="width: 42%"></div>
+</div>
+</div>
+<!-- Dept 4 -->
+<div>
+<div class="flex justify-between font-label-sm mb-1">
+<span class="text-on-surface-variant">Administration</span>
+<span class="text-on-surface">$20,700</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant" style="width: 28%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Export Actions Grid -->
+<div class="grid grid-cols-2 gap-md">
+<button class="bg-surface-container-low p-md rounded-xl border border-outline-variant hover:bg-primary-container hover:text-white transition-all group flex flex-col items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="file_download">file_download</span>
+<span class="font-label-sm text-center">Leave Report</span>
+</button>
+<button class="bg-surface-container-low p-md rounded-xl border border-outline-variant hover:bg-primary-container hover:text-white transition-all group flex flex-col items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="gavel">gavel</span>
+<span class="font-label-sm text-center">Audit Evidence</span>
+</button>
+</div>
+</section>
+<!-- Policy Shortcuts Horizontal Scroll -->
+<section class="mb-lg">
+<h2 class="font-label-md text-on-surface mb-md px-1">Policy Settings</h2>
+<div class="flex gap-md overflow-x-auto hide-scrollbar pb-2">
+<div class="min-w-[160px] bg-white p-md rounded-xl border border-outline-variant shadow-sm flex flex-col gap-sm">
+<span class="material-symbols-outlined text-tertiary-container text-[32px]" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md">Holiday Calendar</span>
+<span class="font-label-sm text-outline">Updated 2d ago</span>
+</div>
+<div class="min-w-[160px] bg-white p-md rounded-xl border border-outline-variant shadow-sm flex flex-col gap-sm">
+<span class="material-symbols-outlined text-primary-container text-[32px]" data-icon="rule">rule</span>
+<span class="font-label-md">Accrual Rules</span>
+<span class="font-label-sm text-outline">Active</span>
+</div>
+<div class="min-w-[160px] bg-white p-md rounded-xl border border-outline-variant shadow-sm flex flex-col gap-sm">
+<span class="material-symbols-outlined text-secondary text-[32px]" data-icon="shield">shield</span>
+<span class="font-label-md">Entitlements</span>
+<span class="font-label-sm text-outline">Compliance Check</span>
+</div>
+</div>
+</section>
+<!-- Recent Audit Logs -->
+<section class="mb-xl">
+<div class="flex justify-between items-center mb-md px-1">
+<h2 class="font-label-md text-on-surface">Recent Audit Logs</h2>
+<button class="text-primary font-label-sm">View All</button>
+</div>
+<div class="space-y-sm">
+<!-- Log 1 -->
+<div class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-xl">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="edit_note">edit_note</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">Rule Change: Sick Leave</p>
+<p class="font-label-sm text-outline">Alex Rivers • 14:20 PM</p>
+</div>
+</div>
+<!-- Log 2 -->
+<div class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-xl">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="person_search">person_search</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">Mass Profile Update</p>
+<p class="font-label-sm text-outline">System Automation • 09:15 AM</p>
+</div>
+</div>
+<!-- Log 3 -->
+<div class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-xl">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="file_upload">file_upload</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">Bulk Data Import: Payroll</p>
+<p class="font-label-sm text-outline">Alex Rivers • Yesterday</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs py-sm pb-safe bg-surface dark:bg-on-background shadow-[0_-4px_12px_rgba(15,23,42,0.05)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-label-sm text-label-sm">Request</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-label-sm text-label-sm">Approvals</span>
+</button>
+<!-- Active Tab: More -->
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-sm text-label-sm">More</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions for chart bars
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.h-full');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    bar.style.width = width;
+                }, 300);
+            });
+        });
+    </script>
+</body></html>

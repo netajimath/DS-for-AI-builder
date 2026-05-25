@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SonicPulse - Premium Podcast Experience</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#d2bbff",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#ccc3d8",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "on-surface": "#dde1ff",
+                        "on-tertiary-fixed": "#00174b",
+                        "inverse-surface": "#dde1ff",
+                        "tertiary-fixed": "#dbe1ff",
+                        "surface-bright": "#333850",
+                        "primary-fixed-dim": "#d2bbff",
+                        "outline": "#958da1",
+                        "on-primary": "#3f008e",
+                        "on-tertiary-fixed-variant": "#003ea8",
+                        "on-secondary": "#650031",
+                        "background": "#0d1228",
+                        "tertiary-container": "#185ce4",
+                        "on-secondary-fixed": "#3f001c",
+                        "primary": "#d2bbff",
+                        "on-background": "#dde1ff",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#8e0048",
+                        "on-primary-fixed": "#25005a",
+                        "surface-container": "#191e35",
+                        "primary-container": "#7c3aed",
+                        "on-tertiary": "#002a78",
+                        "primary-fixed": "#eaddff",
+                        "outline-variant": "#4a4455",
+                        "surface-container-high": "#242940",
+                        "surface-container-lowest": "#080d22",
+                        "tertiary": "#b4c5ff",
+                        "secondary-fixed": "#ffd9e2",
+                        "on-tertiary-container": "#e0e5ff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-container-low": "#151a31",
+                        "secondary": "#ffb1c7",
+                        "on-secondary-container": "#ffd0dc",
+                        "surface-dim": "#0d1228",
+                        "secondary-fixed-dim": "#ffb1c7",
+                        "on-primary-container": "#ede0ff",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#2a2f47",
+                        "surface-variant": "#2f334b",
+                        "surface-container-highest": "#2f334b",
+                        "on-error": "#690005",
+                        "surface": "#0d1228",
+                        "inverse-primary": "#732ee4",
+                        "secondary-container": "#be0062"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.125rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "40px",
+                        "container-max": "1280px",
+                        "unit": "8px"
+                    },
+                    fontFamily: {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    fontSize: {
+                        "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "500" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "display-lg": ["56px", { lineHeight: "64px", letterSpacing: "-0.02em", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for horizontal rails */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<!-- Shell: TopNavBar (Visible on Desktop, integrates with layout) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-background/80 backdrop-blur-xl shadow-sm border-b border-white/5">
+<div class="flex items-center gap-4">
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary text-3xl">menu</span>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">SonicPulse</div>
+</div>
+<div class="flex-1 max-w-xl mx-8 hidden md:block">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border border-white/10 rounded-full py-3 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all font-body-md" placeholder="Search podcasts, episodes, creators..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 scale-95 active:scale-90 transition-transform relative">
+<span class="material-symbols-outlined fill-icon" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container hover:border-primary transition-colors cursor-pointer" data-alt="A close-up studio portrait of a young woman with a calm, neutral expression. She is softly illuminated by cool, low-key lighting that emphasizes a sleek, modern aesthetic. The background is a deep, immersive dark blue, creating a high-contrast, premium profile image suitable for a sophisticated digital platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3qVLSOQrh-63pk1FqROUoTPsGq-KitIHMfboOy9L0tm8bUYsezvmYqogJwvteugIAie25VaEF9Ui1OgiArB7YHb7Fwvs9A_6uYHUWTheQyydMMkDxZnexH85ueavqb10gbm6fZl5Sg93POmki8CH-tfeO-FJ_-BzIMqdUneYLj43AyenWX6CuoaEQOgpnTJlZmQQI_pmQFhVpP-CjYiY1FPD6XXA7eY4v9tHRVTyZKLArelamkrMf_k7BCDwxayawOrOBnJXkIGM"/>
+</div>
+</header>
+<!-- Shell: SideNavBar (Desktop only) -->
+<nav class="hidden md:flex fixed left-0 top-20 h-[calc(100vh-80px)] w-64 flex-col p-6 z-40 bg-surface-container-low/95 backdrop-blur-2xl border-r border-white/5 shadow-2xl overflow-y-auto">
+<div class="flex flex-col gap-2 flex-1">
+<div class="px-4 mb-4 text-xs font-label-sm text-on-surface-variant uppercase tracking-wider">Discover</div>
+<a class="text-primary bg-primary-container/20 rounded-xl px-4 py-3 flex items-center gap-3 font-label-md text-label-md translate-x-1 transition-transform group" href="#">
+<span class="material-symbols-outlined fill-icon" data-icon="home">home</span>
+                Home
+            </a>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 font-label-md text-label-md hover:bg-white/5 hover:text-on-surface transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="explore">explore</span>
+                Discover
+            </a>
+<div class="px-4 mt-8 mb-4 text-xs font-label-sm text-on-surface-variant uppercase tracking-wider">Your Library</div>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 font-label-md text-label-md hover:bg-white/5 hover:text-on-surface transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="library_music">library_music</span>
+                Library
+            </a>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 font-label-md text-label-md hover:bg-white/5 hover:text-on-surface transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="favorite">favorite</span>
+                Favorites
+            </a>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 font-label-md text-label-md hover:bg-white/5 hover:text-on-surface transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="history">history</span>
+                History
+            </a>
+</div>
+<div class="mt-auto pt-8 border-t border-white/5">
+<div class="bg-gradient-to-br from-primary-container/40 to-surface-container rounded-2xl p-4 mb-6 border border-white/10 relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/10 blur-xl group-hover:bg-primary/20 transition-colors"></div>
+<h4 class="font-label-md text-label-md text-on-surface relative z-10">Premium Audio</h4>
+<p class="text-xs text-on-surface-variant mt-1 mb-3 relative z-10">Unlock high-fidelity streaming and exclusive content.</p>
+<button class="w-full bg-gradient-to-r from-primary to-secondary text-on-primary font-label-md text-label-md py-2 rounded-lg relative z-10 hover:shadow-[0_0_15px_rgba(210,187,255,0.4)] transition-shadow">Upgrade to Pro</button>
+</div>
+<a class="text-on-surface-variant px-4 py-2 flex items-center gap-3 font-label-sm text-label-sm hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="settings">settings</span>
+                Settings
+            </a>
+<a class="text-on-surface-variant px-4 py-2 flex items-center gap-3 font-label-sm text-label-sm hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="help">help</span>
+                Help
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 mt-20 p-margin-mobile md:p-margin-desktop pb-32 flex flex-col lg:flex-row gap-8 max-w-[1600px] mx-auto w-full">
+<!-- Left Column: Primary Content -->
+<div class="flex-1 space-y-12 min-w-0">
+<!-- Hero Section: Featured Episode -->
+<section class="relative w-full h-[400px] md:h-[480px] rounded-[24px] overflow-hidden group cursor-pointer border border-white/10 shadow-2xl">
+<!-- Background Image & Overlay -->
+<div class="absolute inset-0 bg-surface-container-highest">
+<img alt="Featured Podcast Background" class="w-full h-full object-cover opacity-60 mix-blend-overlay group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="An abstract, highly stylized visualization of artificial intelligence and deep neural networks. Glowing, vibrant pink and purple nodes connect across a vast, dark, infinite digital expanse. The lighting is cinematic and dramatic, casting a neon, cyberpunk-inspired glow that feels both futuristic and immersive, perfectly matching a dark-mode, tech-focused interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4dPg5w6ENE0FdCYCloF7wuUZCuqfBUExg7i6OgrmGuCF03u1TaVbyJIvt9kJgwnT7DaRe5vWwLjvuHhvHOQ115ErVdnrphKJNjiDleEUz8WxFzlIRcdTOJoaPBq6gVMsDPJiaC1JUPXOhiXiMyNkJno1MSQEedGJJCQk33BWU4VpcW5YZVCv34SvtBnNEbXVZtnWiJjwknq19e0qanXB9F3lqdJXi8LcikOvA9Tpn7GTaVo2KELY74I0k82wViaxeOpmWswzVKzI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background/90 via-background/50 to-transparent"></div>
+</div>
+<!-- Hero Content -->
+<div class="absolute inset-0 p-8 md:p-12 flex flex-col justify-end">
+<div class="flex items-center gap-3 mb-4">
+<span class="px-3 py-1 bg-secondary/20 text-secondary border border-secondary/30 rounded-full font-label-sm text-label-sm tracking-widest uppercase backdrop-blur-md">Featured Episode</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 45 min</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2 max-w-3xl leading-tight">The AI Agents Quietly Rewriting Work</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-2xl line-clamp-2">In this deep dive, we explore how autonomous agents are moving from experimental labs to corporate workflows, fundamentally altering productivity paradigms and the future of human-machine collaboration.</p>
+<div class="flex items-center gap-4">
+<button class="bg-gradient-to-r from-primary to-secondary text-on-primary hover:text-white rounded-full p-4 flex items-center justify-center hover:scale-105 hover:shadow-[0_0_30px_rgba(255,177,199,0.3)] transition-all duration-300">
+<span class="material-symbols-outlined fill-icon text-3xl">play_arrow</span>
+</button>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Continue Listening</span>
+<span class="font-label-sm text-label-sm text-primary">Tech Horizons Daily</span>
+</div>
+<div class="ml-auto hidden sm:flex gap-3">
+<button class="w-12 h-12 rounded-full bg-surface-container-low/50 backdrop-blur-md border border-white/10 flex items-center justify-center text-on-surface hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-surface-container-low/50 backdrop-blur-md border border-white/10 flex items-center justify-center text-on-surface hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Rail: Continue Listening -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Jump Back In</h2>
+<a class="font-label-md text-label-md text-primary hover:text-primary-fixed-dim transition-colors" href="#">See all</a>
+</div>
+<div class="flex gap-6 overflow-x-auto hide-scrollbar pb-4 snap-x">
+<!-- Item 1 -->
+<div class="snap-start flex-shrink-0 w-80 bg-surface-container-low rounded-2xl p-4 border border-white/5 hover:border-white/10 transition-colors flex items-center gap-4 group cursor-pointer">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shadow-lg flex-shrink-0">
+<img alt="True Crime Cover" class="w-full h-full object-cover" data-alt="A moody, high-contrast photograph of a foggy, dimly lit street corner at night. The lighting is cinematic, casting long shadows and a sense of suspense. The color palette is dominated by deep blues, blacks, and subtle hints of desaturated yellow from a distant streetlamp, evoking a classic noir or true crime investigation atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGKuj3gPh3I2bNdhfUoWH99yDTpQU54_0ScHabjbUhx4v-ZNUGl3KetSxovkeLNwJWN9H_nCm8K1kQnQm3_e2O1fxs5b2IYjB57q7P1i7gwAX12u4bjXc6WjlGugbYsY7HPsALTy8fmzDQX1soxf9pvfbrfZIu1cKPWHmYX4XG7onTLnPefTOEKoBOKDA8dUxZEG_N4Sdku08eTNgFMNDC2ptCRjTcHjf7V6dgA0WLqTafC32HSz_Z_vnDIynOi8DfW3zQQPwO5w8"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined fill-icon text-white text-3xl">play_circle</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-label-md text-label-md text-on-surface truncate">The Vanishing of Elias</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cold Case Files</p>
+<div class="mt-2 h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3 rounded-full"></div>
+</div>
+<p class="font-label-sm text-[10px] text-on-surface-variant/70 mt-1">15 min left</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="snap-start flex-shrink-0 w-80 bg-surface-container-low rounded-2xl p-4 border border-white/5 hover:border-white/10 transition-colors flex items-center gap-4 group cursor-pointer">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shadow-lg flex-shrink-0">
+<img alt="Design Podcast Cover" class="w-full h-full object-cover" data-alt="A clean, minimalist flat-lay of modern design tools. A sleek silver laptop, a digital stylus, and color swatches rest on a pristine white surface. Soft, diffused daylight creates gentle drop shadows. The overall composition is balanced, airy, and professional, reflecting a sophisticated, high-end creative workspace typical of a design-focused aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmz5BjYapx2UB3tTrv2bG0EQywozjAaPTqJ3YqJllZQFCAAcaV8C9stG-l49IaOWZ-5zZFySs4hjiqL8YTY9-tHgsPKXbFR8ToiLL5jUMlhtqcqMaTnBF6RSJSEz8W6y51b27OzfueisWhAwLGT2Ll3NfiIaUzwosr02VmSOQCCXSYINQ60sbDdCfV2Qc-ZOuvhkdMFxm-0E-ns-YKxF5Qa2hxI1hz6IzBHIh5jeQNT9cssVenOA0rudWNs5Z-JlrFpHdBpt5vmwo"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined fill-icon text-white text-3xl">play_circle</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-label-md text-label-md text-on-surface truncate">Minimalism in UI</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Design Matters</p>
+<div class="mt-2 h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/4 rounded-full"></div>
+</div>
+<p class="font-label-sm text-[10px] text-on-surface-variant/70 mt-1">45 min left</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Rail: True Crime Deep Dives -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">True Crime Deep Dives</h2>
+<div class="flex gap-2 hidden sm:flex">
+<button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface hover:bg-white/5"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface hover:bg-white/5"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Standard Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square rounded-[18px] overflow-hidden mb-4 shadow-lg">
+<img alt="Podcast Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vintage, slightly distressed photograph of an abandoned, overgrown Victorian house. The scene is shrouded in dense mist, illuminated only by a pale, eerie moonlight piercing through the dead branches of ancient trees. The color palette consists of desaturated greens, deep greys, and muted blacks, creating a chilling, mysterious atmosphere perfectly suited for a true crime narrative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH-yRB0Xl29TFyuB6hIDlY_Uo7jHBhe9N8U5VBpP73FzZddSrtpiPft3J4QzJfqLWspsvSbJi9DNREDN4bMWHoyytlWeP8fj9oyDtx_AeZ0tqwAieindTiFbWZ6GxvhQcgfkgpb_0SIGcH9-X_35RS9AoAJZ0KiYxI1as-Do34u_dhGD6Migw-IXoAqXV9n31MgkvJfU6eb212NJslIkXzuLeDLs4tAIE8yYmzrQ2hSThIMLTEHfcLPu2aLbIWGR64fJnIakhhpkw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined fill-icon">play_arrow</span>
+</button>
+</div>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface leading-snug mb-1 group-hover:text-primary transition-colors">Shadows of the Valley</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Investigative Network</p>
+</div>
+<!-- Standard Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square rounded-[18px] overflow-hidden mb-4 shadow-lg">
+<img alt="Podcast Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up, macro shot of a weathered piece of evidence paper with redacted black lines crossing out text. A faint, glowing red fingerprint is superimposed over the paper. The lighting is harsh and angular, typical of an interrogation room. The composition relies on stark blacks, stark whites, and an intense pop of crimson, establishing a tense, analytical mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3EVDRytZGsKXef7s-A6HacYQL4880OYP_YBYclteiBH7_uMkL5o7Ji7Ng_cCKMcFPYC0nhbxIJlqr3u1W7kTMVBBK29e2_5f_HdxGay_Bv4CQR-RW4J2TdVmJ1C8BG-LfOQwM0h7vx_LJEpsKyRPYLeLU2CbMF8wFse8SvDLSQUPgCfMa1zC3HAgKKoH_Y7uMRv_IEB1oR0ShmGn9UGBoZIjmAqDp_aUTh5McEAq8jRn6QIv2TE8qQ1iZ5hsI-Npy_2CSUyMlb-s"/>
+<div class="absolute top-2 left-2 px-2 py-1 bg-surface-container-high/90 backdrop-blur-sm rounded-md font-label-sm text-[10px] text-primary uppercase tracking-wider">New Season</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined fill-icon">play_arrow</span>
+</button>
+</div>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface leading-snug mb-1 group-hover:text-primary transition-colors">The Redacted Files</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Sarah Jenkins</p>
+</div>
+<!-- Standard Card 3 -->
+<div class="group cursor-pointer hidden md:block">
+<div class="relative aspect-square rounded-[18px] overflow-hidden mb-4 shadow-lg bg-surface-container-high flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/20 to-surface-container z-0"></div>
+<span class="material-symbols-outlined text-6xl text-secondary/50 z-10">mic_external_on</span>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 z-20">
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined fill-icon">play_arrow</span>
+</button>
+</div>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface leading-snug mb-1 group-hover:text-primary transition-colors">Interrogation Room</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Daily Crime</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Listener Insights (Desktop only) -->
+<aside class="hidden lg:flex w-80 flex-col gap-6">
+<!-- Mini Profile / Status Card -->
+<div class="bg-surface-container-low rounded-[24px] p-6 border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">insights</span>
+                    Your Pulse
+                </h3>
+<!-- Streak Graphic -->
+<div class="flex items-center gap-4 mb-8">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center border-2 border-secondary relative">
+<span class="material-symbols-outlined text-secondary text-2xl relative z-10">local_fire_department</span>
+<div class="absolute inset-0 bg-secondary/20 rounded-full animate-ping opacity-75"></div>
+</div>
+<div>
+<div class="font-display-lg text-[32px] leading-none text-on-surface">14 <span class="text-[16px] text-on-surface-variant font-body-md">Days</span></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Listening Streak!</p>
+</div>
+</div>
+<!-- Goals -->
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-label-sm text-on-surface">Weekly Goal</span>
+<span class="font-label-sm text-on-surface-variant">12 / 15 hrs</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary w-[80%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Genres Bento -->
+<div class="bg-surface-container-low rounded-[24px] p-6 border border-white/5">
+<h3 class="font-headline-md text-[20px] text-on-surface mb-4">Top Genres</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 bg-surface-container-high hover:bg-white/10 border border-white/5 rounded-full font-label-sm text-label-sm text-on-surface cursor-pointer transition-colors">Technology</span>
+<span class="px-4 py-2 bg-primary-container/20 border border-primary/30 rounded-full font-label-sm text-label-sm text-primary cursor-pointer">True Crime</span>
+<span class="px-4 py-2 bg-surface-container-high hover:bg-white/10 border border-white/5 rounded-full font-label-sm text-label-sm text-on-surface cursor-pointer transition-colors">Design</span>
+<span class="px-4 py-2 bg-surface-container-high hover:bg-white/10 border border-white/5 rounded-full font-label-sm text-label-sm text-on-surface cursor-pointer transition-colors">Business</span>
+<span class="px-4 py-2 bg-surface-container-high hover:bg-white/10 border border-white/5 rounded-full font-label-sm text-label-sm text-on-surface cursor-pointer transition-colors">Comedy</span>
+</div>
+</div>
+<!-- Suggested Creator -->
+<div class="bg-gradient-to-b from-surface-container-low to-surface-container rounded-[24px] p-6 border border-white/5 flex flex-col items-center text-center group cursor-pointer hover:border-primary/30 transition-colors">
+<div class="relative mb-4">
+<img alt="Creator Profile" class="w-20 h-20 rounded-full object-cover border-2 border-surface-container group-hover:scale-105 transition-transform" data-alt="A brightly lit, professional headshot of a mature man with glasses in a modern recording studio. He is sitting in front of a high-end microphone, wearing headphones, with a slight, welcoming smile. The background is slightly blurred, showing acoustic panels and subtle neon blue rim lighting, conveying a premium, professional audio creator environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf_WSLmC3On7JfsTZzBgEPtJWal-xAWpWWfKFSqUAGObQLgnq78zNyhdEgJ8stBRQZ41jCPJyf1QUBeD-rG7YBWXzbE0Cd4hZfrF45LwUEzpW68DfH-LLblf-MotDg8HK1q3GvU_cTy6MfEaJAKlmPzywaGfBgTZ66mrRynFkadhLjfdMFaRuvZanxFmi_f8o8bD85bVv47FgO7rwDPcvkAZizSuwx2etAbEsFgz1hCVwQ1ngdya-GSjq0dxGFJCV76JcQj-fRKIU"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-secondary rounded-full border-2 border-surface-container"></div>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface">Dr. Andrew Huberman</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-4">Science &amp; Health</p>
+<button class="px-6 py-2 rounded-full border border-primary text-primary font-label-sm text-label-sm hover:bg-primary/10 transition-colors">Follow</button>
+</div>
+</aside>
+</main>
+<!-- The Sonic Player (Persistent Bottom Bar) -->
+<div class="fixed bottom-0 left-0 w-full z-[60] h-24 bg-surface-container-highest/80 backdrop-blur-3xl border-t border-white/10 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex justify-between items-center px-4 md:px-8 pb-safe md:pl-[280px]"> <!-- Added left padding on desktop to clear sidebar -->
+<!-- Now Playing Info -->
+<div class="flex items-center gap-4 w-1/3 min-w-0">
+<img alt="Now Playing Art" class="w-12 h-12 rounded-md object-cover shadow-md hidden sm:block" data-alt="A moody, high-contrast photograph of a foggy, dimly lit street corner at night. The lighting is cinematic, casting long shadows and a sense of suspense. The color palette is dominated by deep blues, blacks, and subtle hints of desaturated yellow from a distant streetlamp, evoking a classic noir or true crime investigation atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuClCdmQBAh8iO4Af5CJ9k6YX6aRZc683qAjzbpKNwelsSd5Dq5n5Z_VBmNoXkylle1KF9XXSX8PHstTYi2wVHPBEnL25Dx5KKh9kIgUyi5MM8LQ1k1mGNDu7d7N7kQyg_7kPXsMf6AJDvb40dFsqwQkcrrVVv6svp4A12tWhDjSfd89H2psscQpjdnQkZ1TYZW3TfWwmjPMgGGBmCUVYCRC42S0zNzyS_38JwqnhNWBlTDBWa3tNnPnni7oyB55sm21hGS5vrEu4"/>
+<div class="min-w-0">
+<h4 class="font-label-md text-label-md text-on-surface truncate">The Vanishing of Elias</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cold Case Files</p>
+</div>
+<button class="text-on-surface-variant hover:text-secondary transition-colors hidden md:block"><span class="material-symbols-outlined">favorite_border</span></button>
+</div>
+<!-- Controls -->
+<div class="flex flex-col items-center justify-center w-1/3 max-w-md">
+<div class="flex items-center gap-4 md:gap-6 mb-1">
+<button class="text-on-surface-variant hover:text-on-surface hidden sm:block"><span class="material-symbols-outlined">shuffle</span></button>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined fill-icon">skip_previous</span></button>
+<button class="w-12 h-12 rounded-full bg-gradient-to-r from-primary to-secondary text-on-primary flex items-center justify-center shadow-[0_0_20px_rgba(255,177,199,0.2)] hover:scale-105 transition-transform">
+<span class="material-symbols-outlined fill-icon text-2xl">pause</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined fill-icon">skip_next</span></button>
+<button class="text-on-surface-variant hover:text-on-surface hidden sm:block"><span class="material-symbols-outlined">repeat</span></button>
+</div>
+<!-- Scrub Bar -->
+<div class="w-full flex items-center gap-2 hidden md:flex">
+<span class="font-label-sm text-[10px] text-on-surface-variant">32:15</span>
+<div class="flex-1 h-1 bg-surface-container-high rounded-full relative group cursor-pointer">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full w-2/3 group-hover:bg-secondary transition-colors"></div>
+<div class="absolute top-1/2 left-2/3 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">45:00</span>
+</div>
+</div>
+<!-- Right Controls / Mini Nav -->
+<div class="flex justify-end items-center gap-4 w-1/3">
+<button class="text-on-surface-variant hover:text-primary transition-colors hidden lg:block"><span class="material-symbols-outlined">volume_up</span></button>
+<div class="w-24 h-1 bg-surface-container-high rounded-full hidden lg:block">
+<div class="h-full bg-on-surface-variant w-1/2 rounded-full"></div>
+</div>
+<div class="w-px h-6 bg-white/10 mx-2 hidden sm:block"></div>
+<button class="text-on-surface-variant flex flex-col items-center justify-center p-2 hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">queue_music</span>
+</button>
+<button class="text-on-surface-variant flex flex-col items-center justify-center p-2 hover:text-secondary transition-colors hidden sm:flex">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+<div data-show-widget="true" style="display:none">show_widget</div></body></html>

@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banking DS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* banking-ds — tokens.css · vibe-design-system/v1 */
+:root {
+  --bg-page:#F4F6FA;--bg-surface:#FFFFFF;--bg-sunken:#E8EDF5;--bg-field:#FFFFFF;
+  --text-primary:#0D1B2A;--text-secondary:#4A5568;--text-tertiary:#94A3B8;
+  --border:#CBD5E1;--border-subtle:#DDE4F0;--border-divider:#f0f0f0;
+  --brand:#002147;--brand-hover:#001d3e;--brand-pressed:#001937;--brand-subtle:#e0e4e8;--text-on-brand:#ffffff;--text-link:var(--brand);--border-focus:var(--brand);--focus-ring:0 0 0 3px #66799088;
+  --ok-fg:#16a34a;--ok-bg:#dcfce7;--ok-bd:#16a34a;--warn-fg:#d97706;--warn-bg:#fef3c7;--warn-bd:#d97706;
+  --err-fg:#dc2626;--err-bg:#fee2e2;--err-bd:#dc2626;--crit-fg:#7f1d1d;--crit-bg:#fee2e2;--crit-bd:#7f1d1d;
+  --info-fg:var(--brand);--info-bg:var(--brand-subtle);--info-bd:var(--brand);
+  --font-display:Inter,system-ui,sans-serif;--font-body:Inter,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;--space-24:24px;--space-32:32px;--space-48:48px;
+  --radius-control:6px;--radius-card:10px;--radius-overlay:16px;--radius-pill:9999px;
+  --shadow-ring:0 0 0 1px var(--border);--shadow-1:0 1px 4px rgba(13,27,42,.08);--shadow-2:0 4px 14px rgba(13,27,42,.10);--shadow-3:0 16px 40px rgba(13,27,42,.14);
+  --motion-fast:120ms;--motion-standard:200ms;--ease:cubic-bezier(.2,0,0,1);
+  --credit:#16a34a;--debit:#dc2626;--pending-bg:#FFF7ED;
+}
+[data-theme="corporate"]{--brand:#001d3f;--brand-hover:#001937;--brand-subtle:#e0e3e7;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #66778b88;}
+[data-theme="digital"]{--brand:#0F52BA;--brand-hover:#0d48a3;--brand-subtle:#e2eaf6;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #6f97d588;}
+[data-theme="wealth"]{--brand:#1A3E2F;--brand-hover:#163629;--brand-subtle:#e3e7e6;--text-on-brand:#ffffff;--focus-ring:0 0 0 3px #758b8288;}
+</style>
+</head><body><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body,Inter,sans-serif);background:var(--bg-page);color:var(--text-primary);font-size:13px;padding:24px}
+.w{max-width:980px;margin:0 auto} h1{font-size:19px;font-weight:700;margin-bottom:3px}
+.sub{font-size:10px;color:var(--text-tertiary);font-family:var(--font-mono);margin-bottom:24px}
+.sec{margin-bottom:28px} h2{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:4px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-start}
+.card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);box-shadow:var(--shadow-1);overflow:hidden}
+.badge{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:9999px;font-size:10px;font-weight:600;border:1px solid}
+.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.err{background:var(--err-bg);color:var(--err-fg);border-color:var(--err-bd)}
+.info{background:var(--info-bg);color:var(--info-fg);border-color:var(--info-bd)}
+.brand-badge{background:var(--brand-subtle);color:var(--brand);border-color:var(--brand)}
+.btn{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:var(--radius-control);border:1px solid transparent;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.bp{background:var(--brand);color:var(--text-on-brand)} .bs{background:var(--bg-surface);color:var(--text-primary);border-color:var(--border)}
+.mono{font-family:var(--font-mono)!important}
+th{background:var(--bg-sunken);color:var(--text-tertiary);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:7px 11px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:8px 11px;border-bottom:1px solid var(--border-divider,#f0f0f0);font-size:12.5px}
+tr:last-child td{border:none} tr:hover td{background:var(--bg-sunken)}
+table{width:100%;border-collapse:collapse}
+</style>
+<div class="w">
+<h1>Banking DS</h1>
+<p class="sub">Oxford Navy #002147 · retail & corporate banking · "Trusted by millions."</p>
+<div class="sec"><h2>Account overview</h2>
+<div class="row">
+  <div class="card" style="flex:1;min-width:260px">
+    <div style="background:var(--brand);color:white;padding:14px 16px">
+      <div style="font-size:10px;font-weight:600;letter-spacing:.06em;opacity:.7;text-transform:uppercase">Current account</div>
+      <div style="font-size:22px;font-weight:700;font-family:var(--font-mono);margin:6px 0">£12,847.40</div>
+      <div style="font-size:11px;opacity:.75">Available: <span style="font-family:var(--font-mono)">£11,200.00</span></div>
+    </div>
+    <div style="padding:10px 14px;display:flex;flex-direction:column;gap:4px">
+      <div style="display:flex;justify-content:space-between;font-size:12px">
+        <span style="color:var(--text-secondary)">Account</span>
+        <span class="mono">12345678</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px">
+        <span style="color:var(--text-secondary)">Sort code</span>
+        <span class="mono">20-18-40</span></div>
+    </div>
+  </div>
+  <div class="card" style="flex:1;min-width:260px">
+    <div style="background:#1A3E2F;color:white;padding:14px 16px">
+      <div style="font-size:10px;font-weight:600;letter-spacing:.06em;opacity:.7;text-transform:uppercase">Savings ISA</div>
+      <div style="font-size:22px;font-weight:700;font-family:var(--font-mono);margin:6px 0">£34,200.00</div>
+      <div style="font-size:11px;opacity:.75">Interest rate: <span style="font-family:var(--font-mono)">4.75% AER</span></div>
+    </div>
+    <div style="padding:10px 14px;display:flex;flex-direction:column;gap:4px">
+      <div style="display:flex;justify-content:space-between;font-size:12px">
+        <span style="color:var(--text-secondary)">Account</span>
+        <span class="mono">87654321</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px">
+        <span style="color:var(--text-secondary)">Next interest</span>
+        <span class="mono">2026-06-01</span></div>
+    </div>
+  </div>
+</div></div>
+<div class="sec"><h2>Recent transactions</h2>
+<div class="card"><table>
+  <thead><tr><th>Date</th><th>Description</th><th>Reference</th><th style="text-align:right">Amount</th><th style="text-align:right">Balance</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">2026-05-21</td><td>Salary — Meridian Foods Ltd</td><td class="mono" style="color:var(--text-tertiary)">SAL20260521</td><td class="mono" style="text-align:right;color:var(--credit);font-weight:600">+£5,400.00</td><td class="mono" style="text-align:right">£12,847.40</td></tr>
+    <tr><td class="mono">2026-05-20</td><td>Direct Debit — British Gas</td><td class="mono" style="color:var(--text-tertiary)">DD-BGS-001</td><td class="mono" style="text-align:right;color:var(--debit)">−£84.50</td><td class="mono" style="text-align:right">£7,447.40</td></tr>
+    <tr><td class="mono">2026-05-19</td><td>Card payment — Tesco Extra</td><td class="mono" style="color:var(--text-tertiary)">VIS-4242</td><td class="mono" style="text-align:right;color:var(--debit)">−£67.23</td><td class="mono" style="text-align:right">£7,531.90</td></tr>
+    <tr><td class="mono">2026-05-18</td><td>Faster payment — J. Smith</td><td class="mono" style="color:var(--text-tertiary)">FPS-JS-MAY</td><td class="mono" style="text-align:right;color:var(--credit);font-weight:600">+£500.00</td><td class="mono" style="text-align:right">£7,599.13</td></tr>
+  </tbody>
+</table></div></div>
+<div class="sec"><h2>Transfer & cards</h2>
+<div class="row">
+  <div class="card" style="padding:14px 16px;width:280px">
+    <div style="font-size:13px;font-weight:600;margin-bottom:10px">Send money</div>
+    <div style="margin-bottom:8px"><label style="font-size:10px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:3px">Beneficiary</label>
+    <input value="J. Smith — 20-18-40 / 12345678" style="width:100%;height:32px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-control);font-family:var(--font-mono);font-size:11px;color:var(--text-primary);background:var(--bg-field)"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+      <div><label style="font-size:10px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:3px">Amount (£)</label>
+      <input value="500.00" class="mono" style="width:100%;height:32px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-control);font-size:13px;text-align:right;background:var(--bg-field);color:var(--text-primary)"></div>
+      <div><label style="font-size:10px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:3px">Date</label>
+      <input value="2026-05-22" class="mono" style="width:100%;height:32px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-control);font-size:11px;background:var(--bg-field);color:var(--text-primary)"></div>
+    </div>
+    <button class="btn bp" style="width:100%;justify-content:center">Send payment</button>
+  </div>
+  <div class="card" style="padding:14px 16px;width:280px">
+    <div style="font-size:13px;font-weight:600;margin-bottom:10px">Debit card</div>
+    <div style="background:var(--brand);border-radius:8px;padding:16px;color:white;margin-bottom:10px">
+      <div style="font-size:10px;opacity:.7;margin-bottom:8px">MERIDIAN BANK</div>
+      <div class="mono" style="font-size:14px;letter-spacing:.12em">•••• •••• •••• 4242</div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:11px;opacity:.8">
+        <span class="mono">05/28</span><span>VISA</span></div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <span class="badge ok">Active</span>
+      <span class="badge brand">Contactless</span>
+      <button class="btn bs" style="margin-left:auto">Freeze</button>
+    </div>
+  </div>
+</div></div>
+</div></body></html>

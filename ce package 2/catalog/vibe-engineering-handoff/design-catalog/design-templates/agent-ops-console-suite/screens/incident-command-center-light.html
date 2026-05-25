@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Incident Command Center - AgentOS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#004fe4",
+                    "primary-container": "#155dfc",
+                    "surface-dim": "#d9d9e6",
+                    "on-secondary-fixed-variant": "#41474f",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#832700",
+                    "on-tertiary-fixed": "#390c00",
+                    "inverse-primary": "#b6c4ff",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e7e7f4",
+                    "on-primary-fixed": "#00164e",
+                    "on-tertiary-container": "#ffebe5",
+                    "outline-variant": "#c3c5d9",
+                    "surface-container": "#ededfa",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#2e303a",
+                    "tertiary-container": "#c33e00",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#003baf",
+                    "on-primary-container": "#eceeff",
+                    "outline": "#737687",
+                    "on-surface": "#191b24",
+                    "on-secondary-container": "#5e656d",
+                    "secondary": "#585f67",
+                    "on-surface-variant": "#434656",
+                    "tertiary-fixed": "#ffdbd0",
+                    "surface-container-low": "#f3f2ff",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#faf8ff",
+                    "tertiary-fixed-dim": "#ffb59c",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#dce1ff",
+                    "surface": "#faf8ff",
+                    "tertiary": "#992f00",
+                    "secondary-fixed": "#dde3ed",
+                    "surface-container-highest": "#e1e1ee",
+                    "on-background": "#191b24",
+                    "primary": "#0047cc",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#c1c7d0",
+                    "on-secondary-fixed": "#161c23",
+                    "surface-variant": "#e1e1ee",
+                    "inverse-on-surface": "#f0f0fd",
+                    "secondary-container": "#dde3ed"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined[style*="FILL' 1"] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container border-r border-outline-variant h-screen w-64 fixed left-0 top-0 flex flex-col py-lg z-50">
+<div class="px-md mb-xl flex items-center gap-sm">
+<div class="w-8 h-8 rounded-DEFAULT bg-primary flex items-center justify-center text-on-primary font-headline-sm">A</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">AgentOS</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise Console</p>
+</div>
+</div>
+<ul class="flex-1 px-sm space-y-base">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-highest hover:bg-primary-container/10 transition-colors duration-200 cursor-pointer active:scale-95 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">vibration</span>
+                    Fleet
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-highest hover:bg-primary-container/10 transition-colors duration-200 cursor-pointer active:scale-95 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+                    Runs
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-highest hover:bg-primary-container/10 transition-colors duration-200 cursor-pointer active:scale-95 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                    Approvals
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-DEFAULT text-on-secondary-fixed-variant hover:bg-surface-container-highest hover:bg-primary-container/10 transition-colors duration-200 cursor-pointer active:scale-95 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">build</span>
+                    Tools
+                </a>
+</li>
+<!-- Active Tab -->
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-DEFAULT text-primary font-bold border-r-2 border-primary bg-primary-container/10 transition-colors duration-200 cursor-pointer active:scale-95 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+                    Incidents
+                </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col ml-64 h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant docked full-width top-0 sticky z-40 h-14 flex justify-between items-center w-full px-margin-desktop">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">AgentOS Console</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="h-[32px] pl-xl pr-sm rounded-DEFAULT border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-md font-body-md w-64" placeholder="Search..." type="text"/>
+</div>
+<button class="h-[32px] w-[32px] rounded-[8px] flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="h-[32px] w-[32px] rounded-[8px] flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional corporate headshot of an enterprise user, clean white background, high resolution, clear lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSx588GQG7e9zZnfTVPhowSaNq9kwmmkvbRRe6dJcFFCvJu0_CDzKcwhkTidkqk875gs0LqzCfe2XxSorTK7kdBLHbT8_oKyPwT-wDug0bVJljsWOoQgedDhYDvFQvNvp8YQ7F2a8GEUBMHcx8Xv6ZT7rt7x2rSm7uF3nXEPDy0rlOppE3rAiLSK6tcU-ZDuivfN7HDJdkocIoUkBkUsMGzhKIHK2IqJvM1TRXr80ptHSMHMZTxz_gicPgN6X1S_3HQxq6ebdKBCc"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-desktop bg-background">
+<!-- Context Header -->
+<div class="mb-lg">
+<div class="flex items-center gap-sm text-label-md font-label-md text-on-surface-variant mb-xs">
+<a class="hover:text-primary" href="#">Incidents</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span>RUN-8492</span>
+</div>
+<div class="flex items-center gap-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">DOMParser Timeout Failure</h2>
+<span class="px-sm py-[2px] rounded-DEFAULT bg-error-container text-on-error-container font-label-sm text-label-sm border border-error/20 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">cancel</span> Critical
+                    </span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter h-full pb-xl">
+<!-- Left Column: Execution Trace -->
+<div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex-1 shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant pb-sm mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined">history</span> Execution Trace
+                        </h3>
+<div class="relative border-l border-outline-variant ml-sm pl-lg space-y-lg py-sm">
+<!-- Step 1 -->
+<div class="relative">
+<div class="absolute -left-[37px] top-0 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">check</span>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-xs">10:42:01.045</div>
+<div class="font-body-md text-body-md text-on-surface">Initialize Browser Context</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-xs bg-surface p-sm rounded-DEFAULT border border-outline-variant inline-block">Viewport: 1920x1080, Headless: True</div>
+</div>
+<!-- Step 2 -->
+<div class="relative">
+<div class="absolute -left-[37px] top-0 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">check</span>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-xs">10:42:02.112</div>
+<div class="font-body-md text-body-md text-on-surface">Navigate to Target URL</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-xs bg-surface p-sm rounded-DEFAULT border border-outline-variant block truncate">URL: https://target-app.internal.corp/data-view</div>
+</div>
+<!-- Step 3 (Failure) -->
+<div class="relative">
+<div class="absolute -left-[37px] top-0 w-6 h-6 rounded-full bg-error-container flex items-center justify-center border border-error">
+<span class="material-symbols-outlined text-[14px] text-error">close</span>
+</div>
+<div class="font-label-md text-label-md text-error mb-xs">10:42:32.115</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">Execute Tool: ExtractTableData</div>
+<div class="mt-sm p-md bg-error-container/20 border border-error/30 rounded-DEFAULT">
+<p class="font-body-md text-body-md text-on-surface">Tool execution exceeded 30000ms threshold waiting for selector <code class="bg-surface-container px-xs rounded-DEFAULT font-mono text-[12px]">table#data-grid tbody tr</code>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Stack & Revision -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter">
+<!-- Stack Trace Panel -->
+<div class="bg-inverse-surface rounded-lg p-md border border-outline-variant shadow-sm flex flex-col h-64">
+<h3 class="font-headline-sm text-headline-sm text-inverse-on-surface pb-sm mb-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-inverse-primary">bug_report</span> Stack Trace
+                        </h3>
+<div class="overflow-auto flex-1 font-mono text-[12px] text-inverse-on-surface/80 leading-relaxed">
+TimeoutError: waiting for selector `table#data-grid tbody tr` failed: timeout 30000ms exceeded
+    at WaitTask.waitForPromise (/app/node_modules/puppeteer-core/lib/cjs/puppeteer/common/WaitTask.js:53:27)
+    at ElementHandle.waitForSelector (/app/node_modules/puppeteer-core/lib/cjs/puppeteer/common/ElementHandle.js:685:23)
+    at DOMParserTool.execute (/app/src/tools/dom-parser.ts:142:15)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at AgentRunner.step (/app/src/core/runner.ts:88:22)
+                        </div>
+</div>
+<!-- Prompt Revision Area -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex-1 flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant pb-sm mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined">edit_note</span> Prompt Revision
+                        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                            The agent likely failed because the table loads asynchronously. Revise the extraction prompt to instruct the agent to wait for the loading spinner to disappear first.
+                        </p>
+<textarea class="w-full flex-1 min-h-[120px] p-md rounded-DEFAULT border border-outline-variant bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-md font-body-md text-on-surface resize-none mb-md" placeholder="Enter revised prompt instructions...">Wait for the element `div.loading-overlay` to have style `display: none` before attempting to extract data from `table#data-grid`.</textarea>
+<div class="flex justify-end gap-sm">
+<button class="h-[32px] rounded-[8px] px-[12px] bg-secondary-container text-on-secondary-container font-label-md text-label-md hover:bg-secondary-fixed-dim transition-colors border border-outline-variant">
+                                Cancel
+                            </button>
+<!-- CRITICAL BUTTON SPECS HERE -->
+<button class="h-[32px] rounded-[8px] px-[12px] bg-primary-container text-on-primary font-label-md text-label-md hover:brightness-110 transition-colors flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+                                Re-run Agent
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

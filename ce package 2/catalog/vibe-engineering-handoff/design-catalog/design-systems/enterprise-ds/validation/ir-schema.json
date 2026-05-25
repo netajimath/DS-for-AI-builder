@@ -1,0 +1,258 @@
+{
+  "$schema":      "http://json-schema.org/draft-07/schema#",
+  "$id":          "https://enterprise-ds.example.com/schema/ir.json",
+  "$description": "Enterprise DS — Intermediate Representation (IR) schema. The LLM emits one IR object per screen generation request. The resolver expands it into platform code; the validator checks it against this schema and the generator-rules before expansion.",
+
+  "type": "object",
+  "required": ["ir_version", "intent", "components"],
+
+  "properties": {
+
+    "ir_version": {
+      "type":        "string",
+      "const":       "1.0",
+      "description": "IR schema version. Must match the current schema version."
+    },
+
+    "intent": {
+      "type":        "string",
+      "minLength":   4,
+      "description": "Human-readable description of what this screen does. Used for logging and regression naming.",
+      "examples":    ["Freight ops dashboard with 4 KPI tiles and shipment table", "Entertainment home page with hero and carousels"]
+    },
+
+    "pattern": {
+      "type":        "string",
+      "description": "Optional. The pattern ID from patterns.json that this screen implements. When present, the validator checks required_slots are filled.",
+      "examples":    ["dashboard.command-center", "commerce.plp", "entertainment.home"]
+    },
+
+    "slots": {
+      "type":        "object",
+      "description": "Slot values for the declared pattern. Required when 'pattern' is set. Keys must match the pattern's required_slots list.",
+      "additionalProperties": true
+    },
+
+    "theme": {
+      "type":    "string",
+      "enum":    ["violet-light", "violet-dark", "blue-light", "blue-dark", "orange-light", "orange-dark", "neutral-dark"],
+      "default": "violet-light",
+      "description": "The data-theme value to apply. Controls which CSS override block is active."
+    },
+
+    "platform": {
+      "type":    "string",
+      "enum":    ["web", "ios", "android"],
+      "default": "web",
+      "description": "The data-platform value. Triggers platform-specific token overrides in tokens.css."
+    },
+
+    "density": {
+      "type":    "string",
+      "enum":    ["compact", "default", "comfortable"],
+      "default": "compact",
+      "description": "The data-density value. Compact is the default for data-heavy screens."
+    },
+
+    "viewport": {
+      "type":   "string",
+      "enum":   ["mobile", "tablet", "desktop"],
+      "default": "desktop",
+      "description": "The primary viewport this screen is designed for. Mobile-first means this should be 'mobile' unless overriding for larger screens."
+    },
+
+    "components": {
+      "type":        "array",
+      "minItems":    1,
+      "description": "Ordered list of component instances that make up this screen.",
+      "items": {
+        "$ref": "#/definitions/ComponentInstance"
+      }
+    },
+
+    "layout": {
+      "$ref":        "#/definitions/Layout",
+      "description": "Top-level layout declaration. Optional — the pattern's layout is used when omitted."
+    },
+
+    "tokens_override": {
+      "type":        "object",
+      "description": "Optional. Token values to override beyond what theme/platform/density provide. Must reference valid token names from tokens.css. Raw hex values are a P0 violation.",
+      "additionalProperties": {
+        "type":    "string",
+        "pattern": "^var\\(--[\\w-]+\\)$",
+        "description": "Value must be a var(--*) reference, never a raw hex or px value."
+      },
+      "examples": [
+        {"--brand": "var(--ref-color-blue-600)"}
+      ]
+    },
+
+    "accessibility": {
+      "type":   "object",
+      "description": "Accessibility declarations for this screen.",
+      "properties": {
+        "landmark_label": {
+          "type":   "string",
+          "description": "aria-label for the main landmark region."
+        },
+        "page_title": {
+          "type":   "string",
+          "description": "The <title> text for this screen."
+        },
+        "skip_link": {
+          "type":    "boolean",
+          "default": false,
+          "description": "Whether a skip-navigation link is present."
+        }
+      }
+    }
+  },
+
+  "definitions": {
+
+    "ComponentInstance": {
+      "type":     "object",
+      "required": ["id"],
+      "properties": {
+
+        "id": {
+          "type":        "string",
+          "description": "Component ID from component-library.json. Must match an existing defined component.",
+          "examples":    ["kpi-card", "data-table", "side-nav", "ai-entry"]
+        },
+
+        "slot": {
+          "type":        "string",
+          "description": "The layout slot this component fills (e.g. 'header', 'main.row1', 'main.right')."
+        },
+
+        "props": {
+          "type":        "object",
+          "description": "Component-specific properties. Key-value pairs passed to the renderer.",
+          "additionalProperties": true
+        },
+
+        "children": {
+          "type":        "array",
+          "description": "Nested component instances inside this component.",
+          "items": {
+            "$ref": "#/definitions/ComponentInstance"
+          }
+        },
+
+        "variant": {
+          "type":        "string",
+          "description": "The component variant to render (e.g. 'primary', 'compact', 'danger')."
+        },
+
+        "status": {
+          "type":   "string",
+          "enum":   ["ok", "warn", "err", "crit", "info"],
+          "description": "Status semantic for status-bearing components. The resolver maps this to the three-token triplet automatically."
+        },
+
+        "repeat": {
+          "type":    "integer",
+          "minimum": 1,
+          "description": "How many times to repeat this component instance (e.g. 4 for a 4-up KPI row)."
+        },
+
+        "show_when": {
+          "type":        "string",
+          "description": "Runtime condition expression. The resolver evaluates this before including the component."
+        }
+      },
+
+      "if": {
+        "properties": {
+          "id": {"enum": ["button", "icon-button", "split-button", "fab"]}
+        }
+      },
+      "then": {
+        "properties": {
+          "props": {
+            "properties": {
+              "variant": {
+                "type": "string",
+                "enum": ["primary", "secondary", "ghost", "danger"],
+                "description": "Button variant. GR-K02 enforces at most one 'primary' per screen."
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "Layout": {
+      "type":     "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["shell", "grid", "stack", "split", "full-bleed", "canvas"],
+          "description": "Layout pattern type."
+        },
+        "columns": {
+          "type":    "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Number of columns for grid layouts."
+        },
+        "gap": {
+          "type":    "string",
+          "pattern": "^var\\(--space-[\\w-]+\\)$",
+          "description": "Gap between layout cells. Must be a var(--space-*) token."
+        },
+        "padding": {
+          "type":    "string",
+          "pattern": "^var\\(--space-[\\w-]+\\)$",
+          "description": "Layout padding. Must be a var(--space-*) token."
+        },
+        "areas": {
+          "type":        "array",
+          "items":       {"type": "string"},
+          "description": "CSS grid-template-areas strings for named slots."
+        }
+      }
+    }
+  },
+
+  "examples": [
+    {
+      "ir_version": "1.0",
+      "intent":     "Freight ops command-center dashboard",
+      "pattern":    "dashboard.command-center",
+      "theme":      "violet-light",
+      "platform":   "web",
+      "density":    "compact",
+      "viewport":   "desktop",
+      "slots": {
+        "kpis": [
+          {"label": "Active", "value": 284, "delta": "+12", "delta_tone": "ok"},
+          {"label": "On-time", "value": "94.3%", "delta": "-0.8%", "delta_tone": "warn"},
+          {"label": "Breaches", "value": 7, "delta": "+3", "delta_tone": "err"},
+          {"label": "Agents", "value": 14}
+        ],
+        "trend_series": {"label": "Shipments / hour", "data": [40,52,48,61,58,72]},
+        "table_columns": ["reference", "consignee", "mode", "status", "value"],
+        "table_rows":    "<<runtime>>"
+      },
+      "components": [
+        {"id": "topbar",    "slot": "header"},
+        {"id": "side-nav",  "slot": "left"},
+        {"id": "kpi-card",  "slot": "main.row1", "repeat": 4},
+        {"id": "line-chart","slot": "main.row2.col1"},
+        {"id": "data-table","slot": "main.row3", "children": [
+          {"id": "filter-bar",   "slot": "table.toolbar"},
+          {"id": "bulk-actions", "slot": "table.toolbar.right", "show_when": "selection.length > 0"}
+        ]},
+        {"id": "ai-entry", "slot": "header.right"}
+      ],
+      "accessibility": {
+        "page_title": "Command Center — Enterprise DS",
+        "skip_link": true
+      }
+    }
+  ]
+}

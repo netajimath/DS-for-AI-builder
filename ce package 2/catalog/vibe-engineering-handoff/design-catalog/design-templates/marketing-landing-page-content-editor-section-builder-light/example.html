@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conversion Studio - Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .drag-ghost {
+            opacity: 0.5;
+            background: #e5eeff;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c6c6cc;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "primary-container": "#151b2a",
+                "secondary-fixed-dim": "#b4c5ff",
+                "surface-bright": "#f8f9ff",
+                "tertiary": "#000000",
+                "surface-container-lowest": "#ffffff",
+                "outline": "#76777d",
+                "primary": "#000000",
+                "on-background": "#0b1c30",
+                "surface-variant": "#d3e4fe",
+                "tertiary-fixed-dim": "#d2bbff",
+                "surface-container": "#e5eeff",
+                "error-container": "#ffdad6",
+                "on-tertiary-fixed-variant": "#5a00c6",
+                "on-error": "#ffffff",
+                "surface-container-high": "#dce9ff",
+                "secondary": "#0051d5",
+                "on-error-container": "#93000a",
+                "surface-dim": "#cbdbf5",
+                "on-secondary-container": "#fefcff",
+                "on-tertiary-fixed": "#25005a",
+                "error": "#ba1a1a",
+                "tertiary-container": "#25005a",
+                "surface": "#f8f9ff",
+                "surface-container-highest": "#d3e4fe",
+                "outline-variant": "#c6c6cc",
+                "on-secondary-fixed-variant": "#003ea8",
+                "surface-tint": "#585e6f",
+                "on-tertiary": "#ffffff",
+                "inverse-primary": "#c0c6da",
+                "on-primary-fixed-variant": "#404757",
+                "on-surface": "#0b1c30",
+                "on-primary": "#ffffff",
+                "secondary-container": "#316bf3",
+                "on-primary-container": "#7d8496",
+                "surface-container-low": "#eff4ff",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed": "#151b2a",
+                "tertiary-fixed": "#eaddff",
+                "background": "#f8f9ff",
+                "on-surface-variant": "#45474c",
+                "primary-fixed": "#dce2f6",
+                "inverse-surface": "#213145",
+                "inverse-on-surface": "#eaf1ff",
+                "secondary-fixed": "#dbe1ff",
+                "primary-fixed-dim": "#c0c6da",
+                "on-secondary-fixed": "#00174b",
+                "on-tertiary-container": "#9863ff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "stack-xl": "48px",
+                "stack-xs": "4px",
+                "stack-sm": "8px",
+                "gutter": "24px",
+                "stack-lg": "24px",
+                "margin-desktop": "40px",
+                "container-max": "1280px",
+                "stack-md": "16px",
+                "margin-mobile": "16px",
+                "base_unit": "4px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-sm": [
+                        "Plus Jakarta Sans"
+                ],
+                "label-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-lg-mobile": [
+                        "Plus Jakarta Sans"
+                ],
+                "label-sm": [
+                        "Plus Jakarta Sans"
+                ],
+                "display-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-md": [
+                        "Plus Jakarta Sans"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "1",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.25",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "1.3",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1",
+                                "fontWeight": "600"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.4",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface/80 backdrop-blur-xl transition-all border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Conversion Studio</h1>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full font-label-md text-label-md active:scale-95 duration-150 shadow-sm">
+            Publish
+        </button>
+</header>
+<main class="mt-20 px-4 max-w-md mx-auto">
+<!-- Status Badge -->
+<div class="mb-6">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full border border-tertiary/10">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-fixed animate-pulse"></span>
+<span class="font-label-md text-label-md">Draft - Ready for review</span>
+</span>
+</div>
+<!-- Section Builder / Navigator -->
+<section class="mb-10">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Sections</h2>
+<button class="text-secondary font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">add</span> Add Section
+                </button>
+</div>
+<div class="space-y-3" id="draggable-list">
+<!-- Hero Section Card -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant flex items-center gap-4 group active:scale-[0.98] transition-transform shadow-sm">
+<span class="material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<div class="flex-grow">
+<p class="font-label-md text-label-md text-on-surface">Hero Section</p>
+<p class="text-xs text-on-surface-variant">Active • Primary CTA</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">edit_square</span>
+</div>
+<!-- Value Props Section Card -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant flex items-center gap-4 group shadow-sm">
+<span class="material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<div class="flex-grow">
+<p class="font-label-md text-label-md text-on-surface">Value Propositions</p>
+<p class="text-xs text-on-surface-variant">3 Feature Cards</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">settings</span>
+</div>
+<!-- Pricing Section Card -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant flex items-center gap-4 group shadow-sm">
+<span class="material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<div class="flex-grow">
+<p class="font-label-md text-label-md text-on-surface">Pricing Table</p>
+<p class="text-xs text-on-surface-variant">Monthly/Yearly Toggle</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">visibility_off</span>
+</div>
+</div>
+</section>
+<!-- Inline Copy Editor -->
+<section class="mb-10 p-6 bg-surface-container rounded-2xl border border-outline-variant shadow-md">
+<h2 class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-4">Hero Headline</h2>
+<div class="relative">
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-4 font-headline-lg-mobile text-headline-lg-mobile text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary outline-none min-h-[120px] resize-none" placeholder="Enter headline...">Scale Your Growth with Precision Data.</textarea>
+<div class="absolute bottom-3 right-3 flex gap-2">
+<button class="p-2 rounded-full bg-surface-container-high text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">auto_fix</span>
+</button>
+</div>
+</div>
+<p class="mt-2 text-xs text-outline text-right">38/60 characters recommended</p>
+</section>
+<!-- Mobile Asset Picker -->
+<section class="mb-10">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Campaign Assets</h2>
+<button class="text-on-surface-variant font-label-md text-label-md">View All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 snap-x">
+<div class="flex-shrink-0 w-32 aspect-square rounded-xl overflow-hidden bg-surface-container-high border-2 border-secondary relative snap-start group shadow-sm">
+<img alt="Analytics Dashboard" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A sleek, high-contrast digital dashboard display showing complex growth metrics and colorful data visualizations on a dark interface. The lighting is moody and professional, using a primary palette of deep navy and vibrant violet. The overall aesthetic is premium, modern, and data-centric, perfect for a high-performance marketing platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU66FRXGiYBujMy_y1oAHbCfHTNq5gugiaJlLtr_EaucJTNrIF4Hsq30aRmByz58u_ZbUaUONPxE9zD9Nd33HwRj0M1ORwS-tX76WMyoz4Y_BtWcRNmmjUjcYGcFTG7zDOog_h3TXVCiqZHtD-it-4y0E7nHwXFkiLLj-4mfjs3lpf3BkHjOMLZ_tEElmD7u8fNwJzKCdN4gQ87kWCbDk6C5YowsAtLxABG3mlaoVmVqGqKZuA3oGXJSllozZPjFXk2s9sSprtmwk"/>
+<div class="absolute inset-0 bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="flex-shrink-0 w-32 aspect-square rounded-xl overflow-hidden bg-surface-container-high border border-outline-variant snap-start group shadow-sm">
+<img alt="Growth Chart" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A macro photograph of a modern glass display showing upward trending marketing charts and financial data. The scene is bathed in soft, cool blue and purple ambient light, creating a professional and futuristic atmosphere. The focus is sharp on the data points, symbolizing conversion success and growth for a corporate marketing environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8x9xZe190X3pcynMJ87HK-GHnEPiZAIXScvNepg4SUo2tJq1dN3xRuo4-qtEa62-1hndX2c5H4BWq9FjeRvT4lYMZ43SRcfEJWGCQhPPM1IYadNCgJWGgD_DV4uwb8r6Y4KCVTnkAVl90gf5JyzkJ3B-eL4Aqb6yO-9nXDtd-NuNZi2xGeUSDczXKxw4OsaW6N4w9ogNYx6cBopZuybu8G5Kzl1PgUSRRPcFQ0jqeictyw_WRsK--MSsq7Pc340Q-gA7QYOz6BwI"/>
+</div>
+<div class="flex-shrink-0 w-32 aspect-square rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-lowest flex flex-col items-center justify-center gap-1 snap-start active:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-outline">add_photo_alternate</span>
+<span class="font-label-sm text-label-sm text-outline">Upload</span>
+</div>
+</div>
+</section>
+<!-- Advanced Toggle (Glassmorphism card) -->
+<section class="bg-secondary-container/5 border border-secondary/10 rounded-2xl p-4 backdrop-blur-md mb-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-secondary-container">bolt</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Smart Optimization</p>
+<p class="text-[10px] text-on-surface-variant uppercase">AI Powered Layouts</p>
+</div>
+</div>
+<button class="w-12 h-6 rounded-full bg-surface-container-highest relative transition-colors duration-300 overflow-hidden" id="toggle-ai">
+<div class="absolute left-1 top-1 w-4 h-4 rounded-full bg-outline transition-all duration-300" id="toggle-knob"></div>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+<span class="font-label-sm text-label-sm mt-1">Preview</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 duration-200 shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="edit_square" style="font-variation-settings: 'FILL' 1;">edit_square</span>
+<span class="font-label-sm text-label-sm mt-0.5">Edit</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm mt-1">Leads</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-label-sm text-label-sm mt-1">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-sm text-label-sm mt-1">More</span>
+</a>
+</nav>
+<!-- Floating Action Prompt for Content Sync -->
+<div class="fixed bottom-24 right-4 z-40">
+<button class="w-14 h-14 rounded-2xl bg-secondary-container shadow-xl flex items-center justify-center text-on-secondary-container active:scale-90 duration-150 transition-all">
+<span class="material-symbols-outlined text-[32px]">sync</span>
+</button>
+</div>
+<script>
+        // Simple Toggle Interaction
+        const toggleBtn = document.getElementById('toggle-ai');
+        const toggleKnob = document.getElementById('toggle-knob');
+        let isAiEnabled = false;
+
+        toggleBtn.addEventListener('click', () => {
+            isAiEnabled = !isAiEnabled;
+            if (isAiEnabled) {
+                toggleBtn.classList.remove('bg-surface-container-highest');
+                toggleBtn.classList.add('bg-secondary-container');
+                toggleKnob.classList.remove('left-1', 'bg-outline');
+                toggleKnob.classList.add('left-7', 'bg-white');
+            } else {
+                toggleBtn.classList.add('bg-surface-container-highest');
+                toggleBtn.classList.remove('bg-secondary-container');
+                toggleKnob.classList.add('left-1', 'bg-outline');
+                toggleKnob.classList.remove('left-7', 'bg-white');
+            }
+        });
+
+        // Haptic-style feedback simulation for draggable items
+        const draggableItems = document.querySelectorAll('#draggable-list > div');
+        draggableItems.forEach(item => {
+            item.addEventListener('touchstart', () => {
+                item.classList.add('bg-surface-container-high');
+            });
+            item.addEventListener('touchend', () => {
+                item.classList.remove('bg-surface-container-high');
+            });
+        });
+    </script>
+</body></html>

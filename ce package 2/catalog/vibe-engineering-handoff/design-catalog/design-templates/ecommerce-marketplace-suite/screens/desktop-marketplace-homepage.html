@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marketplace Homepage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "outline-variant": "#c3c6d7",
+                        "on-surface": "#191c1e",
+                        "surface-dim": "#d8dadc",
+                        "secondary-fixed": "#eaddff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary": "#8e3c00",
+                        "background": "#f7f9fb",
+                        "primary-container": "#2563eb",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "secondary-container": "#8a4cfc",
+                        "on-surface-variant": "#434655",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#ffece5",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#b54e00",
+                        "surface-tint": "#0053db",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#25005a",
+                        "secondary": "#712ae2",
+                        "primary": "#004ac6",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbca",
+                        "outline": "#737686",
+                        "surface-container-low": "#f2f4f6",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "inverse-primary": "#b4c5ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed": "#00174b",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "md": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "data-label": ["IBM Plex Sans"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "price-display": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-xl": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-label": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "price-display": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-on-surface/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-7xl mx-auto">
+<!-- Brand -->
+<div class="flex items-center gap-4">
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim hidden md:block">Marketplace</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim md:hidden">Marketplace</span>
+</div>
+<!-- Search (Center, Wide on Desktop) -->
+<div class="hidden md:flex flex-1 max-w-2xl mx-gutter relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-[10px] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body-md text-body-md text-on-surface placeholder:text-outline h-10" placeholder="Search products, sellers, or categories..." type="text"/>
+</div>
+<!-- Links & Actions -->
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center gap-6 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Promos</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Recommendations</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Orders</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95 duration-200 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden cursor-pointer hover:ring-2 hover:ring-primary/20 transition-all">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe-nWDceiG6K4HecTG5EI9CUPOOL3KgQOkv8Yp7K2OMQTk4pjhToSj428CFM8ApSf8W6TD1WRDguwZ2yIevXo5Z7QCu1qB-TwagxheBOBwZlPXQ1knGsWeD-fq8QUfcahCIeVjwQhTWs7xEA1DxbVrbkbJLxqzLgsGHQ7xyvyDYR9a_r3Ea2ntndHbDFC9h_QVOkhsfGPBbPqjBtKFQiZWbt3iN0zlIdr8IpxLvgX_wrPJo2BEdmARbFaW4cq4twHksqIHCIktSw"/>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden lg:flex bg-surface-container-lowest dark:bg-surface-dim h-full w-64 fixed left-0 top-16 z-40 border-r border-outline-variant shadow-md flex-col p-md gap-xs pb-24 overflow-y-auto">
+<div class="mb-4 px-4 py-2">
+<h2 class="font-headline-lg text-headline-lg text-primary text-xl">Explore</h2>
+<p class="font-data-label text-data-label text-outline text-xs mt-1">Browse by category</p>
+</div>
+<nav class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold font-data-label text-data-label transition-transform duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-data-label text-data-label transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">category</span>
+                Catalog
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-data-label text-data-label transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">storefront</span>
+                Sellers
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-data-label text-data-label transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+                Admin Panel
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-data-label text-data-label transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto flex flex-col gap-4">
+<button class="w-full py-3 bg-gradient-to-r from-primary to-primary-fixed-variant text-on-primary rounded-lg font-data-label text-data-label shadow-[0_4px_12px_rgba(37,99,235,0.2)] hover:shadow-[0_6px_16px_rgba(37,99,235,0.3)] transition-all active:scale-95 flex justify-center items-center gap-2">
+                Start Selling
+            </button>
+<div class="border-t border-outline-variant pt-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-caption text-caption transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                    Help
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-caption text-caption transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+                    Privacy
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pt-16 lg:pl-64 min-h-screen pb-12">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-lg flex flex-col gap-[64px]">
+<!-- Hero Section -->
+<section class="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden bg-surface-container-low shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant">
+<div class="absolute inset-0 bg-gradient-to-r from-on-surface/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A wide-angle shot of a sleek, modern e-commerce conceptual scene. High-end minimalist products are arranged artfully on a pristine white surface with soft, diffused studio lighting. The background features subtle, cool-toned ambient gradients, reflecting a professional, trustworthy marketplace aesthetic. The mood is premium, organized, and inviting, emphasizing quality and modern design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmPYeoneOVr1nDJQE6OPxqJGHOv8athTH9grXnSmITm2K4BNHu-2ZNfM9gVUcKM-42tZFLR11QNiBzfjMYR0GXEJYpUQyJs_yeGzvPTJuQAYOYUhd27U8nYr5on_uoN_auSZAYu_oOHxgCYAyP-lTMRIKgropkpTKBpSA9DLAkDFJrEt6gcwn4DYoPMVBQX_uRnW-zyFLoEJXDMMJEdCek6RfwQedSU2oyRINxwlJuK7ZnLrgoz7seEItYAxWCtaiAJ4JPPmFteg"/>
+<div class="absolute inset-0 z-20 flex flex-col justify-center p-8 md:p-16 max-w-2xl">
+<span class="inline-block px-3 py-1 bg-primary/20 text-primary-fixed backdrop-blur-sm border border-primary/30 rounded-[4px] font-data-label text-data-label w-fit mb-4">Summer Collection</span>
+<h1 class="font-headline-xl text-headline-xl text-on-primary mb-4 leading-tight">Curated Essentials for Modern Living.</h1>
+<p class="font-body-md text-body-md text-surface-container-high mb-8 max-w-md">Discover verified sellers and premium products backed by our marketplace guarantee. Elevate your everyday.</p>
+<button class="bg-primary hover:bg-primary-fixed-variant text-on-primary font-data-label text-data-label py-3 px-8 rounded-lg w-fit transition-colors shadow-[0_4px_12px_rgba(37,99,235,0.2)]">
+                        Shop the Sale
+                    </button>
+</div>
+</section>
+<!-- Trending Now Grid -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Trending Now</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Most popular items this week</p>
+</div>
+<a class="font-data-label text-data-label text-primary hover:underline flex items-center gap-1" href="#">
+                        View all <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-gutter">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] overflow-hidden group hover:shadow-[0_4px_12px_rgba(37,99,235,0.05)] transition-shadow duration-300 flex flex-col">
+<div class="aspect-square relative bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-quality, close-up studio shot of a pair of minimalist, premium over-ear headphones in matte black. The headphones are resting on a clean, light grey surface with soft, directional lighting that highlights their sleek texture and modern curves. The aesthetic is sophisticated and tech-forward." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm0818ME7pNhswXepvZkufAjWLKT8V6lQR7AIQnD-wds9E-y6Ile_ZIBhHcG1GYJlotHIvEq8uWFMjxFZMlpgcBXIXscv1L7w9mYrR4wvU3OVIMo2DwbXMA6FoW7wtlg_fJq5xNUw6X4gsSb04NEc-Ozw1XVLLwPmKHxCY0o98TIPip1LZdkzo88pKe6MsjzPOfk2outb-60qjqUoMmdVb_o0uojO2szPLDcVoUibwlDQOaQtbVEO1zuY4xkra96BQT_J_ftWATQ"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h3 class="font-data-label text-data-label text-on-surface truncate">Acoustic Noise Cancelling Headphones</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1 mb-2">TechAudio Store</p>
+<div class="mt-auto flex items-end justify-between">
+<span class="font-price-display text-price-display text-on-surface">$299.00</span>
+<div class="flex items-center text-xs text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 font-data-label">4.9</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] overflow-hidden group hover:shadow-[0_4px_12px_rgba(37,99,235,0.05)] transition-shadow duration-300 flex flex-col">
+<div class="aspect-square relative bg-surface-container-low overflow-hidden">
+<span class="absolute top-3 left-3 z-10 px-2 py-1 bg-error-container text-on-error-container font-caption text-[10px] rounded-[4px] uppercase font-bold tracking-wider">-20% OFF</span>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sleek, modern smart watch with a white silicone band, photographed against a minimalist grey background. The watch face is blank, emphasizing the clean industrial design. The lighting is crisp and professional, fitting for a high-end electronics marketplace listing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzPBc7mvIrejzGiYxqsAzgUsSU2exDdw9cPH1beHOd3JbeBSANdviyUOmzve84w0pkBpUMFm7pc2pyBa1KTc-6SnKAaDn4SXkinZq96st518ENpNd5vRwh36z8L6dXygGeVHPcm_PFTkAExG019ou1-mwpezUPfLR7-Nhox1RdHGvMiQaKL_4yuFiB6FMnmet3uf9r9KzhXTNnZMBsuLl4nc2K3QuhZFrddCZFs1Ag7QA60CaHYMrlZUh2zWJOQjGv65Jw6tv3LA"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-error transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h3 class="font-data-label text-data-label text-on-surface truncate">Minimalist Smart Watch Series 5</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1 mb-2">Wearables Co.</p>
+<div class="mt-auto flex flex-col items-start justify-end">
+<div class="flex items-center gap-2">
+<span class="font-price-display text-price-display text-[#d97706]">$199.00</span>
+<span class="font-data-label text-data-label text-outline line-through">$249.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] overflow-hidden group hover:shadow-[0_4px_12px_rgba(37,99,235,0.05)] transition-shadow duration-300 flex flex-col">
+<div class="aspect-square relative bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vibrant, dynamic product shot of a bright red athletic running shoe. The shoe is angled elegantly on a neutral white backdrop, highlighting its textured mesh fabric and thick, modern sole. The lighting is bright and crisp, casting soft, natural shadows to convey depth and premium quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnRAmGDDyUgOAGaUWv6DtYO2_WNdEo_Hqjdc14I0SSTeiJzPftwQjEps9UGMFxbCcC248_HMOkt5abjw8fmRKCepwRR4GdL89gdZUsTJ-YOyzHqWqKPtzUGWtnF6LlkrPoJUSZSouMjQjBdACy8jqgBSEf5C_q_g_aFo2j1P4Ei2cQWF38N5EQRxLkbPMx2uJhPd0xoK8OzzD-GKFIZ9YmHe8-_wxQrgeA35Lbqvwh1FCveCTwDlgulRjqNYzxMtesOwXy_O51eA"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-error transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h3 class="font-data-label text-data-label text-on-surface truncate">Pro Performance Running Shoe</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1 mb-2">Athletics Direct</p>
+<div class="mt-auto flex items-end justify-between">
+<span class="font-price-display text-price-display text-on-surface">$129.50</span>
+<div class="flex items-center text-xs text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 font-data-label">4.7</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[16px] overflow-hidden group hover:shadow-[0_4px_12px_rgba(37,99,235,0.05)] transition-shadow duration-300 flex flex-col">
+<div class="aspect-square relative bg-surface-container-low overflow-hidden">
+<span class="absolute top-3 left-3 z-10 px-2 py-1 bg-secondary-container text-on-secondary-container font-caption text-[10px] rounded-[4px] uppercase font-bold tracking-wider">NEW</span>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A meticulously styled shot of premium skincare products in minimalist, frosted glass bottles with bamboo caps. They are placed on a clean, light-colored stone surface. The lighting is soft, natural, and airy, evoking a sense of purity, health, and high-end wellness aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdYHZiV27jpwKn6ytwz8XbIVe3QHW66rDxvJYwlRwM6iMfh5SUQS-c0Nn25a6zcdLbh88attWs_3fOZUIEdgj4OYTn_fMIEGKlpOsRWd44dkiG8Cnzi3XRS10gE545Rnie6LfYMs8VmF8OzExVJR8hyGl2IhEEKOV_1AI5lHxtm2lSXfZHGgh3f7EnzSkUjP9kdmPFYeVxMIUkV3n7euxFV_X5VNH6jn86jDmOxAwJlENAsbpEfs2X3pJq7vxh6jQucBCnxwzEyQ"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-error transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h3 class="font-data-label text-data-label text-on-surface truncate">Organic Hydrating Serum Set</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1 mb-2">Pure Naturals</p>
+<div class="mt-auto flex items-end justify-between">
+<span class="font-price-display text-price-display text-on-surface">$85.00</span>
+<div class="flex items-center text-xs text-outline">
+<span class="font-data-label text-[10px]">No reviews</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface w-full py-xl md:pl-64 z-30 relative">
+<div class="flex flex-col items-center justify-center gap-md px-margin-desktop text-center max-w-7xl mx-auto">
+<span class="font-headline-lg text-headline-lg text-on-surface mb-2">Marketplace</span>
+<div class="flex flex-wrap justify-center gap-x-6 gap-y-2 font-caption text-caption">
+<a class="text-on-surface-variant hover:text-on-surface transition-opacity opacity-80 hover:opacity-100" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-opacity opacity-80 hover:opacity-100" href="#">Contact</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-opacity opacity-80 hover:opacity-100" href="#">Shipping Info</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-opacity opacity-80 hover:opacity-100" href="#">Returns</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+</div>
+<p class="font-caption text-caption text-outline mt-4">© 2024 Marketplace Inc. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

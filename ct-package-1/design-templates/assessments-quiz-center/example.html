@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quiz Center - Learning Canvas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-fixed": "#00174b",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#4f46e5",
+                        "background": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#3525cd",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed": "#002109",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#d3e4fe",
+                        "outline": "#777587",
+                        "on-background": "#0b1c30",
+                        "on-secondary-container": "#fefcff",
+                        "tertiary-fixed": "#7ffc97",
+                        "on-primary-container": "#dad7ff",
+                        "tertiary": "#005522",
+                        "on-surface-variant": "#464555",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-tint": "#4d44e3",
+                        "secondary-container": "#316bf3",
+                        "inverse-primary": "#c3c0ff",
+                        "outline-variant": "#c7c4d8",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-dim": "#cbdbf5",
+                        "on-tertiary-container": "#78f591",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "on-surface": "#0b1c30",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-fixed-variant": "#005320",
+                        "secondary": "#0051d5",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#62df7d",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#00702f",
+                        "on-secondary-fixed-variant": "#003ea8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "stack-xs": "4px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "32px",
+                        "stack-xl": "64px",
+                        "stack-lg": "32px",
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .quiz-option:checked + div {
+            border-color: #3525cd; /* primary */
+            background-color: #eff4ff; /* surface-container-low */
+            box-shadow: 0 0 0 1px #3525cd;
+        }
+        .quiz-option:checked + div .radio-inner {
+            background-color: #3525cd;
+            transform: scale(0.5);
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Task-Focused Header (Suppressed main nav for focus) -->
+<header class="bg-surface-container-lowest border-b border-outline-variant/30 sticky top-0 z-50 shadow-[0px_4px_12px_rgba(0,0,0,0.02)]">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-16 flex items-center justify-between">
+<div class="flex items-center gap-stack-md">
+<button aria-label="Close Quiz" class="p-2 hover:bg-surface-container rounded-full transition-colors text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<div class="h-6 w-px bg-outline-variant/50 hidden md:block"></div>
+<h1 class="font-label-md text-label-md text-on-surface hidden md:block">Research synthesis checkpoint</h1>
+</div>
+<!-- Timer -->
+<div class="flex items-center gap-stack-sm bg-surface-container px-3 py-1.5 rounded-full border border-outline-variant/50">
+<span class="material-symbols-outlined text-[18px] text-primary">timer</span>
+<span class="font-label-md text-label-md text-primary font-bold tracking-widest">14:52</span>
+</div>
+</div>
+<!-- Subtle Progress Bar Top Edge -->
+<div class="h-1 w-full bg-surface-container-high">
+<div class="h-full bg-primary transition-all duration-500 ease-out" style="width: 30%;"></div>
+</div>
+</header>
+<!-- Main Layout -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg md:py-stack-xl flex flex-col lg:flex-row gap-gutter relative">
+<!-- Sidebar: Assessment List (Hidden on mobile by default to reduce distractions, visible on desktop) -->
+<aside class="hidden lg:flex flex-col w-full lg:w-4/12 flex-shrink-0 gap-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-xs">Assessments</h2>
+<div class="flex flex-col gap-stack-sm">
+<!-- Card 1: Active -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-primary shadow-[0px_4px_12px_rgba(53,37,205,0.08)] relative overflow-hidden transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<h3 class="font-label-md text-label-md text-on-surface mb-stack-xs pr-8">Research synthesis checkpoint</h3>
+<div class="flex flex-wrap gap-2 mt-stack-sm">
+<span class="inline-flex items-center px-2 py-1 rounded border border-error/20 bg-error-container/50 font-label-sm text-label-sm text-error">Due tomorrow</span>
+<span class="inline-flex items-center px-2 py-1 rounded border border-primary/20 bg-primary-fixed/30 font-label-sm text-label-sm text-primary">Retake available</span>
+</div>
+</div>
+<!-- Card 2: Not Started -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant/50 hover:border-outline hover:shadow-[0px_4px_12px_rgba(0,0,0,0.05)] cursor-pointer transition-all opacity-80 hover:opacity-100 group">
+<h3 class="font-label-md text-label-md text-on-surface mb-stack-xs group-hover:text-primary transition-colors">Responsible AI basics</h3>
+<div class="flex items-center gap-2 mt-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-label-sm text-label-sm">Not started</span>
+</div>
+</div>
+<!-- Card 3: Passed -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-tertiary/20 bg-tertiary-fixed/10 hover:shadow-[0px_4px_12px_rgba(0,0,0,0.05)] cursor-pointer transition-all opacity-70 hover:opacity-100">
+<h3 class="font-label-md text-label-md text-on-surface mb-stack-xs line-through text-on-surface-variant">Product strategy final</h3>
+<div class="flex items-center gap-2 mt-stack-sm text-tertiary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm text-label-sm font-bold">Passed 89%</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas: Active Quiz Flow -->
+<section class="flex-grow flex flex-col max-w-3xl w-full mx-auto pb-32 lg:pb-0">
+<div class="mb-stack-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase mb-stack-sm flex items-center gap-2">
+                    Question 3 of 10
+                </p>
+<h2 class="font-display-lg-mobile md:font-headline-lg text-display-lg-mobile md:text-headline-lg text-on-surface leading-tight">
+                    What is the primary goal of affinity mapping?
+                </h2>
+</div>
+<!-- Quiz Options -->
+<div class="flex flex-col gap-stack-sm">
+<!-- Option A -->
+<label class="relative cursor-pointer group">
+<input class="quiz-option sr-only" name="quiz-q3" type="radio"/>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-stack-md flex items-start gap-stack-md hover:bg-surface-container-low transition-colors duration-200 shadow-sm">
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex-shrink-0 mt-0.5 flex items-center justify-center transition-colors group-hover:border-primary">
+<div class="radio-inner w-full h-full rounded-full bg-transparent transition-transform duration-200"></div>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">To generate as many disparate ideas as possible during a brainstorming session without evaluating them.</span>
+</div>
+</div>
+</label>
+<!-- Option B -->
+<label class="relative cursor-pointer group">
+<input class="quiz-option sr-only" name="quiz-q3" type="radio"/>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-stack-md flex items-start gap-stack-md hover:bg-surface-container-low transition-colors duration-200 shadow-sm">
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex-shrink-0 mt-0.5 flex items-center justify-center transition-colors group-hover:border-primary">
+<div class="radio-inner w-full h-full rounded-full bg-transparent transition-transform duration-200"></div>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">To group qualitative data into themes or categories to discover hidden patterns and insights.</span>
+</div>
+</div>
+</label>
+<!-- Option C -->
+<label class="relative cursor-pointer group">
+<input class="quiz-option sr-only" name="quiz-q3" type="radio"/>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-stack-md flex items-start gap-stack-md hover:bg-surface-container-low transition-colors duration-200 shadow-sm">
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex-shrink-0 mt-0.5 flex items-center justify-center transition-colors group-hover:border-primary">
+<div class="radio-inner w-full h-full rounded-full bg-transparent transition-transform duration-200"></div>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">To map out the exact technical architecture required for a new digital product.</span>
+</div>
+</div>
+</label>
+<!-- Option D -->
+<label class="relative cursor-pointer group">
+<input class="quiz-option sr-only" name="quiz-q3" type="radio"/>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-stack-md flex items-start gap-stack-md hover:bg-surface-container-low transition-colors duration-200 shadow-sm">
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex-shrink-0 mt-0.5 flex items-center justify-center transition-colors group-hover:border-primary">
+<div class="radio-inner w-full h-full rounded-full bg-transparent transition-transform duration-200"></div>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">To track the quantitative progress of users through a specific sales funnel.</span>
+</div>
+</div>
+</label>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Bar -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant/30 shadow-[0px_-4px_24px_rgba(0,0,0,0.06)] z-40 lg:absolute lg:bottom-auto lg:top-full lg:mt-stack-xl lg:bg-transparent lg:border-t-0 lg:shadow-none lg:static">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-4 flex items-center justify-between">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-outline-variant hover:bg-surface-container transition-colors text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                Previous
+            </button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg text-outline hover:text-error hover:bg-error-container/20 transition-colors font-label-md text-label-md" title="Flag for review">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+<span class="hidden sm:inline">Flag</span>
+</button>
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-on-primary transition-all active:scale-95 shadow-sm font-label-md text-label-md">
+                Next
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

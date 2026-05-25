@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Insurance Claims Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3f5",
+                        "surface": "#fcf8fa",
+                        "secondary": "#1d4ed8",
+                        "surface-container-high": "#eae7e9",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#303032",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "surface-container-highest": "#e4e2e4",
+                        "surface-variant": "#e4e2e4",
+                        "on-background": "#1b1b1d",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-tint": "#565e74",
+                        "on-primary-container": "#7c839b",
+                        "tertiary": "#000000",
+                        "on-surface": "#1b1b1d",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-bright": "#fcf8fa",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "surface-dim": "#dcd9db",
+                        "primary-container": "#131b2e",
+                        "on-secondary-fixed": "#001551",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#dce1ff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#271901",
+                        "background": "#fcf8fa",
+                        "on-tertiary-container": "#98805d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "outline": "#76777d",
+                        "surface-container": "#f0edef",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#271901",
+                        "inverse-on-surface": "#f3f0f2",
+                        "secondary-container": "#4069f2",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "primary-fixed-dim": "#bec6e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "margin": "32px",
+                        "xxl": "48px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "hero-title": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; } /* Force specific background per prompt */
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body class="bg-[#F8FAFC] text-on-surface antialiased flex flex-col min-h-screen">
+<!-- TopAppBar JSON Blueprint -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-inverse-surface shadow-sm flex justify-between items-center px-4 h-16 transition-colors duration-200 ease-in-out md:hidden">
+<button aria-label="menu" class="text-on-surface-variant dark:text-outline hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-full p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-on-primary-fixed">Insurance Portal</h1>
+<button aria-label="notifications" class="text-on-surface-variant dark:text-outline hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-full p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas (Mobile optimized single column, 16px side margins) -->
+<main class="flex-1 mt-[72px] mb-[96px] px-[16px] max-w-md mx-auto w-full">
+<!-- Summary Banner -->
+<section class="bg-primary-container text-on-primary rounded-xl p-[24px] mb-[24px] shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="font-headline-md text-headline-md mb-[8px]">Claims Center</h2>
+<p class="font-body-lg text-body-lg text-inverse-primary">2 Active Claims requiring attention</p>
+</div>
+<!-- Decorative Element -->
+<span class="material-symbols-outlined absolute -right-[16px] -bottom-[16px] text-[120px] text-primary-fixed opacity-10" style="font-variation-settings: 'FILL' 1;">assured_workload</span>
+</section>
+<!-- Action Button -->
+<button class="w-full bg-primary-container text-on-primary font-body-lg text-body-lg font-semibold py-[16px] rounded-xl shadow-md mb-[32px] flex justify-center items-center gap-[8px] active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add_circle</span>
+            Start New Claim
+        </button>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-[16px]">Active Claims</h3>
+<!-- Claim Card 1: In Review with Stepper -->
+<article class="bg-[#FFFFFF] rounded-xl p-[24px] mb-[16px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border-t-[4px] border-secondary">
+<div class="flex justify-between items-start mb-[16px]">
+<div>
+<span class="font-label-md text-label-md text-outline mb-[4px] block">CLAIM ID</span>
+<h4 class="font-headline-sm text-headline-sm text-primary">CLM-4492</h4>
+</div>
+<!-- Status Chip -->
+<div class="bg-secondary/10 text-secondary font-label-md text-label-md px-[12px] py-[4px] rounded-full flex items-center gap-[4px]">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">pending</span>
+                    In Review
+                </div>
+</div>
+<div class="grid grid-cols-2 gap-[16px] mb-[24px] pb-[16px] border-b border-surface-variant">
+<div>
+<span class="font-label-md text-label-md text-outline block mb-[4px]">DATE FILED</span>
+<span class="font-body-md text-body-md text-on-surface">Oct 24, 2023</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-outline block mb-[4px]">TYPE</span>
+<span class="font-body-md text-body-md text-on-surface">Collision</span>
+</div>
+</div>
+<!-- Vertical Progress Stepper -->
+<div class="relative pl-[16px] space-y-[24px]">
+<!-- Step 1: Completed -->
+<div class="relative">
+<div class="absolute -left-[24px] top-[2px] w-[16px] h-[16px] rounded-full bg-secondary flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[10px] text-on-secondary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="absolute -left-[17px] top-[18px] w-[2px] h-[30px] bg-secondary z-0"></div>
+<p class="font-body-md text-body-md font-semibold text-primary">Claim Filed</p>
+<p class="font-label-md text-label-md text-outline">Oct 24, 2023 - Documents received</p>
+</div>
+<!-- Step 2: Active -->
+<div class="relative">
+<div class="absolute -left-[24px] top-[2px] w-[16px] h-[16px] rounded-full bg-secondary flex items-center justify-center z-10 ring-4 ring-secondary/20">
+<div class="w-[6px] h-[6px] bg-on-secondary rounded-full"></div>
+</div>
+<div class="absolute -left-[17px] top-[18px] w-[2px] h-[30px] bg-outline-variant z-0"></div>
+<p class="font-body-md text-body-md font-semibold text-primary">In Review</p>
+<p class="font-label-md text-label-md text-secondary">Estimator assigned</p>
+</div>
+<!-- Step 3: Pending -->
+<div class="relative">
+<div class="absolute -left-[24px] top-[2px] w-[16px] h-[16px] rounded-full border-2 border-outline-variant bg-[#FFFFFF] z-10"></div>
+<div class="absolute -left-[17px] top-[18px] w-[2px] h-[30px] bg-outline-variant z-0"></div>
+<p class="font-body-md text-body-md text-outline">Assessment</p>
+</div>
+<!-- Step 4: Pending -->
+<div class="relative">
+<div class="absolute -left-[24px] top-[2px] w-[16px] h-[16px] rounded-full border-2 border-outline-variant bg-[#FFFFFF] z-10"></div>
+<p class="font-body-md text-body-md text-outline">Settlement</p>
+</div>
+</div>
+<button class="w-full mt-[24px] border border-secondary text-secondary font-body-md text-body-md font-semibold py-[8px] rounded-lg hover:bg-secondary/5 transition-colors">
+                View Details
+            </button>
+</article>
+<!-- Claim Card 2: Approved -->
+<article class="bg-[#FFFFFF] rounded-xl p-[24px] mb-[24px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border-t-[4px] border-[#10B981]">
+<div class="flex justify-between items-start mb-[16px]">
+<div>
+<span class="font-label-md text-label-md text-outline mb-[4px] block">CLAIM ID</span>
+<h4 class="font-headline-sm text-headline-sm text-primary">CLM-3821</h4>
+</div>
+<!-- Status Chip -->
+<div class="bg-[#10B981]/10 text-[#047857] font-label-md text-label-md px-[12px] py-[4px] rounded-full flex items-center gap-[4px]">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    Approved
+                </div>
+</div>
+<div class="grid grid-cols-2 gap-[16px]">
+<div>
+<span class="font-label-md text-label-md text-outline block mb-[4px]">DATE FILED</span>
+<span class="font-body-md text-body-md text-on-surface">Sep 12, 2023</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-outline block mb-[4px]">TYPE</span>
+<span class="font-body-md text-body-md text-on-surface">Property Damage</span>
+</div>
+</div>
+</article>
+</main>
+<!-- BottomNavBar JSON Blueprint -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface dark:bg-inverse-surface shadow-[0_-4px_20px_rgba(15,23,42,0.05)] flex justify-around items-center h-20 px-2 pb-safe md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-primary dark:hover:text-inverse-primary scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-primary dark:hover:text-inverse-primary scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">policy</span>
+<span class="font-label-md text-label-md">Policies</span>
+</a>
+<!-- Active Tab Semantic Mapping: Claims Tracker -> Claims -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-label-md text-label-md">Claims</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-primary dark:hover:text-inverse-primary scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">folder_open</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-primary dark:hover:text-inverse-primary scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Factory Operations - Activity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "primary-container": "#131b2e",
+                        "primary-fixed": "#dae2fd",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "tertiary-container": "#00201d",
+                        "on-background": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "secondary": "#1d4ed8",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed": "#00201d",
+                        "background": "#f7f9fb",
+                        "on-surface-variant": "#45464d",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-fixed": "#9cf2e8",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary-fixed": "#001551",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#000000",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-container": "#389189",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "surface-tint": "#565e74",
+                        "secondary-container": "#4069f2",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "outline": "#76777d",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "inverse-surface": "#2d3133",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed-dim": "#bec6e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "rhythm": "8px",
+                        "gutter": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["IBM Plex Mono"],
+                        "page-title": ["Inter"],
+                        "compact": ["Inter"],
+                        "body": ["Inter"],
+                        "hero": ["Inter"],
+                        "label": ["Inter"],
+                        "section-title": ["Inter"],
+                        "panel-header": ["Inter"],
+                        "hero-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["14px", { "lineHeight": "1.5", "fontWeight": "450" }],
+                        "page-title": ["28px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "compact": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body": ["14px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "hero": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "label": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "section-title": ["22px", { "lineHeight": "1.4", "fontWeight": "650" }],
+                        "panel-header": ["16px", { "lineHeight": "1.5", "fontWeight": "600" }],
+                        "hero-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "750" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .pt-safe { padding-top: env(safe-area-inset-top); }
+        
+        /* Custom scrollbar for operations feel */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e0e3e5;
+            border-radius: 4px;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background font-body min-h-screen pb-24 pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-surface/80 backdrop-blur-md shadow-sm pt-safe">
+<div class="flex justify-between items-center h-16 px-margin-mobile w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-on-surface" style="font-variation-settings: 'FILL' 1;">factory</span>
+<h1 class="font-page-title text-page-title text-primary dark:text-on-surface tracking-tight">Activity</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">person</span>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="px-margin-mobile py-rhythm flex flex-col gap-rhythm">
+<!-- Filter/Triage Bar -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide pt-4">
+<button class="bg-primary text-on-primary font-label text-label px-4 py-2 rounded-full whitespace-nowrap flex items-center gap-1">
+                All Events
+            </button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label px-4 py-2 rounded-full whitespace-nowrap flex items-center gap-1 hover:bg-surface-container-low transition-colors">
+<span class="w-2 h-2 rounded-full bg-error mr-1"></span> Critical
+            </button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label px-4 py-2 rounded-full whitespace-nowrap flex items-center gap-1 hover:bg-surface-container-low transition-colors">
+<span class="w-2 h-2 rounded-full bg-[#f59e0b] mr-1"></span> Warnings
+            </button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label px-4 py-2 rounded-full whitespace-nowrap flex items-center gap-1 hover:bg-surface-container-low transition-colors">
+<span class="w-2 h-2 rounded-full bg-[#10b981] mr-1"></span> Resolved
+            </button>
+</div>
+<!-- Activity Timeline -->
+<div class="mt-4">
+<h2 class="font-section-title text-section-title mb-4">Today</h2>
+<div class="flex flex-col gap-4 relative">
+<!-- Timeline Line -->
+<div class="absolute left-6 top-6 bottom-0 w-px bg-outline-variant -z-10"></div>
+<!-- Event 1: Critical Shortage -->
+<div class="flex gap-4">
+<div class="flex-none">
+<div class="w-12 h-12 rounded-full bg-error-container text-error flex items-center justify-center border-4 border-background shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 flex-1 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)]">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono text-on-surface-variant">14:32</span>
+<div class="bg-error/10 px-2 py-1 rounded-[8px] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="font-label text-label text-error uppercase">Active</span>
+</div>
+</div>
+<h3 class="font-panel-header text-panel-header text-primary mb-1">Material shortage on Line 2</h3>
+<p class="font-body text-body text-on-surface-variant mb-3">Inventory for component A-459 dropped below threshold. Production slowed by 40%.</p>
+<div class="flex justify-end">
+<button class="bg-surface-container-lowest border border-outline-variant text-primary font-label text-label px-3 py-1.5 rounded flex items-center gap-1 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[16px]">add_task</span>
+                                Assign Task
+                            </button>
+</div>
+</div>
+</div>
+<!-- Event 2: Resolved -->
+<div class="flex gap-4">
+<div class="flex-none">
+<div class="w-12 h-12 rounded-full bg-[#d1fae5] text-[#059669] flex items-center justify-center border-4 border-background shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 flex-1 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)] opacity-80">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono text-on-surface-variant">11:15</span>
+<div class="bg-[#10b981]/10 px-2 py-1 rounded-[8px] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
+<span class="font-label text-label text-[#059669] uppercase">Resolved</span>
+</div>
+</div>
+<h3 class="font-panel-header text-panel-header text-primary mb-1">Downtime on Line 4 resolved</h3>
+<p class="font-body text-body text-on-surface-variant">Motor fault cleared and system rebooted successfully. Output back to nominal.</p>
+</div>
+</div>
+<!-- Event 3: Maintenance -->
+<div class="flex gap-4">
+<div class="flex-none">
+<div class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center border-4 border-background shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">build</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 flex-1 shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05)]">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono text-on-surface-variant">09:00</span>
+<div class="bg-surface-variant px-2 py-1 rounded-[8px] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span class="font-label text-label text-on-surface-variant uppercase">Scheduled</span>
+</div>
+</div>
+<h3 class="font-panel-header text-panel-header text-primary mb-1">Maintenance scheduled for CNC-01</h3>
+<p class="font-body text-body text-on-surface-variant">Routine lubrication and belt tension check assigned to Tech Team B.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 mb-4 flex justify-center">
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label px-6 py-2 rounded-full whitespace-nowrap flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+                Load Previous Activity
+                <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-low shadow-[0_-4px_6px_-1px_rgba(15,23,42,0.05)] pb-safe">
+<div class="flex justify-around items-center h-20 px-2">
+<!-- Home: Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-secondary dark:hover:text-secondary-fixed transition-all active:scale-95 duration-150 ease-in-out cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label text-label">Home</span>
+</a>
+<!-- Search: Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-secondary dark:hover:text-secondary-fixed transition-all active:scale-95 duration-150 ease-in-out cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined mb-1">search</span>
+<span class="font-label text-label">Search</span>
+</a>
+<!-- Activity: Active -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 hover:text-secondary dark:hover:text-secondary-fixed transition-all active:scale-95 duration-150 ease-in-out cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label text-label">Activity</span>
+</a>
+<!-- Alerts: Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-secondary dark:hover:text-secondary-fixed transition-all active:scale-95 duration-150 ease-in-out cursor-pointer active:opacity-70 relative" href="#">
+<div class="absolute top-1 right-3 w-2 h-2 bg-error rounded-full border border-surface-container-lowest"></div>
+<span class="material-symbols-outlined mb-1">notifications</span>
+<span class="font-label text-label">Alerts</span>
+</a>
+<!-- Profile: Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:text-secondary dark:hover:text-secondary-fixed transition-all active:scale-95 duration-150 ease-in-out cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label text-label">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

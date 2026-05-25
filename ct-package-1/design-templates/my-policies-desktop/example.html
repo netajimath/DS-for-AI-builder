@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Insurance Policies</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dcd9db",
+                        "background": "#fcf8fa",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1b1b1d",
+                        "tertiary-container": "#271901",
+                        "outline-variant": "#c6c6cd",
+                        "primary-fixed-dim": "#bec6e0",
+                        "primary-container": "#131b2e",
+                        "surface-bright": "#fcf8fa",
+                        "on-secondary-fixed": "#001551",
+                        "surface-container": "#f0edef",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "surface-container-high": "#eae7e9",
+                        "surface": "#fcf8fa",
+                        "surface-variant": "#e4e2e4",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-surface-variant": "#45464d",
+                        "inverse-surface": "#303032",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-tertiary-container": "#98805d",
+                        "on-primary-container": "#7c839b",
+                        "secondary-fixed": "#dce1ff",
+                        "primary-fixed": "#dae2fd",
+                        "surface-tint": "#565e74",
+                        "surface-container-highest": "#e4e2e4",
+                        "inverse-primary": "#bec6e0",
+                        "on-background": "#1b1b1d",
+                        "outline": "#76777d",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "primary": "#000000",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f6f3f5",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary": "#1d4ed8",
+                        "secondary-container": "#4069f2",
+                        "on-tertiary-fixed": "#271901",
+                        "on-secondary-container": "#fffbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xxl": "48px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-sm": ["Inter", "sans-serif"],
+                        "hero-title": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-lg flex">
+<!-- SideNavBar Component -->
+<nav class="bg-surface-container-lowest text-primary text-headline-sm font-headline-sm h-screen w-64 fixed left-0 top-0 bg-surface-container-lowest shadow-sm flex flex-col h-full py-md px-sm border-r border-outline-variant z-40">
+<!-- Header -->
+<div class="px-md py-lg mb-md flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md font-bold text-primary">Policy Portal</div>
+<div class="text-label-md font-label-md text-on-surface-variant">Managing Risk since 1985</div>
+</div>
+</div>
+<!-- Main Nav Links -->
+<div class="flex-1 flex flex-col gap-xs">
+<a class="text-on-surface-variant hover:bg-surface-container rounded-lg transition-all flex items-center gap-md px-md py-sm" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">dashboard</span>
+<span class="text-body-md font-body-md">Overview</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container rounded-lg font-semibold flex items-center gap-md px-md py-sm opacity-80 transition-all scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="text-body-md font-body-md">Policies</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container rounded-lg transition-all flex items-center gap-md px-md py-sm" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">assignment_late</span>
+<span class="text-body-md font-body-md">Claims</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container rounded-lg transition-all flex items-center gap-md px-md py-sm" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">folder_shared</span>
+<span class="text-body-md font-body-md">Documents</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="px-md py-lg">
+<button class="w-full bg-primary text-on-primary rounded-lg py-sm px-md text-body-md font-body-md font-semibold hover:bg-primary-container transition-colors flex items-center justify-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                File a Claim
+            </button>
+</div>
+<!-- Footer Links -->
+<div class="mt-auto border-t border-outline-variant pt-md flex flex-col gap-xs">
+<a class="text-on-surface-variant hover:bg-surface-container rounded-lg transition-all flex items-center gap-md px-md py-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">security</span>
+<span class="text-body-md font-body-md">Security</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container rounded-lg transition-all flex items-center gap-md px-md py-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span class="text-body-md font-body-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 p-gutter max-w-[1440px]">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-xs">Insurance Policies</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Manage and review your active and pending coverage plans.</p>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-md">
+<!-- Search -->
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-sm pl-xl pr-md text-body-md font-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="Search policies..." type="text"/>
+</div>
+<!-- Primary CTA -->
+<button class="w-full sm:w-auto bg-primary text-on-primary rounded-lg py-sm px-md text-body-md font-body-md font-semibold hover:bg-primary-container transition-colors flex items-center justify-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Add Policy
+                </button>
+</div>
+</header>
+<!-- Filters -->
+<div class="flex items-center gap-sm mb-lg overflow-x-auto pb-sm">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider shrink-0 mr-sm">Filter By:</span>
+<button class="shrink-0 bg-secondary-fixed text-on-secondary-fixed border border-secondary-fixed rounded-full px-md py-[6px] text-body-md font-body-md font-medium transition-colors hover:bg-secondary-fixed-dim">All Policies</button>
+<button class="shrink-0 bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded-full px-md py-[6px] text-body-md font-body-md transition-colors hover:bg-surface-container hover:text-on-surface">Auto</button>
+<button class="shrink-0 bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded-full px-md py-[6px] text-body-md font-body-md transition-colors hover:bg-surface-container hover:text-on-surface">Home</button>
+<button class="shrink-0 bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded-full px-md py-[6px] text-body-md font-body-md transition-colors hover:bg-surface-container hover:text-on-surface">Life</button>
+<button class="shrink-0 bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded-full px-md py-[6px] text-body-md font-body-md transition-colors hover:bg-surface-container hover:text-on-surface flex items-center gap-xs">
+                More Filters
+                <span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-lowest border-b border-outline-variant">
+<tr>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium">Policy Name</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium">Policy #</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium">Coverage Period</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium text-right">Monthly Premium</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium text-center">Status</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed">directions_car</span>
+</div>
+<div>
+<div class="text-body-lg font-body-lg font-semibold text-on-surface">Comprehensive Auto</div>
+<div class="text-body-md font-body-md text-on-surface-variant">2023 Tesla Model Y</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-body-md font-body-md text-on-surface">POL-A-892471</td>
+<td class="px-md py-md text-body-md font-body-md text-on-surface">Jan 1, 2024 - Dec 31, 2024</td>
+<td class="px-md py-md text-body-lg font-body-lg font-medium text-on-surface text-right">$145.00</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-label-md font-label-md font-medium bg-primary-fixed text-on-primary-fixed">
+                                    Active
+                                </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-on-surface-variant hover:text-secondary transition-colors p-sm rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-fixed">home</span>
+</div>
+<div>
+<div class="text-body-lg font-body-lg font-semibold text-on-surface">Premium Homeowners</div>
+<div class="text-body-md font-body-md text-on-surface-variant">Primary Residence</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-body-md font-body-md text-on-surface">POL-H-449102</td>
+<td class="px-md py-md text-body-md font-body-md text-on-surface">Mar 15, 2023 - Mar 14, 2024</td>
+<td class="px-md py-md text-body-lg font-body-lg font-medium text-on-surface text-right">$210.50</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-label-md font-label-md font-medium bg-primary-fixed text-on-primary-fixed">
+                                    Active
+                                </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-on-surface-variant hover:text-secondary transition-colors p-sm rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</div>
+<div>
+<div class="text-body-lg font-body-lg font-semibold text-on-surface">Term Life 20-Year</div>
+<div class="text-body-md font-body-md text-on-surface-variant">$500,000 Coverage</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-body-md font-body-md text-on-surface">POL-L-118239</td>
+<td class="px-md py-md text-body-md font-body-md text-on-surface">Pending Underwriting</td>
+<td class="px-md py-md text-body-lg font-body-lg font-medium text-on-surface-variant text-right">TBD</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-label-md font-label-md font-medium bg-surface-container-highest text-on-surface-variant border border-outline-variant">
+                                    Pending
+                                </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-on-surface-variant hover:text-secondary transition-colors p-sm rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed">umbrella</span>
+</div>
+<div>
+<div class="text-body-lg font-body-lg font-semibold text-on-surface">Personal Umbrella</div>
+<div class="text-body-md font-body-md text-on-surface-variant">$1M Liability Extension</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-body-md font-body-md text-on-surface">POL-U-772910</td>
+<td class="px-md py-md text-body-md font-body-md text-on-surface">Nov 1, 2023 - Oct 31, 2024</td>
+<td class="px-md py-md text-body-lg font-body-lg font-medium text-on-surface text-right">$45.00</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-label-md font-label-md font-medium bg-primary-fixed text-on-primary-fixed">
+                                    Active
+                                </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-on-surface-variant hover:text-secondary transition-colors p-sm rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-md py-sm border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between">
+<span class="text-body-md font-body-md text-on-surface-variant">Showing 1 to 4 of 4 entries</span>
+<div class="flex items-center gap-xs">
+<button class="p-xs text-on-surface-variant hover:text-on-surface disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-secondary-fixed text-on-secondary-fixed text-body-md font-body-md font-medium">1</button>
+<button class="p-xs text-on-surface-variant hover:text-on-surface disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

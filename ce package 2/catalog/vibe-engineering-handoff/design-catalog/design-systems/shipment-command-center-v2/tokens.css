@@ -1,0 +1,116 @@
+/* Flexible token contract for Vibe Open Design product experience packs. */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e2e8f0;
+  --fg: #0f172a;
+  --fg-2: #334155;
+  --muted: #64748b;
+  --border: #dbe3ee;
+  --border-soft: #eef2f7;
+
+  --brand-primary: #1e3a8a;
+  --brand-primary-deep: #172554;
+  --brand-primary-soft: #dbeafe;
+  --brand-primary-on: #ffffff;
+  --brand-secondary: #0d9488;
+  --brand-secondary-deep: #0f766e;
+  --brand-secondary-soft: #ccfbf1;
+  --brand-secondary-on: #ffffff;
+
+  --user-brand-primary: var(--brand-primary);
+  --user-brand-secondary: var(--brand-secondary);
+
+  --accent: var(--user-brand-primary);
+  --accent-2: var(--user-brand-secondary);
+  --accent-on: var(--brand-primary-on);
+  --accent-soft: color-mix(in oklab, var(--accent), white 86%);
+  --accent-hover: color-mix(in oklab, var(--accent), black 10%);
+  --accent-active: color-mix(in oklab, var(--accent), black 16%);
+
+  --success: #16a34a;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  --font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 30px;
+  --text-3xl: 42px;
+  --leading-body: 1.55;
+  --leading-tight: 1.08;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 16px 40px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 24px 72px rgba(15, 23, 42, 0.18);
+
+  --focus: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 72%);
+  --motion-fast: 130ms;
+  --motion-base: 220ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --control-h: 40px;
+  --vibe-density-control: 40px;
+  --vibe-grid-gap: 16px;
+  --card-pad: 18px;
+  --container-max: 1220px;
+}
+
+[data-color-family="green"] { --user-brand-primary: #16a34a; --user-brand-secondary: #0d9488; }
+[data-color-family="blue"] { --user-brand-primary: #2563eb; --user-brand-secondary: #0d9488; }
+[data-color-family="turquoise"] { --user-brand-primary: #0d9488; --user-brand-secondary: #2563eb; }
+[data-color-family="orange"] { --user-brand-primary: #f97316; --user-brand-secondary: #db2777; }
+[data-color-family="pink"] { --user-brand-primary: #db2777; --user-brand-secondary: #7c3aed; }
+[data-color-family="violet"] { --user-brand-primary: #7c3aed; --user-brand-secondary: #2563eb; }
+[data-color-family="slate"] { --user-brand-primary: #334155; --user-brand-secondary: #2563eb; }
+[data-brand-theme="custom"] {
+  --user-brand-primary: var(--custom-brand-primary, var(--brand-primary));
+  --user-brand-secondary: var(--custom-brand-secondary, var(--brand-secondary));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #020617;
+    --surface: #0f172a;
+    --surface-2: #111c31;
+    --surface-3: #1e293b;
+    --fg: #f8fafc;
+    --fg-2: #cbd5e1;
+    --muted: #94a3b8;
+    --border: #243047;
+    --border-soft: #1e293b;
+  }
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

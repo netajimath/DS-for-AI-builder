@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Secure Lending | Applicant Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#071c36",
+                        "primary": "#000615",
+                        "error-container": "#ffdad6",
+                        "secondary": "#1d4ed8",
+                        "surface-container": "#efedf0",
+                        "on-tertiary-fixed-variant": "#613f20",
+                        "outline": "#75777e",
+                        "on-primary-fixed-variant": "#364764",
+                        "surface-container-low": "#f5f3f6",
+                        "secondary-container": "#4069f2",
+                        "secondary-fixed": "#dce1ff",
+                        "tertiary-fixed": "#ffdcc1",
+                        "tertiary-container": "#321800",
+                        "on-background": "#1b1b1e",
+                        "primary-fixed-dim": "#b5c7ea",
+                        "on-tertiary-container": "#a87e59",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dbd9dc",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f2f0f3",
+                        "surface-tint": "#4d5f7d",
+                        "on-surface-variant": "#44474d",
+                        "primary-fixed": "#d6e3ff",
+                        "surface": "#fbf9fb",
+                        "on-tertiary-fixed": "#2e1500",
+                        "primary-container": "#0b1f3a",
+                        "outline-variant": "#c4c6ce",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "on-primary-container": "#7587a7",
+                        "on-primary": "#ffffff",
+                        "background": "#fbf9fb",
+                        "inverse-surface": "#303033",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "on-secondary-fixed": "#001551",
+                        "inverse-primary": "#b5c7ea",
+                        "surface-container-high": "#e9e7ea",
+                        "tertiary-fixed-dim": "#eebd94",
+                        "surface-container-highest": "#e4e2e5",
+                        "tertiary": "#0d0400",
+                        "surface-bright": "#fbf9fb",
+                        "on-surface": "#1b1b1e",
+                        "surface-variant": "#e4e2e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max-width": "1280px",
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "margin-desktop": "40px",
+                        "stack-md": "16px",
+                        "base": "8px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Sora"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Sora"],
+                        "display-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .step-completed {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface shadow-sm sticky top-0 z-50 transition-colors duration-200 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Secure Lending</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">
+                RS
+            </div>
+</div>
+</header>
+<main class="flex-grow max-w-container-max-width mx-auto w-full px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Header Section -->
+<div class="mb-stack-lg">
+<h1 class="font-headline-md text-headline-md text-primary mb-2">Loan Application</h1>
+<p class="text-on-surface-variant font-body-md">Complete your profile to unlock customized lending offers.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Forms -->
+<div class="lg:col-span-8 space-y-stack-md">
+<!-- applicantProfileForm -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">person</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Personal Details</h2>
+</div>
+<div class="flex items-center gap-2 bg-secondary/10 text-secondary px-3 py-1 rounded-full text-label-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Verified
+                        </div>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-stack-md" id="applicantProfileForm">
+<div class="flex flex-col gap-1">
+<label class="text-label-md text-on-surface-variant">Full Name</label>
+<input class="bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md focus:border-secondary" readonly="" type="text" value="Riya Sharma"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md text-on-surface-variant">Mobile Number</label>
+<input class="bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md focus:border-secondary" type="tel" value="+91 98765 43210"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md text-on-surface-variant">Email Address</label>
+<input class="bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md focus:border-secondary" type="email" value="riya.sharma@apex.com"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md text-on-surface-variant">Location</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 pl-10 font-body-md focus:border-secondary" type="text" value="Bengaluru, KA"/>
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant">location_on</span>
+</div>
+</div>
+</form>
+</section>
+<!-- employmentForm -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary">work</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Employment Information</h2>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-stack-md" id="employmentForm">
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="text-label-md text-on-surface-variant">Current Employer</label>
+<input class="bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md focus:border-secondary" type="text" value="Apex Retail Private Limited"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md text-on-surface-variant">Designation</label>
+<input class="bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md focus:border-secondary" type="text" value="Senior Product Manager"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md text-on-surface-variant">Work Experience (Years)</label>
+<select class="bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md focus:border-secondary">
+<option>5 - 8 Years</option>
+<option selected="">8 - 12 Years</option>
+<option>12+ Years</option>
+</select>
+</div>
+</form>
+</section>
+<!-- incomeExpensePanel -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary">payments</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Financial Summary</h2>
+</div>
+<div class="space-y-6" id="incomeExpensePanel">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-4 bg-secondary/5 rounded-xl border border-secondary/10">
+<p class="text-label-sm text-secondary uppercase tracking-wider mb-1">Monthly Gross Income</p>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-sm font-bold text-primary">₹1,85,000</span>
+<span class="text-body-sm text-on-surface-variant">/ month</span>
+</div>
+</div>
+<div class="p-4 bg-error-container/20 rounded-xl border border-error-container">
+<p class="text-label-sm text-error uppercase tracking-wider mb-1">Existing EMI Outflow</p>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-sm font-bold text-on-error-container">₹28,000</span>
+<span class="text-body-sm text-on-surface-variant">/ month</span>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-6">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-4">DTI Ratio (Debt-to-Income)</h3>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden flex">
+<div class="bg-secondary h-full" style="width: 15%;"></div>
+<div class="bg-outline-variant h-full" style="width: 85%;"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-body-sm text-secondary font-bold">15.1% Utilized</span>
+<span class="text-body-sm text-on-surface-variant">Healthy Range (&lt; 40%)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Add Co-applicant Section -->
+<section class="border-2 border-dashed border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center text-center hover:border-secondary transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-surface-container group-hover:bg-secondary/10 flex items-center justify-center mb-4 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">person_add</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Add Co-applicant</h3>
+<p class="text-on-surface-variant font-body-md max-w-sm mt-2">Increase your loan eligibility and get better interest rates by adding a secondary applicant.</p>
+</section>
+</div>
+<!-- Right Column: Validation Summary & Assistant -->
+<div class="lg:col-span-4 space-y-stack-md">
+<!-- profileValidationSummary -->
+<div class="bg-primary text-on-primary rounded-xl p-6 shadow-lg sticky top-24">
+<h3 class="font-headline-sm text-headline-sm mb-6">Application Progress</h3>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-400" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Identity Verification</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-400" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Personal Profile</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-400" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Employment Details</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full border-2 border-on-primary-container flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-on-primary-container"></div>
+</div>
+<span class="font-body-md text-on-primary-container">Income Proofs</span>
+</li>
+<li class="flex items-center gap-3 opacity-50">
+<div class="w-6 h-6 rounded-full border-2 border-on-primary-container"></div>
+<span class="font-body-md text-on-primary-container">KYC Documents</span>
+</li>
+</ul>
+<div class="mt-8 pt-8 border-t border-on-primary-container/30">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-md">Completion</span>
+<span class="text-label-md">60%</span>
+</div>
+<div class="w-full bg-on-primary-container/20 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed h-full w-[60%]"></div>
+</div>
+</div>
+</div>
+<!-- Contextual Card -->
+<div class="rounded-xl overflow-hidden shadow-sm relative h-48">
+<img alt="Financial Planning" class="w-full h-full object-cover" data-alt="A professional high-angle shot of a minimalist wooden desk featuring a clean laptop, a notebook with financial charts, and a steaming cup of coffee. The environment is flooded with bright, natural morning sunlight, creating a crisp and institutional financial atmosphere. The color palette is dominated by soft whites, warm wood tones, and professional navy blue accents. The mood is focused and serene, suggesting productive financial planning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChN0hozxz1yFh5CAlDU8mY-j8cqZ6JwJwY5nzgzH0kMYBofST_h9Kn4zwytOM_TsTwarvl8A3ajKd7UZ8946LeG24lOOGLD7Fm3Z07h6zIn2i-wtDUNmlvCq7e5M9r1fuhMeoz5vEYVPJabiswWWCnSUv9Pc3fLmOf5oopmZg6rwAutIv6nyXh1Vvk4qbDETPeIVy5ItzknnolBVZXiEXIINUDlGzEo2DpIynR3LKwKnv3XLGmWv2ar-bPkdf_wnEQgthE6ujEuEk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+<p class="text-white font-headline-sm text-[18px]">Get Instant Approval</p>
+<p class="text-white/70 text-body-sm">Submit your income proofs to get a decision within 24 hours.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Actions -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant px-margin-mobile md:px-margin-desktop py-4 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="max-w-container-max-width mx-auto flex items-center justify-between gap-4">
+<button class="hidden md:flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors py-3 px-6 font-label-md">
+<span class="material-symbols-outlined">save</span>
+                Save Profile
+            </button>
+<div class="flex items-center gap-3 w-full md:w-auto">
+<button class="flex-1 md:hidden bg-surface border border-outline-variant text-on-surface-variant rounded-lg py-3 font-label-md">
+                    Save
+                </button>
+<button class="flex-[2] md:w-48 bg-primary text-on-primary rounded-lg py-3 md:py-4 px-8 font-label-md hover:bg-primary-container transition-all active:scale-95 flex items-center justify-center gap-2">
+                    Continue
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) - Hidden here as per "Task-Focused" rule in system instructions for back/close context screens -->
+<!-- However, providing a minimal Spacer for the sticky footer -->
+<div class="h-24 md:h-28"></div>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label')?.classList.add('text-secondary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label')?.classList.remove('text-secondary');
+            });
+        });
+
+        // Simple validation visualization
+        const forms = ['applicantProfileForm', 'employmentForm'];
+        forms.forEach(id => {
+            const form = document.getElementById(id);
+            if (form) {
+                form.addEventListener('input', () => {
+                    // Logic for real-time validation visual cues could go here
+                });
+            }
+        });
+    </script>
+</body></html>

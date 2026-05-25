@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout - Commerce Marketplace</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@650;700;750;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#eaddff",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-container": "#ffece5",
+                        "on-secondary-fixed": "#25005a",
+                        "outline-variant": "#c3c6d7",
+                        "tertiary-fixed": "#ffdbca",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#8a4cfc",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#b54e00",
+                        "surface-container-high": "#e2e7ff",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-surface-variant": "#434655",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "primary-container": "#2563eb",
+                        "on-primary-fixed": "#00174b",
+                        "surface-variant": "#dae2fd",
+                        "on-background": "#131b2e",
+                        "surface-dim": "#d2d9f4",
+                        "background": "#faf8ff",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "surface": "#faf8ff",
+                        "secondary": "#712ae2",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container": "#eaedff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-primary-container": "#eeefff",
+                        "on-surface": "#131b2e",
+                        "tertiary": "#8e3c00",
+                        "inverse-surface": "#283044",
+                        "outline": "#737686"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-tablet": "20px",
+                        "stack-sm": "8px",
+                        "stack-xl": "40px",
+                        "stack-xs": "4px",
+                        "stack-lg": "24px",
+                        "margin-mobile": "16px",
+                        "gutter-desktop": "24px",
+                        "grid-max-width": "1440px",
+                        "stack-md": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "product-title": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "page-title": ["Plus Jakarta Sans"],
+                        "hero-title": ["Plus Jakarta Sans"],
+                        "hero-title-mobile": ["Plus Jakarta Sans"],
+                        "section-title": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "code-sm": ["IBM Plex Mono"]
+                    },
+                    "fontSize": {
+                        "product-title": ["15px", { "lineHeight": "22px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "page-title": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "hero-title-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "section-title": ["22px", { "lineHeight": "30px", "fontWeight": "650" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "code-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- Minimal Header for Transactional Flow (Navigation Suppressed) -->
+<header class="bg-surface border-b border-outline-variant py-stack-md px-gutter-desktop sticky top-0 z-50">
+<div class="max-w-grid-max-width mx-auto flex justify-between items-center">
+<a class="text-page-title font-page-title font-extrabold text-primary flex items-center gap-stack-sm" href="#">
+<span class="material-symbols-outlined text-[32px]" data-weight="fill">storefront</span>
+                Commerce Marketplace
+            </a>
+<div class="flex items-center gap-stack-sm text-primary font-product-title text-product-title">
+<span class="material-symbols-outlined">lock</span>
+<span>Secure Checkout</span>
+</div>
+</div>
+</header>
+<!-- Main Checkout Content -->
+<main class="flex-grow w-full max-w-grid-max-width mx-auto px-gutter-desktop py-stack-xl">
+<div class="mb-stack-lg">
+<h1 class="text-page-title font-page-title text-on-background mb-stack-sm">Checkout</h1>
+<!-- Progress Bar -->
+<div class="flex items-center w-full max-w-3xl">
+<div class="flex items-center text-primary">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-product-title text-product-title">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="ml-stack-sm font-product-title text-product-title text-primary">Address</span>
+</div>
+<div class="flex-grow border-t-2 border-primary mx-stack-md"></div>
+<div class="flex items-center text-primary">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-product-title text-product-title">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="ml-stack-sm font-product-title text-product-title text-primary">Delivery</span>
+</div>
+<div class="flex-grow border-t-2 border-outline-variant mx-stack-md relative">
+<div class="absolute top-[-2px] left-0 h-[2px] bg-primary w-1/2"></div>
+</div>
+<div class="flex items-center text-primary">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container border-2 border-primary flex items-center justify-center font-product-title text-product-title">3</div>
+<span class="ml-stack-sm font-product-title text-product-title text-on-background">Payment</span>
+</div>
+<div class="flex-grow border-t-2 border-outline-variant mx-stack-md"></div>
+<div class="flex items-center text-on-surface-variant opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container border-2 border-outline flex items-center justify-center font-product-title text-product-title">4</div>
+<span class="ml-stack-sm font-product-title text-product-title">Review</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-xl items-start">
+<!-- Left Column: Checkout Steps -->
+<div class="lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Completed Step 1: Address -->
+<section class="bg-surface border border-outline-variant rounded-xl p-stack-lg shadow-[0_2px_4px_rgba(15,23,42,0.04)]">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="text-section-title font-section-title text-on-surface flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary" data-weight="fill">check_circle</span>
+                            1. Delivery Address
+                        </h2>
+<button class="text-primary hover:text-on-primary-fixed-variant text-product-title font-product-title transition-colors">Edit</button>
+</div>
+<div class="pl-[36px]">
+<p class="font-product-title text-product-title text-on-background mb-stack-xs">Jane Doe</p>
+<p class="text-body-md font-body-md text-on-surface-variant">123 Tech Boulevard, Suite 400<br/>San Francisco, CA 94105<br/>United States</p>
+</div>
+</section>
+<!-- Completed Step 2: Delivery Options -->
+<section class="bg-surface border border-outline-variant rounded-xl p-stack-lg shadow-[0_2px_4px_rgba(15,23,42,0.04)]">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="text-section-title font-section-title text-on-surface flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary" data-weight="fill">check_circle</span>
+                            2. Delivery Options
+                        </h2>
+<button class="text-primary hover:text-on-primary-fixed-variant text-product-title font-product-title transition-colors">Edit</button>
+</div>
+<div class="pl-[36px]">
+<div class="flex items-center gap-stack-sm text-on-background">
+<span class="material-symbols-outlined text-on-surface-variant">local_shipping</span>
+<span class="font-product-title text-product-title">Express Delivery (1-2 Business Days)</span>
+</div>
+</div>
+</section>
+<!-- Active Step 3: Payment -->
+<section class="bg-surface border border-primary rounded-xl shadow-[0_8px_16px_rgba(15,23,42,0.08)] overflow-hidden">
+<div class="bg-primary-container/20 border-b border-primary-container p-stack-lg flex items-center justify-between">
+<h2 class="text-section-title font-section-title text-on-background flex items-center gap-stack-sm">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm font-bold mr-2">3</span>
+                            Payment Method
+                        </h2>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="material-symbols-outlined text-on-surface-variant">account_balance</span>
+<span class="material-symbols-outlined text-on-surface-variant">qr_code_scanner</span>
+</div>
+</div>
+<div class="p-stack-lg">
+<!-- Payment Tabs -->
+<div class="flex space-x-2 border-b border-outline-variant mb-stack-lg pb-stack-xs">
+<button class="px-stack-md py-stack-sm text-primary border-b-2 border-primary font-product-title text-product-title flex items-center gap-stack-xs">
+<span class="material-symbols-outlined text-[20px]">credit_card</span> Card
+                            </button>
+<button class="px-stack-md py-stack-sm text-on-surface-variant hover:text-on-background hover:bg-surface-container-low rounded-t-lg transition-colors font-product-title text-product-title flex items-center gap-stack-xs">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span> UPI
+                            </button>
+<button class="px-stack-md py-stack-sm text-on-surface-variant hover:text-on-background hover:bg-surface-container-low rounded-t-lg transition-colors font-product-title text-product-title flex items-center gap-stack-xs">
+<span class="material-symbols-outlined text-[20px]">account_balance</span> Net Banking
+                            </button>
+</div>
+<!-- Card Form (Active) -->
+<form class="space-y-stack-md">
+<div>
+<label class="block text-label-caps font-label-caps text-on-surface-variant mb-stack-xs uppercase" for="cardNumber">Card Number</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-stack-sm">
+<span class="material-symbols-outlined text-outline">credit_card</span>
+</span>
+<input class="w-full pl-[40px] pr-stack-sm h-[44px] bg-surface border border-outline-variant rounded-lg text-body-md font-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline/50" id="cardNumber" placeholder="0000 0000 0000 0000" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-stack-md">
+<div>
+<label class="block text-label-caps font-label-caps text-on-surface-variant mb-stack-xs uppercase" for="expiry">Expiry Date</label>
+<input class="w-full px-stack-sm h-[44px] bg-surface border border-outline-variant rounded-lg text-body-md font-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline/50" id="expiry" placeholder="MM/YY" type="text"/>
+</div>
+<div>
+<label class="block text-label-caps font-label-caps text-on-surface-variant mb-stack-xs uppercase flex items-center justify-between" for="cvv">
+                                        CVV
+                                        <span class="material-symbols-outlined text-[16px] text-outline cursor-help" title="3 digits on back of card">info</span>
+</label>
+<input class="w-full px-stack-sm h-[44px] bg-surface border border-outline-variant rounded-lg text-body-md font-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline/50" id="cvv" placeholder="123" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-label-caps font-label-caps text-on-surface-variant mb-stack-xs uppercase" for="nameOnCard">Name on Card</label>
+<input class="w-full px-stack-sm h-[44px] bg-surface border border-outline-variant rounded-lg text-body-md font-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline/50" id="nameOnCard" placeholder="Jane Doe" type="text"/>
+</div>
+<div class="pt-stack-sm flex items-start gap-stack-sm">
+<input class="mt-1 w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" id="saveCard" type="checkbox"/>
+<label class="text-body-sm font-body-sm text-on-surface-variant" for="saveCard">
+                                    Save this card for future purchases. <span class="block text-xs mt-1 text-outline">Information is encrypted and securely stored.</span>
+</label>
+</div>
+</form>
+</div>
+</section>
+<div class="flex justify-end pt-stack-sm">
+<button class="bg-surface text-primary border border-primary px-6 h-[40px] rounded-lg font-product-title text-product-title hover:bg-primary-container/10 transition-colors mr-auto">
+                        Back to Delivery
+                    </button>
+<button class="bg-primary text-on-primary px-8 h-[44px] rounded-lg font-product-title text-product-title hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+                        Continue to Review
+                    </button>
+</div>
+</div>
+<!-- Right Column: Order Summary (Sticky) -->
+<aside class="lg:col-span-4">
+<div class="sticky top-stack-xl flex flex-col gap-stack-md bg-surface border border-outline-variant rounded-xl p-stack-lg shadow-[0_2px_4px_rgba(15,23,42,0.04)]">
+<h3 class="text-section-title font-section-title text-on-background border-b border-outline-variant pb-stack-sm mb-stack-sm">Order Summary</h3>
+<!-- Items List -->
+<div class="flex flex-col gap-stack-md max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+<!-- Item 1 -->
+<div class="flex gap-stack-sm">
+<div class="w-16 h-16 rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden shrink-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="A sleek, modern pair of premium wireless headphones resting on a clean, minimalist white surface. The lighting is studio-quality, casting soft, diffused shadows that highlight the matte black finish and metallic accents of the headphones. The aesthetic is high-end tech, cohesive with a clean, light-mode e-commerce interface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfHWATU4JhTM5WeSaBc3gZax-Uixm7kwrYjXpolGaWTlWelOiXizw42rx2AS_6s5tKnN982R75Iq61n0S-XRvii8SPmOhZ57l2xwC2xaeP_NjO7_iitrAOgY_3hyEwDs4pJ86mrOQksjS4llQ38nIuiXADEm0ZWIdmqiaMuJFAX8tLAOPX4RPupmu-4ATHUCnA__4O79ViquFC6sR5_cRn14loM5udEb-UNJYCyWFB35d8Gv9iqxHEvIDfDV6h3QLH3oKB7clU7Q');"></div>
+</div>
+<div class="flex flex-col justify-between flex-grow">
+<div>
+<h4 class="text-body-sm font-body-sm text-on-background line-clamp-2">Noise-Cancelling Wireless Headphones Pro</h4>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-1">Qty: 1</p>
+</div>
+<span class="font-product-title text-product-title text-tertiary-container">$299.99</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-stack-sm">
+<div class="w-16 h-16 rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden shrink-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="A minimalist smart watch with a white silicone band and a dark, glossy screen, laid flat against a subtle grey background. Sharp, modern lighting emphasizes the sleek curves and premium materials of the device. The composition is clean and focused, perfectly suited for a high-end digital marketplace thumbnail." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHZQB-oyvQU9C7Fh6myFuPH5CsWa_cX6c6HSoRQhMnBti24RjNWCCslVoWyV5gXYb0DY9UaWWWNZF2pl8UFpQF9QmSHoWsp90239v1J2c1IvVNM4q89xqFXiMOHJSEojvMKgWhKjX7FV6H9dLiOeP4_cOcCGZjxbv7Juw7Vrv6W3VNBwXmhm70hKSzh2e17FkGKx3UeEeP7GnD5Q9iwe-S3X4PFjKp_SRTb9VkVvFO8q_0VMRFsyJAyBQMDW0vh5VcMLU4FZQEvg');"></div>
+</div>
+<div class="flex flex-col justify-between flex-grow">
+<div>
+<h4 class="text-body-sm font-body-sm text-on-background line-clamp-2">Minimalist Smart Watch Series 5</h4>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-1">Qty: 1</p>
+</div>
+<span class="font-product-title text-product-title text-tertiary-container">$199.00</span>
+</div>
+</div>
+</div>
+<!-- Pricing Breakdown -->
+<div class="border-t border-outline-variant pt-stack-md mt-stack-sm space-y-stack-sm text-body-md font-body-md">
+<div class="flex justify-between text-on-surface-variant">
+<span>Subtotal</span>
+<span class="text-on-background">$498.99</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Shipping (Express)</span>
+<span class="text-on-background">$15.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Estimated Tax</span>
+<span class="text-on-background">$42.41</span>
+</div>
+</div>
+<!-- Total -->
+<div class="border-t border-outline-variant pt-stack-md mt-stack-xs flex justify-between items-center">
+<span class="text-section-title font-section-title text-on-background">Total</span>
+<span class="text-page-title font-page-title text-tertiary-container">$556.40</span>
+</div>
+<!-- CTA Action (Commerce Orange mapping) -->
+<button class="w-full bg-tertiary-container text-on-tertiary-container h-[48px] rounded-lg font-product-title text-product-title hover:bg-tertiary hover:text-on-tertiary transition-colors shadow-md mt-stack-sm flex justify-center items-center gap-stack-sm">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+                        Place Order
+                    </button>
+<p class="text-center text-label-caps font-label-caps text-on-surface-variant mt-2">
+                        By placing your order, you agree to our Terms &amp; Privacy Policy.
+                    </p>
+<!-- Trust Indicators -->
+<div class="bg-surface-container-low rounded-lg p-stack-sm mt-stack-sm flex flex-col gap-stack-sm border border-outline-variant/50">
+<div class="flex items-start gap-stack-sm text-primary">
+<span class="material-symbols-outlined">shield_person</span>
+<div>
+<p class="text-product-title font-product-title">Buyer Protection</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Full refund if you don't receive your order.</p>
+</div>
+</div>
+<div class="flex items-start gap-stack-sm text-primary">
+<span class="material-symbols-outlined">verified_user</span>
+<div>
+<p class="text-product-title font-product-title">Secure Payment</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Industry standard 256-bit encryption.</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Minimal Footer for Checkout Flow -->
+<footer class="border-t border-outline-variant bg-surface mt-auto py-stack-lg">
+<div class="max-w-grid-max-width mx-auto px-gutter-desktop flex flex-col md:flex-row justify-between items-center gap-stack-md text-body-sm font-body-sm text-on-surface-variant">
+<p>© 2024 Commerce Marketplace. Secure &amp; Trusted Shopping.</p>
+<div class="flex gap-stack-lg">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors flex items-center gap-stack-xs" href="#">
+<span class="material-symbols-outlined text-[16px]">help</span> Help Center
+                </a>
+</div>
+</div>
+</footer>
+<style>
+        /* Custom scrollbar for order summary items if it gets too long */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #c3c6d7; /* outline-variant */
+            border-radius: 4px;
+        }
+    </style>
+</body></html>

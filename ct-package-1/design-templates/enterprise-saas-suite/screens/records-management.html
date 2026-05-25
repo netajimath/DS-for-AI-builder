@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Records List - Enterprise Core</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-surface": "#131b2e",
+                    "inverse-surface": "#283044",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary": "#0051d5",
+                    "inverse-on-surface": "#eef0ff",
+                    "primary-fixed": "#e2dfff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "tertiary-fixed-dim": "#80d5cb",
+                    "surface-container": "#eaedff",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "tertiary-container": "#006c64",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary-fixed": "#00174b",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#0f0069",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "background": "#faf8ff",
+                    "primary-container": "#4f46e5",
+                    "surface": "#faf8ff",
+                    "surface-container-high": "#e2e7ff",
+                    "primary": "#3525cd",
+                    "surface-variant": "#dae2fd",
+                    "outline": "#777587",
+                    "on-background": "#131b2e",
+                    "on-tertiary-fixed": "#00201d",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#fefcff",
+                    "tertiary-fixed": "#9cf2e8",
+                    "surface-tint": "#4d44e3",
+                    "surface-container-highest": "#dae2fd",
+                    "secondary-container": "#316bf3",
+                    "on-surface-variant": "#464555",
+                    "on-primary-container": "#dad7ff",
+                    "tertiary": "#00524c",
+                    "outline-variant": "#c7c4d8",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "inverse-primary": "#c3c0ff",
+                    "on-tertiary-container": "#94eae0",
+                    "surface-dim": "#d2d9f4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "page-padding-desktop": "32px",
+                    "page-padding-mobile": "16px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "badge-sm": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "body-base": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "body-sm": [
+                            "13px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "badge-sm": [
+                            "11px",
+                            {
+                                    "lineHeight": "14px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display-lg": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-base": [
+                            "14px",
+                            {
+                                    "lineHeight": "22px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-base min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col p-md bg-surface-container-lowest w-64 border-r border-outline-variant z-20 hidden md:flex">
+<div class="flex items-center gap-3 mb-xl">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">api</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">Enterprise Core</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global Operations</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-sm">
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 rounded-lg hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 rounded-lg hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">factory</span>
+<span class="font-label-md text-label-md">Operations</span>
+</a>
+<a class="bg-primary-container text-on-primary-container font-bold rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-[0.99] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined fill">database</span>
+<span class="font-label-md text-label-md">Records</span>
+</a>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 rounded-lg hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 rounded-lg hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 rounded-lg hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-sm pt-md border-t border-outline-variant">
+<button class="w-full bg-surface-container-high text-primary font-label-md text-label-md rounded-lg py-2 flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+                Support Portal
+            </button>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 rounded-lg hover:bg-surface-container-high transition-colors duration-200 mt-2" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="text-on-surface-variant font-medium px-4 py-2 flex items-center gap-3 rounded-lg hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Log Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-page-padding-desktop w-full bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant sticky top-0 z-10">
+<div class="flex items-center gap-md w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-[10px] border border-outline-variant bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container font-body-sm text-body-sm text-on-surface outline-none transition-all" placeholder="Search records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary-container outline-none">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary-container outline-none">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary-container outline-none">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<img alt="User profile" class="w-10 h-10 rounded-full border border-outline-variant object-cover cursor-pointer" data-alt="A professional headshot of a confident executive against a clean, modern gray background. High-key lighting highlighting sharp features, conveying trust and corporate professionalism. Used as a user profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMWxWwW_A1jHQvJ3lDn9TCrzjxJ_k-prgsEX7b4bjUfdnxhmu9B8fd3HjwLltLp4in6H__GlJUPC686Nbmby-W-Ip2Zg8w1BsShwllWrehakx1apNUoTOPjjxVCRqO2jGI9a0wy_tlI4VlPQhmK07SYoMa2vt2fSIZq9gUO5sZjulvXImJs7ONWTQdU9IPn7qlJIdG76X2ZJ0NSevr3sIlp9sTPyto4g9obWY6hIH57dtkHjjFE312r81wOvZaOjddi3YrdLWNaaUW"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-page-padding-desktop overflow-auto">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Infrastructure Nodes</h2>
+<p class="font-body-base text-body-base text-on-surface-variant">Manage and monitor core system records and deployments.</p>
+</div>
+<button class="bg-gradient-to-r from-primary to-secondary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg flex items-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                    New Record
+                </button>
+</div>
+<!-- Filters Bar -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 mb-lg flex justify-between items-center gap-4">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-64">
+<label class="font-label-md text-label-md text-on-surface-variant absolute -top-2 left-2 bg-surface-container-lowest px-1">Filter by ID</label>
+<input class="w-full h-11 px-4 rounded-[10px] border border-outline-variant bg-transparent focus:border-primary focus:ring-2 focus:ring-primary-container font-body-sm text-body-sm outline-none" placeholder="e.g. ND-1024" type="text"/>
+</div>
+<div class="relative w-48">
+<label class="font-label-md text-label-md text-on-surface-variant absolute -top-2 left-2 bg-surface-container-lowest px-1">Status</label>
+<select class="w-full h-11 px-4 rounded-[10px] border border-outline-variant bg-transparent focus:border-primary focus:ring-2 focus:ring-primary-container font-body-sm text-body-sm outline-none appearance-none cursor-pointer">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Warning</option>
+<option>Critical</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+<div class="relative w-48">
+<label class="font-label-md text-label-md text-on-surface-variant absolute -top-2 left-2 bg-surface-container-lowest px-1">Region</label>
+<select class="w-full h-11 px-4 rounded-[10px] border border-outline-variant bg-transparent focus:border-primary focus:ring-2 focus:ring-primary-container font-body-sm text-body-sm outline-none appearance-none cursor-pointer">
+<option>Global (All)</option>
+<option>US-East</option>
+<option>EU-Central</option>
+<option>AP-South</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold w-12">
+<input class="rounded border-outline-variant text-primary focus:ring-primary-container" type="checkbox"/>
+</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold cursor-pointer hover:text-on-surface">
+                                    Node ID <span class="material-symbols-outlined text-[16px] align-middle">arrow_downward</span>
+</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold">Name</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold">Owner</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold">Region</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold">Status</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold cursor-pointer hover:text-on-surface">
+                                    Last Updated <span class="material-symbols-outlined text-[16px] align-middle opacity-0 hover:opacity-100">swap_vert</span>
+</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4">
+<input class="rounded border-outline-variant text-primary focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface">ND-1024</td>
+<td class="py-4 px-4 text-on-surface-variant">Core-DB-Primary</td>
+<td class="py-4 px-4 text-on-surface-variant">Data Platform Team</td>
+<td class="py-4 px-4 text-on-surface-variant">US-East</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full font-badge-sm text-badge-sm bg-[#16A34A]/10 text-[#16A34A]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#16A34A] mr-1.5"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">2 mins ago</td>
+<td class="py-4 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4">
+<input class="rounded border-outline-variant text-primary focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface">ND-1025</td>
+<td class="py-4 px-4 text-on-surface-variant">Cache-Layer-01</td>
+<td class="py-4 px-4 text-on-surface-variant">Performance Ops</td>
+<td class="py-4 px-4 text-on-surface-variant">EU-Central</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full font-badge-sm text-badge-sm bg-[#F59E0B]/10 text-[#F59E0B]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B] mr-1.5"></span>
+                                        Warning
+                                    </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">15 mins ago</td>
+<td class="py-4 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4">
+<input class="rounded border-outline-variant text-primary focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface">ND-1026</td>
+<td class="py-4 px-4 text-on-surface-variant">Auth-Gateway-West</td>
+<td class="py-4 px-4 text-on-surface-variant">Security Team</td>
+<td class="py-4 px-4 text-on-surface-variant">US-West</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full font-badge-sm text-badge-sm bg-[#DC2626]/10 text-[#DC2626]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#DC2626] mr-1.5"></span>
+                                        Critical
+                                    </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">1 hour ago</td>
+<td class="py-4 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4">
+<input class="rounded border-outline-variant text-primary focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface">ND-1027</td>
+<td class="py-4 px-4 text-on-surface-variant">Analytics-Worker-A</td>
+<td class="py-4 px-4 text-on-surface-variant">Data Platform Team</td>
+<td class="py-4 px-4 text-on-surface-variant">AP-South</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full font-badge-sm text-badge-sm bg-[#16A34A]/10 text-[#16A34A]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#16A34A] mr-1.5"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">3 hours ago</td>
+<td class="py-4 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="border-t border-outline-variant px-4 py-3 flex items-center justify-between bg-surface-container-lowest">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Showing <span class="font-medium text-on-surface">1</span> to <span class="font-medium text-on-surface">4</span> of <span class="font-medium text-on-surface">97</span> results
+                    </p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 border border-outline-variant rounded-md text-on-surface-variant hover:bg-surface-variant disabled:opacity-50 font-body-sm text-body-sm transition-colors" disabled="">Previous</button>
+<button class="px-3 py-1 border border-outline-variant rounded-md text-on-surface-variant hover:bg-surface-variant font-body-sm text-body-sm transition-colors">Next</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

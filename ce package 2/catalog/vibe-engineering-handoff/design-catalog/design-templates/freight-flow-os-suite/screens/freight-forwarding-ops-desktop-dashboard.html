@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Logistics Ops Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e6e8ea",
+                        "primary-container": "#131b2e",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary-fixed": "#001551",
+                        "surface-container-low": "#f2f4f6",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#4069f2",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed": "#271901",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "primary-fixed": "#dae2fd",
+                        "outline": "#76777d",
+                        "surface-container": "#eceef0",
+                        "inverse-primary": "#bec6e0",
+                        "on-secondary-container": "#fffbff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#0039b5",
+                        "tertiary-container": "#271901",
+                        "background": "#f7f9fb",
+                        "on-surface-variant": "#45464d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#98805d",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#fcdeb5",
+                        "secondary": "#1d4ed8",
+                        "on-primary-fixed": "#131b2e",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary": "#000000",
+                        "on-surface": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "margin-desktop": "24px",
+                        "gutter": "16px",
+                        "stack-lg": "24px",
+                        "margin-mobile": "16px",
+                        "stack-md": "12px",
+                        "rhythm": "8px",
+                        "stack-sm": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "technical-mono": ["JetBrains Mono"],
+                        "display-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "technical-mono": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "display-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="bg-primary-container border-r border-outline-variant h-screen w-64 fixed left-0 top-0 flex flex-col h-full py-stack-lg z-50">
+<div class="px-gutter mb-stack-lg flex items-center gap-rhythm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-display-md text-display-md font-bold">
+                L
+            </div>
+<div>
+<h1 class="text-on-secondary-container font-headline-sm text-headline-sm font-bold">Logistics Ops</h1>
+<p class="text-on-primary-container font-label-caps text-label-caps">Global Desk</p>
+</div>
+</div>
+<div class="px-gutter mb-stack-md">
+<button class="w-full bg-secondary text-on-secondary font-label-caps text-label-caps py-rhythm rounded-lg flex items-center justify-center gap-base hover:bg-secondary/90 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Shipment
+            </button>
+</div>
+<ul class="flex-1 overflow-y-auto px-base space-y-base">
+<li>
+<a class="bg-secondary-container text-on-secondary-container font-semibold rounded-lg mx-2 flex items-center gap-rhythm px-3 py-2 scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px] icon-fill">dashboard</span>
+<span class="font-body-md text-body-md">Overview</span>
+</a>
+</li>
+<li>
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">pending_actions</span>
+<span class="font-body-md text-body-md">Queue</span>
+</a>
+</li>
+<li>
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">timeline</span>
+<span class="font-body-md text-body-md">Map/Timeline</span>
+</a>
+</li>
+<li>
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-body-md text-body-md">Shipments</span>
+</a>
+</li>
+<li>
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+<span class="font-body-md text-body-md">Customs</span>
+</a>
+</li>
+<li>
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">query_stats</span>
+<span class="font-body-md text-body-md">Carrier Performance</span>
+</a>
+</li>
+<li>
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="font-body-md text-body-md">Documents</span>
+</a>
+</li>
+<li>
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="font-body-md text-body-md">Invoices</span>
+</a>
+</li>
+<li>
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">route</span>
+<span class="font-body-md text-body-md">Routes</span>
+</a>
+</li>
+<li>
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-body-md text-body-md">SLA Risk</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto px-base border-t border-outline-variant/20 pt-rhythm">
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="text-on-primary-container hover:text-on-secondary-container hover:bg-on-primary-container/10 transition-colors flex items-center gap-rhythm px-3 py-2 rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col ml-64 min-w-0">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-outline-variant shadow-sm docked full-width top-0 sticky z-40 flex justify-between items-center h-12 px-margin-desktop">
+<div class="flex items-center gap-stack-lg">
+<div class="font-headline-sm text-headline-sm font-bold text-primary">
+                    Velocity Forwarding
+                </div>
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="pl-8 pr-3 py-1 bg-surface-container rounded-[10px] border border-outline-variant focus:border-secondary focus:ring-0 font-body-sm text-body-sm w-64 placeholder:text-on-surface-variant" placeholder="Search ID, Container..." type="text"/>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-stack-md h-full">
+<a class="text-on-surface-variant font-label-caps text-label-caps h-full flex items-center hover:text-secondary transition-colors opacity-80 transition-opacity px-2" href="#">Live Tracking</a>
+<a class="text-secondary border-b-2 border-secondary pb-base font-label-caps text-label-caps h-full flex items-center px-2" href="#">Urgent Clearance</a>
+</nav>
+<div class="flex items-center gap-rhythm">
+<button class="bg-secondary text-on-secondary font-label-caps text-label-caps px-3 py-1.5 rounded-[10px] hover:bg-secondary/90 transition-colors">Release Hold</button>
+<button class="bg-surface border border-secondary text-secondary font-label-caps text-label-caps px-3 py-1.5 rounded-[10px] hover:bg-surface-variant transition-colors">Export Manifest</button>
+<div class="flex items-center gap-base ml-2 border-l border-outline-variant pl-2">
+<button class="text-on-surface-variant hover:text-primary p-1 rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary p-1 rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary p-1 rounded-full hover:bg-surface-variant transition-colors">
+<img alt="User Avatar" class="w-6 h-6 rounded-full" data-alt="A small circular avatar image showing a professional headshot of a business person. The lighting is clean and bright, suitable for a corporate logistics application. The background is subtle, keeping focus on the face. The overall mood is competent and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY2iV5E6zllu65RUlLsyr88t2ZRlxFb2eUl4_2S8Lh-GMltMF5ku-PXd0vgutZ928BFuqMdS_OgGff9rEpqUW9UHPIlpbaa2jJAJqEnE1hkvH47GbZNMin3EVhaHFh9lqjC2QuBSt2d0psEheeLw0qnLJIoRWO-70-OHVpf4UjFeVFBqkx83bTzlNSb8I_r2onO7SHrk9uZHKVWuchu_JodnW4BAPYk113fwnFwpTVO9cCkvrUXjmHL3bZpefbTn9PhhdP973LrnaL"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-margin-desktop overflow-x-hidden flex flex-col gap-stack-lg bg-surface">
+<!-- Summary Band (Bento-ish) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant p-stack-md flex flex-col justify-between h-32 relative overflow-hidden group hover:shadow-[0_4px_6px_-1px_rgba(15,23,42,0.1)] transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-caps text-label-caps">Total Shipments</span>
+<span class="material-symbols-outlined text-outline text-[20px]">inventory_2</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-primary">1,248</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">trending_up</span> +12% this week
+                        </div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-secondary-container to-secondary"></div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant p-stack-md flex flex-col justify-between h-32 relative overflow-hidden group hover:shadow-[0_4px_6px_-1px_rgba(15,23,42,0.1)] transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-caps text-label-caps">Active Customs Holds</span>
+<span class="material-symbols-outlined text-error text-[20px]">gavel</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-error">24</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="text-error font-medium">3 Critical</span> requiring action
+                        </div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-error-container to-error"></div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant p-stack-md flex flex-col justify-between h-32 relative overflow-hidden group hover:shadow-[0_4px_6px_-1px_rgba(15,23,42,0.1)] transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-caps text-label-caps">Carrier Performance Avg</span>
+<span class="material-symbols-outlined text-outline text-[20px]">query_stats</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-primary">94.2%</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">trending_flat</span> Stable trend
+                        </div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-outline-variant to-outline"></div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant p-stack-md flex flex-col justify-between h-32 relative overflow-hidden group hover:shadow-[0_4px_6px_-1px_rgba(15,23,42,0.1)] transition-shadow bg-error-container/20 border-error/30">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-caps text-label-caps">SLA Risk Count</span>
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-error">8</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-1">
+                            &lt; 24h to breach
+                        </div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-error/50 to-error"></div>
+</div>
+</div>
+<!-- Main Content Area: Tracking & Actionable Lists -->
+<div class="flex flex-col lg:flex-row gap-gutter flex-1 min-h-[500px]">
+<!-- Center Panel: Shipment Tracking List -->
+<div class="flex-1 bg-surface-container-lowest rounded-[16px] border border-outline-variant flex flex-col overflow-hidden">
+<div class="bg-[#F1F5F9] p-stack-md border-b border-outline-variant flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Active Shipments</h2>
+<div class="flex gap-rhythm">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[20px]">filter_list</span></button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</div>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface border-b border-outline-variant">
+<th class="py-2 px-stack-md font-label-caps text-label-caps text-on-surface-variant font-medium sticky top-0 bg-surface z-10">ID</th>
+<th class="py-2 px-stack-md font-label-caps text-label-caps text-on-surface-variant font-medium sticky top-0 bg-surface z-10">Status</th>
+<th class="py-2 px-stack-md font-label-caps text-label-caps text-on-surface-variant font-medium sticky top-0 bg-surface z-10">Route</th>
+<th class="py-2 px-stack-md font-label-caps text-label-caps text-on-surface-variant font-medium sticky top-0 bg-surface z-10">ETA</th>
+<th class="py-2 px-stack-md font-label-caps text-label-caps text-on-surface-variant font-medium sticky top-0 bg-surface z-10">Carrier</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="h-[48px] hover:bg-surface-container-low transition-colors cursor-pointer group" onclick="toggleDrawer(true)">
+<td class="px-stack-md font-technical-mono text-technical-mono text-primary group-hover:text-secondary transition-colors">FR-90231</td>
+<td class="px-stack-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-secondary-container/10 text-secondary-container font-label-caps text-label-caps text-[10px]">IN TRANSIT</span>
+</td>
+<td class="px-stack-md font-body-sm text-body-sm text-on-surface">Shanghai → Los Angeles</td>
+<td class="px-stack-md font-technical-mono text-technical-mono text-on-surface">Oct 24, 08:00</td>
+<td class="px-stack-md font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">directions_boat</span> Maersk</td>
+</tr>
+<!-- Row 2 -->
+<tr class="h-[48px] hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-stack-md font-technical-mono text-technical-mono text-primary group-hover:text-secondary transition-colors">FR-90232</td>
+<td class="px-stack-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-error-container/20 text-error font-label-caps text-label-caps text-[10px]">CUSTOMS HOLD</span>
+</td>
+<td class="px-stack-md font-body-sm text-body-sm text-on-surface">Rotterdam → New York</td>
+<td class="px-stack-md font-technical-mono text-technical-mono text-error">Delayed</td>
+<td class="px-stack-md font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">directions_boat</span> MSC</td>
+</tr>
+<!-- Row 3 -->
+<tr class="h-[48px] hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-stack-md font-technical-mono text-technical-mono text-primary group-hover:text-secondary transition-colors">AW-44109</td>
+<td class="px-stack-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-secondary-container/10 text-secondary-container font-label-caps text-label-caps text-[10px]">DEPARTED</span>
+</td>
+<td class="px-stack-md font-body-sm text-body-sm text-on-surface">Frankfurt → Chicago</td>
+<td class="px-stack-md font-technical-mono text-technical-mono text-on-surface">Oct 22, 14:30</td>
+<td class="px-stack-md font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">flight</span> Lufthansa Cargo</td>
+</tr>
+<!-- Row 4 -->
+<tr class="h-[48px] hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-stack-md font-technical-mono text-technical-mono text-primary group-hover:text-secondary transition-colors">FR-90235</td>
+<td class="px-stack-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-outline-variant/30 text-on-surface-variant font-label-caps text-label-caps text-[10px]">DISCHARGED</span>
+</td>
+<td class="px-stack-md font-body-sm text-body-sm text-on-surface">Shenzhen → Seattle</td>
+<td class="px-stack-md font-technical-mono text-technical-mono text-on-surface">Oct 21, 09:15</td>
+<td class="px-stack-md font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">directions_boat</span> COSCO</td>
+</tr>
+<!-- Row 5 -->
+<tr class="h-[48px] hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-stack-md font-technical-mono text-technical-mono text-primary group-hover:text-secondary transition-colors">TR-1102</td>
+<td class="px-stack-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-secondary-container/10 text-secondary-container font-label-caps text-label-caps text-[10px]">IN TRANSIT</span>
+</td>
+<td class="px-stack-md font-body-sm text-body-sm text-on-surface">Dallas → Monterrey</td>
+<td class="px-stack-md font-technical-mono text-technical-mono text-on-surface">Oct 23, 18:00</td>
+<td class="px-stack-md font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">local_shipping</span> JB Hunt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Sidebar: Action Modules -->
+<div class="w-full lg:w-80 flex flex-col gap-gutter">
+<!-- Customs Holds -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant overflow-hidden flex flex-col">
+<div class="bg-[#F1F5F9] p-rhythm border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-error">gavel</span> Customs Holds
+                            </h3>
+<span class="bg-error text-on-error rounded-full px-1.5 py-0.5 text-[10px] font-bold">3</span>
+</div>
+<div class="p-rhythm flex flex-col gap-rhythm overflow-auto max-h-[250px]">
+<!-- Hold Item 1 -->
+<div class="bg-surface rounded-lg border border-outline-variant p-rhythm">
+<div class="flex justify-between items-start mb-1">
+<span class="font-technical-mono text-technical-mono text-primary">FR-90232</span>
+<span class="text-[10px] text-error font-medium">Doc Missing</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mb-2 truncate">Commercial Invoice req.</div>
+<div class="flex gap-1">
+<button class="flex-1 bg-surface border border-secondary text-secondary font-label-caps text-label-caps py-1 rounded-[4px] text-[10px] hover:bg-surface-variant transition-colors">Req Info</button>
+</div>
+</div>
+<!-- Hold Item 2 -->
+<div class="bg-surface rounded-lg border border-outline-variant p-rhythm">
+<div class="flex justify-between items-start mb-1">
+<span class="font-technical-mono text-technical-mono text-primary">AW-8821</span>
+<span class="text-[10px] text-error font-medium">Exam</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mb-2 truncate">Random X-Ray scan</div>
+<div class="flex gap-1">
+<button class="flex-1 bg-secondary text-on-secondary font-label-caps text-label-caps py-1 rounded-[4px] text-[10px] hover:bg-secondary/90 transition-colors">Release</button>
+</div>
+</div>
+</div>
+</div>
+<!-- SLA Risk -->
+<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant overflow-hidden flex flex-col border-l-4 border-l-error">
+<div class="bg-[#F1F5F9] p-rhythm border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-error">warning</span> SLA Risk
+                            </h3>
+</div>
+<div class="p-rhythm flex flex-col gap-rhythm">
+<!-- Risk Item 1 -->
+<div class="flex items-center justify-between p-2 rounded hover:bg-surface-variant transition-colors cursor-pointer border border-transparent hover:border-outline-variant">
+<div>
+<div class="font-technical-mono text-technical-mono text-primary">FR-90118</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Last Free Day</div>
+</div>
+<div class="text-right flex flex-col items-end">
+<span class="text-error font-technical-mono text-technical-mono font-bold bg-error-container/30 px-1 rounded">04:12:00</span>
+</div>
+</div>
+<!-- Risk Item 2 -->
+<div class="flex items-center justify-between p-2 rounded hover:bg-surface-variant transition-colors cursor-pointer border border-transparent hover:border-outline-variant">
+<div>
+<div class="font-technical-mono text-technical-mono text-primary">AW-44101</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Delivery Comm.</div>
+</div>
+<div class="text-right flex flex-col items-end">
+<span class="text-[#b45309] font-technical-mono text-technical-mono font-bold bg-[#fef3c7] px-1 rounded">11:45:00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Detail Drawer Overlay (Hidden by default) -->
+<div class="fixed inset-0 bg-primary-container/20 backdrop-blur-sm z-50 hidden" id="detailDrawerOverlay" onclick="toggleDrawer(false)"></div>
+<!-- Detail Drawer -->
+<div class="fixed right-0 top-0 h-full w-[400px] bg-surface-container-lowest shadow-[-8px_0_24px_-4px_rgba(15,23,42,0.1)] z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col rounded-l-[20px] border-l border-outline-variant" id="detailDrawer">
+<!-- Drawer Header -->
+<div class="bg-[#F1F5F9] p-stack-md border-b border-outline-variant flex justify-between items-start rounded-tl-[20px]">
+<div>
+<div class="font-technical-mono text-technical-mono text-on-surface-variant mb-1">SHIPMENT ID</div>
+<h2 class="font-display-md text-display-md font-bold text-primary">FR-90231</h2>
+<span class="inline-flex items-center px-2 py-0.5 mt-1 rounded-[4px] bg-secondary-container/10 text-secondary-container font-label-caps text-label-caps text-[10px]">IN TRANSIT</span>
+</div>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-variant transition-colors" onclick="toggleDrawer(false)">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Drawer Content -->
+<div class="flex-1 overflow-y-auto p-stack-md space-y-stack-lg">
+<!-- Route Info -->
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-rhythm">ROUTE DETAILS</h3>
+<div class="bg-surface rounded-[10px] border border-outline-variant p-rhythm">
+<div class="flex items-center justify-between mb-2">
+<div class="font-body-sm text-body-sm text-on-surface">Shanghai (CNSHA)</div>
+<span class="material-symbols-outlined text-outline text-[16px]">arrow_right_alt</span>
+<div class="font-body-sm text-body-sm text-on-surface">Los Angeles (USLAX)</div>
+</div>
+<div class="h-24 bg-surface-variant rounded mt-2 relative overflow-hidden" data-location="Pacific Ocean Route Map" style="">
+<!-- Placeholder for map visualization -->
+<div class="absolute inset-0 bg-gradient-to-r from-surface-variant to-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[32px]">map</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline -->
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-rhythm">TRACKING HISTORY</h3>
+<div class="relative border-l border-outline-variant ml-2 space-y-4 py-2">
+<!-- Event 1 (Current) -->
+<div class="relative pl-4">
+<div class="absolute w-3 h-3 bg-secondary rounded-full -left-[6.5px] top-1 border-2 border-surface-container-lowest"></div>
+<div class="font-body-sm text-body-sm font-semibold text-primary">Vessel Departed</div>
+<div class="font-technical-mono text-technical-mono text-on-surface-variant text-[10px]">Oct 15, 14:00 • Shanghai</div>
+</div>
+<!-- Event 2 -->
+<div class="relative pl-4">
+<div class="absolute w-2 h-2 bg-outline rounded-full -left-[4.5px] top-1.5"></div>
+<div class="font-body-sm text-body-sm text-on-surface">Gate In</div>
+<div class="font-technical-mono text-technical-mono text-on-surface-variant text-[10px]">Oct 12, 09:30 • CNSHA Terminal</div>
+</div>
+<!-- Event 3 -->
+<div class="relative pl-4">
+<div class="absolute w-2 h-2 bg-outline rounded-full -left-[4.5px] top-1.5"></div>
+<div class="font-body-sm text-body-sm text-on-surface">Empty Container Picked Up</div>
+<div class="font-technical-mono text-technical-mono text-on-surface-variant text-[10px]">Oct 10, 11:15 • Depot A</div>
+</div>
+</div>
+</div>
+<!-- Documents -->
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-rhythm">DOCUMENTS</h3>
+<div class="space-y-rhythm">
+<div class="flex items-center justify-between p-2 border border-outline-variant rounded-[10px] hover:bg-surface-variant transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">description</span>
+<span class="font-body-sm text-body-sm text-primary">Master Bill of Lading</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">download</span>
+</div>
+<div class="flex items-center justify-between p-2 border border-outline-variant rounded-[10px] hover:bg-surface-variant transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">receipt</span>
+<span class="font-body-sm text-body-sm text-primary">Commercial Invoice</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">download</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer (Sticky Actions) -->
+<div class="p-stack-md border-t border-outline-variant bg-surface flex gap-rhythm">
+<button class="flex-1 bg-surface border border-secondary text-secondary font-label-caps text-label-caps py-2 rounded-[10px] hover:bg-surface-variant transition-colors">Update Status</button>
+<button class="flex-1 bg-secondary text-on-secondary font-label-caps text-label-caps py-2 rounded-[10px] hover:bg-secondary/90 transition-colors">Contact Carrier</button>
+</div>
+</div>
+<!-- Script for Drawer interaction -->
+<script>
+        function toggleDrawer(show) {
+            const drawer = document.getElementById('detailDrawer');
+            const overlay = document.getElementById('detailDrawerOverlay');
+            
+            if (show) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+    </script>
+</body></html>

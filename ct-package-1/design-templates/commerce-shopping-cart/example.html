@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Commerce Marketplace - Shopping Cart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#eaddff",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-container": "#ffece5",
+                        "on-secondary-fixed": "#25005a",
+                        "outline-variant": "#c3c6d7",
+                        "tertiary-fixed": "#ffdbca",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#8a4cfc",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#b54e00",
+                        "surface-container-high": "#e2e7ff",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-surface-variant": "#434655",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "primary-container": "#2563eb",
+                        "on-primary-fixed": "#00174b",
+                        "surface-variant": "#dae2fd",
+                        "on-background": "#131b2e",
+                        "surface-dim": "#d2d9f4",
+                        "background": "#faf8ff",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "surface": "#faf8ff",
+                        "secondary": "#712ae2",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container": "#eaedff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-primary-container": "#eeefff",
+                        "on-surface": "#131b2e",
+                        "tertiary": "#8e3c00",
+                        "inverse-surface": "#283044",
+                        "outline": "#737686"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-tablet": "20px",
+                        "stack-sm": "8px",
+                        "stack-xl": "40px",
+                        "stack-xs": "4px",
+                        "stack-lg": "24px",
+                        "margin-mobile": "16px",
+                        "gutter-desktop": "24px",
+                        "grid-max-width": "1440px",
+                        "stack-md": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "product-title": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "page-title": ["Plus Jakarta Sans"],
+                        "hero-title": ["Plus Jakarta Sans"],
+                        "hero-title-mobile": ["Plus Jakarta Sans"],
+                        "section-title": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "code-sm": ["IBM Plex Mono"]
+                    },
+                    "fontSize": {
+                        "product-title": ["15px", { "lineHeight": "22px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "page-title": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "hero-title-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "section-title": ["22px", { "lineHeight": "30px", "fontWeight": "650" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "code-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+    
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="docked full-width top-0 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none z-50">
+<div class="flex justify-between items-center w-full px-gutter-desktop max-w-grid-max-width mx-auto h-[64px]">
+<div class="flex items-center gap-stack-lg">
+<a class="text-page-title font-page-title font-extrabold text-primary dark:text-inverse-primary" href="#">Commerce Marketplace</a>
+<div class="hidden md:flex gap-stack-lg ml-stack-xl">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary text-label-caps font-label-caps" href="#">Categories</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary text-label-caps font-label-caps" href="#">Deals</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary text-label-caps font-label-caps" href="#">What's New</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary text-label-caps font-label-caps" href="#">Sell</a>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">location_on</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="flex items-center gap-2 text-primary dark:text-inverse-primary border-b-2 border-primary pb-1 font-bold">
+<span class="material-symbols-outlined" data-weight="fill">shopping_cart</span>
+<span class="text-label-caps font-label-caps">Cart</span>
+</button>
+<button class="ml-stack-md px-4 py-2 bg-primary text-on-primary rounded font-label-caps text-label-caps hover:bg-primary-container transition-colors">Seller Hub</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow w-full px-gutter-desktop max-w-grid-max-width mx-auto py-stack-xl">
+<header class="mb-stack-lg">
+<h1 class="text-hero-title font-hero-title">Your Cart</h1>
+<p class="text-on-surface-variant text-body-md font-body-md mt-stack-xs">3 items total</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg lg:gap-gutter-desktop">
+<!-- Cart Items Area -->
+<div class="lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Seller Group 1 -->
+<section class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="bg-surface-container-low px-stack-md py-stack-sm border-b border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-weight="fill">verified</span>
+<h2 class="text-product-title font-product-title">Shipped from TechNest India</h2>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-md">
+<!-- Item 1 -->
+<div class="flex flex-col sm:flex-row gap-stack-md py-stack-sm">
+<div class="w-full sm:w-[120px] h-[120px] flex-shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden relative">
+<img alt="Premium noise cancelling headphones" class="w-full h-full object-cover" data-alt="A high-quality product photograph of sleek, modern wireless noise-cancelling headphones resting on a pristine white surface. The lighting is soft and studio-quality, highlighting the metallic accents and matte black finish of the earcups. The composition is clean, centered, and embodies a minimalist, premium corporate tech aesthetic suitable for a high-end marketplace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTh3QVh56K-fG8t44_Af0JldCapzz-1yre8gzoJb4eJdfT6zs1ktwARMjmiSqvhbh-vc3RJV-oihJ0c7IZ-Yl0xiRDHMVguEhEPE0ca_PT-jCTZlI6oa-MfYVa-e1qmjv06k4WOjH6va1LbJAuSGb5z8gMvLkswdnSXMsOHA91JU-frbPMiMaSf2_Oh26DD9GE0jRWqghSHhDpp8e9U3CB9-Y56ETt2sh-P8DC5v8c2CmSIBMVkR17kxziSy_MAnHpvySOjWxpQQ"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-product-title font-product-title line-clamp-2">AuraPro Noise Cancelling Wireless Headphones - Midnight Black</h3>
+<p class="text-tertiary-container font-bold text-section-title font-section-title">$249.99</p>
+</div>
+<p class="text-on-surface-variant text-body-sm font-body-sm mt-stack-xs">Variant: Black / Over-Ear</p>
+<p class="text-primary text-body-sm font-body-sm mt-stack-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+                                        Delivery by Thu, Oct 26
+                                    </p>
+</div>
+<div class="flex justify-between items-end mt-stack-md">
+<div class="flex items-center border border-outline-variant rounded">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">remove</span></button>
+<span class="px-4 text-product-title font-product-title">1</span>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">add</span></button>
+</div>
+<div class="flex gap-stack-sm">
+<button class="text-on-surface-variant hover:text-primary text-label-caps font-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">favorite_border</span> Save
+                                        </button>
+<button class="text-error hover:text-on-error-container text-label-caps font-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">delete</span> Remove
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Seller Group 2 -->
+<section class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="bg-surface-container-low px-stack-md py-stack-sm border-b border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-weight="fill">storefront</span>
+<h2 class="text-product-title font-product-title">Shipped from FitStreet</h2>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-md">
+<!-- Item 2 -->
+<div class="flex flex-col sm:flex-row gap-stack-md py-stack-sm border-b border-outline-variant border-dashed pb-stack-md">
+<div class="w-full sm:w-[120px] h-[120px] flex-shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden relative">
+<img alt="Running shoes" class="w-full h-full object-cover" data-alt="A clean, studio-lit photograph of a pair of bright blue running shoes with neon orange accents. They are angled slightly towards the camera, sitting on an infinite white seamless background. The image is crisp, vibrant, and optimized for an e-commerce product listing, emphasizing the modern design and athletic appeal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOzkoNyOO0WKrskcwuifch64qTtWwHnMX4KIH5CbpHsyU-zl1FW1jXvIzta335tR-BVgAFDrZhsGNjexKONfE-YbmS47xOR_qcKPslniYeMeZY4Z1q7LDNE6SNXT-MpZMgq8EZ7AJDyNwwlnMD6CFPG7Lad9ltG2IQ86n5msSLCgYRUmeYk2QVucfAQxdq6CIDMZ2t9Q348IY7qy74ZdXj3SLttQhpJW5FR5_SIqiKHQSu1cofH0nYFEoyvKNzm7YF_y7LkT2Bmg"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-product-title font-product-title line-clamp-2">Velocity Elite Running Shoes - Men's</h3>
+<p class="text-tertiary-container font-bold text-section-title font-section-title">$129.50</p>
+</div>
+<p class="text-on-surface-variant text-body-sm font-body-sm mt-stack-xs">Variant: Size 10 / Cobalt Blue</p>
+<p class="text-primary text-body-sm font-body-sm mt-stack-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+                                        Delivery by Fri, Oct 27
+                                    </p>
+</div>
+<div class="flex justify-between items-end mt-stack-md">
+<div class="flex items-center border border-outline-variant rounded">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">remove</span></button>
+<span class="px-4 text-product-title font-product-title">1</span>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">add</span></button>
+</div>
+<div class="flex gap-stack-sm">
+<button class="text-on-surface-variant hover:text-primary text-label-caps font-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">favorite_border</span> Save
+                                        </button>
+<button class="text-error hover:text-on-error-container text-label-caps font-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">delete</span> Remove
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex flex-col sm:flex-row gap-stack-md py-stack-sm">
+<div class="w-full sm:w-[120px] h-[120px] flex-shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden relative">
+<img alt="Yoga mat" class="w-full h-full object-cover" data-alt="A minimalist overhead shot of a rolled-up textured yoga mat in a serene teal color. It is placed on a smooth, light-grey studio floor with soft, diffused lighting that highlights the mat's texture. The composition is simple, elegant, and conveys a sense of calm, perfectly suited for a premium lifestyle product page." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC78t922KuHm5IKEzP4lcUDHJvUV2eFP8K8KgQunCbT0lWj0nKFRZ_Lr_UNWeWfNFrqa17_uSnXqErNkoyrRZZ6H99PDXNdwGp4hJmuB19hApkBXYeK07K6R88t9cf72b_aK90r5t50p6lV-lVQDtv_6wHpHLyChicbeqFFUdcTMO3Rb1Sb4bAyfVw_BUkIsNgLNL_xZzq8RyuJX5Ro9zkSAw0jg3T42dgj3raTtQtSraxgzaZoUPE-XlxMDEGKAtpEorrXI_Lr_w"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-product-title font-product-title line-clamp-2">EcoGrip Pro Yoga Mat - 5mm</h3>
+<p class="text-tertiary-container font-bold text-section-title font-section-title">$45.00</p>
+</div>
+<p class="text-on-surface-variant text-body-sm font-body-sm mt-stack-xs">Variant: Teal Green</p>
+<p class="text-primary text-body-sm font-body-sm mt-stack-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+                                        Delivery by Fri, Oct 27
+                                    </p>
+</div>
+<div class="flex justify-between items-end mt-stack-md">
+<div class="flex items-center border border-outline-variant rounded">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">remove</span></button>
+<span class="px-4 text-product-title font-product-title">1</span>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">add</span></button>
+</div>
+<div class="flex gap-stack-sm">
+<button class="text-on-surface-variant hover:text-primary text-label-caps font-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">favorite_border</span> Save
+                                        </button>
+<button class="text-error hover:text-on-error-container text-label-caps font-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">delete</span> Remove
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Order Summary Column -->
+<div class="lg:col-span-4">
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm p-stack-lg sticky top-[88px]">
+<h2 class="text-section-title font-section-title mb-stack-md">Order Summary</h2>
+<div class="flex flex-col gap-stack-sm border-b border-outline-variant pb-stack-md mb-stack-md">
+<div class="flex justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Subtotal (3 items)</span>
+<span>$424.49</span>
+</div>
+<div class="flex justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Estimated Shipping</span>
+<span>$12.50</span>
+</div>
+<div class="flex justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Tax</span>
+<span>Calculated at checkout</span>
+</div>
+</div>
+<div class="mb-stack-md">
+<label class="block text-label-caps font-label-caps text-on-surface-variant mb-stack-xs">Promo Code</label>
+<div class="flex gap-2">
+<input class="flex-grow h-[44px] rounded border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Enter code" type="text"/>
+<button class="px-4 py-2 border border-primary text-primary rounded font-label-caps text-label-caps hover:bg-surface-container-low transition-colors">Apply</button>
+</div>
+</div>
+<div class="flex justify-between items-end mb-stack-lg">
+<span class="text-section-title font-section-title">Total</span>
+<span class="text-hero-title-mobile font-hero-title-mobile text-tertiary-container font-bold">$436.99</span>
+</div>
+<button class="w-full bg-tertiary-container text-on-tertiary hover:bg-tertiary h-[48px] rounded-lg text-product-title font-product-title font-bold transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined">lock</span>
+                        Proceed to Checkout
+                    </button>
+<div class="mt-stack-md flex justify-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]" title="Secure Payment">shield</span>
+<span class="material-symbols-outlined text-[24px]" title="Buyer Protection">verified_user</span>
+<span class="material-symbols-outlined text-[24px]" title="Easy Returns">sync_alt</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-xl px-gutter-desktop grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-stack-lg max-w-grid-max-width mx-auto bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant mt-auto">
+<div class="col-span-2 lg:col-span-1">
+<h2 class="text-product-title font-product-title font-bold text-on-surface mb-stack-sm">Commerce Marketplace</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">© 2024 Commerce Marketplace. Secure &amp; Trusted Shopping.</p>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Seller Registration</a>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Buyer Protection</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Detail - Future of SaaS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "outline": "#777587",
+                "primary-fixed": "#e2dfff",
+                "on-primary": "#ffffff",
+                "surface-dim": "#d8dadc",
+                "on-background": "#191c1e",
+                "surface": "#f7f9fb",
+                "on-error-container": "#93000a",
+                "on-tertiary-fixed": "#00201d",
+                "on-tertiary-fixed-variant": "#00504a",
+                "inverse-on-surface": "#eff1f3",
+                "tertiary": "#00524c",
+                "secondary-container": "#316bf3",
+                "on-error": "#ffffff",
+                "on-secondary-fixed": "#00174b",
+                "surface-container-low": "#f2f4f6",
+                "on-primary-container": "#dad7ff",
+                "primary-container": "#4f46e5",
+                "surface-container-high": "#e6e8ea",
+                "inverse-surface": "#2d3133",
+                "tertiary-fixed-dim": "#80d5cb",
+                "surface-container-highest": "#e0e3e5",
+                "on-surface": "#191c1e",
+                "primary": "#3525cd",
+                "primary-fixed-dim": "#c3c0ff",
+                "secondary-fixed": "#dbe1ff",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#b4c5ff",
+                "on-secondary": "#ffffff",
+                "surface-tint": "#4d44e3",
+                "secondary": "#0051d5",
+                "outline-variant": "#c7c4d8",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed": "#0f0069",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-container": "#94eae0",
+                "error": "#ba1a1a",
+                "on-primary-fixed-variant": "#3323cc",
+                "tertiary-fixed": "#9cf2e8",
+                "background": "#f7f9fb",
+                "on-surface-variant": "#464555",
+                "surface-bright": "#f7f9fb",
+                "on-secondary-fixed-variant": "#003ea8",
+                "tertiary-container": "#006c64",
+                "surface-variant": "#e0e3e5",
+                "on-secondary-container": "#fefcff",
+                "inverse-primary": "#c3c0ff",
+                "surface-container": "#eceef0"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "lg": "24px",
+                "xxl": "48px",
+                "sm": "8px",
+                "margin-mobile": "16px",
+                "md": "16px",
+                "xl": "32px",
+                "gutter": "24px",
+                "xs": "4px",
+                "margin-desktop": "32px",
+                "base": "4px"
+        },
+        "fontFamily": {
+                "numeric-data": ["IBM Plex Mono"],
+                "headline-lg": ["Inter"],
+                "display-lg": ["Inter"],
+                "headline-sm": ["Inter"],
+                "label-sm": ["IBM Plex Sans"],
+                "label-md": ["IBM Plex Sans"],
+                "headline-lg-mobile": ["Inter"],
+                "body-lg": ["Inter"],
+                "headline-md": ["Inter"],
+                "body-sm": ["Inter"],
+                "body-md": ["Inter"]
+        },
+        "fontSize": {
+                "numeric-data": ["14px", { "lineHeight": "20px", "fontWeight": "450" }],
+                "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Custom utility for hiding scrollbar in horizontal scroll areas */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+  /* Smooth transitions for accordion */
+  .accordion-content {
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out, margin 0.3s ease-out;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+  }
+  .accordion-item.active .accordion-content {
+    max-height: 500px; /* Arbitrary large height */
+    opacity: 1;
+    margin-top: 12px;
+  }
+  .accordion-icon {
+    transition: transform 0.3s ease;
+  }
+  .accordion-item.active .accordion-icon {
+    transform: rotate(180deg);
+  }
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+  </head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col relative">
+<!-- TopAppBar (Adapted for Detail Page Context) -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full z-50 bg-surface border-b border-outline-variant shrink-0 sticky top-0">
+<button aria-label="Go back" class="text-on-surface hover:bg-surface-container-low p-2 -ml-2 rounded-full transition-colors flex items-center justify-center active:scale-95 duration-150">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">Session</h1>
+<button aria-label="Edit session" class="text-primary hover:bg-surface-container-low p-2 -mr-2 rounded-full transition-colors flex items-center justify-center active:scale-95 duration-150">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col pb-[100px]"> <!-- Padding bottom for sticky CTA -->
+<!-- Hero Header Component -->
+<section class="bg-gradient-to-br from-primary to-secondary text-on-primary px-margin-mobile py-xl rounded-b-xl shadow-md flex flex-col gap-md relative overflow-hidden">
+<!-- Decorative pattern overlay -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+<div class="relative z-10 flex flex-col gap-md">
+<div class="flex flex-wrap gap-sm">
+<span class="px-3 py-1 bg-on-primary/20 backdrop-blur-md rounded-full text-label-sm font-label-sm border border-on-primary/10">Keynote</span>
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded-full text-label-sm font-label-sm">Main Stage</span>
+</div>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile">Future of SaaS: AI &amp; Automation</h2>
+<div class="flex flex-col gap-xs mt-sm p-md bg-on-primary/10 backdrop-blur-sm rounded-lg border border-on-primary/10">
+<div class="flex items-center gap-sm text-label-md font-label-md">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Oct 24, 2023 • 10:00 AM - 11:30 AM</span>
+</div>
+<div class="flex items-center gap-sm text-label-md font-label-md mt-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>Grand Ballroom A</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Body Sections -->
+<div class="px-margin-mobile py-xl flex flex-col gap-xl">
+<!-- Description -->
+<section>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+          Join industry leaders as we explore how artificial intelligence and advanced automation are reshaping the software-as-a-service landscape. This session covers emerging trends, architectural shifts, and practical implementation strategies for scaling enterprise products.
+        </p>
+</section>
+<!-- Expandable Agenda -->
+<section class="flex flex-col gap-sm">
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Agenda</h3>
+<!-- Accordion Item 1 -->
+<div class="accordion-item bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.05)] overflow-hidden">
+<button class="w-full flex items-center justify-between p-md text-left bg-surface-container-lowest hover:bg-surface-container-low transition-colors" onclick="this.parentElement.classList.toggle('active')">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-numeric-data text-numeric-data shrink-0">10:00</div>
+<div>
+<div class="text-label-md font-label-md text-on-surface font-semibold">Opening Remarks</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">15 mins</div>
+</div>
+</div>
+<span class="material-symbols-outlined accordion-icon text-outline">expand_more</span>
+</button>
+<div class="accordion-content px-md pb-md">
+<div class="pl-[56px] text-body-sm font-body-sm text-on-surface-variant border-l-2 border-surface-container-highest ml-5">
+              Introduction to the core themes of the conference, welcoming remarks, and a brief overview of the state of the industry.
+            </div>
+</div>
+</div>
+<!-- Accordion Item 2 -->
+<div class="accordion-item active bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.05)] overflow-hidden">
+<button class="w-full flex items-center justify-between p-md text-left bg-surface-container-lowest hover:bg-surface-container-low transition-colors" onclick="this.parentElement.classList.toggle('active')">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-numeric-data text-numeric-data shrink-0">10:15</div>
+<div>
+<div class="text-label-md font-label-md text-on-surface font-semibold">The AI Integration Paradigm</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">45 mins</div>
+</div>
+</div>
+<span class="material-symbols-outlined accordion-icon text-outline">expand_more</span>
+</button>
+<div class="accordion-content px-md pb-md">
+<div class="pl-[56px] text-body-sm font-body-sm text-on-surface-variant border-l-2 border-surface-container-highest ml-5">
+              Deep dive into embedding large language models into existing SaaS architectures. Technical challenges, security considerations, and UX paradigms for AI-assisted tools.
+            </div>
+</div>
+</div>
+</section>
+<!-- Speakers (Horizontal Scroll Bento) -->
+<section class="flex flex-col gap-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Speakers</h3>
+<div class="flex gap-md overflow-x-auto no-scrollbar pb-sm -mx-margin-mobile px-margin-mobile snap-x">
+<!-- Speaker Card 1 -->
+<div class="snap-start shrink-0 w-[200px] bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col items-center text-center shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-md border-2 border-surface-container-high">
+<img alt="Speaker" class="w-full h-full object-cover" data-alt="A professional headshot of a female technology executive in her 40s with a confident smile. She is wearing a modern, tailored navy blazer over a crisp white shirt, standing against a clean, light gray studio background. The lighting is bright and even, creating a professional and polished corporate aesthetic suitable for a high-end SaaS application. The image style is realistic, high-resolution, and perfectly centered for an avatar crop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8YkK4KqAf7ABtrIiSOoYPlR3vmW1Y51q0c-9ewZQOWlnkYGN7sdJGz0QZegud9iFKNeKiFbJxzFBTIDgB_vrn9Eby825h0IOhy5z63Aln1pjx9O0xWqwrO5yAwdk7LFsL7zGxbuA7z5W9A7n-Xh6qsHVZFojcPkPOI8klDp7M1dMSvz2vRQItB4HWn8C6EDqT3ih1c57BjcB9EbxDeP4azNfB7SC4ReAUEd9uYxeQ7PBYRIzSsy96_u8lgBeEac1Gpnr47JTkaWM"/>
+</div>
+<h4 class="text-label-md font-label-md font-semibold text-on-surface mb-1">Sarah Jenkins</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">CTO, CloudScale Inc.</p>
+</div>
+<!-- Speaker Card 2 -->
+<div class="snap-start shrink-0 w-[200px] bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col items-center text-center shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-md border-2 border-surface-container-high">
+<img alt="Speaker" class="w-full h-full object-cover" data-alt="A well-lit, professional portrait of a male software engineer in his 30s. He is wearing a minimalist dark grey crew neck t-shirt and has a friendly, approachable expression. The background is a soft, blurred modern office environment with subtle hints of glass and steel, aligning with a contemporary corporate tech aesthetic. The overall mood is innovative and trustworthy, matching a premium business software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwS2Jx6sTrMHrTtHmDOJtSaglP02KsA-3iQSNxWaRO5HtrgD83wuzwTYcScvBdgcAFutb6zJUUJVoDpc-kfpYX0iqdERsLpTviP7OcsCt1t9arhEEl2EFLNplMGLJh__Z9ed6qtpisPBviXtjSh1zBUMbL99Vssf0KaJg81OlE4Lp2BuA_ym8aLAtnYcBT1r2KE6egBVIGEjafrk0ni5KRfB5re0pZkAuN-h5CKWWQC-O1Z2-Q4GPbqWS6_g_SOGlmz9mkGbWzOzc"/>
+</div>
+<h4 class="text-label-md font-label-md font-semibold text-on-surface mb-1">David Chen</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">VP Engineering, DataFlow</p>
+</div>
+</div>
+</section>
+<!-- Sponsors Grid -->
+<section class="flex flex-col gap-md mb-xl">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Sponsored By</h3>
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg h-20 flex items-center justify-center p-md">
+<span class="text-label-md font-label-md text-outline font-bold tracking-widest uppercase">Acme Corp</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg h-20 flex items-center justify-center p-md">
+<span class="text-label-md font-label-md text-outline font-bold tracking-widest uppercase">Globex</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Sticky Bottom CTA -->
+<div class="fixed bottom-0 left-0 w-full p-margin-mobile bg-surface/90 backdrop-blur-md border-t border-outline-variant z-50 pb-safe">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-md rounded-lg shadow-lg hover:bg-primary-fixed-variant transition-colors flex items-center justify-center gap-sm active:scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-size: 20px;">qr_code_scanner</span>
+      Check-in Attendee
+    </button>
+</div>
+</body></html>

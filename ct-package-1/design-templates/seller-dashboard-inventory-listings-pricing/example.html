@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Inventory Management | Marketplace Growth</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f3f3fe",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "outline-variant": "#c3c6d7",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary-fixed": "#00174b",
+                        "on-background": "#191b23",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e2ed",
+                        "inverse-surface": "#2e3039",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-container": "#bc4800",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-container": "#eeefff",
+                        "surface-dim": "#d9d9e5",
+                        "on-surface-variant": "#434655",
+                        "surface": "#faf8ff",
+                        "tertiary": "#943700",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e7f3",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary-container": "#ffede6",
+                        "on-surface": "#191b23",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface-tint": "#0053db",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-secondary-container": "#fffbff",
+                        "primary-container": "#2563eb",
+                        "surface-container": "#ededf9",
+                        "on-secondary-fixed": "#25005a",
+                        "background": "#faf8ff",
+                        "outline": "#737686",
+                        "secondary-fixed": "#eaddff",
+                        "secondary-container": "#8a4cfc",
+                        "secondary": "#712ae2",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f0f0fb"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-hero-mobile": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-hero": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "display-hero-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-hero": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-tablet": "24px"
+                    },
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 fixed top-0 z-50 bg-surface dark:bg-on-background shadow-sm border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-3">
+<button class="hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-full transition-colors p-2 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">Marketplace Growth</h1>
+</div>
+<div class="flex items-center gap-1">
+<button class="hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-full transition-colors p-2 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-28 px-margin-mobile max-w-lg mx-auto">
+<!-- Hero: SKU Health Card -->
+<section class="mb-6">
+<div class="relative overflow-hidden rounded-[24px] bg-primary text-on-primary p-6 shadow-lg">
+<!-- Background Decoration -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-md text-label-md text-primary-fixed/80 mb-1">Critical SKU Alert</p>
+<h2 class="font-headline-md text-headline-md font-bold">UNH-LAMP-04</h2>
+</div>
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-label-sm font-label-sm">Low Stock</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/10">
+<p class="text-label-sm font-label-sm text-white/70">Current Stock</p>
+<p class="text-headline-sm font-headline-sm font-bold">18 Units</p>
+</div>
+<div class="bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/10">
+<p class="text-label-sm font-label-sm text-white/70">Reorder Point</p>
+<p class="text-headline-sm font-headline-sm font-bold">25 Units</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex-1 bg-on-primary text-primary font-bold py-3 rounded-[10px] active:scale-95 transition-transform duration-150 text-label-md">
+                        Update Stock
+                    </button>
+<button class="p-3 border border-white/30 rounded-[10px] active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Stats Chips & Growth -->
+<section class="grid grid-cols-2 gap-3 mb-8">
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary">trending_up</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Quality</span>
+</div>
+<p class="text-headline-sm font-headline-sm font-bold text-on-surface">86%</p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-tertiary h-full w-[86%] rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary">stars</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Best Seller</span>
+</div>
+<p class="text-body-sm font-label-md text-on-surface truncate">Bamboo Organizer</p>
+<p class="text-label-sm font-label-sm text-secondary mt-2">+12% this week</p>
+</div>
+</section>
+<!-- Inventory Mobile Cards (Table Replacement) -->
+<section class="mb-8">
+<div class="flex justify-between items-center mb-4 px-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Live Catalog</h3>
+<button class="text-primary font-bold text-label-md flex items-center gap-1">
+                    See All <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<div class="space-y-4">
+<!-- Inventory Item 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 flex gap-4 items-center hover:shadow-md transition-shadow">
+<div class="w-20 h-20 rounded-xl bg-surface-container-high overflow-hidden flex-shrink-0 relative">
+<img alt="Bamboo Desk Organizer" class="w-full h-full object-cover" data-alt="A professional high-fidelity product photograph of a modern minimalist bamboo desk organizer on a clean white surface. The lighting is soft and natural, emphasizing the organic wood grain and sustainable texture. The aesthetic is bright, airy, and organized, reflecting a premium commerce workspace environment with a focus on productivity and design precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA44zSQ5LyQt07wTO3bkY7x2ylnPPri4pd2HM2cvYiN4Cru9Jx9BSnannRb14TpEhGBPViSpz97FWY5MMocqSRNGkqvJotYL715N2RiAQWtwAIop6FgatU2x8ZvZq4sPCLxpZKgXqGbBzDFNtkYwXWZfKunllUyPT_QoiJJWq3pr4dZksM5_gb8CGgG2KX8SZ6or09Rsb5FW5wt7Jbgv6DpYtm_GcE5JjSZZLfjFEwWYIziQnrkazd3JpH2KEXYMfj0vHqB39yy6ls"/>
+<div class="absolute top-1 right-1">
+<span class="material-symbols-outlined text-secondary bg-white rounded-full p-0.5 text-sm" data-weight="fill">verified</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-0.5">BAM-ORG-01</p>
+<h4 class="font-headline-sm text-body-lg text-on-surface truncate">Bamboo Desk Organizer</h4>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">inventory_2</span>
+<span class="text-label-md font-label-md">142 In Stock</span>
+</div>
+<span class="text-label-md font-label-md text-primary">$42.00</span>
+</div>
+</div>
+</div>
+<!-- Inventory Item 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 flex gap-4 items-center opacity-80 grayscale-[0.2]">
+<div class="w-20 h-20 rounded-xl bg-surface-container-high overflow-hidden flex-shrink-0 relative">
+<img alt="Industrial Lamp" class="w-full h-full object-cover" data-alt="A high-end editorial product shot of a sleek industrial metal desk lamp in a minimalist studio setting. The lamp features a matte black finish with clean architectural lines, illuminated by a warm ambient glow. The background is a soft neutral grey, creating a sophisticated corporate atmosphere that highlights the product's premium craftsmanship and modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBafMyF6Cmgk_uCjn_cg9znuLxNUpcAQ4_oBZ7PDpn2fkhh2FATyuhJP1La5Z6k06b-qbAiPRjjw_QE5_AQMLJdATc-G7N7WEo4kIg_6HfqnI9rqjjFO_nXzE68tNvxFMHwHuMGMiyCf4YTTaaZW9HXg4BNyt_6SkO2YbZdnjVylZeS3LQRTvWCJ-TbtDdGRjz5dYVR2NqiZCDZ4usbSLFXetjxlViHB121jgNnVtY1kuSQGYkkoR5MFK2B22USv0vMRD3wXqn4wfw"/>
+<div class="absolute inset-0 bg-error/10 flex items-center justify-center">
+<span class="bg-error text-on-error text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Low</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-0.5">UNH-LAMP-04</p>
+<h4 class="font-headline-sm text-body-lg text-on-surface truncate">Industrial Minimalist Lamp</h4>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="text-label-md font-label-md">18 Remaining</span>
+</div>
+<span class="text-label-md font-label-md text-on-surface">$89.99</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Listing Editor Preview -->
+<section class="bg-white border border-primary/20 rounded-[24px] p-6 shadow-xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-tertiary"></div>
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Listing Editor</h3>
+<span class="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span> Preview
+                </span>
+</div>
+<div class="space-y-4">
+<div class="group">
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-2 px-1">Product Title</label>
+<div class="flex items-center border border-outline-variant rounded-xl p-3 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10 transition-all">
+<input class="flex-1 bg-transparent border-none p-0 focus:ring-0 text-on-surface font-body-md" type="text" value="Industrial Minimalist Lamp"/>
+<span class="material-symbols-outlined text-outline">edit</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-2 px-1">Price (USD)</label>
+<div class="flex items-center border border-outline-variant rounded-xl p-3 focus-within:border-primary transition-all">
+<span class="text-on-surface-variant mr-1">$</span>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 text-on-surface font-bold" type="number" value="89.99"/>
+</div>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-2 px-1">Lead Time</label>
+<select class="w-full border border-outline-variant rounded-xl p-3 bg-transparent text-on-surface font-body-md focus:ring-primary focus:border-primary">
+<option>1-2 Days</option>
+<option selected="">3-5 Days</option>
+<option>Immediate</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-[10px] shadow-md active:scale-95 transition-transform duration-150 mt-4">
+                    Publish Changes
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant dark:border-outline shadow-lg">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all p-2 rounded-xl">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-sm font-label-sm mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all p-2 rounded-xl">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-label-sm font-label-sm mt-1">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-fixed text-on-primary-container dark:text-on-primary-fixed rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-label-sm font-label-sm mt-1">Inventory</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all p-2 rounded-xl">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-label-sm font-label-sm mt-1">Payouts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all p-2 rounded-xl">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="text-label-sm font-label-sm mt-1">More</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for stock updates
+        document.querySelector('button:contains("Update Stock")')?.addEventListener('click', () => {
+            const btn = event.currentTarget;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Updating...';
+            setTimeout(() => {
+                btn.innerHTML = 'Updated Successfully!';
+                btn.classList.replace('bg-on-primary', 'bg-tertiary-fixed');
+                setTimeout(() => {
+                    btn.innerHTML = 'Update Stock';
+                    btn.classList.replace('bg-tertiary-fixed', 'bg-on-primary');
+                }, 2000);
+            }, 1200);
+        });
+
+        // Toggle focus states visually
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.style.boxShadow = '0 0 0 4px rgba(0, 74, 198, 0.1)';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body></html>

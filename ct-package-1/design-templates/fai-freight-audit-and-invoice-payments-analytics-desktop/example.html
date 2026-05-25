@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FAI | Payments &amp; Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#dce9ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary-container": "#316bf3",
+                      "tertiary-fixed-dim": "#80d5cb",
+                      "secondary-fixed": "#dbe1ff",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container-lowest": "#ffffff",
+                      "primary": "#000000",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "error": "#ba1a1a",
+                      "outline-variant": "#c6c6cd",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#bec6e0",
+                      "outline": "#76777d",
+                      "on-secondary-container": "#fefcff",
+                      "surface-container-low": "#eff4ff",
+                      "surface": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "secondary": "#0051d5",
+                      "primary-container": "#131b2e",
+                      "on-primary-container": "#7c839b",
+                      "tertiary-container": "#00201d",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "inverse-surface": "#213145",
+                      "background": "#f8f9ff",
+                      "on-surface": "#0b1c30",
+                      "surface-container": "#e5eeff",
+                      "on-tertiary-container": "#389189",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#dae2fd",
+                      "on-secondary-fixed": "#00174b",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-bright": "#f8f9ff",
+                      "on-tertiary-fixed": "#00201d",
+                      "tertiary-fixed": "#9cf2e8",
+                      "tertiary": "#000000",
+                      "on-surface-variant": "#45464d",
+                      "surface-dim": "#cbdbf5",
+                      "surface-tint": "#565e74",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#00504a",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-background": "#0b1c30",
+                      "on-primary-fixed-variant": "#3f465c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "rhythm": "8px",
+                      "gutter": "16px",
+                      "base": "4px",
+                      "desktop-max-width": "1440px",
+                      "margin": "24px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "mono-data": ["IBM Plex Mono"],
+                      "headline-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "450"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .ai-glow {
+            box-shadow: 0 0 15px rgba(49, 107, 243, 0.1);
+            border: 1px solid rgba(49, 107, 243, 0.2);
+        }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="flex flex-col h-screen fixed left-0 top-0 z-40 bg-primary-container border-r border-outline-variant/10 w-[280px] shadow-sm">
+<div class="p-gutter flex items-center gap-base">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-primary">Freight Audit</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-on-primary-container/60">Institutional Trust</p>
+</div>
+</div>
+<nav class="mt-8 flex-1 px-4 space-y-1">
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group hover:bg-on-primary-fixed-variant/20 transition-all duration-200 text-on-primary-container/70">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Command Center</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group hover:bg-on-primary-fixed-variant/20 transition-all duration-200 text-on-primary-container/70">
+<span class="material-symbols-outlined">input</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Invoice Intake</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group hover:bg-on-primary-fixed-variant/20 transition-all duration-200 text-on-primary-container/70">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Audit Workspace</span>
+</div>
+<div class="bg-secondary-container text-on-secondary-container rounded-lg flex items-center gap-base px-gutter py-3 cursor-pointer group transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Payments &amp; Sync</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group hover:bg-on-primary-fixed-variant/20 transition-all duration-200 text-on-primary-container/70">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Exceptions</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group hover:bg-on-primary-fixed-variant/20 transition-all duration-200 text-on-primary-container/70">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Contracts</span>
+</div>
+</nav>
+<div class="p-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group hover:bg-on-primary-fixed-variant/20 transition-all duration-200 text-on-primary-container/70">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Security</span>
+</div>
+<div class="flex items-center gap-base px-gutter py-3 cursor-pointer group hover:bg-on-primary-fixed-variant/20 transition-all duration-200 text-on-primary-container/70">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Log Out</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg w-80 text-body-sm focus:ring-2 focus:ring-secondary-container transition-all" placeholder="Search invoices, batches, or carriers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 border-r border-outline-variant pr-6">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">settings</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">help</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="font-label-md text-label-md text-primary">Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant">Financial Controller</p>
+</div>
+<img alt="Financial Controller Profile" class="w-10 h-10 rounded-full border border-outline-variant" data-alt="A professional headshot of a middle-aged financial controller with a confident and trustworthy expression. He is wearing a charcoal-colored business suit and a crisp white shirt, set against a blurred, high-end corporate office background. The lighting is bright and clean, emphasizing a professional and authoritative atmosphere within a modern enterprise setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH2anQQHTM_44LI4gFWmVLV7X9c7dxTscXaqiSQdQP6EJbsqu-QUWYtshZoInCW8MMTHlYR_3cQYE89kZILbTU6GemWHCtF1tefoB5Bp2X8yBOjkavCiNxshjrUiIICiAxmxm63qfPb-Of7LT1mv5zrY1ioTXdSVhDooDFR9GpH_YRIOshbk3NliF7qqqnnEyn7LCMiY9sJ9lbbB5Tq7DEh_SW77pLB9TOj5o18wdxXKCxbGBcuuWBVkIxP0PDeZs2orKXtifD3RQ"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-gutter space-y-gutter custom-scrollbar">
+<!-- Dashboard Title & Action -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary">Payments &amp; Analytics</h2>
+<p class="text-body-md text-on-surface-variant">Manage approved payment batches and monitor recovery performance.</p>
+</div>
+<button class="bg-secondary-container text-white px-6 py-2.5 rounded-lg font-label-md text-label-md flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined">download</span>
+                    RECOVERY REPORT
+                </button>
+</div>
+<!-- Top Row Bento Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Ready to Sync Batch Card -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-outline-variant rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[80px]">sync</span>
+</div>
+<div class="flex justify-between items-start mb-6">
+<span class="bg-secondary-container/10 text-secondary-container px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Ready to Sync</span>
+<span class="text-outline text-[10px] font-mono-data">v4.2.0</span>
+</div>
+<h3 class="font-mono-data text-headline-sm text-primary mb-1">BATCH-FRT-2026-0523</h3>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="font-display-lg text-display-lg text-primary">₹18.4</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">Cr</span>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Approved Invoices</span>
+<span class="font-bold text-primary">1,242</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full w-[85%]"></div>
+</div>
+</div>
+<button class="w-full border-2 border-secondary-container text-secondary-container py-2 rounded-lg font-label-md hover:bg-secondary-container hover:text-white transition-all">
+                        INITIATE ERP SYNC
+                    </button>
+</div>
+<!-- Recovery Savings Trend Chart -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-primary">Recovery Savings Trend</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-[10px] bg-surface-container-low rounded font-bold">7D</button>
+<button class="px-3 py-1 text-[10px] bg-secondary-container text-white rounded font-bold">30D</button>
+<button class="px-3 py-1 text-[10px] bg-surface-container-low rounded font-bold">90D</button>
+</div>
+</div>
+<div class="h-48 flex items-end justify-between gap-4 px-4">
+<!-- Simulated Chart -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-surface-container-low rounded-t-sm h-12 group-hover:bg-secondary-container/20 transition-all relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-0.5 rounded">₹1.2M</div>
+</div>
+<span class="text-[10px] text-on-surface-variant font-mono-data">MAY 15</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-surface-container-low rounded-t-sm h-24 group-hover:bg-secondary-container/20 transition-all relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-0.5 rounded">₹2.4M</div>
+</div>
+<span class="text-[10px] text-on-surface-variant font-mono-data">MAY 17</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-surface-container-low rounded-t-sm h-16 group-hover:bg-secondary-container/20 transition-all relative"></div>
+<span class="text-[10px] text-on-surface-variant font-mono-data">MAY 19</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-secondary-container rounded-t-sm h-32 relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-0.5 rounded">₹3.8M</div>
+</div>
+<span class="text-[10px] text-primary font-bold font-mono-data">MAY 21</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-surface-container-low rounded-t-sm h-20 group-hover:bg-secondary-container/20 transition-all relative"></div>
+<span class="text-[10px] text-on-surface-variant font-mono-data">MAY 23</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-surface-container-low rounded-t-sm h-28 group-hover:bg-secondary-container/20 transition-all relative"></div>
+<span class="text-[10px] text-on-surface-variant font-mono-data">MAY 25</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Row: Carrier Accuracy & Analytics -->
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 lg:col-span-7 bg-white border border-outline-variant rounded-xl p-6">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-6">Carrier Billing Accuracy</h3>
+<div class="space-y-6">
+<!-- Carrier Row -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-low rounded flex items-center justify-center font-bold text-primary">DP</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md">Delhivery Prime</span>
+<span class="font-mono-data text-label-md text-on-surface-variant">98.2%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full">
+<div class="bg-secondary-container h-full w-[98.2%]"></div>
+</div>
+</div>
+</div>
+<!-- Carrier Row -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-low rounded flex items-center justify-center font-bold text-primary">SF</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md">Safexpress Global</span>
+<span class="font-mono-data text-label-md text-error">84.5%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full">
+<div class="bg-error h-full w-[84.5%]"></div>
+</div>
+</div>
+</div>
+<!-- Carrier Row -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-low rounded flex items-center justify-center font-bold text-primary">BT</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md">BlueDart Transit</span>
+<span class="font-mono-data text-label-md text-on-surface-variant">96.8%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full">
+<div class="bg-secondary-container h-full w-[96.8%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Intelligence Panel -->
+<div class="col-span-12 lg:col-span-5 bg-primary-container rounded-xl p-6 text-on-primary-fixed ai-glow">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary-container">auto_awesome</span>
+<h3 class="font-headline-sm text-headline-sm text-white">Audit Insights</h3>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-on-primary-fixed-variant/10 rounded-lg border border-on-primary-fixed-variant/20">
+<p class="text-body-sm text-on-primary-container leading-relaxed">
+<strong class="text-white">Trend Alert:</strong> Safexpress Global shows a <span class="text-error font-bold">12% increase</span> in fuel surcharge discrepancies over the last 14 days. Suggest holding batch <span class="font-mono-data underline cursor-pointer">BT-990</span> for manual review.
+                            </p>
+</div>
+<div class="p-4 bg-on-primary-fixed-variant/10 rounded-lg border border-on-primary-fixed-variant/20">
+<p class="text-body-sm text-on-primary-container leading-relaxed">
+<strong class="text-white">Optimization:</strong> 42 duplicate invoices were auto-rejected today, saving approximately <strong class="text-white">₹8.4 Lakhs</strong> in potential overpayments.
+                            </p>
+</div>
+<button class="w-full py-2 bg-secondary-container text-white rounded font-label-md hover:bg-secondary-container/80 transition-all">
+                            GENERATE AI REPORT
+                        </button>
+</div>
+</div>
+</div>
+<!-- High-Density Table Area -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-primary">Ready-to-Sync Invoices</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </div>
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant border-l border-outline-variant pl-4">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                            Sort by Date
+                        </div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low sticky top-0">
+<tr>
+<th class="px-6 py-3 border-b border-outline-variant text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Invoice ID</th>
+<th class="px-6 py-3 border-b border-outline-variant text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Carrier</th>
+<th class="px-6 py-3 border-b border-outline-variant text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Audit Date</th>
+<th class="px-6 py-3 border-b border-outline-variant text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Status</th>
+<th class="px-6 py-3 border-b border-outline-variant text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Savings</th>
+<th class="px-6 py-3 border-b border-outline-variant text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-right">Net Value</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Table Row 1 -->
+<tr class="hover:bg-secondary-container/5 transition-colors cursor-pointer group">
+<td class="px-6 py-4 font-mono-data text-primary">INV-2026-00412</td>
+<td class="px-6 py-4 text-body-md">Delhivery Prime</td>
+<td class="px-6 py-4 text-body-sm text-on-surface-variant">20 May, 2026</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/10 text-secondary-container px-2 py-0.5 rounded text-[10px] font-bold">APPROVED</span>
+</td>
+<td class="px-6 py-4 text-body-sm font-bold text-on-tertiary-container">₹4,200</td>
+<td class="px-6 py-4 text-right font-mono-data font-bold">₹1,42,800</td>
+</tr>
+<!-- Table Row 2 -->
+<tr class="hover:bg-secondary-container/5 transition-colors cursor-pointer">
+<td class="px-6 py-4 font-mono-data text-primary">INV-2026-00415</td>
+<td class="px-6 py-4 text-body-md">BlueDart Transit</td>
+<td class="px-6 py-4 text-body-sm text-on-surface-variant">21 May, 2026</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/10 text-secondary-container px-2 py-0.5 rounded text-[10px] font-bold">APPROVED</span>
+</td>
+<td class="px-6 py-4 text-body-sm font-bold text-on-tertiary-container">₹12,850</td>
+<td class="px-6 py-4 text-right font-mono-data font-bold">₹8,92,400</td>
+</tr>
+<!-- Table Row 3 -->
+<tr class="hover:bg-secondary-container/5 transition-colors cursor-pointer">
+<td class="px-6 py-4 font-mono-data text-primary">INV-2026-00418</td>
+<td class="px-6 py-4 text-body-md">Safexpress Global</td>
+<td class="px-6 py-4 text-body-sm text-on-surface-variant">22 May, 2026</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/10 text-secondary-container px-2 py-0.5 rounded text-[10px] font-bold">APPROVED</span>
+</td>
+<td class="px-6 py-4 text-body-sm font-bold text-on-tertiary-container">₹0</td>
+<td class="px-6 py-4 text-right font-mono-data font-bold">₹2,14,000</td>
+</tr>
+<!-- Table Row 4 -->
+<tr class="hover:bg-secondary-container/5 transition-colors cursor-pointer">
+<td class="px-6 py-4 font-mono-data text-primary">INV-2026-00421</td>
+<td class="px-6 py-4 text-body-md">Delhivery Prime</td>
+<td class="px-6 py-4 text-body-sm text-on-surface-variant">23 May, 2026</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/10 text-secondary-container px-2 py-0.5 rounded text-[10px] font-bold">APPROVED</span>
+</td>
+<td class="px-6 py-4 text-body-sm font-bold text-on-tertiary-container">₹820</td>
+<td class="px-6 py-4 text-right font-mono-data font-bold">₹44,300</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-surface-container-low flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Showing 10 of 1,242 Invoices</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center hover:bg-white transition-all"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="w-8 h-8 rounded bg-secondary-container text-white flex items-center justify-center font-bold">1</button>
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center hover:bg-white transition-all">2</button>
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center hover:bg-white transition-all">3</button>
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center hover:bg-white transition-all"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Visual Separator with Descriptive Image -->
+<div class="relative w-full h-48 rounded-xl overflow-hidden">
+<img alt="Financial Performance Visualization" class="w-full h-full object-cover grayscale opacity-60" data-alt="A sophisticated data visualization dashboard showing multiple financial metrics and recovery trends. The screen glows with shades of deep navy and electric blue, featuring clean white typography and sharp geometric graphs. The environment is a dimly lit, high-tech command center with soft ambient reflections on a glass surface, emphasizing a cutting-edge financial technology brand and corporate precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnkVGX4hxVOihWprIAawgKfO37-I_4zqcQgNjhQ2ur7L-XlvbPnQ8ybmdVxwLaNoDr9C4PDYNobLqd-Y_VXlMAahRAietwGNiJMnaXPPp6whCkx02aTplS0jr5qGqsYzHHrU3C1lVbqNntM0oKI_HAkkCN7T9fPUfOACPy0_7CjkkSf1KUFBdGLhf5xSqajEO2WFZxtX7MLc3G1rxvdeVAL-S7OzzTQUC8pkTj57wQuWCmMsCbq02aYXg4VXfioEOwty2RsIA47fk"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container via-transparent to-transparent flex items-center px-12">
+<div class="max-w-md">
+<h4 class="text-white font-headline-md mb-2">Quarterly Recovery Goal</h4>
+<p class="text-on-primary-container text-body-sm">You are 92% of the way to achieving your ₹50 Cr recovery milestone for Q2 2026. Keep streamlining the intake process to reach 100%.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for rows
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mousedown', () => {
+                row.classList.add('scale-[0.995]');
+            });
+            row.addEventListener('mouseup', () => {
+                row.classList.remove('scale-[0.995]');
+            });
+        });
+
+        // Search highlight effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-105');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-105');
+        });
+    </script>
+</body></html>

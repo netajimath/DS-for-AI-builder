@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales Pipeline Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9ff",
+                        "secondary": "#0051d5",
+                        "tertiary-container": "#006c64",
+                        "background": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "secondary-container": "#316bf3",
+                        "inverse-primary": "#c3c0ff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-container": "#e5eeff",
+                        "surface-dim": "#cbdbf5",
+                        "surface": "#f8f9ff",
+                        "on-surface-variant": "#464555",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#777587",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#dad7ff",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#94eae0",
+                        "primary-container": "#4f46e5",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-tint": "#4d44e3",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#3525cd",
+                        "on-surface": "#0b1c30",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary-fixed": "#00174b",
+                        "tertiary-fixed": "#9cf2e8",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "outline-variant": "#c7c4d8",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary": "#00524c",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#0f0069",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "margin": "24px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "title-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "data-tabular": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-sm": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "data-tabular": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .kanban-column::-webkit-scrollbar { width: 4px; }
+        .kanban-column::-webkit-scrollbar-track { background: transparent; }
+        .kanban-column::-webkit-scrollbar-thumb { background: #c7c4d8; border-radius: 4px; }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-lg bg-surface-container-low border-r border-outline-variant w-[240px] fixed left-0 top-0 z-50">
+<div class="px-lg mb-lg flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">
+                SF
+            </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SalesForce CRM</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Enterprise Workspace</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-sm mt-md overflow-y-auto">
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 px-3 py-2 flex items-center gap-md rounded-lg font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="bg-secondary-container text-on-secondary-container font-semibold rounded-lg mx-2 px-3 py-2 flex items-center gap-md font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">view_kanban</span>
+                Pipeline
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 px-3 py-2 flex items-center gap-md rounded-lg font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">person_book</span>
+                Accounts
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 px-3 py-2 flex items-center gap-md rounded-lg font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">event_note</span>
+                Activities
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 px-3 py-2 flex items-center gap-md rounded-lg font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+                Forecasts
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 px-3 py-2 flex items-center gap-md rounded-lg font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">database</span>
+                Records
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 px-3 py-2 flex items-center gap-md rounded-lg font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+                Workflows
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 px-3 py-2 flex items-center gap-md rounded-lg font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+                Tasks
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 px-3 py-2 flex items-center gap-md rounded-lg font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+                Approvals
+            </a>
+</div>
+<div class="px-lg mt-auto pt-lg">
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg font-title-sm text-title-sm hover:bg-surface-tint transition-colors h-[36px] flex items-center justify-center gap-sm shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                Add Record
+            </button>
+</div>
+<div class="mt-lg flex flex-col gap-sm border-t border-outline-variant pt-sm px-2">
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 flex items-center gap-md rounded-lg font-body-sm text-body-sm transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+                Settings
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 flex items-center gap-md rounded-lg font-body-sm text-body-sm transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                Support
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col ml-0 md:ml-[240px] h-full overflow-hidden w-full">
+<!-- TopNavBar -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface border-b border-outline-variant flex justify-between items-center px-lg shrink-0">
+<div class="flex items-center gap-lg">
+<div class="font-title-sm text-title-sm font-bold text-on-surface">Workspace Explorer</div>
+<div class="hidden md:flex gap-md">
+<a class="text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps transition-colors cursor-pointer active:scale-95 py-1" href="#">Direct Reports</a>
+<a class="text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps transition-colors cursor-pointer active:scale-95 py-1" href="#">Team View</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none w-64 transition-all" placeholder="Search pipeline..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-highest p-2 rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest p-2 rounded-full transition-colors cursor-pointer active:scale-95 hidden sm:block">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-lg font-title-sm text-title-sm hover:bg-surface-tint transition-colors h-[36px] hidden sm:block">
+                    Create Lead
+                </button>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant ml-2 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQBVHeNEekIsHR3ENgil9yIVJe5a1Wn5tggqxbWpF2J9lNRN5XWUomeGut-JViN7x5xKYBkuHRBi8JUgc1eJ9pfggHF83G5SMuXJ9zWjjPkF9ei-xTJ_6KJIyHMyFmoCtx508a639RRxoiiOcykuWeB13eY9M4aSqI9YHt0F1HyVQEGvn3cEFqnYlUBPOydnCilsfQBG_eZteWb44CYaDlOK7nQUD0SxrN2IOBvk2C1Z4IIp7PLWZmv2IAlGkdKvhvpx_jGZffyQ"/>
+</div>
+</header>
+<!-- Workspace Controls -->
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-lowest shrink-0 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-background">Q3 Pipeline</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Total Pipeline Value: <span class="font-data-tabular font-bold text-on-background">$2,450,000</span></p>
+</div>
+<div class="flex flex-wrap items-center gap-sm">
+<!-- Filters -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-body-sm">
+<span class="material-symbols-outlined text-[18px] mr-2 text-on-surface-variant">filter_list</span>
+<select class="bg-transparent border-none p-0 focus:ring-0 text-on-surface font-body-sm cursor-pointer outline-none w-24">
+<option>All Owners</option>
+<option>Sarah J.</option>
+<option>Mike T.</option>
+</select>
+</div>
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-body-sm">
+<span class="material-symbols-outlined text-[18px] mr-2 text-on-surface-variant">attach_money</span>
+<select class="bg-transparent border-none p-0 focus:ring-0 text-on-surface font-body-sm cursor-pointer outline-none w-24">
+<option>Any Size</option>
+<option>&gt; $50k</option>
+<option>&gt; $100k</option>
+</select>
+</div>
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-body-sm">
+<span class="material-symbols-outlined text-[18px] mr-2 text-on-surface-variant">calendar_today</span>
+<select class="bg-transparent border-none p-0 focus:ring-0 text-on-surface font-body-sm cursor-pointer outline-none w-32">
+<option>Close Date</option>
+<option>This Month</option>
+<option>Next Quarter</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Kanban Board -->
+<div class="flex-1 overflow-x-auto p-lg bg-background">
+<div class="flex gap-lg h-full min-w-max">
+<!-- Column 1: Qualification -->
+<div class="w-80 flex flex-col flex-shrink-0 bg-surface-container-low rounded-xl border border-outline-variant/50 p-md">
+<div class="flex justify-between items-center mb-md px-1">
+<div class="flex items-center gap-sm">
+<h3 class="font-title-sm text-title-sm text-on-surface">Qualification</h3>
+<span class="bg-surface-variant text-on-surface-variant text-xs py-0.5 px-2 rounded-full font-data-tabular">4</span>
+</div>
+<span class="font-data-tabular text-body-sm text-on-surface-variant">$180k</span>
+</div>
+<div class="flex-1 overflow-y-auto kanban-column flex flex-col gap-md pr-1 pb-4">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant shadow-sm hover:shadow-md transition-shadow cursor-grab">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-body-md font-semibold text-on-surface leading-tight">Acme Corp Expansion</h4>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">more_horiz</span>
+</div>
+<div class="font-data-tabular text-title-sm text-primary mb-3">$45,000</div>
+<div class="flex items-center justify-between mt-auto pt-3 border-t border-surface-variant">
+<div class="flex items-center gap-2">
+<img alt="Owner" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGpApCPaGd8l_udhJ_Dl0vgJ1AAGmb78I09U7u7XUrvjndjHB3uRCo6qc3e2XsqvV1N98m58hK9s9-1oD5_vNIPh2P60hLBTtIcqtrfx91npq_EPpecDA6S-LGht86z1u6gE0H7aNjwBQ3LG6vfh9pbz3QpniB2ah1HFrb97aMwyaKzyVgMTO9h72k5zOK4hm-fHe-SJDFglrWa8ydBk_AW2Z6MB2XmAb39weZnOmpXupiGQFrEVFWXkWcSowVQF1JdA2znAyY2A"/>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Sarah J.</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant bg-surface px-2 py-1 rounded text-xs">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>2d</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant shadow-sm hover:shadow-md transition-shadow cursor-grab">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-body-md font-semibold text-on-surface leading-tight">Globex SaaS Migration</h4>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">more_horiz</span>
+</div>
+<div class="font-data-tabular text-title-sm text-primary mb-3">$85,000</div>
+<div class="flex items-center justify-between mt-auto pt-3 border-t border-surface-variant">
+<div class="flex items-center gap-2">
+<img alt="Owner" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgbXaXLcHn4_mSZ3ch3lcwDyVYE1V7GR8lvqnMYx22bW_8qaAC1zN1Bbw6TzwVmsf42vDEoW2uY7X2mjrX0yrXMglnVYonK2D-ixEgS2pPbwyZYTDedl6hTGpomTKfUIWlhbLO-LQ0ElmxpeId2N4NtwzV-pai3MOg72-ymv0hHWhijbzCY5GSvNtOynLhFGw2vDeRjNweZOm2VQyRdHzbFPadabp8-fWc2W-z8pCIb6W2RS_nCaHT9pTUuBCSFsmV8_2c4lpPeA"/>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Mike T.</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant bg-surface px-2 py-1 rounded text-xs">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>5d</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 2: Discovery -->
+<div class="w-80 flex flex-col flex-shrink-0 bg-surface-container-low rounded-xl border border-outline-variant/50 p-md">
+<div class="flex justify-between items-center mb-md px-1">
+<div class="flex items-center gap-sm">
+<h3 class="font-title-sm text-title-sm text-on-surface">Discovery</h3>
+<span class="bg-surface-variant text-on-surface-variant text-xs py-0.5 px-2 rounded-full font-data-tabular">2</span>
+</div>
+<span class="font-data-tabular text-body-sm text-on-surface-variant">$320k</span>
+</div>
+<div class="flex-1 overflow-y-auto kanban-column flex flex-col gap-md pr-1 pb-4">
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant shadow-sm hover:shadow-md transition-shadow cursor-grab">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-body-md font-semibold text-on-surface leading-tight">Initech Platform Upgrade</h4>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">more_horiz</span>
+</div>
+<div class="font-data-tabular text-title-sm text-primary mb-3">$210,000</div>
+<div class="flex items-center justify-between mt-auto pt-3 border-t border-surface-variant">
+<div class="flex items-center gap-2">
+<img alt="Owner" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsxw8K5kBU-v0h_mMFtnDkGX-V6d-ghUFIBi42zSbJ76kOSPhXU1A_XDnM7I_ob7R9DB7gmvOkzDPaW1pB6xzDqTeDk1ru1R0hcv6nbvPmYrbvRv8kTXvhQslWllFmfoYOdGZ2w-SwY1DkNSQehLjo_6j0eJHzWV2WVXdftZMLuRD_av6KXaUHHCeTjTXmbly8lgy9yLK0cET-tN0ktnhI0AUsFzpEel7XXf0_sKoTIu8VOmv0OKRNd6ch0SHbnyWbDizsavpPNw"/>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Sarah J.</span>
+</div>
+<div class="flex items-center gap-1 text-error bg-error-container/30 px-2 py-1 rounded text-xs">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>14d</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 3: Proposal -->
+<div class="w-80 flex flex-col flex-shrink-0 bg-surface-container-low rounded-xl border border-outline-variant/50 p-md">
+<div class="flex justify-between items-center mb-md px-1">
+<div class="flex items-center gap-sm">
+<h3 class="font-title-sm text-title-sm text-on-surface">Proposal</h3>
+<span class="bg-surface-variant text-on-surface-variant text-xs py-0.5 px-2 rounded-full font-data-tabular">1</span>
+</div>
+<span class="font-data-tabular text-body-sm text-on-surface-variant">$500k</span>
+</div>
+<div class="flex-1 overflow-y-auto kanban-column flex flex-col gap-md pr-1 pb-4">
+<!-- High Probability Card -->
+<div class="bg-surface-container-lowest p-md rounded-lg border-l-4 border-l-tertiary-container border-y border-r border-outline-variant shadow-sm hover:shadow-md transition-shadow cursor-grab relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-tertiary-container/10 to-transparent rounded-bl-full pointer-events-none"></div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-body-md font-semibold text-on-surface leading-tight">Massive Dynamic Contract</h4>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">more_horiz</span>
+</div>
+<div class="font-data-tabular text-title-sm text-tertiary-container font-bold mb-1">$500,000</div>
+<div class="text-xs text-tertiary-container mb-3 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 90% Probability
+                            </div>
+<div class="flex items-center justify-between mt-auto pt-3 border-t border-surface-variant">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-xs font-bold">AL</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Alex L.</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant bg-surface px-2 py-1 rounded text-xs">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>4d</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 4: Negotiation -->
+<div class="w-80 flex flex-col flex-shrink-0 bg-surface-container-low rounded-xl border border-outline-variant/50 p-md">
+<div class="flex justify-between items-center mb-md px-1">
+<div class="flex items-center gap-sm">
+<h3 class="font-title-sm text-title-sm text-on-surface">Negotiation</h3>
+<span class="bg-surface-variant text-on-surface-variant text-xs py-0.5 px-2 rounded-full font-data-tabular">0</span>
+</div>
+<span class="font-data-tabular text-body-sm text-on-surface-variant">$0</span>
+</div>
+<div class="flex-1 overflow-y-auto kanban-column flex flex-col items-center justify-center border-2 border-dashed border-outline-variant/40 rounded-lg bg-surface-container-low/50">
+<span class="material-symbols-outlined text-outline-variant text-4xl mb-2">inventory_2</span>
+<p class="text-on-surface-variant font-body-sm">No deals in negotiation</p>
+</div>
+</div>
+<!-- Column 5: Closed Won -->
+<div class="w-80 flex flex-col flex-shrink-0 bg-surface-container-low rounded-xl border border-outline-variant/50 p-md opacity-70 hover:opacity-100 transition-opacity">
+<div class="flex justify-between items-center mb-md px-1">
+<div class="flex items-center gap-sm">
+<h3 class="font-title-sm text-title-sm text-on-surface">Closed-Won</h3>
+<span class="bg-surface-variant text-on-surface-variant text-xs py-0.5 px-2 rounded-full font-data-tabular">1</span>
+</div>
+<span class="font-data-tabular text-body-sm text-on-surface-variant">$1.2M</span>
+</div>
+<div class="flex-1 overflow-y-auto kanban-column flex flex-col gap-md pr-1 pb-4">
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant shadow-sm cursor-default">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-body-md font-semibold text-on-surface line-through text-outline-variant">Soylent Corp Enterprise</h4>
+<span class="material-symbols-outlined text-tertiary-container">check_circle</span>
+</div>
+<div class="font-data-tabular text-title-sm text-outline-variant mb-3">$1,200,000</div>
+<div class="flex items-center justify-between mt-auto pt-3 border-t border-surface-variant">
+<div class="flex items-center gap-2 opacity-60">
+<img alt="Owner" class="w-6 h-6 rounded-full grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOqxSlhSrrJCcyeo-buGI_RDTeKo9G6EVa_FICI7HCzW63Tjc3Ap3MQRzI3hsfeRF1XoDDeqshQai3_QBmIksaIkwOg8ix9Iopb1b7XQYjN3ByhFWOlhigIDYqB6ltmIAX7SRDFxXZ1oIsogxWqnqw3QRKaK2SggtfHo6B8OubwM0-e25bHoUrEABDmCHoLSqV-qMKQvNf0-e3PzorzKRYvKaLnwow1Mf4IX_rqz6uG8iIB5eCNN9mISKVPC0RNGDanx-ox1eaqw"/>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Mike T.</span>
+</div>
+<span class="text-xs text-on-surface-variant">Closed Oct 12</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

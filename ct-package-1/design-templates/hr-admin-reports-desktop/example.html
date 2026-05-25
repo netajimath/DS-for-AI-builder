@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WorkforceFlow | Reports &amp; Governance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-tint": "#4d44e3",
+                        "primary-container": "#4f46e5",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-container": "#94eae0",
+                        "on-secondary-fixed": "#00174b",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-container": "#fefcff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#316bf3",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#006c64",
+                        "surface-container": "#e5eeff",
+                        "secondary": "#0051d5",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#c3c0ff",
+                        "primary": "#3525cd",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#dad7ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-dim": "#cbdbf5",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-fixed": "#00201d",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "3xl": "64px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "margin-desktop": "32px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Sora"],
+                        "display-hero": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-hero": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f8f9ff; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .sidebar-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body data-show-widget="true" class="font-body-md text-on-surface overflow-hidden flex h-screen">
+<!-- Navigation Drawer (SideNav) -->
+<aside class="sidebar-transition flex flex-col p-md h-full gap-sm bg-surface-container-low border-r border-outline-variant w-80 shrink-0">
+<!-- Profile Header -->
+<div class="flex items-center gap-md p-sm mb-lg">
+<img alt="Alex Rivers" class="w-12 h-12 rounded-full object-cover border-2 border-primary" data-alt="A professional headshot of a middle-aged man with a confident smile, wearing a sharp charcoal grey suit and a crisp white shirt. The background is a blurred high-end office environment with soft indigo and blue accent lighting. The photography style is clean, corporate, and high-fidelity, perfectly aligning with a modern workforce management dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPAPS_FMXO1mszywq002eHBcObmM7YDOYkA0YM_SsCtXDXB90t_cA0P-P_CfUm7PS6uVqdf6wz79Q-eRAXhEfXIHFbXCgNMGx_s40zivJckQ6uVXTW8dXfZEp-q0phIDgzKjzD6355LO5L6jftIsrMAD38xftKy85LDKb8hB_r2AJKXNKz9Ogrxb7OlO6ZKGT5cTO2f4x5yTQQdHY3723BUoiWH2NLgfbDt8vZChkEqTh5X3206P1oPdO_EN29sfw0hl4ey-8RTtE"/>
+<div>
+<h3 class="font-headline-md text-body-md font-bold text-on-surface">Alex Rivers</h3>
+<p class="text-body-sm text-on-surface-variant">Operations Manager</p>
+<span class="text-xs font-semibold text-primary uppercase tracking-wider">Design Ops</span>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm hover:bg-surface-container-high transition-colors text-on-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container font-bold rounded-lg shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span class="font-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm hover:bg-surface-container-high transition-colors text-on-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md">Calendar</span>
+</a>
+<div class="my-sm border-t border-outline-variant/30"></div>
+<a class="flex items-center gap-md px-md py-sm hover:bg-surface-container-high transition-colors text-on-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+<span class="font-label-md">Company Policies</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm hover:bg-surface-container-high transition-colors text-on-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md">Accrual History</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm hover:bg-surface-container-high transition-colors text-on-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm hover:bg-error-container/20 text-error rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto scroll-smooth">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-20 sticky top-0 z-40 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-lg">
+<h1 class="font-display-hero text-headline-md text-primary tracking-tight">WorkforceFlow</h1>
+<div class="h-8 w-px bg-outline-variant mx-sm"></div>
+<h2 class="font-headline-md text-on-surface-variant">Admin &amp; Reports</h2>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative">
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full w-64 text-body-sm focus:ring-2 focus:ring-primary/20" placeholder="Search data..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-sm" data-icon="search">search</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary px-lg py-sm rounded-lg flex items-center gap-sm transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+<span class="font-label-md">Export Report</span>
+</button>
+<div class="p-2 hover:bg-surface-container-high rounded-full cursor-pointer transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</div>
+</div>
+</header>
+<div class="p-margin-desktop space-y-gutter">
+<!-- Governance Hub Summary Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Liability Card -->
+<div class="bg-white rounded-xl p-lg shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/20 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="flex items-center justify-between mb-md">
+<span class="text-label-sm uppercase tracking-widest text-on-surface-variant">Total Liability</span>
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<span class="font-display-hero text-headline-lg text-on-surface">$1,248,300</span>
+<span class="text-success text-xs font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full">+2.4%</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-sm">Projected annual leave accrual cost</p>
+</div>
+<!-- Audit Health Card -->
+<div class="bg-white rounded-xl p-lg shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/20 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary/5 rounded-full blur-2xl group-hover:bg-secondary/10 transition-colors"></div>
+<div class="flex items-center justify-between mb-md">
+<span class="text-label-sm uppercase tracking-widest text-on-surface-variant">Audit Health</span>
+<span class="material-symbols-outlined text-secondary" data-icon="health_and_safety">health_and_safety</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-full border-4 border-secondary border-t-outline-variant rotate-45 flex items-center justify-center">
+<span class="font-bold text-secondary text-body-md -rotate-45">98%</span>
+</div>
+<div>
+<span class="font-headline-md text-on-surface">Excellent</span>
+<p class="text-body-sm text-on-surface-variant">3 minor findings resolved</p>
+</div>
+</div>
+</div>
+<!-- Compliance Status -->
+<div class="bg-primary rounded-xl p-lg shadow-lg relative overflow-hidden flex flex-col justify-between text-on-primary">
+<div class="bg-white/10 absolute inset-0 pointer-events-none" style="background-image: radial-gradient(circle at 20% 150%, rgba(255,255,255,0.15) 0%, transparent 50%);"></div>
+<div class="flex items-center justify-between">
+<span class="text-label-sm uppercase tracking-widest opacity-80">Compliance Status</span>
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+<div>
+<span class="font-headline-lg block">Full Compliance</span>
+<p class="text-body-sm opacity-90 mt-xs">Next audit scheduled in 14 days</p>
+</div>
+</div>
+</section>
+<!-- Main Insights Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Bar Chart Section -->
+<section class="col-span-12 lg:col-span-8 bg-white rounded-xl p-lg shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/20">
+<div class="flex justify-between items-center mb-xl">
+<div>
+<h3 class="font-headline-md text-on-surface">Leave Liability by Department</h3>
+<p class="text-body-sm text-on-surface-variant">Accrued cost distribution across major business units</p>
+</div>
+<select class="bg-surface-container-low border-none rounded-lg text-body-sm font-label-md px-md py-sm outline-none focus:ring-2 focus:ring-primary/20">
+<option>Current Quarter</option>
+<option>Last Quarter</option>
+<option>Year to Date</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-around gap-lg pt-lg">
+<!-- Engineering -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-primary/10 rounded-t-lg relative flex flex-col justify-end overflow-hidden h-[85%]">
+<div class="bg-primary w-full rounded-t-lg transition-all duration-700 h-[100%] group-hover:bg-primary-container"></div>
+<span class="absolute top-2 left-1/2 -translate-x-1/2 text-xs font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">$450k</span>
+</div>
+<span class="mt-md font-label-md text-on-surface-variant">Engineering</span>
+</div>
+<!-- Sales -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-primary/10 rounded-t-lg relative flex flex-col justify-end overflow-hidden h-[85%]">
+<div class="bg-secondary w-full rounded-t-lg transition-all duration-700 h-[65%] group-hover:bg-secondary-container"></div>
+<span class="absolute top-1/3 left-1/2 -translate-x-1/2 text-xs font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">$310k</span>
+</div>
+<span class="mt-md font-label-md text-on-surface-variant">Sales</span>
+</div>
+<!-- Operations -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-primary/10 rounded-t-lg relative flex flex-col justify-end overflow-hidden h-[85%]">
+<div class="bg-tertiary w-full rounded-t-lg transition-all duration-700 h-[78%] group-hover:bg-on-tertiary-fixed-variant"></div>
+<span class="absolute top-1/4 left-1/2 -translate-x-1/2 text-xs font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">$380k</span>
+</div>
+<span class="mt-md font-label-md text-on-surface-variant">Operations</span>
+</div>
+<!-- Admin -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-primary/10 rounded-t-lg relative flex flex-col justify-end overflow-hidden h-[85%]">
+<div class="bg-primary-fixed-dim w-full rounded-t-lg transition-all duration-700 h-[30%] group-hover:bg-primary-fixed"></div>
+<span class="absolute bottom-1/2 left-1/2 -translate-x-1/2 text-xs font-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity">$108k</span>
+</div>
+<span class="mt-md font-label-md text-on-surface-variant">Admin</span>
+</div>
+</div>
+</section>
+<!-- Policy Settings Grid -->
+<section class="col-span-12 lg:col-span-4 bg-white rounded-xl p-lg shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/20">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary" data-icon="settings_suggest">settings_suggest</span>
+<h3 class="font-headline-md text-on-surface">Policy Settings</h3>
+</div>
+<div class="grid grid-cols-1 gap-sm">
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="event_repeat">event_repeat</span>
+<span class="font-body-md">Rollover Limits</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="lock_reset">lock_reset</span>
+<span class="font-body-md">Password Tenure</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="groups">groups</span>
+<span class="font-body-md">Department Caps</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="gavel">gavel</span>
+<span class="font-body-md">Compliance Flags</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<button class="w-full mt-lg py-sm text-primary font-label-md border border-primary/20 rounded-lg hover:bg-primary/5 transition-colors">
+                        View All Settings
+                    </button>
+</section>
+</div>
+<!-- Detailed Audit Log Table -->
+<section class="bg-white rounded-xl shadow-[0_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/20 overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="font-headline-md text-on-surface">Detailed Audit Log</h3>
+<div class="flex gap-sm">
+<button class="px-md py-1.5 bg-surface-container-low rounded-lg text-label-sm flex items-center gap-xs hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                            Filter
+                        </button>
+<button class="px-md py-1.5 bg-surface-container-low rounded-lg text-label-sm flex items-center gap-xs hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="sort">sort</span>
+                            Sort
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest text-on-surface-variant text-label-sm uppercase tracking-wider">
+<th class="px-lg py-md border-b border-outline-variant/10">Timestamp</th>
+<th class="px-lg py-md border-b border-outline-variant/10">Actor</th>
+<th class="px-lg py-md border-b border-outline-variant/10">Action</th>
+<th class="px-lg py-md border-b border-outline-variant/10">Entity</th>
+<th class="px-lg py-md border-b border-outline-variant/10">Status</th>
+<th class="px-lg py-md border-b border-outline-variant/10">Detail</th>
+</tr>
+</thead>
+<tbody class="text-body-sm text-on-surface divide-y divide-outline-variant/5">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md whitespace-nowrap">Oct 24, 2023 · 14:32</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-primary-fixed flex items-center justify-center text-[10px] font-bold text-primary">SC</div>
+                                        Sarah Chen
+                                    </div>
+</td>
+<td class="px-lg py-md"><span class="font-bold text-primary">POLICY_UPDATE</span></td>
+<td class="px-lg py-md">LeaveRollover_v2</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-xs font-bold">SUCCESS</span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Increased rollover cap from 10 to 12 days.</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md whitespace-nowrap">Oct 24, 2023 · 12:15</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center text-[10px] font-bold text-secondary">MK</div>
+                                        Michael K.
+                                    </div>
+</td>
+<td class="px-lg py-md"><span class="font-bold text-secondary">REPORT_GEN</span></td>
+<td class="px-lg py-md">Liability_Quarterly_Q3</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-xs font-bold">SUCCESS</span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Automated system export for CFO.</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md whitespace-nowrap">Oct 23, 2023 · 09:45</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold text-tertiary">JD</div>
+                                        John Doe
+                                    </div>
+</td>
+<td class="px-lg py-md"><span class="font-bold text-tertiary">ACCESS_DENY</span></td>
+<td class="px-lg py-md">Salary_Bands_2024</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-bold">BLOCKED</span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Unauthorized attempt to view sensitive data.</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md whitespace-nowrap">Oct 22, 2023 · 16:50</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center text-[10px] font-bold text-primary">SYS</div>
+                                        System Auth
+                                    </div>
+</td>
+<td class="px-lg py-md"><span class="font-bold text-primary-container">AUDIT_LOG_ROT</span></td>
+<td class="px-lg py-md">Logs_Archive_2022</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-xs font-bold">SUCCESS</span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Archived 14,000 stale log entries to cold storage.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-lg py-md bg-surface-container-low flex justify-between items-center">
+<span class="text-body-sm text-on-surface-variant">Showing 1-10 of 1,248 entries</span>
+<div class="flex gap-xs">
+<button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span></button>
+<button class="px-3 py-1 bg-primary text-white rounded-lg text-xs font-bold">1</button>
+<button class="px-3 py-1 hover:bg-surface-container-high rounded-lg text-xs">2</button>
+<button class="px-3 py-1 hover:bg-surface-container-high rounded-lg text-xs">3</button>
+<button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</section>
+</div>
+<!-- Extra spacing for scroll padding -->
+<div class="h-12"></div>
+</main>
+<!-- Floating Action for New Audit -->
+<button class="fixed bottom-margin-desktop right-margin-desktop w-14 h-14 bg-secondary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-90 transition-transform group z-50">
+<span class="material-symbols-outlined text-2xl" data-icon="add" style="font-variation-settings: 'FILL' 0, 'wght' 700;">add</span>
+<span class="absolute right-full mr-4 bg-on-background text-white text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">New Audit Task</span>
+</button>
+<script>
+        // Simple Chart Animation on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.group div[style*="h-"]');
+            bars.forEach(bar => {
+                const height = bar.classList.contains('h-[100%]') ? '100%' : 
+                               bar.classList.contains('h-[65%]') ? '65%' :
+                               bar.classList.contains('h-[78%]') ? '78%' :
+                               bar.classList.contains('h-[30%]') ? '30%' : '0%';
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.transition = 'height 1s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    bar.style.height = height;
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

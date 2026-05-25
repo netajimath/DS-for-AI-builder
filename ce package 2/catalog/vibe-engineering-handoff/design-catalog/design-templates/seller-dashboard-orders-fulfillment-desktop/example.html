@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marketplace OS | Orders &amp; Fulfillment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#8a4cfc",
+                    "surface": "#faf8ff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "secondary-fixed": "#eaddff",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "inverse-primary": "#b4c5ff",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "outline-variant": "#c3c6d7",
+                    "surface-tint": "#0053db",
+                    "primary-container": "#2563eb",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#191b23",
+                    "inverse-surface": "#2e3039",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary-container": "#ffede6",
+                    "on-secondary": "#ffffff",
+                    "outline": "#737686",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-high": "#e7e7f3",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "primary": "#004ac6",
+                    "surface-container": "#ededf9",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-secondary-fixed": "#25005a",
+                    "tertiary": "#943700",
+                    "inverse-on-surface": "#f0f0fb",
+                    "tertiary-container": "#bc4800",
+                    "surface-dim": "#d9d9e5",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#eeefff",
+                    "secondary": "#712ae2",
+                    "error": "#ba1a1a",
+                    "background": "#faf8ff",
+                    "surface-container-low": "#f3f3fe",
+                    "on-background": "#191b23",
+                    "surface-bright": "#faf8ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e1e2ed"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px",
+                    "margin-tablet": "24px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "display-hero": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-hero-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-hero": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-hero-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+<style>
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex">
+<!-- SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-full w-[280px] z-50 flex flex-col border-r border-outline-variant py-gutter bg-surface-container shadow-md">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md text-secondary">Global Vendor</h1>
+<p class="font-label-md text-label-md text-outline">Enterprise Tier</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 transition-all scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Payouts</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</nav>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined" data-icon="upload">upload</span>
+                Quick Upload
+            </button>
+</div>
+<div class="border-t border-outline-variant pt-4 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar Anchor -->
+<header class="w-full h-16 sticky top-0 flex items-center justify-between px-margin-desktop z-40 bg-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-headline-sm font-headline-sm font-bold text-primary">Marketplace OS</span>
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-sm focus:ring-2 focus:ring-primary/20" placeholder="Search orders, customers, or SKUs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-label-md flex items-center gap-2 hover:bg-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+                    Switch Store
+                </button>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Seller Profile Avatar" data-alt="A professional headshot of a modern e-commerce entrepreneur with a friendly smile, set against a clean, soft-lit studio background. The lighting is bright and high-key, reflecting a professional and trustworthy business aesthetic. The colors are muted and sophisticated, matching a modern corporate digital dashboard theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7lnCud1n2lKY9Q33vU6yqp4DwbWF1gCeBoCEkI7sASRj1GCVBn1rYoCvH69vXKnbWXNVRtghcr1_TMfxDwNLsU9BNGv5sQAj8Bte9-Tl5As5jDjrbcAKMkmJdETYTsl7nmtu3F8x8CJxEQFtx-srp44SPqhKbFAU4L5-Dq2rRvyBvw3cWAqg6lPtYqg2fw3xQW-Nyj914eb4ApEp90YeXEUtFVJF5LVcgZTFmNeiGB1eti7Hnz925kAhELW7HLnP9x69LzZzaf40"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<section class="flex-1 p-margin-desktop overflow-hidden flex flex-col gap-6">
+<!-- Page Title & Quick Stats -->
+<div class="flex items-end justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Order Queue</h2>
+<p class="text-on-surface-variant font-body-md">Manage fulfillment, shipping labels, and customer returns.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container p-4 rounded-xl min-w-[160px] border border-outline-variant/30">
+<span class="text-label-sm font-label-sm text-outline block mb-1">ACTIVE ORDERS</span>
+<span class="text-headline-sm font-headline-sm text-primary">1,284</span>
+</div>
+<div class="bg-surface-container p-4 rounded-xl min-w-[160px] border border-outline-variant/30">
+<span class="text-label-sm font-label-sm text-outline block mb-1">URGENT SLA</span>
+<span class="text-headline-sm font-headline-sm text-tertiary">14</span>
+</div>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="flex-1 grid grid-cols-12 gap-6 overflow-hidden">
+<!-- Main Table Column -->
+<div class="col-span-8 flex flex-col gap-6 overflow-hidden">
+<!-- Primary Table Card -->
+<div class="bg-surface border border-outline-variant rounded-2xl shadow-sm flex-1 flex flex-col overflow-hidden">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low/50">
+<div class="flex gap-2">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-label-sm font-label-sm">All Orders</span>
+<span class="bg-surface hover:bg-surface-container transition-colors border border-outline-variant px-3 py-1 rounded-full text-label-sm font-label-sm cursor-pointer">Pending</span>
+<span class="bg-surface hover:bg-surface-container transition-colors border border-outline-variant px-3 py-1 rounded-full text-label-sm font-label-sm cursor-pointer">Shipped</span>
+</div>
+<button class="flex items-center gap-1 text-label-md text-primary font-label-md hover:underline">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                                Advanced Filters
+                            </button>
+</div>
+<div class="flex-1 overflow-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface z-10">
+<tr class="text-outline border-b border-outline-variant">
+<th class="p-4 font-label-md text-label-md">Order ID</th>
+<th class="p-4 font-label-md text-label-md">Items</th>
+<th class="p-4 font-label-md text-label-md">Status</th>
+<th class="p-4 font-label-md text-label-md">SLA Deadline</th>
+<th class="p-4 font-label-md text-label-md">Carrier</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<!-- Selected Row -->
+<tr class="bg-primary/5 border-l-4 border-l-primary cursor-pointer hover:bg-primary/10 transition-colors">
+<td class="p-4 font-label-md text-on-surface">ORD-2026-88421</td>
+<td class="p-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-lg border-2 border-surface bg-surface-container-high overflow-hidden" title="Ergonomic Mouse">
+<img alt="Product 1" data-alt="A macro shot of a sleek, ergonomic designer computer mouse with a matte finish. The image uses soft studio lighting and a clean, minimalist background to highlight the product's premium build quality and modern aesthetic, fitting for a high-end marketplace dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT-J-TFr4pWoBVVwpy2sBuBWGmSfg_yTLCmAdTkf6sCBO3L-MjjQiVpHToZ7URBWJyI3W7La_APanzNMoN4xASYhiBA-Ap1NHcrZgvyXWsg2JwUqcF3NPxapAf0_qugHmb7P6V5NqtjwgVYH0WyH8_cZTnKCBx4YtLV7mNECgm61mbyccCiXvX8Fk0PEhgskkFmrotmRRqGa9Z2CzHXv0KMKrtAEF7WJv8UIeuLiLEh-F7073BYud6Cn87s6pODvy4GPHV-mY8CgY"/>
+</div>
+<div class="w-8 h-8 rounded-lg border-2 border-surface bg-surface-container-high overflow-hidden" title="Mechanical Keyboard">
+<img alt="Product 2" data-alt="Close-up detail of a professional mechanical keyboard with customizable RGB lighting and premium keycaps. The lighting is moody and focused, emphasizing the tactile textures and high-tech feel of the electronic hardware, intended for a tech-focused e-commerce layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNtoJyoqz9WTXOHVfb03WX5Lp8PU56WaNVU-lfWXeQlwMjsIOxWZsY7EaipaLm7rV8sLPqt1T1g0pa0kzZ-MoLtAg3Mkp0xxLT_jCgP-4trWdfgnDymo2tOFWu__cNY6q0Z7xb4vVybI9dmN1j9ZFGGs_oEJqywPECP6KYb6IqaxNCx0lqpIpUjy-YR4_5kLCPnuPLnseCwsu_bUcpR5Zj5vZEvUobI3o9ZXINjefJZRArWVNgb7KojmQAxaJfz1t_54RWo7SlBkc"/>
+</div>
+<div class="w-8 h-8 rounded-lg border-2 border-surface bg-surface-container-highest flex items-center justify-center text-[10px] font-bold text-outline">
+                                                    +1
+                                                </div>
+</div>
+</td>
+<td class="p-4">
+<span class="bg-secondary-container/20 text-secondary px-3 py-1 rounded-full text-label-sm font-label-sm flex items-center gap-1 w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Paid
+                                            </span>
+</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="text-error font-label-md text-label-md">6h remaining</span>
+<div class="w-24 h-1 bg-surface-container-highest rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-error w-3/4"></div>
+</div>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant font-label-sm">FedEx Express</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="p-4 font-label-md text-on-surface">ORD-2026-88419</td>
+<td class="p-4">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Product 3" data-alt="A clean, studio-lit image of a high-quality leather laptop sleeve. The focus is on the rich texture and stitching of the leather, presenting it as a luxury accessory. The background is a soft, neutral grey to ensure the product stands out in a professional marketplace setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFhchCKzXGlhNXlNbihgAOVB8QKWKKjU_5ejYG0iWa72gqV9hc077Ic42eXpZASRmT6xosh4rBJXiVYxuh4ZwgGbQ9h7W5MMPT5y6O2GAvzMA4mPZSvMv-9pCMXsvZapw1domeVG5WPB2BaHRHrSzGK_xYX1IPjo6jiiwFgQuTzjBEcmjp10jik-1DVPgaEy_FPfBOkLwD1XZe-_1lHz9sW0kx2BvXIbpe5Kp99anGdfr8Rx5faKCuZagmW6g6NlagHaDu6yhN6vc"/>
+</div>
+</td>
+<td class="p-4">
+<span class="bg-surface-container-highest text-outline px-3 py-1 rounded-full text-label-sm font-label-sm flex items-center gap-1 w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Packed
+                                            </span>
+</td>
+<td class="p-4 text-on-surface-variant font-label-sm">14h remaining</td>
+<td class="p-4 text-on-surface-variant font-label-sm">DHL Global</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="p-4 font-label-md text-on-surface">ORD-2026-88415</td>
+<td class="p-4">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Product 4" data-alt="Professional studio photograph of a pair of high-fidelity noise-canceling headphones. The image features soft rim lighting to accentuate the sleek curves and premium materials. The overall aesthetic is clean, modern, and high-tech, perfect for an enterprise dashboard visualization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ73_b09q8xRUKedynj3Xfi_zIheLxIUIvac6R0wJyb9SInFjJEJrJn3XDdHYXR9K53wbAmRBxYZGExluH3Sl1WUtDRtAcqwOwD_bTqIVo8Ybj_IfOY378qv_5s_lQ4qgCb1mbnvfSSW-_qUllLC2S5Krk1uAvhsmINuBm9PMTx-PwAfwUtaf9vdjdZ_vNtKr2H5aX8Phhzni1Yhod-q5As7K-6mAYkkY5PZ2MnXt61U2JkVskAj3N9zgKdxbwZmIQ8nLAK-Qqf5A"/>
+</div>
+</td>
+<td class="p-4">
+<span class="bg-primary-container/10 text-primary px-3 py-1 rounded-full text-label-sm font-label-sm flex items-center gap-1 w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Shipped
+                                            </span>
+</td>
+<td class="p-4 text-on-surface-variant font-label-sm">Completed</td>
+<td class="p-4 text-on-surface-variant font-label-sm">UPS Priority</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Returns Section -->
+<div class="bg-surface border border-outline-variant rounded-2xl shadow-sm p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm">Pending Returns</h3>
+<span class="bg-tertiary-container/10 text-tertiary px-3 py-1 rounded-full text-label-sm">4 Actions Required</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 border border-outline-variant rounded-xl flex items-center justify-between hover:border-primary/50 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="keyboard_return">keyboard_return</span>
+</div>
+<div>
+<span class="font-label-md text-label-md block">RTN-2026-1182</span>
+<span class="text-body-sm text-outline">Defective Item • Electronics</span>
+</div>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-error/10 text-error px-3 py-1.5 rounded-lg text-label-sm font-label-md hover:bg-error hover:text-white transition-colors">Reject</button>
+<button class="bg-primary text-on-primary px-3 py-1.5 rounded-lg text-label-sm font-label-md hover:opacity-90 transition-opacity">Approve Refund</button>
+</div>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl flex items-center justify-between hover:border-primary/50 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="keyboard_return">keyboard_return</span>
+</div>
+<div>
+<span class="font-label-md text-label-md block">RTN-2026-1190</span>
+<span class="text-body-sm text-outline">Wrong Size • Apparel</span>
+</div>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-error/10 text-error px-3 py-1.5 rounded-lg text-label-sm font-label-md hover:bg-error hover:text-white transition-colors">Reject</button>
+<button class="bg-primary text-on-primary px-3 py-1.5 rounded-lg text-label-sm font-label-md hover:opacity-90 transition-opacity">Approve Refund</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Detail Panel (Fulfillment & Timeline) -->
+<aside class="col-span-4 bg-surface border border-outline-variant rounded-2xl shadow-sm flex flex-col overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-start">
+<div>
+<span class="text-label-sm text-outline uppercase tracking-wider font-bold">Details</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">ORD-2026-88421</h3>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-auto p-6 custom-scrollbar space-y-8">
+<!-- Fulfillment Actions -->
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md text-outline">ACTIONS</h4>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center gap-2 p-4 border border-outline-variant rounded-xl hover:border-primary hover:bg-primary/5 transition-all text-center group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="print">print</span>
+<span class="text-label-md font-label-md">Print Label</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 border border-outline-variant rounded-xl hover:border-primary hover:bg-primary/5 transition-all text-center group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="inventory">inventory</span>
+<span class="text-label-md font-label-md">Pack Items</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 border border-outline-variant rounded-xl hover:border-primary hover:bg-primary/5 transition-all text-center group col-span-2">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="local_shipping">local_shipping</span>
+<span class="text-label-md font-label-md">Handover to Carrier</span>
+</button>
+</div>
+</div>
+<!-- Customer Info -->
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md text-outline">CUSTOMER</h4>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold text-headline-sm">
+                                    JD
+                                </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Johnathan Doe</p>
+<p class="text-body-sm text-outline">john.doe@enterprise.com</p>
+</div>
+<button class="ml-auto material-symbols-outlined text-outline hover:text-primary" data-icon="chat">chat</button>
+</div>
+</div>
+<!-- Timeline -->
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md text-outline">TIMELINE</h4>
+<div class="relative space-y-6 pl-4">
+<div class="absolute left-[3px] top-2 bottom-2 w-[1px] bg-outline-variant"></div>
+<div class="relative flex gap-4">
+<div class="absolute -left-[17px] top-1.5 w-2 h-2 rounded-full bg-primary ring-4 ring-primary/20"></div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface">Payment Confirmed</p>
+<p class="text-body-sm text-outline">Today, 09:42 AM</p>
+</div>
+</div>
+<div class="relative flex gap-4">
+<div class="absolute -left-[17px] top-1.5 w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="flex-1 opacity-50">
+<p class="font-label-md text-label-md text-on-surface">Package Scanned</p>
+<p class="text-body-sm text-outline">Pending fulfillment</p>
+</div>
+</div>
+<div class="relative flex gap-4">
+<div class="absolute -left-[17px] top-1.5 w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="flex-1 opacity-50">
+<p class="font-label-md text-label-md text-on-surface">Carrier Picked Up</p>
+<p class="text-body-sm text-outline">Expected by 4:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detail Panel Footer -->
+<div class="p-6 bg-surface-container-low border-t border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<span class="text-label-md font-label-md">Total Value</span>
+<span class="text-headline-sm font-headline-sm text-primary">$492.00</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-label-md shadow-sm hover:opacity-95 transition-opacity active:scale-[0.98]">
+                            Complete Fulfillment Flow
+                        </button>
+</div>
+</aside>
+</div>
+</section>
+</main>
+<!-- Contextual Floating Action Button -->
+<div class="fixed bottom-8 right-8 z-50 group">
+<div class="absolute bottom-full right-0 mb-4 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+<div class="bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-lg text-label-sm whitespace-nowrap shadow-xl">
+                Bulk Print Labels (14 items)
+            </div>
+</div>
+<button class="w-16 h-16 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl hover:scale-110 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[32px]" data-icon="print">print</span>
+</button>
+</div>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                document.querySelectorAll('tr').forEach(r => r.classList.remove('bg-primary/5', 'border-l-4', 'border-l-primary'));
+                row.classList.add('bg-primary/5', 'border-l-4', 'border-l-primary');
+            });
+        });
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>

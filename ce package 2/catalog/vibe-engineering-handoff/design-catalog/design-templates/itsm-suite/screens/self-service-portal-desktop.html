@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Service Operations Intelligence - Self Service</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#316bf3",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "inverse-primary": "#bec6e0",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "surface-tint": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#028fb0",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#00174b",
+                        "secondary-fixed": "#dbe1ff",
+                        "inverse-surface": "#213145",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-fixed": "#b7eaff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "background": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#7c839b",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "surface-variant": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#000000",
+                        "outline": "#76777d",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f8f9ff",
+                        "primary-container": "#131b2e",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "tertiary-container": "#001f28",
+                        "on-secondary-container": "#fefcff",
+                        "on-tertiary-fixed": "#001f28",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#0051d5",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xl": "48px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "technical-data": ["IBM Plex Mono"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "id-label": ["IBM Plex Mono"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "technical-data": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "id-label": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Subtle spectral gradient for AI elements */
+        .ai-gradient-border {
+            position: relative;
+        }
+        .ai-gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(138,43,226,0.5), rgba(0,255,255,0.5));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-background font-body-md min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="bg-primary-container dark:bg-primary-container text-on-primary dark:text-on-primary w-[280px] h-screen shadow-sm flex flex-col py-md px-sm flex-shrink-0 sticky top-0">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-primary dark:text-on-primary">SOI Platform</h1>
+<p class="font-id-label text-id-label text-on-primary-container mt-xs">Enterprise Admin</p>
+</div>
+<div class="flex-grow flex flex-col gap-sm">
+<a class="flex items-center gap-md px-sm py-sm text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-id-label text-id-label">Command Center</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="font-id-label text-id-label">Incidents</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="alt_route">alt_route</span>
+<span class="font-id-label text-id-label">Change &amp; Problem</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm bg-secondary-container text-on-secondary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="font-id-label text-id-label">Self-Service</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-id-label text-id-label">Reporting</span>
+</a>
+</div>
+<div class="mt-auto pt-md border-t border-on-primary-container/20 flex flex-col gap-sm">
+<div class="px-sm py-sm mb-sm bg-inverse-surface rounded-lg flex items-center justify-between">
+<span class="font-id-label text-id-label text-tertiary-fixed-dim">System Health: 99.9%</span>
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim shadow-[0_0_8px_rgba(108,211,247,0.8)]"></div>
+</div>
+<a class="flex items-center gap-md px-sm py-sm text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-id-label text-id-label">Admin</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm text-on-primary-container hover:text-on-primary hover:bg-on-primary-container/10 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-id-label text-id-label">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-surface-container-high w-full h-16 border-b border-outline-variant dark:border-outline flex justify-between items-center px-lg flex-shrink-0 z-10">
+<div class="flex items-center gap-xl h-full">
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface font-extrabold tracking-tight">Service Operations Intelligence</span>
+<nav class="hidden md:flex h-full gap-lg">
+<a class="h-full flex items-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface transition-colors px-sm cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">Workspaces</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface transition-colors px-sm cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">Insights</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface transition-colors px-sm cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">Automations</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-[36px] pr-sm py-1.5 bg-surface-container rounded-[8px] border border-outline-variant text-body-md font-body-md focus:outline-none focus:ring-2 focus:ring-secondary w-64 transition-all" placeholder="Search knowledge, requests..." type="text"/>
+</div>
+<button class="bg-secondary text-on-secondary px-md py-1.5 rounded-[4px] font-body-md text-body-md hover:opacity-90 transition-opacity">Create Incident</button>
+<div class="flex gap-xs text-on-surface-variant">
+<button class="p-sm hover:bg-surface-container rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="p-sm hover:bg-surface-container rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="help">help</span></button>
+<button class="p-sm hover:bg-surface-container rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of an IT employee in a modern office setting, soft lighting, clean tech aesthetic, white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcYdwDA1b_YbVgZAxHJwpUDAaCNd30fk37qxDvENbHtlG-CPchIIZv701-l_9FTZXBU2-2B3pDqQpku-xzAcDNubkY1UdXizPLivKTTuy_llVr-LrUTLmisG31VfY6PoaIgHRdK0RN9nZDS0PU5Cn_rJA0XtrJFok4v4YCeqipra53xtk8FBtRxb42_evjZckMk5LfmuqTh73paQRNdOpmRxqnUnd0POnW5acZB0nv_OK5GD4Uqefjlis0jxOGQ7t6Vh8toVhukgQ"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-grow overflow-y-auto p-margin-desktop bg-surface">
+<div class="max-w-[1400px] mx-auto grid grid-cols-12 gap-lg">
+<!-- Left Column: Hero, Catalog, Requests (Spans 8 cols) -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-lg">
+<!-- Search Hero -->
+<section class="bg-surface-container-lowest rounded-xl p-xl shadow-[0_2px_4px_rgba(15,23,42,0.08)] border border-outline-variant/30 flex flex-col items-center justify-center text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;q=80&amp;w=2070')] bg-cover bg-center opacity-5" data-alt="Abstract server room lights in blue and white, very subtle background texture, tech corporate vibe"></div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-sm relative z-10">Hi there. How can we help?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg max-w-lg relative z-10">Search our knowledge base or select a category below to open a request.</p>
+<div class="relative w-full max-w-2xl z-10">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-secondary text-[24px]">search</span>
+<input class="w-full pl-[52px] pr-lg py-4 bg-surface-container-lowest rounded-[8px] border border-outline-variant shadow-sm text-headline-sm font-headline-sm focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" placeholder="I need help with..." type="text"/>
+<button class="absolute right-xs top-1/2 -translate-y-1/2 bg-surface text-on-surface-variant px-sm py-1.5 rounded-[4px] font-technical-data text-technical-data border border-outline-variant hover:bg-surface-container transition-colors">Press Enter ↵</button>
+</div>
+</section>
+<!-- Service Catalog Grid -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Browse Catalog</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Category Card 1 -->
+<a class="bg-surface-container-lowest p-md rounded-xl shadow-[0_2px_4px_rgba(15,23,42,0.08)] border border-outline-variant/30 hover:border-secondary-container hover:shadow-md transition-all group flex flex-col h-full" href="#">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary-container mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-weight="fill">key</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Access &amp; Permissions</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-auto">VPN, Active Directory, Application Access, Role Changes</p>
+</a>
+<!-- Category Card 2 -->
+<a class="bg-surface-container-lowest p-md rounded-xl shadow-[0_2px_4px_rgba(15,23,42,0.08)] border border-outline-variant/30 hover:border-secondary-container hover:shadow-md transition-all group flex flex-col h-full" href="#">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary-container mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-weight="fill">laptop_mac</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Hardware</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-auto">Laptops, Peripherals, Phones, Replacements, Repairs</p>
+</a>
+<!-- Category Card 3 -->
+<a class="bg-surface-container-lowest p-md rounded-xl shadow-[0_2px_4px_rgba(15,23,42,0.08)] border border-outline-variant/30 hover:border-secondary-container hover:shadow-md transition-all group flex flex-col h-full" href="#">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary-container mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-weight="fill">apps</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Software &amp; Apps</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-auto">Installations, Licensing, Troubleshooting, Updates</p>
+</a>
+</div>
+</section>
+<!-- My Requests -->
+<section class="mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">My Requests</h3>
+<a class="text-secondary font-body-md text-body-md hover:underline flex items-center gap-xs" href="#">View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Request Row 1 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(15,23,42,0.08)] border border-outline-variant/30 p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">laptop_mac</span>
+</div>
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-technical-data text-technical-data text-on-surface-variant">REQ-88921</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">MacBook Pro 14" Refresh</h4>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Updated 2 hrs ago</p>
+<p class="font-body-sm text-body-sm text-on-surface mt-xs font-medium">Est. Delivery: Oct 24</p>
+</div>
+</div>
+<!-- Request Row 2 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(15,23,42,0.08)] border border-outline-variant/30 p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">vpn_key</span>
+</div>
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-technical-data text-technical-data text-on-surface-variant">REQ-89104</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">Submitted</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">VPN Access - Contractor Pool</h4>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Submitted Yesterday</p>
+<p class="font-body-sm text-body-sm text-on-surface mt-xs font-medium text-error">Pending Manager Approval</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Assistant & Knowledge (Spans 4 cols) -->
+<div class="col-span-12 xl:col-span-4 flex flex-col gap-lg">
+<!-- AI Assistant Panel -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(15,23,42,0.08)] ai-gradient-border p-md flex flex-col">
+<div class="flex items-center gap-sm mb-md pb-md border-b border-outline-variant/30">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-tertiary-fixed-dim">
+<span class="material-symbols-outlined" data-weight="fill">smart_toy</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Apex Assistant</h3>
+<p class="font-id-label text-id-label text-on-surface-variant">Powered by SOI AI</p>
+</div>
+</div>
+<div class="flex-grow flex flex-col gap-sm mb-md min-h-[200px]">
+<!-- Assistant Bubble -->
+<div class="bg-surface-container-low rounded-lg rounded-tl-none p-sm self-start max-w-[85%] border border-outline-variant/20">
+<p class="font-body-sm text-body-sm text-on-surface">Hello! I noticed you recently had a failed login attempt to Okta. Do you need help resetting your MFA?</p>
+</div>
+<!-- Action Chips -->
+<div class="flex flex-wrap gap-xs mt-xs">
+<button class="px-sm py-1 bg-surface-container border border-secondary-fixed-dim text-secondary rounded-full font-body-sm text-body-sm hover:bg-surface-variant transition-colors">Yes, reset MFA</button>
+<button class="px-sm py-1 bg-surface border border-outline-variant text-on-surface-variant rounded-full font-body-sm text-body-sm hover:bg-surface-container transition-colors">No, it was a typo</button>
+</div>
+</div>
+<div class="relative mt-auto">
+<input class="w-full pl-sm pr-lg py-2 bg-surface rounded-[8px] border border-outline-variant text-body-sm font-body-sm focus:outline-none focus:ring-1 focus:ring-secondary" placeholder="Ask Apex a question..." type="text"/>
+<button class="absolute right-1 top-1/2 -translate-y-1/2 p-xs text-secondary hover:bg-surface-container rounded transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+<!-- Recommended Knowledge -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(15,23,42,0.08)] border border-outline-variant/30 p-md">
+<div class="flex items-center gap-xs mb-md text-on-surface">
+<span class="material-symbols-outlined text-secondary">lightbulb</span>
+<h3 class="font-headline-sm text-headline-sm">Recommended Articles</h3>
+</div>
+<div class="flex flex-col gap-0 divide-y divide-outline-variant/30">
+<a class="py-sm group flex items-start gap-sm" href="#">
+<span class="material-symbols-outlined text-on-surface-variant mt-0.5 group-hover:text-secondary transition-colors text-[18px]">article</span>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface group-hover:text-secondary transition-colors font-medium">How to reset Okta MFA</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs line-clamp-1">Step-by-step guide for generating a new QR code.</p>
+</div>
+</a>
+<a class="py-sm group flex items-start gap-sm" href="#">
+<span class="material-symbols-outlined text-on-surface-variant mt-0.5 group-hover:text-secondary transition-colors text-[18px]">article</span>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface group-hover:text-secondary transition-colors font-medium">Connecting to Guest Wi-Fi</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs line-clamp-1">Current credentials for external visitors.</p>
+</div>
+</a>
+<a class="py-sm group flex items-start gap-sm" href="#">
+<span class="material-symbols-outlined text-on-surface-variant mt-0.5 group-hover:text-secondary transition-colors text-[18px]">article</span>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface group-hover:text-secondary transition-colors font-medium">Order a peripheral</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs line-clamp-1">Process for requesting mice, keyboards, and adapters.</p>
+</div>
+</a>
+</div>
+<button class="w-full mt-md py-1.5 border border-outline-variant rounded-[4px] font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container transition-colors">Browse Knowledge Base</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

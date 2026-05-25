@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexHub — components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+ * NexHub — tokens.css
+ * Collaborative workspace. Content-first, thought-forward.
+ * Vibe Design System — vibe-design-system/v1
+ * "Think together. Build anything."
+ */
+:root {
+  --bg-page:    #FAFAF8;
+  --bg-surface: #FFFFFF;
+  --bg-sunken:  #F3F3EF;
+  --bg-field:   #FFFFFF;
+  --text-primary:   #1A1A17;
+  --text-secondary: #6B6B62;
+  --text-tertiary:  #A0A097;
+  --text-on-brand:  #FFFFFF;
+  --text-link:      var(--brand);
+  --border:         #E8E8E2;
+  --border-subtle:  #F0F0EA;
+  --border-divider: #F5F5F0;
+  --border-focus:   var(--brand);
+  --brand:         #2A9FBF;
+  --brand-hover:   #248ba8;
+  --brand-pressed: #207c94;
+  --brand-subtle:  #e5f3f7;
+  --text-on-brand: #1a1a1a;
+  --text-link:     var(--brand);
+  --border-focus:  var(--brand);
+  --focus-ring:    0 0 0 3px #7fc5d888;
+  --ok-fg:#2E7D4F; --ok-bg:#D1FAE5; --ok-bd:#2E7D4F;
+  --warn-fg:#B45309; --warn-bg:#FEF3C7; --warn-bd:#D97706;
+  --err-fg:#C0392B; --err-bg:#FEE2E2; --err-bd:#C0392B;
+  --crit-fg:#7F1D1D; --crit-bg:#FEE2E2; --crit-bd:#7F1D1D;
+  --info-fg:#2A9FBF; --info-bg:#e9f5f8; --info-bd:#2A9FBF;
+  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-body:    Inter, system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px;
+  --space-20:20px; --space-24:24px; --space-32:32px; --space-48:48px;
+  --radius-control:6px; --radius-card:8px; --radius-overlay:12px; --radius-pill:9999px;
+  --shadow-ring: 0 0 0 1px var(--border);
+  --shadow-1:    0 1px 3px rgba(26,26,23,.06);
+  --shadow-2:    0 4px 12px rgba(26,26,23,.08);
+  --shadow-3:    0 16px 32px rgba(26,26,23,.12);
+  --motion-fast:100ms; --motion-standard:180ms; --ease:cubic-bezier(.2,0,0,1);
+}
+[data-theme="dark-mode"] {
+  --brand:         #3BBAD6;
+  --brand-hover:   #33a3bc;
+  --brand-pressed: #2e91a6;
+  --brand-subtle:  #e7f6fa;
+  --text-on-brand: #1a1a1a;
+  --focus-ring:    0 0 0 3px #89d5e688;
+}
+[data-theme="forest"] {
+  --brand:         #2E7D4F;
+  --brand-hover:   #286e45;
+  --brand-pressed: #23613d;
+  --brand-subtle:  #e5efe9;
+  --text-on-brand: #ffffff;
+  --focus-ring:    0 0 0 3px #81b19588;
+}
+[data-theme="amber"] {
+  --brand:         #D97706;
+  --brand-hover:   #be6805;
+  --brand-pressed: #a95c04;
+  --brand-subtle:  #faeee1;
+  --text-on-brand: #1a1a1a;
+  --focus-ring:    0 0 0 3px #e8ad6988;
+}
+
+</style>
+</head>
+<body>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg-page);color:var(--text-primary);font-size:14px;line-height:1.75}
+.layout{display:flex;min-height:500px;border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-2)}
+/* Sidebar */
+.sidebar{width:220px;background:var(--bg-sunken);flex:none;padding:12px 6px;border-right:1px solid var(--border)}
+.ws-name{font-size:13px;font-weight:600;padding:4px 10px;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.page-item{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:5px;font-size:13px;color:var(--text-secondary);cursor:pointer}
+.page-item:hover{background:var(--border-subtle)}
+.page-item.active{background:var(--brand-subtle);color:var(--brand);border-left:3px solid var(--brand);padding-left:7px;font-weight:500}
+.page-item.nested{padding-left:24px}
+.page-icon{font-size:14px}
+.section-label{font-size:10px;font-weight:600;color:var(--text-tertiary);padding:8px 10px 3px;text-transform:uppercase;letter-spacing:.06em}
+/* Editor */
+.editor{flex:1;background:var(--bg-surface);padding:40px 48px;max-width:720px;overflow-y:auto}
+.cover{height:140px;background:linear-gradient(135deg,#e8f4f8,#d0e8f0);border-radius:0;margin:-40px -48px 20px;display:flex;align-items:flex-end;padding:16px 48px}
+.page-emoji{font-size:48px;margin-bottom:-24px}
+.page-title{font-family:'Lora',serif;font-size:32px;font-weight:600;color:var(--text-primary);margin-bottom:6px;outline:none}
+.page-props{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.prop-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:4px;background:var(--bg-sunken);font-size:12px;color:var(--text-secondary);border:1px solid var(--border-subtle)}
+.block-p{margin-bottom:4px;color:var(--text-primary);font-size:15px}
+.block-h2{font-family:'Lora',serif;font-size:22px;font-weight:600;margin:20px 0 6px;color:var(--text-primary)}
+.block-h3{font-family:'Lora',serif;font-size:18px;font-weight:400;margin:14px 0 4px;color:var(--text-secondary)}
+.block-code{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-sunken);border-radius:4px;padding:8px 12px;margin:6px 0;color:var(--text-primary)}
+.block-callout{background:var(--brand-subtle);border-left:3px solid var(--brand);border-radius:0 var(--radius-control) var(--radius-control) 0;padding:10px 14px;margin:8px 0;font-size:14px;display:flex;gap:10px}
+.block-bullet::before{content:"•";color:var(--text-tertiary);margin-right:8px}
+.inline-code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--bg-sunken);padding:1px 5px;border-radius:3px;color:var(--text-primary)}
+/* Database */
+.db-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.db-table th{background:var(--bg-sunken);color:var(--text-tertiary);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--border-subtle);text-align:left}
+.db-table td{padding:8px 12px;border:1px solid var(--border-subtle);color:var(--text-primary)}
+.db-tag{display:inline-flex;height:18px;padding:0 7px;border-radius:3px;font-size:10px;font-weight:600;align-items:center}
+.tag-blue{background:var(--brand-subtle);color:var(--brand)}
+.tag-green{background:var(--ok-bg);color:var(--ok-fg)}
+.tag-warn{background:var(--warn-bg);color:var(--warn-fg)}
+/* Command palette */
+.cmd-palette{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-2);width:320px;overflow:hidden}
+.cmd-input{width:100%;border:none;border-bottom:1px solid var(--border-subtle);padding:10px 12px;font:inherit;font-size:13px;outline:none;background:transparent}
+.cmd-item{display:flex;align-items:center;gap:10px;padding:7px 12px;font-size:13px;cursor:pointer}
+.cmd-item:hover,.cmd-item.selected{background:var(--brand-subtle)}
+.cmd-item.selected .cmd-label{color:var(--brand)}
+.cmd-icon{width:28px;height:28px;border-radius:5px;background:var(--bg-sunken);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.cmd-label{flex:1}
+.cmd-kb{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-tertiary)}
+</style>
+
+<div style="padding:28px;max-width:1000px;margin:0 auto">
+<div style="font-family:'Lora',serif;font-size:20px;font-weight:600;margin-bottom:3px">NexHub</div>
+<div style="font-size:11px;color:var(--text-tertiary);margin-bottom:28px">Cerulean · collaborative workspace · "Think together. Build anything."</div>
+
+<section style="margin-bottom:36px">
+  <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:5px;margin-bottom:14px">Workspace + editor</div>
+  <div class="layout">
+    <nav class="sidebar">
+      <div class="ws-name">🚀 <span>Meridian Team</span></div>
+      <div class="section-label">Workspace</div>
+      <div class="page-item active"><span class="page-icon">📋</span>Project roadmap</div>
+      <div class="page-item"><span class="page-icon">📝</span>Meeting notes</div>
+      <div class="page-item nested"><span class="page-icon">↳</span>Sprint 14 notes</div>
+      <div class="page-item"><span class="page-icon">🗃️</span>Design system</div>
+      <div class="page-item"><span class="page-icon">📊</span>Task database</div>
+      <div class="section-label">Private</div>
+      <div class="page-item"><span class="page-icon">🔒</span>My notes</div>
+    </nav>
+    <div class="editor">
+      <div class="cover"><div class="page-emoji">📋</div></div>
+      <div class="page-title">Project roadmap</div>
+      <div class="page-props">
+        <span class="prop-pill">👤 Sofia Andersen</span>
+        <span class="prop-pill">📅 Q2 2026</span>
+        <span class="prop-pill" style="color:var(--ok-fg)">● In progress</span>
+      </div>
+      <div class="block-h2">Overview</div>
+      <div class="block-p">This document outlines the key milestones for the NexHub platform launch. All timelines are subject to review in the weekly planning session.</div>
+      <div class="block-callout"><span>💡</span><span>Last updated by <strong>Marcus Webb</strong> — sync with engineering before sharing externally.</span></div>
+      <div class="block-h3">Technical requirements</div>
+      <div class="block-p"><span class="block-bullet"></span>Authentication via <span class="inline-code">oauth2 + pkce</span></div>
+      <div class="block-p"><span class="block-bullet"></span>Real-time sync using WebSocket <span class="inline-code">ws://api.nexhub.io/v2</span></div>
+      <div class="block-code">GET /api/v2/workspace/:id/pages
+Authorization: Bearer {token}
+→ 200 { pages: [...], cursor: "page_abc123" }</div>
+    </div>
+  </div>
+</section>
+
+<section style="margin-bottom:36px">
+  <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:5px;margin-bottom:14px">Database (table view)</div>
+  <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-1)">
+    <table class="db-table">
+      <thead><tr><th>Task</th><th>Status</th><th>Owner</th><th>Due date</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Design token audit</td><td><span class="db-tag tag-green">Done</span></td><td>Sofia A.</td><td style="font-family:'JetBrains Mono',monospace;font-size:11px">May 24</td><td><span class="db-tag tag-warn">High</span></td></tr>
+        <tr><td>API documentation</td><td><span class="db-tag tag-blue">In progress</span></td><td>Marcus W.</td><td style="font-family:'JetBrains Mono',monospace;font-size:11px">May 28</td><td><span class="db-tag tag-warn">High</span></td></tr>
+        <tr><td>User onboarding flow</td><td><span class="db-tag" style="background:var(--bg-sunken);color:var(--text-secondary)">Not started</span></td><td>—</td><td style="font-family:'JetBrains Mono',monospace;font-size:11px">Jun 4</td><td><span class="db-tag" style="background:var(--bg-sunken);color:var(--text-secondary)">Med</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);padding-bottom:5px;margin-bottom:14px">Inline command palette (/)</div>
+  <div class="cmd-palette">
+    <input class="cmd-input" placeholder="/ Search blocks…" value="/head">
+    <div class="cmd-item selected"><div class="cmd-icon">H</div><span class="cmd-label">Heading 1</span><span class="cmd-kb">#</span></div>
+    <div class="cmd-item"><div class="cmd-icon">H</div><span class="cmd-label">Heading 2</span><span class="cmd-kb">##</span></div>
+    <div class="cmd-item"><div class="cmd-icon">H</div><span class="cmd-label">Heading 3</span><span class="cmd-kb">###</span></div>
+  </div>
+</section>
+</div></body></html>

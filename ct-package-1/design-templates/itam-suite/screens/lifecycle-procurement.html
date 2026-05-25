@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>ITAM Command - Lifecycle &amp; Procurement</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-surface-variant": "#45464d",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#316bf3",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "primary-container": "#131b2e",
+                        "surface-variant": "#e0e3e5",
+                        "secondary": "#0051d5",
+                        "outline-variant": "#c6c6cd",
+                        "primary": "#000000",
+                        "on-secondary-container": "#fefcff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "outline": "#76777d",
+                        "tertiary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#389189",
+                        "on-primary-container": "#7c839b",
+                        "inverse-surface": "#2d3133",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-tint": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "surface-container-high": "#e6e8ea",
+                        "background": "#f7f9fb",
+                        "tertiary-container": "#00201d",
+                        "surface-dim": "#d8dadc",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#bec6e0",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["IBM Plex Sans"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["IBM Plex Sans"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["IBM Plex Sans"],
+                        "label-md": ["Inter"],
+                        "metric-md": ["IBM Plex Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "metric-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(226, 232, 240, 0.8); }
+        .active-link-indicator { height: 100%; width: 4px; border-radius: 0 4px 4px 0; background-color: #0051d5; position: absolute; left: 0; top: 0; }
+        .status-pill { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+  </head>
+<body data-show-widget="true" class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">corporate_fare</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Lifecycle Ops</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container-low transition-transform Active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-20 px-margin-mobile space-y-6">
+<!-- Action Buttons Grid -->
+<section class="grid grid-cols-3 gap-2">
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm Active:scale-95 transition-transform duration-150">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined">input</span>
+</div>
+<span class="font-label-md text-[10px] text-center leading-tight">Receive Asset</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-secondary-container text-on-secondary-container rounded-xl shadow-md Active:scale-95 transition-transform duration-150">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+<span class="font-label-md text-[10px] text-center leading-tight">New Request</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm Active:scale-95 transition-transform duration-150">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined">delete_sweep</span>
+</div>
+<span class="font-label-md text-[10px] text-center leading-tight">Start Disposal</span>
+</button>
+</section>
+<!-- Stockroom Summary Bento Card -->
+<section class="relative overflow-hidden rounded-2xl bg-primary-container text-on-primary-fixed p-6 shadow-lg">
+<div class="absolute top-0 right-0 p-4 opacity-20">
+<span class="material-symbols-outlined text-[80px]">inventory_2</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary-fixed">location_on</span>
+<h2 class="font-label-md text-label-md uppercase tracking-wider text-on-primary-container">Bengaluru Stockroom</h2>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-md text-[40px] leading-none text-white">240</span>
+<span class="font-body-md text-on-primary-container">Available Assets</span>
+</div>
+<div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-primary-container bg-surface-variant flex items-center justify-center text-[10px] font-bold text-primary">LP</div>
+<div class="w-8 h-8 rounded-full border-2 border-primary-container bg-secondary-fixed flex items-center justify-center text-[10px] font-bold text-primary">MN</div>
+<div class="w-8 h-8 rounded-full border-2 border-primary-container bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold text-primary">PH</div>
+</div>
+<button class="text-tertiary-fixed font-label-md flex items-center gap-1">
+                        View Inventory <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Procurement Queue -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-primary font-bold">Procurement Queue</h2>
+<span class="font-label-md text-secondary">View All (12)</span>
+</div>
+<!-- Request Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 shadow-sm space-y-3">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<span class="font-label-md text-on-surface-variant">ASTREQ-2026-5512</span>
+<h3 class="font-headline-md text-[16px] text-primary font-bold">New Laptop</h3>
+</div>
+<span class="status-pill bg-secondary-fixed text-on-secondary-fixed-variant">Fulfillment in Progress</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+<img class="w-12 h-12 rounded-lg object-cover shadow-sm" data-alt="A professional studio photograph of a modern high-end silver laptop on a minimalist white desk. The lighting is soft and corporate, emphasizing clean lines and premium hardware quality. The background is a blurred office environment with a light mode aesthetic and subtle blue accents, conveying an atmosphere of productivity and enterprise-tier technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-o_lNm_h8r3_oga6rJNQVw60p_JAoZsuZC0mFhRi7Bu7rU03ABl-HAjIxKFHI2TzHWg1A8RA184nEYijdsUR2ktXFfe78RB9hwI_z5C9UONDocrWpjriTkeObuGVRw9ckk9UqRej4hKRggv6f_rTubomyEiQtS2u2ZygrXx2XN9YTXnSGaOM_YwtHMSNp6Bj0KcGGE-RhwJgQ_HB00RyUEyK6QxNgxqv3fEpLSP9P8gejWUxh2_YgmQ7ZyIh6nbPSZE1hHSBdVlE"/>
+<div class="flex-1">
+<p class="font-body-md text-primary font-medium">Aarav Sharma</p>
+<p class="font-label-md text-on-surface-variant">Engineering Department</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Request Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 shadow-sm space-y-3">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<span class="font-label-md text-on-surface-variant">ASTREQ-2026-5524</span>
+<h3 class="font-headline-md text-[16px] text-primary font-bold">40 MacBook Pros</h3>
+</div>
+<span class="status-pill bg-error-container text-on-error-container">Approval Required</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl">groups</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-primary font-medium">Design Team</p>
+<p class="font-label-md text-on-surface-variant">Bulk Deployment Request</p>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-secondary text-on-secondary shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mini Insights -->
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-2xl bg-surface-container-high border border-outline-variant">
+<span class="font-label-md text-on-surface-variant">Avg. Fulfillment</span>
+<div class="font-metric-md text-primary mt-1">3.2 Days</div>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-high border border-outline-variant">
+<span class="font-label-md text-on-surface-variant">Pending Returns</span>
+<div class="font-metric-md text-primary mt-1">18 Units</div>
+</div>
+</div>
+</section>
+</main>
+<!-- itamBottomNav -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile pt-2 pb-safe bg-surface-container border-t border-outline-variant rounded-t-xl shadow-lg h-20">
+<!-- Home -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-1 hover:text-secondary transition-all duration-200 Active:translate-y-[-2px]">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-[10px]">Home</span>
+</button>
+<!-- Assets -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-1 hover:text-secondary transition-all duration-200 Active:translate-y-[-2px]">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-[10px]">Assets</span>
+</button>
+<!-- Software -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-1 hover:text-secondary transition-all duration-200 Active:translate-y-[-2px]">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md text-[10px]">Software</span>
+</button>
+<!-- Scan -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-1 hover:text-secondary transition-all duration-200 Active:translate-y-[-2px]">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-md text-[10px]">Scan</span>
+</button>
+<!-- More (Active highlighting lifecycle) -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-all duration-200 Active:translate-y-[-2px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+<span class="font-label-md text-[10px]">More</span>
+</button>
+</nav>
+<!-- Floating Quick Actions -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-2xl flex items-center justify-center z-40 Active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl">add_shopping_cart</span>
+</button>
+<script>
+        // Simple Interaction logic for feedback
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.style.transform = 'scale(0.96)';
+            });
+            btn.addEventListener('touchend', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+
+        // Toggle Active States in Nav (Simulated for Demo)
+        const navButtons = document.querySelectorAll('nav button');
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                navButtons.forEach(b => {
+                    b.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'rounded-full', 'px-4');
+                    b.classList.add('text-on-surface-variant');
+                });
+                button.classList.add('bg-secondary-container', 'text-on-secondary-container', 'rounded-full', 'px-4');
+                button.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

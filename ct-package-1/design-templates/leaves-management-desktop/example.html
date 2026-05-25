@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Leaves Management - HRM Pulse</title>
+<!-- Google Fonts: Inter & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config Injection -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#e5eeff",
+                        "primary-container": "#4f46e5",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#e2dfff",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#0051d5",
+                        "on-tertiary-container": "#94eae0",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#00524c",
+                        "secondary-fixed": "#dbe1ff",
+                        "secondary-container": "#316bf3",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-primary-container": "#dad7ff",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed-dim": "#80d5cb",
+                        "on-surface-variant": "#464555",
+                        "surface-tint": "#4d44e3",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#213145",
+                        "tertiary-fixed": "#9cf2e8",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-surface": "#0b1c30",
+                        "outline": "#777587",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-bright": "#f8f9ff",
+                        "primary": "#3525cd",
+                        "on-background": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#006c64",
+                        "on-secondary-fixed": "#00174b",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "rhythm": "8px",
+                        "container-max-width": "1440px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "hero-title": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "section-title": ["Inter"],
+                        "page-title": ["Inter"],
+                        "page-title-mobile": ["Inter"],
+                        "panel-title": ["Inter"],
+                        "hero-title-mobile": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "hero-title": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "750" }],
+                        "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "data-tabular": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "section-title": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "650" }],
+                        "page-title": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "page-title-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "panel-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "hero-title-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "750" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: theme('colors.background'); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom Scrollbar for sleekness */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: theme('colors.outline-variant'); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.19,1,.22,1)}</style>
+</head>
+<body class="flex h-screen overflow-hidden text-on-surface">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-surface-container shadow-md font-label-sm text-label-sm fixed left-0 top-0 h-full flex flex-col p-4 gap-2 w-72 z-40">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 py-4 mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm">
+<span class="material-symbols-outlined icon-fill">domain</span>
+</div>
+<div>
+<h2 class="font-panel-title text-panel-title font-bold text-on-surface">Corporate HQ</h2>
+<p class="text-on-surface-variant font-label-sm text-label-sm">HR Admin Console</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-primary hover:bg-primary/90 text-on-primary py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 mb-4 transition-all duration-200 ease-in-out transform active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="font-label-sm text-label-sm">New Request</span>
+</button>
+<!-- Main Navigation Links -->
+<div class="flex-1 overflow-y-auto flex flex-col gap-1">
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Directory</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">person_add</span>
+<span>Onboarding</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span>Performance</span>
+</a>
+<!-- Active Tab: Leaves -->
+<a class="bg-primary-container text-on-primary-container rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5 shadow-sm" href="#">
+<span class="material-symbols-outlined icon-fill">event_busy</span>
+<span class="font-bold">Leaves</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Payroll</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Org Chart</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+<span>Records</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Workflows</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span>Tasks</span>
+</a>
+</div>
+<!-- Footer Links -->
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex flex-col gap-1">
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span>Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<main class="flex-1 ml-72 flex flex-col h-screen overflow-hidden bg-background relative">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface-container-lowest font-body-md text-body-md border-b border-outline-variant shadow-sm sticky top-0 z-50 flex justify-between items-center px-margin-desktop h-16 w-full">
+<!-- Left Side: Search Bar -->
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search employees, policies..." type="text"/>
+</div>
+</div>
+<!-- Right Side: Actions & Profile -->
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 flex items-center justify-center relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface-container-lowest"></span>
+</button>
+<button class="w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 flex items-center justify-center">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-px h-8 bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+<img alt="User profile" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a young corporate employee with a neutral, friendly expression against a clean light background. Soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASKEaGWohvQTxZvpgH2nk7sRDjEh4pxrwaiiLIzcPtfMzCdAdbqHykspMeySDK1a-f6EFC41Qka6wk_yIrJAg7uUd01aouicZweJPnj71aRyZ4F6G0BxTyGAM0Yy0FXfPVgIoxLYGiBx5kWd5mlOP_Fnqs-dLslUqVjpHrzM255pPybkxRv_xiLjomUd79OqFqN4huEEn0ZlRD9jEbqwu56J4qcN9fleHG45IMYsQ_5JE4Lor6wYGeB_mY0btTABegJBPEStvVWBo"/>
+</button>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="flex-1 overflow-y-auto p-margin-desktop">
+<div class="max-w-container-max-width mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-page-title text-page-title text-on-surface mb-1">Leaves Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Track balances, approve requests, and manage employee time off.</p>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container hover:opacity-90 text-on-primary px-5 py-2.5 rounded-lg font-panel-title text-panel-title flex items-center gap-2 shadow-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+                        Request Leave
+                    </button>
+</div>
+<!-- Balance Overview (Bento Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Annual Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="flex items-start justify-between mb-4 relative z-10">
+<div class="p-3 bg-surface-container rounded-lg text-primary">
+<span class="material-symbols-outlined icon-fill">beach_access</span>
+</div>
+<span class="bg-surface-container-high text-primary px-2.5 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">update</span> Accruing
+                            </span>
+</div>
+<h3 class="text-on-surface-variant font-panel-title text-panel-title mb-1 relative z-10">Annual Leave</h3>
+<div class="flex items-baseline gap-2 relative z-10">
+<span class="font-hero-title text-hero-title text-on-surface">14.5</span>
+<span class="font-body-md text-body-md text-on-surface-variant">days available</span>
+</div>
+</div>
+<!-- Sick Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="flex items-start justify-between mb-4 relative z-10">
+<div class="p-3 bg-surface-container rounded-lg text-tertiary">
+<span class="material-symbols-outlined icon-fill">medical_services</span>
+</div>
+</div>
+<h3 class="text-on-surface-variant font-panel-title text-panel-title mb-1 relative z-10">Sick Leave</h3>
+<div class="flex items-baseline gap-2 relative z-10">
+<span class="font-hero-title text-hero-title text-on-surface">8.0</span>
+<span class="font-body-md text-body-md text-on-surface-variant">days available</span>
+</div>
+</div>
+<!-- Personal Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="flex items-start justify-between mb-4 relative z-10">
+<div class="p-3 bg-surface-container rounded-lg text-secondary">
+<span class="material-symbols-outlined icon-fill">person</span>
+</div>
+</div>
+<h3 class="text-on-surface-variant font-panel-title text-panel-title mb-1 relative z-10">Personal Time</h3>
+<div class="flex items-baseline gap-2 relative z-10">
+<span class="font-hero-title text-hero-title text-on-surface">3.0</span>
+<span class="font-body-md text-body-md text-on-surface-variant">days available</span>
+</div>
+</div>
+</div>
+<!-- Recent Requests Table Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-6 border-b border-outline-variant flex items-center justify-between bg-surface-bright">
+<h2 class="font-section-title text-section-title text-on-surface">Recent Requests</h2>
+<button class="text-primary hover:text-primary-container font-panel-title text-panel-title flex items-center gap-1 transition-colors">
+                            View All <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 font-panel-title text-panel-title text-on-surface-variant font-semibold">Employee</th>
+<th class="px-6 py-4 font-panel-title text-panel-title text-on-surface-variant font-semibold">Request Type</th>
+<th class="px-6 py-4 font-panel-title text-panel-title text-on-surface-variant font-semibold">Dates</th>
+<th class="px-6 py-4 font-panel-title text-panel-title text-on-surface-variant font-semibold">Duration</th>
+<th class="px-6 py-4 font-panel-title text-panel-title text-on-surface-variant font-semibold">Approver</th>
+<th class="px-6 py-4 font-panel-title text-panel-title text-on-surface-variant font-semibold text-right">Status</th>
+</tr>
+</thead>
+<tbody class="font-data-tabular text-data-tabular divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">JD</div>
+<span class="font-medium text-on-surface">Jane Doe</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">Annual Leave</td>
+<td class="px-6 py-4 text-on-surface-variant">Oct 12 - Oct 15, 2023</td>
+<td class="px-6 py-4 text-on-surface-variant">4 Days</td>
+<td class="px-6 py-4 text-on-surface-variant">Mark Smith</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm" style="color: #16A34A; background-color: #DCFCE7;">
+<span class="w-1.5 h-1.5 rounded-full mr-1.5" style="background-color: #16A34A;"></span>
+                                            Approved
+                                        </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">RW</div>
+<span class="font-medium text-on-surface">Robert Wade</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">Sick Leave</td>
+<td class="px-6 py-4 text-on-surface-variant">Nov 02, 2023</td>
+<td class="px-6 py-4 text-on-surface-variant">1 Day</td>
+<td class="px-6 py-4 text-on-surface-variant">Sarah Connor</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm" style="color: #D97706; background-color: #FEF3C7;">
+<span class="w-1.5 h-1.5 rounded-full mr-1.5" style="background-color: #D97706;"></span>
+                                            Pending
+                                        </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Employee avatar" class="w-8 h-8 rounded-full" data-alt="A small circular avatar of a female employee smiling gently." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbtb05PbXcRPG4qnGPn6yktxVkgjnqo1VlgDZmIQuk_A8i-TDOv3LiKDsr9UaCqC7gGsf0NpWzYrVY_LrzCC-HnYXcGanownovwEstvbISLzZ4WHqcLhzUwRlmrFqquYy6i8-LQzsZ6TGS86cG7GJnS1pBn98FDMAsCLxBVDEp3-Z2QJh-PtzutiLGck_FaX_hIJ7HCZf92NV8xR-_kbRHCkxYAS06ryX_L8UwiSF4W6kIY1IloEfTTRGRokMgMkLBcTTG190Bb4I"/>
+<span class="font-medium text-on-surface">Alice Cooper</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">Personal Time</td>
+<td class="px-6 py-4 text-on-surface-variant">Dec 20 - Dec 21, 2023</td>
+<td class="px-6 py-4 text-on-surface-variant">2 Days</td>
+<td class="px-6 py-4 text-on-surface-variant">Mark Smith</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full mr-1.5 bg-error"></span>
+                                            Declined
+                                        </span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Employee avatar" class="w-8 h-8 rounded-full" data-alt="A small circular avatar of a male employee looking professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApa37aBvcVrTDNQC8Vt5biTRg3Wev6B_54yPawCwdl3rkyZC8aZCF6wePKDVRiG2GTP-R2xsdG5DxQ7tpnFEIvhtL8zyAxTjuQlUOsT8Ck_v5SfI8oeLvsGYjcLQqiUHfkQfwdBhpBxQtbvyZUquXv16Ovf6iUynIboO3O257Zk66BCZ_rxbw9vlvAJdH4h8RyekUn48CCJ0s9mUoLkRkENNCO4IiCxxg75cCDHT6SJsLw4Te7qkWapKOOF0S9HnVjCWRUnafQfCQ"/>
+<span class="font-medium text-on-surface">John Wick</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">Annual Leave</td>
+<td class="px-6 py-4 text-on-surface-variant">Jan 05 - Jan 10, 2024</td>
+<td class="px-6 py-4 text-on-surface-variant">5 Days</td>
+<td class="px-6 py-4 text-on-surface-variant">Auto-Approve</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm" style="color: #16A34A; background-color: #DCFCE7;">
+<span class="w-1.5 h-1.5 rounded-full mr-1.5" style="background-color: #16A34A;"></span>
+                                            Approved
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

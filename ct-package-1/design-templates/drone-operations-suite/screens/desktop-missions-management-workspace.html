@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Missions Management Workspace - SkyOps Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#dce1ff",
+                      "surface": "#fcf8fa",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#b7c4ff",
+                      "surface-container-high": "#eae7e9",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#001551",
+                      "on-primary-container": "#7c839b",
+                      "primary-container": "#131b2e",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#fffbff",
+                      "primary": "#000000",
+                      "on-surface": "#1b1b1d",
+                      "outline": "#76777d",
+                      "secondary-container": "#4069f2",
+                      "surface-container": "#f0edef",
+                      "on-tertiary-fixed": "#271901",
+                      "background": "#fcf8fa",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "on-tertiary-container": "#98805d",
+                      "inverse-surface": "#303032",
+                      "surface-variant": "#e4e2e4",
+                      "surface-bright": "#fcf8fa",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "tertiary": "#000000",
+                      "secondary": "#1d4ed8",
+                      "outline-variant": "#c6c6cd",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-container-low": "#f6f3f5",
+                      "on-surface-variant": "#45464d",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "tertiary-fixed": "#fcdeb5",
+                      "tertiary-container": "#271901",
+                      "on-background": "#1b1b1d",
+                      "primary-fixed": "#dae2fd",
+                      "surface-tint": "#565e74",
+                      "surface-dim": "#dcd9db",
+                      "inverse-primary": "#bec6e0",
+                      "inverse-on-surface": "#f3f0f2",
+                      "surface-container-highest": "#e4e2e4",
+                      "on-secondary-fixed-variant": "#0039b5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "medium": "16px",
+                      "huge": "48px",
+                      "gutter": "16px",
+                      "base": "4px",
+                      "xlarge": "32px",
+                      "xsmall": "4px",
+                      "large": "24px",
+                      "margin": "24px",
+                      "small": "8px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "mono-md": ["IBM Plex Mono"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "mono-sm": ["IBM Plex Mono"],
+                      "headline-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "mono-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for data tables to maintain clean UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0edef;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c6c6cd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #76777d;
+        }
+    ::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+</style>
+</head>
+<body data-show-widget="true" class="bg-background text-on-surface font-body-md h-screen overflow-hidden flex flex-col antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-6 bg-surface dark:bg-surface-container-high border-b border-outline-variant dark:border-outline text-primary dark:text-on-surface font-headline-sm text-headline-sm font-label-md text-label-md">
+<!-- Brand -->
+<div class="flex items-center gap-small">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">flight_takeoff</span>
+<span class="font-headline-md text-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">SkyOps Command</span>
+</div>
+<!-- Search (on_left configuration) -->
+<div class="flex-1 max-w-md ml-large hidden md:flex items-center">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg pl-10 pr-4 py-2 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="Search missions, drones, or pilots..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-medium">
+<button class="hidden md:flex items-center gap-xsmall px-3 py-1.5 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">public</span>
+                Global Fleet
+            </button>
+<div class="flex items-center gap-xsmall">
+<button aria-label="notifications" class="p-2 rounded-full hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors text-on-surface-variant dark:text-outline-variant hover:opacity-80 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="settings" class="p-2 rounded-full hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors text-on-surface-variant dark:text-outline-variant hover:opacity-80 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<!-- Profile -->
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant bg-surface-variant cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="Chief Pilot Profile" class="w-full h-full object-cover" data-alt="A highly detailed close up portrait of a serious male drone pilot in a professional operations environment. The lighting is bright and modern, illuminating his face with soft, even light. He wears a dark navy collared shirt, fitting the high-stakes tactical aesthetic. The background is a soft blur of technical monitors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdLRvA11g0JeBMCjfZfRTExjj6eR3rExXCPzDs9Bb9qN-x5YyZ7TlGZ4t7UAbPB5J5zLTuwWPdv481YOMfmcd_8W1Q5zsWsKEdp7fuim11PsxxaX1AwTq6I-1JNY_AWOkT1k_vhZOPCl_WHQu1Ip8NYGlXIQujo3qgeCJKfSYF6bjs0QucsKaHCedE4_q_ukpPQ2_AAeuIqBUI9Z6ErUCBdtcCftKLcnlOIoVHr_FqIanp45jUQ-FB0nX2jTm0mUv69xDTO5IV9w"/>
+</div>
+</div>
+</nav>
+<!-- App Layout Structure -->
+<div class="flex flex-1 pt-16 h-full w-full">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden md:flex fixed left-0 top-16 bottom-0 w-[280px] bg-surface-container dark:bg-primary-container border-r border-outline-variant dark:border-outline flex-col p-4 space-y-2 overflow-y-auto font-label-md text-label-md font-mono-sm text-mono-sm z-40">
+<!-- Header -->
+<div class="flex items-center gap-3 mb-6 p-2 rounded-lg bg-surface-container-low border border-outline-variant">
+<div class="h-10 w-10 rounded bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Fleet Command</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sector 7G - Active</span>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full flex items-center justify-center gap-2 bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary py-2.5 rounded-lg mb-6 transition-all duration-200 ease-in-out font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Mission
+            </button>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    Overview
+                </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-3 py-2.5 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg font-bold transition-all duration-200 ease-in-out scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">flight_takeoff</span>
+                    Missions
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+                    Maps
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+                    Flight Logs
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">reorder</span>
+                    Queue
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">timeline</span>
+                    Timeline
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+                    Compliance
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">report_problem</span>
+                    Exceptions
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                    Resources
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+                    Reports
+                </a>
+</div>
+<!-- Footer Links -->
+<div class="mt-auto pt-4 border-t border-outline-variant flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest dark:hover:bg-on-primary-fixed-variant transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-error hover:bg-error-container hover:text-on-error-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                    Sign Out
+                </a>
+</div>
+</aside>
+<!-- Main Workspace Area -->
+<main class="flex-1 flex md:ml-[280px] pr-[400px] h-[calc(100vh-64px)] overflow-y-auto bg-background p-6">
+<div class="w-full max-w-7xl mx-auto flex flex-col gap-margin">
+<!-- Page Header & Filters -->
+<div class="flex flex-col gap-4">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Active Missions Workspace</h1>
+<div class="flex flex-wrap items-center gap-4 bg-surface p-4 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">filter_list</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Filters:</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-3 pr-8 py-1.5 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary cursor-pointer">
+<option>All Statuses</option>
+<option value="active">In Progress</option>
+<option value="pending">Pending</option>
+<option value="exception">Exception</option>
+<option value="completed">Completed</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-3 pr-8 py-1.5 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary cursor-pointer">
+<option>All Pilots</option>
+<option>J. Doe</option>
+<option>A. Smith</option>
+<option>K. Chen</option>
+<option>Automated</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+<div class="flex-1"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 42 active records</span>
+</div>
+</div>
+<!-- High-Density Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm flex-1 flex flex-col">
+<div class="overflow-x-auto flex-1">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary rounded-r"></div><table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant font-label-md text-label-md text-on-surface-variant sticky top-0 z-10">
+<th class="py-3 px-4 font-normal">Mission ID</th>
+<th class="py-3 px-4 font-normal">Drone ID</th>
+<th class="py-3 px-4 font-normal">Pilot</th>
+<th class="py-3 px-4 font-normal">Status</th>
+<th class="py-3 px-4 font-normal">Destination</th>
+<th class="py-3 px-4 font-normal">ETA</th>
+<th class="py-3 px-4 font-normal text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<!-- Row 1 (Selected) -->
+<tr class="bg-primary-fixed-dim/20 border-b border-outline-variant hover:bg-surface-container-highest cursor-pointer transition-colors relative">
+<td class="py-2.5 px-4 font-mono-md text-mono-md text-secondary">#S0-1025</td>
+<td class="py-2.5 px-4 font-mono-sm text-mono-sm text-on-surface-variant">DRN-X9-402</td>
+<td class="py-2.5 px-4">K. Chen</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center gap-1 bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full font-label-md text-label-md whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px]">track_changes</span>
+                                            On Track
+                                        </span>
+</td>
+<td class="py-2.5 px-4">Sector 4, Node Alpha</td>
+<td class="py-2.5 px-4 font-mono-sm text-mono-sm">14:22:00</td>
+<td class="py-2.5 px-4 text-right">
+<button aria-label="More actions" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+<!-- Selection Indicator -->
+</tr>
+<!-- Row 2 -->
+<tr class="odd:bg-surface-bright even:bg-surface-container-low border-b border-outline-variant hover:bg-surface-container-highest cursor-pointer transition-colors">
+<td class="py-2.5 px-4 font-mono-md text-mono-md text-on-surface">#S0-1026</td>
+<td class="py-2.5 px-4 font-mono-sm text-mono-sm text-on-surface-variant">DRN-Y2-118</td>
+<td class="py-2.5 px-4 text-on-surface-variant italic">Automated</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center gap-1 bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-full font-label-md text-label-md whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                                            Pending
+                                        </span>
+</td>
+<td class="py-2.5 px-4">Sector 2, Relay Base</td>
+<td class="py-2.5 px-4 font-mono-sm text-mono-sm">15:00:00</td>
+<td class="py-2.5 px-4 text-right">
+<button aria-label="More actions" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="odd:bg-surface-bright even:bg-surface-container-low border-b border-outline-variant hover:bg-surface-container-highest cursor-pointer transition-colors">
+<td class="py-2.5 px-4 font-mono-md text-mono-md text-on-surface">#S0-1027</td>
+<td class="py-2.5 px-4 font-mono-sm text-mono-sm text-on-surface-variant">DRN-Z1-992</td>
+<td class="py-2.5 px-4">J. Doe</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-label-md text-label-md whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                            Delayed
+                                        </span>
+</td>
+<td class="py-2.5 px-4">Sector 9, Outer Rim</td>
+<td class="py-2.5 px-4 font-mono-sm text-mono-sm text-error">15:45:00 (+15m)</td>
+<td class="py-2.5 px-4 text-right">
+<button aria-label="More actions" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="odd:bg-surface-bright even:bg-surface-container-low border-b border-outline-variant hover:bg-surface-container-highest cursor-pointer transition-colors">
+<td class="py-2.5 px-4 font-mono-md text-mono-md text-on-surface">#S0-1028</td>
+<td class="py-2.5 px-4 font-mono-sm text-mono-sm text-on-surface-variant">DRN-X9-405</td>
+<td class="py-2.5 px-4">A. Smith</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center gap-1 bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full font-label-md text-label-md whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px]">sync</span>
+                                            In Progress
+                                        </span>
+</td>
+<td class="py-2.5 px-4">Sector 1, Core Hub</td>
+<td class="py-2.5 px-4 font-mono-sm text-mono-sm">16:10:00</td>
+<td class="py-2.5 px-4 text-right">
+<button aria-label="More actions" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="odd:bg-surface-bright even:bg-surface-container-low border-b border-outline-variant hover:bg-surface-container-highest cursor-pointer transition-colors text-on-surface-variant">
+<td class="py-2.5 px-4 font-mono-md text-mono-md">#S0-1021</td>
+<td class="py-2.5 px-4 font-mono-sm text-mono-sm">DRN-A1-222</td>
+<td class="py-2.5 px-4">K. Chen</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center gap-1 bg-surface-dim text-on-surface-variant px-2 py-0.5 rounded-full font-label-md text-label-md whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                            Completed
+                                        </span>
+</td>
+<td class="py-2.5 px-4">Sector 3, Node Beta</td>
+<td class="py-2.5 px-4 font-mono-sm text-mono-sm">12:30:00</td>
+<td class="py-2.5 px-4 text-right">
+<button aria-label="More actions" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Fill remaining space with empty rows for structure (simulated) -->
+<tr class="odd:bg-surface-bright even:bg-surface-container-low h-10 border-b border-surface-variant/50"><td colspan="7"></td></tr>
+<tr class="odd:bg-surface-bright even:bg-surface-container-low h-10 border-b border-surface-variant/50"><td colspan="7"></td></tr>
+<tr class="odd:bg-surface-bright even:bg-surface-container-low h-10 border-b border-surface-variant/50"><td colspan="7"></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Mission Detail Drawer (Fixed Right Panel) -->
+<aside class="fixed right-0 top-16 bottom-0 w-[400px] bg-surface-container-lowest border-l border-outline-variant shadow-xl z-40 overflow-y-auto flex flex-col transform transition-transform duration-300 translate-x-0">
+<!-- Drawer Header -->
+<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface sticky top-0 z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">flight</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Mission Detail</h2>
+</div>
+<button aria-label="Close detail panel" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Drawer Content -->
+<div class="p-6 flex flex-col gap-6">
+<!-- Identification -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-mono-md text-mono-md text-secondary text-lg">#S0-1025</span>
+<span class="inline-flex items-center gap-1 bg-secondary-fixed text-on-secondary-fixed px-2.5 py-1 rounded-full font-label-md text-label-md">
+                            On Track
+                        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Drone ID: <span class="font-mono-sm text-on-surface">DRN-X9-402</span> | Pilot: <span class="font-semibold text-on-surface">K. Chen</span></p>
+</div>
+<!-- Live Telemetry Glassmorphism Card -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col gap-4 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-fixed-dim/10 to-transparent pointer-events-none"></div>
+<div class="flex items-center justify-between relative z-10">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Live Telemetry</h3>
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+</div>
+<div class="grid grid-cols-2 gap-4 relative z-10">
+<!-- Telemetry Stat -->
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-[10px] text-on-surface-variant uppercase">Altitude (AGL)</span>
+<div class="flex items-baseline gap-1">
+<span class="font-mono-md text-lg font-bold text-on-surface">420</span>
+<span class="font-mono-sm text-on-surface-variant">ft</span>
+</div>
+</div>
+<!-- Telemetry Stat -->
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-[10px] text-on-surface-variant uppercase">Ground Speed</span>
+<div class="flex items-baseline gap-1">
+<span class="font-mono-md text-lg font-bold text-on-surface">32.4</span>
+<span class="font-mono-sm text-on-surface-variant">kts</span>
+</div>
+</div>
+<!-- Telemetry Stat -->
+<div class="flex flex-col gap-1 col-span-2">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-[10px] text-on-surface-variant uppercase">Battery Level</span>
+<span class="font-mono-sm text-on-surface">68%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 68%"></div>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant mt-1">Est. Flight Time Remaining: 24m 12s</span>
+</div>
+</div>
+</div>
+<!-- Flight Path Summary (Placeholder) -->
+<div class="flex flex-col gap-3">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Flight Path Summary</h3>
+<div class="w-full h-40 bg-surface-variant rounded-xl border border-outline-variant overflow-hidden relative">
+<!-- Simulated Map Background -->
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwIiBvcGFjaXR5PSIwLjEiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIwLjUiPjxwYXRoIGQ9Ik0xMCAxMGg4MHY4MGgtODB6Ii8+PHBhdGggZD0iTTMwIDIwaDQwdjQwaC00MHoiLz48cGF0aCBkPSJNMTAwIDBoMzAwTTE1MCA4MGgyNTBWMHoiLz48L2c+PC9zdmc+')] bg-cover opacity-50"></div>
+<!-- Path visualization -->
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[48px] drop-shadow-md">share_location</span>
+</div>
+<div class="absolute bottom-2 left-2 right-2 bg-surface/80 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-outline-variant flex justify-between items-center">
+<span class="font-body-sm text-[11px] text-on-surface">Sector 4, Node Alpha</span>
+<span class="font-mono-sm text-[11px] text-on-surface-variant">ETA: 14:22:00</span>
+</div>
+</div>
+</div>
+<!-- Contextual Actions -->
+<div class="mt-auto pt-6 border-t border-outline-variant flex flex-col gap-3">
+<button class="w-full flex items-center justify-center gap-2 bg-surface hover:bg-surface-container border border-outline-variant text-on-surface py-2 rounded-lg transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">swap_calls</span>
+                        Re-assign Pilot
+                    </button>
+<button class="w-full flex items-center justify-center gap-2 bg-error-container hover:bg-error hover:text-on-error text-on-error-container py-2 rounded-lg transition-colors font-label-md text-label-md border border-transparent">
+<span class="material-symbols-outlined text-[18px]">block</span>
+                        Abort Mission
+                    </button>
+</div>
+</div>
+</aside>
+</div>
+</body></html>
